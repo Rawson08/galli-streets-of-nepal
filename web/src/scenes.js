@@ -4,7 +4,7 @@ const SELL=['kurti','sari','sari2','blouse','kurta','halfshirt','uncle'],WAIT=['
  CALL={veg:['Aaunus! Taja tarkari!','Kati kilo dinu?','Taja saag! Taja saag!'],fruit:['Mitho kera! Mitho suntala!','Aaunus, phalphul!','Aap linus, mitho cha!'],corn:['Poleko makai! Tato tato!','Makai khanus!'],momo:['Tato tato momo!','Momo khanus!']};
 export const TRAYS=['veg','fruit','corn'];
 export function plan(C,T){const w=C.w,W=C.ways,g=C.G.graph,low=C.G.q.low,L=C.G.life,out=[],taken=[];let s=Math.abs(T.x*7+T.z*13)|0||1;const rnd=()=>(s=s*16807%2147483647)/2147483647,pick=a=>a[rnd()*a.length|0],first=!C.seeded;
-  const spot=(x,z,y0,r=.55)=>{const y=C.ok(x,z,y0);if(y===null||C.tar(x,z))return null;for(const t of taken)if((t[0]-x)**2+(t[1]-z)**2<r*r)return null;return y},add=(x,z,y,o)=>{taken.push([x,z]);const k={x,z,y,...o};out.push(k);return k};
+  const spot=(x,z,y0,r=.55)=>{const y=C.ok(x,z,y0);if(y===null||C.tar(x,z)||C.steep(x,z,y))return null;for(const t of taken)if((t[0]-x)**2+(t[1]-z)**2<r*r)return null;return y},add=(x,z,y,o)=>{taken.push([x,z]);const k={x,z,y,...o};out.push(k);return k};
   // good places beside the roads around, near ones first
   const E=[];for(const p of C.pts){const d=Math.hypot(p.x-T.x,p.z-T.z);if(d<9||d>58)continue;for(const side of[1,-1]){const o=W.off(p.e,p.s,side);if(!o)continue;const q=g.at(p.e,p.s,1,o*side,C.tp),h=q.h,x=q.x,z=q.z,y=w.height(x,z);if(y===null)continue;E.push({x,z,y,nx:Math.cos(h)*side,nz:-Math.sin(h)*side,h,side,w:p.e.w,d:d*(.75+rnd()*.5)})}}E.sort((a,b)=>a.d-b.d);
   // waiting for the bus: a loose line beside the wide road

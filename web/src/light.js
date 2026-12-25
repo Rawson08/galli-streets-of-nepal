@@ -68,12 +68,12 @@ c+=sc*(smoothstep(.99955,.99975,s)*9.+pow(s,900.)*1.6)*smoothstep(-.01,.03,n.y);
     this.haze.setRGB(...geo(mix([.56,.66,.76],[.70,.60,.52],low),[.010,.016,.032],dark));this.scene.fog.far=3300-700*low;
     this.glow.copy(S.color).multiplyScalar(k*.13);this.u.sc.value.copy(S.color).multiplyScalar(k+1.5*dusk*(moon?0:1));this.u.nt.value=dark*dark;
     this.u.lo.value.set(...geo(mix([1,1,1],[1.12,.90-.15*dusk,.70-.1*dusk],low),[.022,.032,.065],dark));this.u.hi.value.set(...geo(mix([.92,.98,1.06],[.74,.80,.94],low),[.010,.016,.036],dark));
-    this.hemi.color.setRGB(...geo(mix([.60,.76,1],[.66,.68,.84],low),[.10,.15,.30],dark));this.hemi.groundColor.setRGB(...geo(mix([.52,.45,.36],[.60,.42,.27],low),[.06,.05,.05],dark));this.hi0=(.8+.35*low)*(1-dark)+.6*dark;
+    this.hemi.color.setRGB(...geo(mix([.60,.76,1],[.66,.68,.84],low),[.17,.215,.335],dark));this.hemi.groundColor.setRGB(...geo(mix([.52,.45,.36],[.60,.42,.27],low),[.115,.105,.11],dark));this.hi0=(.8+.35*low)*(1-dark)+1.05*dark;this.dark=dark;   // the sky over a town is never black: roads, people and walls stay readable away from the lamps
     this.env0=geo([.62*(1-.25*low)],[.04],dark)[0];this.u.yaw.value=(this.photoAz??0)-Math.atan2(this.dir.z,this.dir.x)/6.2831853;
     this.world.U.night.value=night;this.world.U.low.value=low;this.dirty=true;this.world.weather?.daylight()}
   // shadows follow the player; the town's shadow picture is only redrawn when the sun has moved
   // alt: from high up the shade is deeper and the picture a little darker, or the town looks washed out
-  frame(R,cam,p,heading,alt=0){const up=sm(40,220,alt);R.toneMappingExposure=1.18-.14*up;this.hemi.intensity=this.hi1=this.hi0*(1-.42*up);this.scene.environmentIntensity=this.env1=this.env0*(1-.3*up);
+  frame(R,cam,p,heading,alt=0){const up=sm(40,220,alt);R.toneMappingExposure=1.18-.14*up+(this.q.low?.42:.28)*(this.dark||0);/* the eye gets used to the dark; a phone in the open needs more */this.hemi.intensity=this.hi1=this.hi0*(1-.42*up);this.scene.environmentIntensity=this.env1=this.env0*(1-.3*up);
     const S=this.sun,d=this.dir;this.sky.position.copy(cam.position);
     if(this.q.shadow){const H=this.half,px=2*H/this.q.shadow,f=H*.55,x=p.x+Math.sin(heading)*f,z=p.z+Math.cos(heading)*f;S.target.position.set(Math.round(x/px)*px,Math.round(p.y),Math.round(z/px)*px);S.position.copy(S.target.position).addScaledVector(d,170)}
     // the town's shadow lies round the player. New pieces of town and a player on the move: not more than once in four seconds

@@ -30,6 +30,7 @@ function table(m){const T=new Float32Array(N*16);for(let i=0;i<N;i++){T.set(m.B[
 export function lampU(){if(U)return U;const m=masks(),t=new THREE.DataArrayTexture(m.D,S,S,m.layers);t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;t.onUpdate=()=>{t.onUpdate=null;t.source.data={width:S,height:S,depth:m.layers,data:null,lent:true}};return U={...SL,lmK:{value:new THREE.Vector4(1,1,1,1)},lmP:{value:new THREE.Vector4(0,0,0,0)},lmD:{value:new THREE.Vector3(0,0,-1)},lmT:{value:t},lmB:{value:table(m)}}}
 // ---- shader. vLm: xyz = where the vehicle points, as the camera sees it; w = number of the model * 256 + state
 export const LAMP_F=`
+#define OWN_SL
 #ifndef LAMP_BAD
 #define LAMP_BAD 0.
 #define LAMP_AGE 0.
