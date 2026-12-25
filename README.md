@@ -1,3 +1,5 @@
+<p align="center"><a href="https://galli.pasalpay.com"><img src="docs/images/cover.jpg" alt="Galli: Streets of Nepal. A rider does a wheelie on a street in Butwal." width="100%"></a></p>
+
 <h1 align="center">Galli: Streets of Nepal</h1>
 
 <p align="center"><strong>A real Nepali town you can ride, drive, climb and swim through, in your browser.</strong><br>Free, open source, on a laptop or a phone.</p>
@@ -13,6 +15,32 @@ This is Butwal, where the hills of Nepal meet the plains. About 2 x 2.3 km of it
 - **Climb** houses and run across the roofs
 - **Crash**, and watch it again in slow motion
 - **Stay out** until the lamps come on
+
+## A look around
+
+<img src="docs/images/cs-cycle-row.jpg" alt="A row of small shops with awnings beside a wide road, a bus passing, green hills behind" width="100%">
+<sub>The shop row at Purano Buspark</sub>
+
+<table>
+<tr>
+<td width="50%"><img src="docs/images/traffic-chowk.jpg" alt="A busy crossing between hills, with cars, shops and people"><br><sub>Traffic Chowk</sub></td>
+<td width="50%"><img src="docs/images/amarpath.jpg" alt="A narrow shopping street with prayer flags, sari shops and people"><br><sub>Amarpath</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/images/cs-cycle-shop.jpg" alt="A red bicycle shop with tyres on the wall and a man repairing a wheel"><br><sub>C.S. Cycle Center</sub></td>
+<td width="50%"><img src="docs/images/tinau-bridge.jpg" alt="A bridge with railings over a river, people washing clothes on the bank"><br><sub>The bridge over the Tinau</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/images/painted-bus.jpg" alt="A white bus with painted eyes and marigold garlands"><br><sub>The bus to Kathmandu</sub></td>
+<td width="50%"><img src="docs/images/wheelie.jpg" alt="A motorbike on its rear wheel"><br><sub>One wheel is enough</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/images/evening-over-butwal.jpg" alt="Rooftops with water tanks in evening light, hills behind"><br><sub>Evening over the roofs</sub></td>
+<td width="50%"><img src="docs/images/parachute-over-tinau.jpg" alt="A parachute over the river and the town"><br><sub>Down by parachute</sub></td>
+</tr>
+</table>
+
+<sub>All pictures are from the browser game at its highest quality, with the buttons and map hidden. On a phone it looks simpler.</sub>
 
 ## Play it now
 
