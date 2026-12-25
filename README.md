@@ -1,4 +1,4 @@
-<p align="center"><a href="https://galli.pasalpay.com"><img src="docs/images/cover.jpg" alt="Galli: Streets of Nepal. A rider does a wheelie on a street in Butwal." width="100%"></a></p>
+<p align="center"><a href="https://galli.pasalpay.com"><img src="docs/images/galli-in-motion.webp" alt="Moving pictures from the game: a wheelie along a street in Butwal, a scooter ride past sari shops, a jump from the bridge into the Tinau river." width="100%"></a></p>
 
 <h1 align="center">Galli: Streets of Nepal</h1>
 
