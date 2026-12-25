@@ -30,7 +30,6 @@ def build(Q):
         if k>0:s.add(s.side(dens(rpoly(dr,.05,g.pick(3,1)),st),k),'glass' if Q<2 else 'gloss',.012 if n else 0,'rubber' if n else None)
     # ---- windscreen in one piece, corners, lit or painted board above
     ws=[(-1.0,1.36),(1.0,1.36),(.94,2.42),(-.94,2.42)];s.add(s.fr(dens(rpoly([(a*1.03,1.33 if b<2 else 2.45) for a,b in ws],.10,g.pick(3,1)),g.pick(.2,.6,2))),'gloss' if Q else 'rubber');s.add(s.fr(dens(rpoly(ws,.08,g.pick(3,1)),g.pick(.2,.6,2))),'glass' if Q<2 else 'gloss',.012 if n else 0)
-    s.fdeco(-.80,2.50,.80,2.70,'S:board',.004,.3)
     # ---- passenger door, front left, folding; emergency door right at the back
     D=(2.76,3.46);dp=rect(D[0],.50,D[1],2.46,.05,.5 if n else 1.5,g.pick(3,1))
     if n:s.add(s.side(dp,-1),None,0,'black',lip=.06)
@@ -51,7 +50,7 @@ def build(Q):
         s.fdeco(-.42,1.14,.42,1.28,'S:slogan',0,.4)
     # ---- back: window, words, lamps, ladder
     s.add(s.rr(dens(rpoly([(-.80,1.62),(.80,1.62),(.76,2.36),(-.76,2.36)],.08,g.pick(3,1)),.5 if n else 3)),'rubber' if n else 'gloss');s.add(s.rr(dens(rpoly([(-.75,1.67),(.75,1.67),(.71,2.31),(-.71,2.31)],.06,g.pick(3,1)),.5 if n else 3)),'glass' if Q<2 else 'gloss',.01 if n else 0)
-    if Q<2:s.fdeco(-.72,1.30,.40,1.52,'S:slogan',0,.5,True);s.fdeco(-.66,.72,.12,1.18,'S:tail',0,.5,True);s.line(s.rr(dens(rect(-.80,.66,.80,1.26,.05),.5)),.008,.01,True)
+    if Q<2:s.fdeco(-.66,.72,.12,1.18,'S:tail',0,.5,True);s.line(s.rr(dens(rect(-.80,.66,.80,1.26,.05),.5)),.008,.01,True)
     for k in(1,-1):
         z0,z1=sorted((.86*k,1.0*k))
         for a,b,m in((.86,.99,'amber'),(1.0,1.16,'red'),(1.17,1.27,'white')):s.add(s.rr(rect(z0,a,z1,b,.015)),m,.004 if n else 0,'black' if n else None)
@@ -102,8 +101,11 @@ def build(Q):
     g.part='body#11'
     for k in(1,-1):
         a,b=(1.7,-.7) if k<0 else (-.7,1.7);y0,y1=1.0,1.36;c=[s.on(x,y,k) for x,y in((a,y1),(b,y1),(b,y0),(a,y0))];quad(g,[p+nn*.012 for p,nn in c],'S:school',n=(0,0,k))
-    c=[s.fx(y,z) for z,y in((.62,2.71),(-.62,2.71),(-.62,2.49),(.62,2.49))];quad(g,[p+nn*.022 for p,nn in c],'S:schoolE',n=(1,.2,0))
-    c=[s.bx(y,z) for z,y in((-.70,1.52),(.70,1.52),(.70,1.28),(-.70,1.28))];quad(g,[p+nn*.014 for p,nn in c],'S:schoolE',n=(-1,0,0));g.part='body'
+    # over the windscreen and on the back, in strips that follow the bend
+    for f,w,y0,y1,k in((s.fx,.62,2.49,2.71,1),(s.bx,.70,1.29,1.53,-1)):
+        t=np.linspace(0,1,g.pick(8,6,3)+1);v=(0,.5,1);C=[[f(y1+(y0-y1)*b,k*w*(1-2*a)) for b in v] for a in t]
+        g.quads([[p+nn*.016 for p,nn in r] for r in C],[[nn for p,nn in r] for r in C],'S:schoolE',[[(a,b) for b in v] for a in t])
+    g.part='body'
     if Q<2:garland(g,s.fx(2.44,-.94)[0]+A([.05,0,0]),s.fx(2.44,0)[0]+A([.05,0,0]),.11);garland(g,s.fx(2.44,0)[0]+A([.05,0,0]),s.fx(2.44,.94)[0]+A([.05,0,0]),.11);garland(g,s.fx(1.08,-.95)[0]+A([.04,0,0]),s.fx(1.08,.95)[0]+A([.08,0,0]),.04)
     # ---- the door as a piece of its own
     if n:

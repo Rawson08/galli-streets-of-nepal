@@ -16,4 +16,8 @@ Makers' names, signs and foreign number plates are taken off the other vehicles 
 - Hatch80: after **1980s hatchback** by MaG80, https://sketchfab.com/3d-models/1980s-hatchback-fbe2f56fd06f40eaa88388a9c76b6a7c, CC BY 4.0. Same changes.
 - BusLong, TruckNose, VanHigh, JeepLong, Micro2, PickupS, Hatch2, SchoolBus, EMicro and Coach: bodies made for Galli with AI help. Micro2 also stands for the type `HiAce`.
 
-The outside models formerly used for the types `Innova` and `HiAce` are no longer in the game.
+## The green tuk-tuk
+
+The type `TukTuk` is **Auto Rickshaw** by rSquare, https://sketchfab.com/3d-models/auto-rickshaw-44776bcb34e04c1a8b9c18a70376304e, CC BY 4.0 (the model of the type `AutoRickshaw`). Changes: painted new in green with a yellow hood by `tools/variety/greenauto.mjs`.
+
+The outside models formerly used for the types `Innova`, `HiAce` and `TukTuk` are no longer in the game.

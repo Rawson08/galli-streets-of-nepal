@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import {ROUTES,COMPANY,SLOGAN,FIXED} from './names.js';
 import {lend} from './slim.js';
-import {lampU,LAMP_F,LAMP_USE,UNPACK,SL_V} from './lampglass.js';
+import {lampU,LAMP_F,LAMP_USE,UNPACK,SL_V,offGlass} from './lampglass.js';
 const lin=h=>[1,3,5].map(i=>{const v=parseInt(h.slice(i,i+2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});
 // second and third colours: 0 white 1 black 2 red 3 orange 4 yellow 5 green 6 teal 7 sky 8 blue 9 navy 10 purple 11 pink 12 cream 13 silver 14 maroon 15 grey
 export const PAL=['#f4f3ee','#141416','#c4161c','#ee6a10','#f5c21a','#0f8a4b','#0e9c97','#3aa0dc','#1551a8','#10255c','#5a2a8c','#e2347e','#f3e4c0','#b9bdc2','#6e1420','#54585c'].map(lin);
@@ -93,7 +93,7 @@ vec3 suit(inout float rg,inout float mt){vec3 b=vC.rgb*vC.rgb;float cd=vC.a*255.
  if(vC_<.5){}else if(sh||abs(cd-244.)<.5){b=ao*livery(vLv,vI.y,sd,vPt,vB,vD);paint_=1.;}
  else if(abs(cd-245.)<.5){
 b=ao*vPt;paint_=1.;}else if(abs(cd-240.)<.5){b=ao*vB;paint_=1.;}else if(abs(cd-236.)<.5){b=ao*vD;paint_=1.;}
- else if(vC.a>.97&&Lr>0&&!car_&&vPt.r>=0.&&(vC.a>.998||vC.a<.985)){float mx=max(tx.r,max(tx.g,tx.b)),mn=min(tx.r,min(tx.g,tx.b)),k=smoothstep(.25,.5,(mx-mn)/max(mx,.02))*smoothstep(.02,.08,mx);if(vC.a<.985)k=smoothstep(.02,.06,tx.g-tx.r);tx=mix(tx,vPt*(mx*1.5+.1),k);paint_=k;}
+ else if(vC.a>.97&&Lr>0&&!car_&&vPt.r>=0.&&(vC.a>.998||vC.a<.985)){float mx=max(tx.r,max(tx.g,tx.b)),mn=min(tx.r,min(tx.g,tx.b)),k=smoothstep(.25,.5,(mx-mn)/max(mx,.02))*smoothstep(.02,.08,mx);if(vC.a<.985)k=smoothstep(.02,.06,tx.g-tx.r);if(vC.a<.978)k=smoothstep(.0,.03,tx.b-tx.r);/* 249: only what is blue */if(vC.a<.9745)k=(1.-smoothstep(.1,.2,(mx-mn)/max(mx,.001)))*smoothstep(.016,.022,mx)*(1.-smoothstep(.06,.08,mx));/* 248: the dark grey panels of a motorbike, its stripes stay */tx=mix(tx,vC.a<.9745?vPt:vPt*(mx*1.5+.1),k);paint_=k;}
  else if(vC.a>.98&&vPt.r>=0.){b=vPt;paint_=1.;}
  else if(Lr>0&&!sh&&!car_)paint_=.6;
  if(sh){vec2 e=vec2(.5)/vec2(textureSize(sheet,0));vec4 t=texture2D(sheet,vS.xy+clamp(vU*vS.zw,e,vS.zw-e));float m=vI.x;float lA=dot(abs(cd-243.)<.5?vPt:b,vec3(.3,.6,.1)),ol=lA>.32?step(.35,fract(sd*31.)):1.;if(abs(cd-243.)<.5&&(m<.5?t.a:max(t.r,t.g*ol))<.32)discard;
@@ -132,7 +132,7 @@ export async function sheet(low,bitmap){const S=low?1024:2048,k=S/2048,c=documen
 
 // the file keeps its corners as whole numbers in a frame of its own; the look needs metres
 // a model of several pieces has its scale on the group above them
-export function allMetres(r){const up=new Set,L=[];r.updateMatrixWorld(true);r.traverse(o=>o.isMesh&&L.push(o));for(const o of L){const u=o.parent;if(u&&u!==r&&u.children.every(c=>c.isMesh)&&Math.abs(u.scale.x-1)>1e-9){u.updateMatrix();o.updateMatrix();o.matrix.premultiply(u.matrix);o.matrix.decompose(o.position,o.quaternion,o.scale);up.add(u)}}for(const u of up){u.position.set(0,0,0);u.quaternion.identity();u.scale.set(1,1,1);u.updateMatrix()}L.forEach(metres);return r}
+export function allMetres(r,car){const up=new Set,L=[];r.updateMatrixWorld(true);r.traverse(o=>o.isMesh&&L.push(o));for(const o of L){const u=o.parent;if(u&&u!==r&&u.children.every(c=>c.isMesh)&&Math.abs(u.scale.x-1)>1e-9){u.updateMatrix();o.updateMatrix();o.matrix.premultiply(u.matrix);o.matrix.decompose(o.position,o.quaternion,o.scale);up.add(u)}}for(const u of up){u.position.set(0,0,0);u.quaternion.identity();u.scale.set(1,1,1);u.updateMatrix()}L.forEach(metres);return offGlass(r,car)}
 export function metres(o){const g=o.geometry,p=g.attributes.position,m=g.attributes.normal,n=p.count,P=new Float32Array(n*3),N=new Int8Array(n*4),v=new THREE.Vector3,x=new THREE.Matrix3;o.updateMatrix();x.getNormalMatrix(o.matrix);for(let i=0;i<n;i++){v.fromBufferAttribute(p,i).applyMatrix4(o.matrix).toArray(P,i*3);v.fromBufferAttribute(m,i).applyMatrix3(x).normalize();N[i*4]=v.x*127;N[i*4+1]=v.y*127;N[i*4+2]=v.z*127}g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(N,4,true));for(const k of['uv','_crm','_vt']){const a=g.attributes[k];if(a?.isInterleavedBufferAttribute){const T=a.data.array.constructor,A=new T(n*a.itemSize);for(let i=0;i<n;i++)for(let c=0;c<a.itemSize;c++)A[i*a.itemSize+c]=a.data.array[i*a.data.stride+a.offset+c];g.setAttribute(k,new THREE.BufferAttribute(A,a.itemSize,a.normalized))}}o.position.set(0,0,0);o.quaternion.identity();o.scale.set(1,1,1);o.updateMatrix();g.boundingSphere=g.boundingBox=null;return o}
 
 // shade and kind (paint, dull, metal) of the reworked cars: one grey picture with the two halves under each other, given to the graphics card as it is, one byte a point

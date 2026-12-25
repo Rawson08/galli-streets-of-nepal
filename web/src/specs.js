@@ -18,7 +18,7 @@ export const SPECS={
   Innova:{label:'Seven-seater',kind:'car',car:'Mpv',len:4.6,wid:1.77,hgt:1.74,top:35,acc:4.3,brake:8,base:2.835,lock:.6,grip:7.8,turn:7,seat:{h:[.374,.631,.37],g:[.745,1.061,.165],f:[1.122,.424,.103],lean:-.18,s:.9}},
   HiAce:{label:'Microbus',kind:'van',car:'Micro2',len:4.75,wid:1.7,hgt:2.2,top:31,acc:3.4,brake:7.4,base:2.57,lock:0.6,grip:7,turn:6.4,seat:{h:[1.18, 0.93, 0.4],g:[1.69, 1.37, 0.16],f:[2.0, 0.58, 0.1],lean:-0.12,s:0.92}},
   AutoRickshaw:{label:'Auto rickshaw',kind:'auto',len:2.7,wid:1.3,hgt:1.75,top:15,acc:3.2,brake:7,base:2,lock:.75,grip:6.8,turn:8,seat:{h:[.12,.68,0],g:[.6,1.0,.24],f:[.58,.36,.16],lean:.08,s:.88}},
-  TukTuk:{label:'Tuk-tuk',kind:'auto',len:2.75,wid:1.1,hgt:1.8,top:12,acc:2.8,brake:6.5,base:1.82,lock:.78,grip:6.5,turn:8,seat:{h:[.15,.66,0],g:[.62,1.0,.22],f:[.58,.32,.14],lean:.08,s:.88}},
+  TukTuk:{label:'Tuk-tuk',kind:'auto',len:2.7,wid:1.3,hgt:1.75,top:12,acc:2.8,brake:6.5,base:2,lock:.78,grip:6.5,turn:8,seat:{h:[.12,.68,0],g:[.6,1.0,.24],f:[.58,.36,.16],lean:.08,s:.88}},
   IndianBus:{label:'Bus',kind:'bus',flip:true,len:11,wid:2.5,hgt:2.95,top:25,acc:2.4,brake:6.5,base:5.41,lock:.72,grip:6,turn:4,seat:{h:[4.42,1.24,.58],g:[4.84,1.45,.21],f:[4.95,.86,.12],lean:.05}},
   CoachA:{label:'Night coach',kind:'bus',len:12,wid:2.55,hgt:3.65,top:29,acc:2.2,brake:6.5,base:6.2,lock:.7,grip:6,turn:3.6,seat:{h:[4.50,1.36,.67],g:[4.93,1.47,.21],f:[5.05,.98,.12],lean:.05}},
   Tata2515:{label:'Old truck',kind:'truck',len:8.6,wid:2.5,hgt:3,top:23,acc:2.2,brake:6,base:4.6,lock:.68,grip:5.8,turn:4,seat:{hide:true}},

@@ -14,7 +14,7 @@ export const TWO={bike:{seat:[-.29,.90],back:[-.55,.70],grip:[.2,.95,.16],lean:.
  FZ16:{seat:[-.26,.79],back:[-.58,.86],grip:[.3,1.0,.32],lean:.14,peg:[.2,.31,-.1],bpeg:[.21,.4,-.42]},
  RX100:{seat:[-.32,.86],back:[-.64,.87],grip:[.31,1.03,.31],lean:.08,peg:[.2,.33,-.1],bpeg:[.21,.36,-.45]}};
 // three-wheelers: the driver in front, passengers behind
-export const THREEW={AutoRickshaw:{seat:[.05,.57],grip:[.22,.93,.5],peg:[.14,.3,.62],bench:[-.55,.57],n:2},TukTuk:{seat:[.15,.61],grip:[.22,.96,.6],peg:[.14,.32,.72],bench:[-.5,.62],n:2}};
+export const THREEW={AutoRickshaw:{seat:[.05,.57],grip:[.22,.93,.5],peg:[.14,.3,.62],bench:[-.55,.57],n:2},TukTuk:{seat:[.05,.57],grip:[.22,.93,.5],peg:[.14,.3,.62],bench:[-.55,.57],n:2}};
 // face = the bench behind the driver, on it one looks back. [ahead, up]; w = how far from the middle one sits
 THREEW.ERick=THREEW.ERick2={seat:[.30,.865],grip:[.29,1.30,.80],peg:[.15,.375,.88],bench:[-1.27,.87],face:[-.24,.87],n:6,w:.33,floor:.44};THREEW.ERick3={seat:[.24,.655],grip:[.28,1.09,.71],peg:[.14,.235,.80],bench:[-1.06,.655],face:[-.17,.655],n:4,w:.21,floor:.30};for(const k of['Open','Box','Cage','Tarp'])THREEW['ELoad'+k]={...THREEW.ERick,face:null,n:0};
 // cars, vans and buses: the numbers of the driver's seat come from specs.js [ahead, up, to the right]
