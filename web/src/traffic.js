@@ -4,7 +4,7 @@ import {SPECS} from './specs.js';
 import {Lanes,wrap,sat} from './lanes.js';
 import {TrafficDraw} from './traffic_draw.js';
 import {MIX} from './fleet.js';
-import {look} from './fleetlooks.js';
+import {look,apart} from './fleetlooks.js';
 import {hang,follow,stand,box,lay} from './haul.js';
 const N=64,K=63,A=24,clamp=(x,a,b)=>x<a?a:x>b?b:x,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
 const KIND={cycle:0,moto:0,auto:0,car:1,van:1,bus:2,truck:2,tractor:1};
@@ -21,7 +21,7 @@ class Vehicle{
     this.ax=new Float32Array(A);this.az=new Float32Array(A);this.ad=new Float32Array(A);this.ai=new Int32Array(A);this.J=0;
     this.occ=Math.random()<.45?3:1;this.temper=rnd(.84,1.2);this.lane=Math.random();this.jit=rnd(-.35,.35);this.size=rnd(.985,1.02);this.pitch=this.roll=this.bob=0;this.dive=0;this.spin=0;this.met(2);this.clear()}
   // where it was met (0 highway .. 3 lane) goes into its number: from that follow plate, paint, age and everything on it
-  met(road){this.no=this.id*4+road;const k=this.suit=look(this.type,this.no,this.spec.kind);[this.pr,this.pg,this.pb]=k.paint;if(this.type==='AutoRickshaw')this.pr=-1;if(this.type==='Tractor'&&!this.tr)hang(this)}
+  met(road,all){this.no=apart(this.type,this.id*4+road,this.spec.kind,c=>all?.some(v=>v!==this&&v.type===this.type&&v.suit?.ci===c));const k=this.suit=look(this.type,this.no,this.spec.kind);[this.pr,this.pg,this.pb]=k.paint;if(this.type==='AutoRickshaw')this.pr=-1;if(this.type==='Tractor'&&!this.tr)hang(this)}
   clear(){this.back=0;this.out=0;this.wb=false;this.head=-1;this.u=0;this.off=0;this.offV=0;this.want=0;this.acc=0;this.done=false;this.pass=0;this.passOff=0;this.still=0;this.wait=0;this.go=-1;this.knot=0;this.stuck=0;this.nose=0;this.need=0;this.tt=0;this.blk=false;this.polite=0;this.dq=0;this.held=0;this.hold=false;this.shut=0;this.calm=0;this.wmax=5+Math.random()*3;this.hit=0;this.jolt=0;this.honkT=rnd(2,9);this.stop=0;this.stopT=rnd(8,45);this.node=-1;this.nodeD=99;this.inJ=false;this.gone=false;this.nd.fill(0);this.J=0;this.age=0;this.by=null;this.loose=null;this.lie=this.lift=this.angry=0;this.saw=this.look=null;this.shy=this.shyTo=this.gaze=this.sqT=this.tw=this.tip=this.cau=this.stay=0;this.sx0=1e9;this.sz0=0}
   // left-of-road position at path index u
   at(u,off,o){const i=Math.floor(u),t=u-i,a=i&K,b=i+1&K;o.x=this.sx[a]+(this.sx[b]-this.sx[a])*t+(this.lx[a]+(this.lx[b]-this.lx[a])*t)*off;o.z=this.sz[a]+(this.sz[b]-this.sz[a])*t+(this.lz[a]+(this.lz[b]-this.lz[a])*t)*off;return o}
@@ -34,7 +34,7 @@ export class Traffic{
     this.on=true;this.seed()}
   // ---- what the rest of the game uses
   take(v){const i=this.list.indexOf(v);if(i<0)return null;this.list.splice(i,1);this.G.world.movers.delete(v);if(v.tr)this.G.world.movers.delete(v.tr.box);v.gone=true;return v}
-  nearest(x,z,R=4){let b=null,m=R;for(const v of this.list){const dx=x-v.x,dz=z-v.z,a=Math.max(0,Math.abs(dx*v.fx+dz*v.fz)-v.hl),c=Math.max(0,Math.abs(dx*v.fz-dz*v.fx)-v.hw),d=Math.hypot(a,c);if(d<m){m=d;b=v}}return b}
+  nearest(x,z,R=4,ok){let b=null,m=R;for(const v of this.list){if(ok&&!ok(v))continue;const dx=x-v.x,dz=z-v.z,a=Math.max(0,Math.abs(dx*v.fx+dz*v.fz)-v.hl),c=Math.max(0,Math.abs(dx*v.fz-dz*v.fx)-v.hw),d=Math.hypot(a,c);if(d<m){m=d;b=v}}return b}
   // ---- roads
   // one more point on a vehicle's path; picks the next road when this one ends
   emit(v){if(v.done)return false;let e=v.ge;if(v.gk>=e.rows){const o=this.choose(v);if(!o){v.done=true;return false}const s=v.head&K;let top=0,wide=0;const es=this.L.g.nodes[o.node].e;for(const f of es)if(f!==v.ge){top=Math.max(top,f.rank);if(f!==o.e||es.length<3)wide=Math.max(wide,f.w)}if(es.length>2||Math.abs(o.a)>.6){v.nd[s]=o.node+1;v.na[s]=o.a;v.nw[s]=es.length>2?(top>v.ge.rank?2:top===v.ge.rank&&!v.ge.ring?1:0):0;}e=v.ge=o.e;v.gd=o.d;v.gk=1}
@@ -76,7 +76,7 @@ export class Traffic{
   one(first){const f=this.G.camera.focus,I=this.around(),C=this.cum,ed=this.L.g.edges,m=C.length;if(!m)return false;let be=null,bk=0;for(let n=0;n<14&&!be;n++){const q=Math.random()*C[m-1];let a=0,b=m-1;while(a<b){const c=a+b>>1;if(C[c]<q)a=c+1;else b=c}const e=ed[I[a*2]],k=I[a*2+1],x=e.X[k],z=e.Z[k],dx=x-f.x,dz=z-f.z,d=Math.sqrt(dx*dx+dz*dz);if(d>this.R*.99||e.L[k]!==e.L[k])continue;
       if(first){if(d<13)continue}else{if(d<34||!this.hidden(x,z,d)&&d<this.R*.8)continue;const to=-(dx*e.TX[k]+dz*e.TZ[k])/(d+1);if(e.one&&Math.random()>(to>.2?1:.14))continue}if(!first){let n=0;for(const v of this.list)if(v.v<2.2&&Math.abs(v.x-x)+Math.abs(v.z-z)<60)n++;if(n>1)continue}be=e;bk=k}
     if(!be)return false;const r=ROAD(be),[edge,river]=this.lie(be,bk);let S=0,type=null,big=0;for(const v of this.list)if(v.kind===2)big++;const mb=Math.max(2,this.max*.1|0);for(const t of this.draw.fleet.list){if(!this.draw.sets[t]?.lod.length||SPECS[t].len>7&&big>=mb)continue;const w=MIX[t][r]*(t==='Tractor'?edge:t==='Tipper'?river:1);S+=w;if(Math.random()*S<w)type=t}
-    if(!type)return false;const tw=-((be.X[bk]-f.x)*be.TX[bk]+(be.Z[bk]-f.z)*be.TZ[bk]),d=be.one?1:(Math.random()<(first?.5:.78))===tw>0?1:-1,G=this.L.good[KIND[SPECS[type].kind]];if(!G[be.id*2+(d<0?1:0)])return false;const v=new Vehicle(type);v.met(r);if(!this.place(v,be,bk,d,first?.75:.9))return false;if(!first){const d=Math.hypot(v.x-f.x,v.z-f.z);if(!this.hidden(v.x,v.z,d)&&!this.behind(v.x,v.z,v.y)){v.fade=0;v.fd=1}}this.list.push(v);this.G.world.movers.add(v);if(v.tr)this.G.world.movers.add(v.tr.box);this.stats.spawn++;return true}
+    if(!type)return false;const tw=-((be.X[bk]-f.x)*be.TX[bk]+(be.Z[bk]-f.z)*be.TZ[bk]),d=be.one?1:(Math.random()<(first?.5:.78))===tw>0?1:-1,G=this.L.good[KIND[SPECS[type].kind]];if(!G[be.id*2+(d<0?1:0)])return false;const v=new Vehicle(type);v.met(r,this.list);if(!this.place(v,be,bk,d,first?.75:.9))return false;if(!first){const d=Math.hypot(v.x-f.x,v.z-f.z);if(!this.hidden(v.x,v.z,d)&&!this.behind(v.x,v.z,v.y)){v.fade=0;v.fd=1}}this.list.push(v);this.G.world.movers.add(v);if(v.tr)this.G.world.movers.add(v.tr.box);this.stats.spawn++;return true}
   // how rural a piece of road is (tractors keep to the edges of the town) and how near the river, where the tippers fetch sand and stones
   lie(e,k){const x=e.X[k],z=e.Z[k],d=Math.min(Math.hypot(x-232,z+22),Math.hypot(x-151,z-368)),R=this.G.river;let q=1;if(R?.has)for(const[a,b]of[[70,0],[-70,0],[0,70],[0,-70],[130,0],[-130,0]])if(R.has(x+a,z+b)&&R.depth(x+a,z+b)>.05){q=2.6;break}return[clamp((d-260)/300,.06,1.6),q]}
   // how many vehicles the roads around here should have
@@ -86,7 +86,7 @@ export class Traffic{
   // the first minute: vehicles nobody can see change into the kinds whose models have come since
   renew(){const G=this.G,F=this.draw.fleet;if(!G.started)this.t0=this.t;if(this.t-this.t0>80)return;const f=G.camera.focus,late=!F.queue.length&&!F.busy;let n=5;for(const v of this.list){if(v.kept||v.two||v.spec.car||v.loose||v.stop||v.fd||v.wait>1||v.spec.kind==='auto'||G.replay?.holds(v))continue;const d=Math.hypot(v.x-f.x,v.z-f.z);if(d<34)continue;if(!this.hidden(v.x,v.z,d)){if(!n--)return;if(!this.behind(v.x,v.z,v.y))continue}
       const i=Math.floor(v.u)&K,e=this.L.g.edges[v.ed[i]],r=ROAD(e);let S=0,t=null;for(const k of F.list){if(!this.draw.sets[k]?.lod.length||KIND[SPECS[k].kind]!==v.kind||SPECS[k].len>v.spec.len+2.5)continue;const w=MIX[k][r];S+=w;if(Math.random()*S<w)t=k}if(!t||!SPECS[t].car){if(late)v.kept=true;continue}
-      const at=this.list.indexOf(v),b=new Vehicle(t);this.list.splice(at,1);b.met(r);if(this.place(b,e,v.rk[i],v.rd[i],.9)){b.v=Math.min(b.v,v.v+1);this.list.push(b);G.world.movers.delete(v);v.gone=true;G.world.movers.add(b);this.stats.renew=(this.stats.renew||0)+1}else{this.list.splice(at,0,v);if(late)v.kept=true}return}}
+      const at=this.list.indexOf(v),b=new Vehicle(t);this.list.splice(at,1);b.met(r,this.list);if(this.place(b,e,v.rk[i],v.rd[i],.9)){b.v=Math.min(b.v,v.v+1);this.list.push(b);G.world.movers.delete(v);v.gone=true;G.world.movers.add(b);this.stats.renew=(this.stats.renew||0)+1}else{this.list.splice(at,0,v);if(late)v.kept=true}return}}
   // in view things fade out instead of vanishing
   leave(v,d){if(v.fd<0)return;if(d>14&&v.seen)v.fd=-1;else this.drop(v)}
   manage(){const f=this.G.camera.focus;this.view();if(Math.hypot(f.x-this.last.x,f.z-this.last.z)>70){for(let i=this.list.length;i--;){const v=this.list[i];if(Math.hypot(v.x-f.x,v.z-f.z)>this.R)this.drop(v)}this.seeded=false}this.last.x=f.x;this.last.z=f.z;

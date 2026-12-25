@@ -1,0 +1,17 @@
+// No real maker or model name where a player can see it: the texts of the source, then the menu, the garage, the prompts and the jobs of the running game. PORT=8420 node tools/names_test.mjs
+import fs from 'fs';import {chromium} from 'playwright-core';
+const REAL=/\b(toyota|hi-?ace|innova|kijang|tata|suzuki|maruti|wagon ?r|swift|scorpio|mahindra|bolero|sumo|hyundai|honda|bajaj|pulsar|tvs|apache|yamaha|fz-?16|fz-?s|rx ?100|vino|royal enfield|ktm|ashok|leyland|eicher|force|trax|piaggio|vespa|kia|ford|nissan|volvo|isuzu|byd|sonalika|john deere|safa tempo|sajha|city safari)\b/i;
+let bad=0;const no=(w,t)=>{bad++;console.log('REAL NAME',w,JSON.stringify(t).slice(0,160))};
+const {NAMES,MAKERS}=await import('../src/carnames.js'),{SPECS}=await import('../src/specs.js');
+for(const k in SPECS){if(!NAMES[k])no('without a name',k);for(const s of[SPECS[k].label,SPECS[k].plain,...(NAMES[k]||[]).slice(1)])if(REAL.test(s))no(k,s)}for(const m of Object.values(MAKERS))if(REAL.test(m.join(' ')))no('maker',m);
+if(new Set(Object.values(NAMES).map(n=>n[1])).size!==Object.keys(NAMES).length)no('twice',Object.values(NAMES).map(n=>n[1]));
+for(const f of ['src/jobs','src'].flatMap(d=>fs.readdirSync(d).filter(f=>f.endsWith('.js')).map(f=>d+'/'+f))){const s=fs.readFileSync(f,'utf8').replace(/\/\*[\s\S]*?\*\//g,'').replace(/^\s*\/\/.*$/gm,'').replace(/\s\/\/ .*$/gm,'');for(const m of s.matchAll(/(['"`])((?:(?!\1)[^\\\n]|\\.)*)\1/g)){const t=m[2];if(/ /.test(t)&&!/[{};=<>]/.test(t)&&REAL.test(t))no(f,t)}}
+console.log('source read,',bad,'found');
+const b=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist']});try{const p=await b.newPage({viewport:{width:900,height:500}});p.on('pageerror',e=>{bad++;console.log('ERR',e.message)});await p.goto(`http://127.0.0.1:${process.env.PORT||8420}/?q=low`);await p.waitForFunction(()=>window.__people,null,{timeout:120000});
+const texts=await p.evaluate(async()=>{const g=__galli,G=g.G,out=[],W=s=>new Promise(r=>setTimeout(r,s)),grab=w=>{for(const e of document.querySelectorAll('body *')){if(['SCRIPT','STYLE'].includes(e.tagName))continue;const t=[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.data.trim()).filter(Boolean).join(' ');if(t)out.push([w,t]);const a=e.getAttribute('aria-label')||e.getAttribute('title')||e.getAttribute('alt');if(a)out.push([w,a])}};
+  g.begin();await W(1500);G.jobs.save.d.xp=5000;G.jobs.save.d.first=1;G.jobs.refresh();for(const s of['menu','cars','jobs','settings','keys','help','credits','map']){try{G.ui.open(s);await W(250);grab('page '+s);G.ui.close()}catch(e){out.push(['page '+s,'could not open: '+e.message])}}
+  G.jobs.panel.show();for(const t of['Garage','Trophies','Postcards']){G.jobs.panel.tab=t;G.jobs.panel.draw();await W(100);grab('garage '+t)}G.jobs.panel.hide();
+  for(const t in G.player.specs){if(G.player.enter(t)===false)continue;await W(150);grab('riding '+t);G.player.exit?.();await W(350);grab('beside '+t);const n=G.player.nearby();if(n)out.push(['prompt',n.label])}
+  for(const o of G.jobs.offers)out.push(['job',o.title+' '+o.sub]);return out});
+let n=0;for(const[w,t]of texts){n++;if(/credits/.test(w))continue;/* there the licences ask for the titles of the models */if(REAL.test(t))no(w,t)}console.log(n,'visible texts read');const pages=new Set(texts.map(t=>t[0]));console.log([...pages].filter(w=>!/riding|beside/.test(w)).join(', '))}finally{await b.close()}
+console.log(bad?bad+' FAILED':'NAMES PASSED');process.exit(bad?1:0);

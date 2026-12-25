@@ -5,7 +5,7 @@ export const GEAR={
   top:{title:'On top of it',list:[['','Nothing','Boring, but fine.',0],['prop','Propeller','It spins. It does nothing else.',250],['horns','Goat horns','The goats will respect you.',500],['mohawk','Red mohawk','Your mother has questions.',800],['crown','Crown','For the pride of Butwal.',3000,null,4]]},
   tail:{title:'Behind you',list:[['','Nothing','Only dust.',0],['kite','Kite on a string','Follows you everywhere.',400],['petals','Marigold petals','Every ride is a wedding.',900]]}};
 // [id, name, vehicle, price, speed, pull, paint, level]
-export const SPECIAL=[['racer','Racing bicycle','bike',700,1.4,1.6,'pink',0],['chilli','Chilli scooter','scooter',1400,1.35,1.5,'red',0],['rocket','Rocket City Safari','TukTuk',2200,1.6,1.8,'kite',1],['thunder','Thunder Bijuli','Pulsar135',2800,1.25,1.4,'black',2],['party','Party bus','IndianBus',4500,1.4,1.6,'marigold',3]];
+export const SPECIAL=[['racer','Turbo Khutta','bike',700,1.4,1.6,'pink',0],['chilli','Chilli Tarkari','scooter',1400,1.35,1.5,'red',0],['rocket','Rocket, Meter Chhaina','TukTuk',2200,1.6,1.8,'kite',1],['thunder','Thunder Dhadkan','Pulsar135',2800,1.25,1.4,'black',2],['party','Party Kochakoch','IndianBus',4500,1.4,1.6,'marigold',3]];
 export const special=(d,type)=>SPECIAL.find(s=>s[2]===type&&d.sp.includes(s[0]));
 const V=new THREE.Vector3,M=new THREE.Matrix4,Q=new THREE.Quaternion,S=new THREE.Vector3,E=new THREE.Euler;
 export class Gear{

@@ -2,7 +2,7 @@
 // first needed and given back when they have not been seen for a while. All of them share one shader and two pictures (suit.js).
 import * as THREE from 'three';
 import {SPECS} from './specs.js';
-import {look,dice} from './fleetlooks.js';
+import {look,dice,apart} from './fleetlooks.js';
 import {lendGeo,freeGeo} from './slim.js';
 import {sitter,cabin,window_} from './sitter.js';
 import {sheet,carCell,allMetres} from './suit.js';
@@ -15,15 +15,17 @@ export const MIX={Pulsar135:[14,15,17,22],TVS_Apache:[11,12,14,18],FZ16:[9,10,11
   HiAce:[5,2.5,.6,0],VanHire:[4,3,1.5,0],EMicro:[4,4,.8,0],SchoolVan:[4,5,4,0],Ambulance:[1.6,1.6,.6,0],PoliceVan:[1.4,1.6,.6,0],IndianBus:[3.6,1,0,0],Coach:[2.4,.5,0,0],CoachA:[2.4,.3,0,0],SchoolBus:[2.5,3.2,1.2,0],Hatch2:[3.4,3.6,3,0],BusLong:[2.6,.5,0,0],TruckNose:[3,.9,.1,0],HighAmbulance:[1.2,1.2,.4,0],JeepPolice:[1.4,1.4,.6,0],JeepLong:[2.4,1.8,1.4,0],Micro2:[3,2,1,0],PickupS:[3,2.2,1.6,0],Tata2515:[3,.7,0,0],Tipper:[4,1,.25,0],MidiBus:[3.4,2,.2,0]};
 const CARS=['Maruti800','WagonR','Swift','Scorpio','Innova','Compact','Hatch','Hatch80','Sedan','Wagon','EHatch','ECar','OldTaxi','WagonTaxi','PickupD','Suv','Jeep','Hatch2','JeepLong','PickupS'],TWO=['Pulsar135','TVS_Apache','FZ16','RX100','scooter','Scooter2','bike'];
 // what stands at the roadside instead of the few models the map was made with: about the same size
-const PARK={Maruti800:['Hatch80','Compact','EHatch'],WagonR:['Compact','EHatch','Hatch80'],Swift:['Hatch','ECar','Compact','Hatch2'],Scorpio:['Suv','Jeep','JeepLong'],Innova:['Sedan','Wagon','OldTaxi','WagonTaxi'],HiAce:['VanHire','SchoolVan','EMicro','Micro2']};
+const PARK={Maruti800:['Hatch80','Compact','EHatch'],WagonR:['Compact','EHatch','Hatch80'],Swift:['Hatch','ECar','Compact','Hatch2'],Scorpio:['Suv','Jeep','JeepLong'],Innova:['Innova','Sedan','Wagon','OldTaxi','WagonTaxi','Suv'],HiAce:['HiAce','VanHire','SchoolVan','EMicro','Micro2']};
 const ALL=new THREE.Sphere(new THREE.Vector3,1e5);   // never left out, and nobody works it out from corners that are gone
 const cell=(x,z,s,k=0)=>dice(Math.floor(x/s)*7919+Math.floor(z/s)*104729+k*31);
-export const instead=(name,x,z)=>{const l=PARK[name];if(!l)return null;const r=dice(Math.round(x*7)*31+Math.round(z*13));r();if(r()>.68)return null;const q=cell(x,z,220,name.length);q();const a=q()*l.length|0,b=q()*l.length|0;return l[r()<.6?a:b]};
+export const instead=(name,x,z)=>{const l=PARK[name];if(!l)return null;const r=dice(Math.round(x*7)*31+Math.round(z*13));r();if(r()>.68&&!SPECS[name]?.car)return null;const q=cell(x,z,220,name.length);q();const a=q()*l.length|0,b=q()*l.length|0;return l[r()<.6?a:b]};
 export const NEW=Object.keys(SPECS).filter(t=>SPECS[t].car);
 // the number a parked vehicle has for good
-export const parkNo=p=>p.no??=Math.abs(Math.round(p.x*7+p.z*13))*4+2;
+const baseNo=p=>Math.abs(Math.round(p.x*7+p.z*13))*4+2;let town=null;
+// (one of its kind that stands beside it does not have the same colour: the one further east gives way)
+export const parkNo=p=>{if(p.no!==undefined)return p.no;let n=baseNo(p);if(town&&p.k!==undefined){const t=kindOf(town.obj[p.k].name),K=SPECS[t]?.kind,L=[];if(K&&t!=='AutoRickshaw'){for(const T of town.near(p.x,p.z))for(const q of T.obj)if(q.k===p.k&&q!==p&&Math.abs(q.z-p.z)<7&&Math.abs(q.x-p.x)<7&&(q.x<p.x||q.x===p.x&&q.z<p.z))L.push(look(t,q.no??baseNo(q),K).ci);if(L.length)n=apart(t,n,K,c=>L.includes(c))}}return p.no=n};
 export class Fleet{
-  constructor(draw){this.D=draw;this.G=draw.G;this.w=this.G.world;this.low=this.G.q.low;this.top=this.low?8:14;this.got=new Map;this.queue=[];this.now=0;this.list=new Set(Object.keys(MIX).filter(t=>!SPECS[t].car));this.w.fleet=this;this.w.obj.forEach(o=>{if(o.fleet)o.half??=[SPECS[o.name].len/2,SPECS[o.name].wid/2,SPECS[o.name].hgt]})}
+  constructor(draw){this.D=draw;this.G=draw.G;this.w=this.G.world;this.low=this.G.q.low;this.top=this.low?8:14;this.got=new Map;this.queue=[];this.now=0;this.list=new Set(Object.keys(MIX).filter(t=>!SPECS[t].car));this.w.fleet=this;town=this.w;this.w.obj.forEach(o=>{if(o.fleet)o.half??=[SPECS[o.name].len/2,SPECS[o.name].wid/2,SPECS[o.name].hgt]})}
   // the two pictures, once
   async pictures(n){await this.words();await carCell(this.G.R,n,this.low)}
   words(){return this.pics??=(async()=>{const s=this.low?'_s':'',b=await createImageBitmap(await(await fetch(`data/car/sheet${s}.webp`)).blob());await sheet(this.low,b)})().catch(e=>{this.pics=null;throw e})}

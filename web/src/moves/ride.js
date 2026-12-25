@@ -10,8 +10,9 @@ export class Ride{
     G.on('key',c=>{if(c==='KeyG')this.gesture('wave');else if(c==='KeyJ')this.gesture('dance')})}
   // ---- a vehicle's roof
   tall(v){return v&&!v.gone&&v.spec&&v.spec.hgt>1.85&&!v.spec.two}
-  near(x,z,R=1.25){const v=this.G.traffic?.nearest?.(x,z,R);return this.tall(v)&&Math.abs(v.v)<7&&Math.abs((v.y??0)-this.M.pl.pos.y)<1.2?v:null}
-  over(x,z,y){const v=this.G.traffic?.nearest?.(x,z,.15);return this.tall(v)&&Math.abs(v.y+v.spec.hgt-y)<.4?v:null}
+  // the nearest roof, also when a motorbike stands between him and the bus
+  near(x,z,R=1.25){return this.G.traffic?.nearest?.(x,z,R,v=>this.tall(v)&&Math.abs(v.v)<7&&Math.abs((v.y??0)-this.M.pl.pos.y)<1.2)||null}
+  over(x,z,y){return this.G.traffic?.nearest?.(x,z,.15,v=>this.tall(v)&&Math.abs(v.y+v.spec.hgt-y)<.4)||null}
   // the place on the edge of the roof beside him, in the world, now
   edge(v,side,al){const s=sin(v.h),c=cos(v.h),w=v.spec.wid/2-.06;return{x:v.x+c*w*side+s*al,y:v.y+v.spec.hgt,z:v.z-s*w*side+c*al,nx:-c*side,nz:s*side,h:Math.atan2(-c*side,s*side),floor:v.y+v.spec.hgt,stand:true}}
   board(v){const p=this.M.pl.pos,s=sin(v.h),c=cos(v.h),dx=p.x-v.x,dz=p.z-v.z,L=v.spec.len/2-.6;this.v=v;this.side=dx*c-dz*s>0?1:-1;this.al=Math.max(-L,Math.min(L,dx*s+dz*c));this.lx=dx*c-dz*s;this.lz=dx*s+dz*c;this.ly=p.y-v.y}

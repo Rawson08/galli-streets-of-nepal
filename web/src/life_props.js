@@ -1,6 +1,7 @@
 // Everything that stands in the street, built in code from boxes, tubes and cards that share one picture sheet.
 // Local frame: x along the wall, y up, z out to the street. Each vertex: colour + tint weight (aC), and aP = sway, glow, roughness, kind.
 import {shape} from './boards.js';
+import {CYCLEFIX} from './cycle_shop.js';
 export const PLAIN=0,METAL=90,LEAF=165,CLOTH=255;
 let CE,SW,SH;export const setCells=c=>{CE=c.cells;SW=c.W;SH=c.H};
 const hex=h=>[h>>16&255,h>>8&255,h&255];
@@ -46,7 +47,7 @@ const stool=(b,x,z,o=TINT)=>b.lathe(x,0,z,[[.17,0],[.13,.38],[.15,.41]],6,o);
 const bag=(b,x,y,z,w,h,c,up)=>{const o={col:c,rough:.5},d={col:(c>>1)&0x7f7f7f,rough:.5};b.box(x-w/2,y,z-.05,w,h,.1,o);b.box(x-w/2-.003,y+h*.55,z+.046,w+.006,h*.45,.012,d);b.box(x-.018,y+h*.5,z+.058,.036,.03,.008,{col:0xd9a441,rough:.25,kind:METAL});for(let k=0;k<5;k++){const a=k/5*3.1416,e=(k+1)/5*3.1416;b.tube([x+Math.cos(a)*w*.32,y+h+Math.sin(a)*up,z],[x+Math.cos(e)*w*.32,y+h+Math.sin(e)*up,z],.009,d,3)}};
 const ball=(b,x,y,z,r,c)=>b.lathe(x,y,z,[[.01,0],[r*.7,r*.29],[r,r],[r*.7,r*1.71],[.01,r*2]],8,{col:c,rough:.35});
 // name: [draw far away too?, half size on the ground for a solid thing or null, how to build it]
-export const PROPS={
+export const PROPS={cyclefix:CYCLEFIX,
  // ---- in front of shops
  sacks:[0,[.6,.24],b=>{[['h_potato',0xd8c9a0],['h_onion',0xcfc6b4],['basketveg',0xb9a67c]].forEach(([c,k],i)=>{const x=-.42+i*.42;b.lathe(x,0,(i%2)*.06,[[.17,0],[.205,.1],[.2,.32],[.215,.44]],8,{cell:'sack',rough:.95,col:k},false);b.lathe(x,.42,(i%2)*.06,[[.2,0],[.15,.05],[.06,.08]],8,{cell:c,rough:.7})})}],
  ricebags:[0,[.45,.28],b=>{for(let r=0;r<4;r++)for(let i=0;i<2-(r>2);i++)b.box(-.42+i*.42+(r%2)*.03,r*.16,-.26,.4,.155,.52,{cell:'sack',rough:.95,col:r%2?0xffffff:0xe8dfc6})}],

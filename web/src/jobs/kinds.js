@@ -107,7 +107,7 @@ class Goat extends Job{
 export const KINDS=[
   {id:'momo',title:'Momo run',icon:'🥟',sub:'Three hungry customers. Keep it hot, do not crash.',n:3,run:Momo},
   {id:'ride',title:'Ride share',icon:'🛵',sub:'Three passengers on the back seat. Listen to them.',run:Taxi,kinds:['moto'],type:'scooter',plan:['+','-','+','-','+','-'],at:()=>[150,-31,1]},
-  {id:'safari',title:'City Safari shift',icon:'🛺',sub:'A shared three-wheeler. People get on and off on the way.',run:Taxi,kinds:['auto'],type:'TukTuk',no:t=>!!SPECS[t]?.load,plan:['+','+','-','+','-','-'],far:480,at:()=>[30,135,1]},
+  {id:'safari',title:'Tuk-tuk shift',icon:'🛺',sub:'A shared three-wheeler. People get on and off on the way.',run:Taxi,kinds:['auto'],type:'TukTuk',no:t=>!!SPECS[t]?.load,plan:['+','+','-','+','-','-'],far:480,at:()=>[30,135,1]},
   {id:'bus',title:'Microbus to the bridge',icon:'🚐',sub:'Traffic Chowk to the Tinau bridge. Seven stops, be on time.',run:Bus,type:'HiAce',at:()=>[251,-50,1]},
   ...COURSES.map(c=>({id:c.id,title:c.title,short:'Race: '+c.title,icon:'🏁',color:COL.race,sub:c.sub,run:Race,course:c,level:c.level,at:()=>[c.w[0][0],c.w[0][1],1]})),
   ...ROOFS.map(r=>({id:r.id,title:r.title,icon:'🏠',color:COL.race,sub:r.sub,run:RoofRun,roof:r,at:()=>[...r.at,1],needs:J=>!!J.G.moves})),

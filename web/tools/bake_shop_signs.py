@@ -55,6 +55,7 @@ for s in D:
         if r not in idx:idx[r]=len(boards);boards.append(r)
         b=idx[r]
     out.append([round(best[1]*10),round(best[2]*10),f,round(max(2,min(14,s['w']))*10),b,-1 if shut else GOODS.get(k,-1),int(k in GLASS and not shut),-1 if shut else FINE.get(k,-1)])
+import sys;sys.path.insert(0,'tools');from surveyed_boards import add;add(out,boards)   # boards read for single houses, always last
 json.dump(out,open('src/realshops_data.json','w'),separators=(',',':'));json.dump(boards,open('build/boards.json','w',encoding='utf8'),ensure_ascii=False)
-import sys;sys.path.insert(0,'tools');from bake_boards_made import made;made(boards,set(WORD.values()))
+from bake_boards_made import made;made(boards,set(WORD.values()))
 print(len(out),'shops',len(boards),'boards; no wall for',len(lost),lost[:8]);assert len(boards)<=336

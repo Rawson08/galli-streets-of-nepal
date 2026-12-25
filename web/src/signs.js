@@ -11,10 +11,10 @@ const uv=i=>[((i%6)*170+4)/1024,1-((i/6|0)*160+160)/1024,162/1024,160/1024],name
 const wrap=a=>a-Math.PI*2*Math.round(a/(Math.PI*2)),CAP=260;
 // what is on a sign: a number of S for one plate, a list of [arrow, name] rows for a board
 const plates=c=>{if(!Array.isArray(c))return c===S.nose?[[uv(c),0,1.05,.5,.64]]:[[uv(c),0,2.25,.72,.72]];const P=[],top=2.25+c.length*.5;c.forEach(([a,k],i)=>{const y=top-.25-i*.5;P.push([name(k),.27,y,2.66,.49],[uv(a),-1.31,y,.5,.49])});return P};
-const key=s=>Math.round(s.x)+'_'+Math.round(s.z)+'_'+Math.round(s.h*10);
+const key=s=>Math.round(s.x)+'_'+Math.round(s.z)+'_'+Math.round((s.h<-3.1?s.h+Math.PI*2:s.h)*10);   // -180 and +180 degrees are the same
 export class Signs{
   constructor(G){this.G=G;this.w=G.world;this.at=[1e9,0];this.n=0;this.seen=0;// the plan and the places are worked out beforehand (tools/signs_clear.mjs bake): [x, z, way it is read, half the road, what is on it, place]
-    this.table=PLACES;this.spots=[];if(globalThis.noSigns)this.spots=this.plan().map(s=>({key:key(s),...s}));else for(const k in PLACES){const[x,z,h,half,c,at]=PLACES[k],s={key:k,x,z,h,half,c,at,P:plates(c)};if(Array.isArray(c))s.board=true;if(c===S.nose)s.mid=true;this.spots.push(s)}this.sort();
+    this.table=PLACES;this.spots=[];if(!globalThis.noSigns)for(const k in PLACES){const[x,z,h,half,c,at]=PLACES[k],s={key:k,x,z,h,half,c,at,P:plates(c)};if(Array.isArray(c))s.board=true;if(c===S.nose)s.mid=true;this.spots.push(s)}this.sort();
     // front, back and post: 0 1 2 in position.z
     const p=[],ix=[],quad=(k,f)=>{const o=p.length/3;for(const[x,y]of[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]])p.push(x,y,k);ix.push(...(f?[0,2,1,0,3,2]:[0,1,2,0,2,3]).map(i=>i+o))};quad(0);quad(1,true);
     for(let s=0;s<4;s++){const o=p.length/3,a=s*Math.PI/2+Math.PI/4,b=a+Math.PI/2;for(const[t,y]of[[a,0],[b,0],[b,1],[a,1]])p.push(t,y,2);ix.push(o,o+2,o+1,o,o+3,o+2)}
@@ -51,6 +51,8 @@ export class Signs{
     // sharp bends
     for(const e of E)if(e.w>=5&&!oneway(e))for(const d of[1,-1])for(let s=45;s<e.len-12;s+=5){g.at(e,s-12,d,0,q);const a=q.h;g.at(e,s+12,d,0,q);const t=wrap(q.h-a);if(Math.abs(t)>1.05){put(e,s-38,d,one(t>0?'left':'right'),{gap:90});s+=60}}
     return o}
+  // only for tools/signs_clear.mjs, and only when the lanes of the traffic are there: they know which roads are roundabouts
+  replan(){this.spots=this.plan().map(s=>({key:key(s),...s}));this.sort()}
   // which square of the map each one stands in: where it really stands, not where it was planned. The square next to it may not be there yet
   sort(){const T0=this.w.w.tile;this.by=new Map;for(const s of this.spots){const c=s.at||[s.x,s.z],k=Math.floor(c[0]/T0)+'_'+Math.floor(c[1]/T0);if(!this.by.has(k))this.by.set(k,[]);this.by.get(k).push(s)}}
   // does the sign s have ground to stand on at x z? Each post on something that is not asphalt, or with its edge, a kerb, a wall or a fence at most 60 cm away. Parked things, stands and other posts do not count

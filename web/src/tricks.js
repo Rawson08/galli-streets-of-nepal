@@ -38,7 +38,7 @@ export class Wreck{
   // what the walker does by himself: returns the controls, or null once he is on the bike again
   fetch(c,dt){const p=this.p;const U=p.G.ui;if(p.tumble>0||p.stun>0||p.air||this.left&&!this.job)return c;const m=Math.hypot(c.x,c.y),D=Math.hypot(this.x-p.pos.x,this.z-p.pos.z);
     // push the stick and he goes where you want; let go for two seconds, or tap the board, and he fetches his bike
-    if(m>.3||c.jump){this.idle=0;this.go=false;this.free=true;this.up=0}else this.idle=(this.idle||0)+dt;U?.action?.('_bike',this.free&&D>2.2?'Back to the '+this.s.label.toLowerCase():null,()=>{this.go=true;if(Math.hypot(this.x-p.pos.x,this.z-p.pos.z)>30)p.remount()},this.s.kind==='cycle'?'cycle':'in');
+    if(m>.3||c.jump){this.idle=0;this.go=false;this.free=true;this.up=0}else this.idle=(this.idle||0)+dt;U?.action?.('_bike',this.free&&D>2.2?'Back to the '+this.s.label:null,()=>{this.go=true;if(Math.hypot(this.x-p.pos.x,this.z-p.pos.z)>30)p.remount()},this.s.kind==='cycle'?'cycle':'in');
     if(this.free&&!this.go&&(this.idle<2||D>14))return c;this.up+=dt;
     const dx=this.x-p.pos.x,dz=this.z-p.pos.z,d=Math.hypot(dx,dz);if(d<1.05||this.up>(this.go?9:4)){p.remount();return null}
     const q=this.c||={x:0,y:0,gas:0,brake:0,hand:false,jump:false,run:false,up:0,cam:0};q.cam=Math.atan2(dx,dz);q.y=d>2.5?.95:.7;return q}

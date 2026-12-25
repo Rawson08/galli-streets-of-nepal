@@ -34,13 +34,13 @@ def dress(g,D,W,info):
     if T=='Hatch2':decal(g,hit,(L/2,.535,0),(-1,0,0),.93,.27,'S:gril','body',off=.010,n=8 if n else 4,cut=False)
     info['hgt']=H;info['glassbase']=[float(xb),float(yb)]
     # ---- 1 flowers over the nose, a string down each side of the bonnet
-    yg=.47*H if T!='VanHire' else .45*H
+    yg=.47*H if T not in('VanHire','Mpv') else .45*H
     k=g.pick(24,8,4);p=g.part;g.part='body#1';z=np.linspace(-.40*Wd,.40*Wd,k+1);P=A([front(yg-.055*H*(1-(2*v/(.8*Wd))**2),v)[0]+A([.022,0,0]) for v in z]);zz=np.linspace(-.42*Wd,.42*Wd,49);xx=A([max(front(yg-a,v)[0][0] for a in(.01,.05)) for v in zz]);xx=A([max(xx[max(0,i-5):i+6]) if abs(v)<.30*Wd else xx[i] for i,v in enumerate(zz)]);P[:,0]=np.maximum(P[:,0],np.interp(z,zz,xx)+.012);s=np.arange(k+1)%2;g.tube(P,np.where(s,.030,.017),'mari',g.pick(6,3,3))
     if n:
         for i in range(3,k-1,5):g.tube(P[i-1:i+2]+A([.004,0,0]),[.018,.034,.018],'mariy',6)
     g.part=p
     # ---- 11 one lemon and green chillies on a thread, against the evil eye
-    if Q<2 and T!='VanHire':
+    if Q<2 and T not in('VanHire','Mpv'):
         a,_=front(.27*H,.18*Wd);g.part='body#11';x,y,zz=a+A([.02,0,0]);g.tube([(x,y+.05,zz),(x,y-.13,zz)],.003,'black',3);g.lathe([(0,-.026),(.018,-.018),(.024,0),(.018,.018),(0,.027)],(x,y-.13,zz),(0,1,0),'lemon',g.pick(9,5),hard=80)
         for i in range(g.pick(6,3)):e=1 if i%2 else -1;g.tube([(x,y+.02-i*.020,zz),(x+.004,y+.012-i*.02,zz+e*.03),(x,y-.004-i*.02,zz+e*.052)],[.006,.006,.001],'chili',g.pick(5,3))
         g.part='body'
@@ -112,7 +112,7 @@ def dress(g,D,W,info):
             P.append(row)
         P=A(P);N=unit(np.cross(np.gradient(P,axis=0),np.gradient(P,axis=1)));N*=np.where(N[...,:1]<0,-1,1);g.part='body#8';g.quads(P,N,'bodyA');g.part='body'
         if Q<2:decal(g,hit,(-L/2,yr-.06,-.20*Wd),(1,0,0),.34,.05,'S:elec','body#8')
-    if T=='VanHire':
+    if T in('VanHire','Mpv'):
         xx=xt-.35;y=roof(xx,0);g.part='body#10';g.box((xx,y+.06,0),(.20,.10,1.0),'lgrey',.03 if n else 0);g.box((xx,y+.075,.36),(.215,.09,.26),'red',.03 if n else 0);g.box((xx,y+.075,-.36),(.215,.09,.26),'blue',.03 if n else 0);g.part='body'   # lamps of ambulance and police
         if Q<2:
             for part,big_,small,back_ in(('body#13','S:amb','S:ambN','S:ambN'),('body#14','S:polE','S:pol','S:pol'),('body#11','S:schoolE','S:school','S:school')):
@@ -121,18 +121,18 @@ def dress(g,D,W,info):
     if T=='Jeep' and Q<2:   # a plain grille of level bars
         ps=[front(y,z)[0][0] for y in np.linspace(.42*H,.56*H,6) for z in np.linspace(-.25,.25,9)];xg=np.percentile(ps,80);g.box((xg-.005,.49*H,0),(.02,.15*H,.60),'gloss');[g.box((xg+.010,.49*H+(i-1.5)*.036*H,0),(.02,.016*H,.58),'dullsteel',.004 if n else 0) for i in range(4)]
     # ---- 8 steel guard, 12 steps, 13 spare wheel
-    if T in('Suv','PickupD','VanHire'):
+    if T in('Suv','PickupD','VanHire','Mpv'):
         x,y,_=front(.30*H,0)[0];xf=max(front(v,0)[0][0] for v in(.25*H,.33*H,.42*H,.5*H))+.075;y0,y1=.24*H,.50*H;z=Wd*.24
         for e in(1,-1):bar(g,[(xf-.12,y0-.05,e*z),(xf,y0+.03,e*z),(xf,y1-.03,e*z),(xf-.09,y1+.02,e*z)],.024,'steel','body#8',(9,5,3))
         for v,q in((y0+.06,Wd*.42),((y0+y1)/2+.02,z),(y1-.02,z)):bar(g,[(xf-.03 if q>z else xf,v,-q),(xf+.005,v,0),(xf-.03 if q>z else xf,v,q)],.019,'steel','body#8',(8,5,3))
-    if T in('Suv','PickupD','Jeep','VanHire'):
+    if T in('Suv','PickupD','Jeep','VanHire','Mpv'):
         a,b=F[0]-r-.12,R[0]+r+.12
         for e in(1,-1):z=e*(Wd/2+.03);bar(g,[(a,.34,e*(Wd/2-.15)),(a-.10,.33,z),(b+.10,.33,z),(b,.34,e*(Wd/2-.15))],.030,'dullsteel','body#12',(8,4,3),2)
     if T=='Suv':
         for m,P,N,u in[('T:wheel',D['wheels']['wr3'][2],D['wheels']['wr3'][3],D['wheels']['wr3'][4])]:
             M=rot((0,1,0),-math.pi/2) ;c=back(.52*H,0)[0];sg=1 if P[...,2].mean()*0>=0 else 1;P2=P@M.T;P2=P2 if abs(P2[...,0].min()-(-1)*P2[...,0].max())<9 else P2;g.part='body#13';g.add(P2+A([c[0]-(P2[...,0].max())-.01,c[1]+.02,0]),N@M.T,m,u);g.part='body'
     # ---- 14 a lamp held with tape, a wheel without its cap
-    if Q<2 and T!='VanHire':
+    if Q<2 and T not in('VanHire','Mpv'):
         lp=np.concatenate([q[0] for q in D['lamps'].get('clear',[])]) if D['lamps'] else np.concatenate([q[1] for q in D.get('plain',[]) if q[0] in('lamp','S:lens')]);lp=lp.reshape(-1,3);lp=lp[(lp[:,0]>0)&(lp[:,2]>0)&(lp[:,1]>.40*H*.9)];c=(lp.min(0)+lp.max(0))/2;w=np.ptp(lp[:,2])*1.05;h=np.ptp(lp[:,1])
         for t in(.55,-.55):decal(g,hit,(c[0],c[1],c[2]),(-1,0,-.15),w*1.05,.035,'tape','body#14',up=(0,math.cos(t),math.sin(t)),off=.006,n=4)
         g.part='body#14';w2=W['wr3'];g.lathe([(r*.60,.004),(r*.55,-.004),(r*.30,.010),(r*.12,.016),(0,.016)],(w2[0],w2[1],D['wheels']['wr3'][2][...,2].max()+w2[2] if len(D['wheels']['wr3'])>3 else w2[2]+.07),(0,0,1),['under','dullsteel','rustd','under'],g.pick(16,8),hard=50);g.part='body'
@@ -162,7 +162,7 @@ def cabin(g,D,hit,xb,yb,xt,yt,zw,Wd,H,T):
             if q[0]=='helm' and c[2]<0:g.L[i]=(q[0],q[1],(q[2]*A([1,1,-1.]))[:,[0,2,1]],(q[3]*A([1,1,-1.]))[:,[0,2,1]],q[4])
         if c[2]<0:out['helm']['c'][2]=-out['helm']['c'][2]
     fl=yb-.62*H/1.45;xs=c[0]-.42;S=[]
-    rows=[xs]+([xs-.80] if T!='PickupD' else [xs-.72])+([xs-1.55] if T=='VanHire' else [])
+    rows=[xs]+([xs-.80] if T!='PickupD' else [xs-.72])+([xs-1.55] if T in('VanHire','Mpv') else [])
     for i,x in enumerate(rows):
         if i==0:
             for z in(-zc,zc):seat(g,x,z,.47,fl+.26,'seat','seat',.62);g.box((x-.33,fl+.26+.66,z),(.09,.16,.25),'seat',.03);S.append([round(float(x),2),round(float(fl+.30),2),round(float(z),2)])

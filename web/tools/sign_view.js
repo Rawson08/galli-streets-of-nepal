@@ -11,7 +11,7 @@ window.signView=G=>{const T=G.THREE,W=G.world,N=G.signs,R=G.R,S=96,rt=new T.WebG
     return(n||o.type+' '+(o.geometry?.type||'')+' '+(m?.type||''))+(o.parent&&o.parent!==G.scene&&o.parent.name?' in '+o.parent.name:'')};
   const cover=(s,p,d)=>{const base=part(s,p,d),o=[];if(base>.97)return[];const L=[];G.scene.traverseVisible(m=>{if((m.isMesh||m.isSprite||m.isLine)&&m!==N.m)L.push(m)});for(const m of L){m.visible=false;hid=m;const v=part(s,p,d)-base;hid=null;m.visible=true;if(v>.02)o.push([v,label(m)])}return o.sort((a,b)=>b[0]-a[0]).slice(0,4).map(a=>`${a[1]} (${Math.round(a[0]*100)} %)`)};
   // the edges of the road network belong to the plan, not to the baked table
-  if(!N.spots[0]?.e){const K=s=>s.key||Math.round(s.x)+'_'+Math.round(s.z)+'_'+Math.round(s.h*10),M=new Map(N.plan().map(s=>[K(s),s]));for(const s of N.spots){const o=M.get(K(s));if(o)Object.assign(s,{e:o.e,s:o.s,d:o.d});else window.stale=(window.stale||0)+1}}
+  if(!N.spots[0]?.e){const T=N.spots;N.replan();const F=N.spots;N.spots=T;N.sort();const M=new Map(F.map(s=>[s.key,s]));window.stale=[];for(const s of T){const o=M.get(s.key);if(o){Object.assign(s,{e:o.e,s:o.s,d:o.d});M.delete(s.key)}else stale.push(s.key+' no longer planned')}for(const k of M.keys())stale.push(k+' is new')}
   // d metres before the place p where the sign stands, in the lane next to it
   const lane=(s,d,p)=>{let x,z,h=s.h;if(p)d-=(p.x-s.x)*Math.sin(h)+(p.z-s.z)*Math.cos(h);if(s.e&&s.s-d>=0){G.graph.at(s.e,s.s-d,s.d,0,q);x=q.x;z=q.z;h=q.h}else{const n=G.graph.nearest(s.x-Math.sin(s.h)*d,s.z-Math.cos(s.h)*d,false);x=n.x;z=n.z}const o=s.mid?-2.4:s.half*.35;return[x+Math.cos(h)*o,z-Math.sin(h)*o]};
   // the part one sees of sign s if it stood at p, from d metres away

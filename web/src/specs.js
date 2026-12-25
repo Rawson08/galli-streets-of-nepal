@@ -3,21 +3,22 @@
 // flip = the street model (data/v) has its nose along -x instead of +x. The driving models (data/d) all point along +x.
 // seat (metres ahead, up, to the right of the middle): h = hips, g = hands [ahead, up, half the width], f = feet likewise, lean = bend of the back, s = size of the driver, hide = nobody to be seen (dark glass, or the model has its own driver)
 // eye = the view from the driver's place [ahead, up, right]
+import {carName} from './carnames.js';
 export const SPECS={
   bike:{label:'Bicycle',kind:'cycle',two:true,len:1.75,wid:.6,hgt:1.1,top:8.2,fast:12.5,acc:3,brake:7,base:1.05,lock:.8,grip:8.5,turn:11,eye:[.22,1.62,0]},
   scooter:{label:'Scooter',kind:'moto',two:true,model:'Vino',len:1.75,wid:.7,hgt:1.1,top:17,acc:4.2,brake:7,base:1.2,lock:.7,grip:9,turn:10,seat:{h:[-.21,.83,0],g:[.235,.985,.25],f:[.13,.39,.12],lean:.28},eye:[.1,1.55,0]},
-  Pulsar135:{label:'Bijuli 135',kind:'moto',two:true,flip:true,len:2,wid:.75,hgt:1.1,top:28,acc:6,brake:8,base:1.32,lock:.6,grip:10,turn:9,seat:{h:[-.24,.98,0],g:[.32,1.035,.29],f:[-.1,.4,.2],lean:.5},eye:[.14,1.62,0]},
-  TVS_Apache:{label:'Toofan 160',kind:'moto',two:true,flip:true,len:2.05,wid:.75,hgt:1.1,top:31,acc:6.6,brake:8.5,base:1.37,lock:.58,grip:10.5,turn:9,seat:{h:[-.29,.97,0],g:[.27,1.07,.3],f:[-.14,.42,.2],lean:.52},eye:[.12,1.62,0]},
-  FZ16:{label:'Chituwa 150',kind:'moto',two:true,len:2,wid:.77,hgt:1.1,top:29,acc:6.2,brake:8.5,base:1.31,lock:.6,grip:10.5,turn:9,seat:{h:[-.29,.93,0],g:[.24,1.03,.26],f:[-.1,.4,.18],lean:.46},eye:[.1,1.6,0]},
-  RX100:{label:'Jhilke 100',kind:'moto',two:true,len:1.95,wid:.74,hgt:1.1,top:26,acc:6,brake:6.8,base:1.29,lock:.65,grip:9.5,turn:10,seat:{h:[-.25,.97,0],g:[.29,1.05,.29],f:[-.06,.39,.2],lean:.34},eye:[.12,1.64,0]},
-  Maruti800:{label:'Chari hatchback',kind:'car',len:3.34,wid:1.44,hgt:1.4,top:28,acc:4,brake:8,base:2.18,lock:.62,grip:8,turn:8,seat:{h:[-.12,.5,.3],g:[.26,.86,.16],f:[.52,.28,.1],lean:-.34,s:.85}},
-  WagonR:{label:'Doko tall-boy',kind:'car',len:3.6,wid:1.48,hgt:1.7,top:31,acc:4.1,brake:8,base:2.38,lock:.6,grip:8,turn:7.5,seat:{h:[-.14,.72,.28],g:[.26,1.1,.16],f:[.6,.42,.1],lean:-.1,s:.92}},
-  Swift:{label:'Gauthali',kind:'car',len:3.85,wid:1.7,hgt:1.53,top:37,acc:5.2,brake:9,base:2.42,lock:.6,grip:9,turn:8.5,seat:{h:[-.08,.62,.35],g:[.27,.95,.16],f:[.65,.38,.1],lean:-.22,s:.92}},
-  Scorpio:{label:'Lekali jeep',kind:'car',len:4.46,wid:1.82,hgt:1.98,top:35,acc:4.6,brake:8,base:2.71,lock:.6,grip:7.8,turn:7,seat:{h:[.1,.74,.5],g:[.6,1.08,.16],f:[.95,.45,.1],lean:-.1,s:.95}},
-  Innova:{label:'Pariwar 7',kind:'car',len:4.58,wid:1.77,hgt:1.76,top:35,acc:4.3,brake:8,base:2.77,lock:.6,grip:7.8,turn:7,seat:{h:[.28,.86,.44],g:[.72,1.1,.16],f:[1.08,.52,.1],lean:-.2,s:.9}},
-  HiAce:{label:'Microbus',kind:'van',len:5.38,wid:1.88,hgt:2.18,top:30,acc:3.4,brake:7.5,base:2.89,lock:.62,grip:7,turn:6,seat:{h:[.95,1.08,.42],g:[1.33,1.40,.16],f:[1.7,.82,.1],lean:-.12,s:.95}},
+  Pulsar135:{label:'Motorbike 135 cc',kind:'moto',two:true,flip:true,len:2,wid:.75,hgt:1.1,top:28,acc:6,brake:8,base:1.32,lock:.6,grip:10,turn:9,seat:{h:[-.24,.98,0],g:[.32,1.035,.29],f:[-.1,.4,.2],lean:.5},eye:[.14,1.62,0]},
+  TVS_Apache:{label:'Motorbike 160 cc',kind:'moto',two:true,flip:true,len:2.05,wid:.75,hgt:1.1,top:31,acc:6.6,brake:8.5,base:1.37,lock:.58,grip:10.5,turn:9,seat:{h:[-.29,.97,0],g:[.27,1.07,.3],f:[-.14,.42,.2],lean:.52},eye:[.12,1.62,0]},
+  FZ16:{label:'Motorbike 150 cc',kind:'moto',two:true,len:2,wid:.77,hgt:1.1,top:29,acc:6.2,brake:8.5,base:1.31,lock:.6,grip:10.5,turn:9,seat:{h:[-.29,.93,0],g:[.24,1.03,.26],f:[-.1,.4,.18],lean:.46},eye:[.1,1.6,0]},
+  RX100:{label:'Old motorbike 100 cc',kind:'moto',two:true,len:1.95,wid:.74,hgt:1.1,top:26,acc:6,brake:6.8,base:1.29,lock:.65,grip:9.5,turn:10,seat:{h:[-.25,.97,0],g:[.29,1.05,.29],f:[-.06,.39,.2],lean:.34},eye:[.12,1.64,0]},
+  Maruti800:{label:'Old small car',kind:'car',len:3.34,wid:1.44,hgt:1.4,top:28,acc:4,brake:8,base:2.18,lock:.62,grip:8,turn:8,seat:{h:[-.12,.5,.3],g:[.26,.86,.16],f:[.52,.28,.1],lean:-.34,s:.85}},
+  WagonR:{label:'Tall small car',kind:'car',len:3.6,wid:1.48,hgt:1.7,top:31,acc:4.1,brake:8,base:2.38,lock:.6,grip:8,turn:7.5,seat:{h:[-.14,.72,.28],g:[.26,1.1,.16],f:[.6,.42,.1],lean:-.1,s:.92}},
+  Swift:{label:'Hatchback',kind:'car',len:3.85,wid:1.7,hgt:1.53,top:37,acc:5.2,brake:9,base:2.42,lock:.6,grip:9,turn:8.5,seat:{h:[-.08,.62,.35],g:[.27,.95,.16],f:[.65,.38,.1],lean:-.22,s:.92}},
+  Scorpio:{label:'Big jeep',kind:'car',len:4.46,wid:1.82,hgt:1.98,top:35,acc:4.6,brake:8,base:2.71,lock:.6,grip:7.8,turn:7,seat:{h:[.1,.74,.5],g:[.6,1.08,.16],f:[.95,.45,.1],lean:-.1,s:.95}},
+  Innova:{label:'Seven-seater',kind:'car',car:'Mpv',len:4.6,wid:1.77,hgt:1.74,top:35,acc:4.3,brake:8,base:2.835,lock:.6,grip:7.8,turn:7,seat:{h:[.374,.631,.37],g:[.745,1.061,.165],f:[1.122,.424,.103],lean:-.18,s:.9}},
+  HiAce:{label:'Microbus',kind:'van',car:'Micro2',len:4.75,wid:1.7,hgt:2.2,top:31,acc:3.4,brake:7.4,base:2.57,lock:0.6,grip:7,turn:6.4,seat:{h:[1.18, 0.93, 0.4],g:[1.69, 1.37, 0.16],f:[2.0, 0.58, 0.1],lean:-0.12,s:0.92}},
   AutoRickshaw:{label:'Auto rickshaw',kind:'auto',len:2.7,wid:1.3,hgt:1.75,top:15,acc:3.2,brake:7,base:2,lock:.75,grip:6.8,turn:8,seat:{h:[.12,.68,0],g:[.6,1.0,.24],f:[.58,.36,.16],lean:.08,s:.88}},
-  TukTuk:{label:'City Safari',kind:'auto',len:2.75,wid:1.1,hgt:1.8,top:12,acc:2.8,brake:6.5,base:1.82,lock:.78,grip:6.5,turn:8,seat:{h:[.15,.66,0],g:[.62,1.0,.22],f:[.58,.32,.14],lean:.08,s:.88}},
+  TukTuk:{label:'Tuk-tuk',kind:'auto',len:2.75,wid:1.1,hgt:1.8,top:12,acc:2.8,brake:6.5,base:1.82,lock:.78,grip:6.5,turn:8,seat:{h:[.15,.66,0],g:[.62,1.0,.22],f:[.58,.32,.14],lean:.08,s:.88}},
   IndianBus:{label:'Bus',kind:'bus',flip:true,len:11,wid:2.5,hgt:2.95,top:25,acc:2.4,brake:6.5,base:5.41,lock:.72,grip:6,turn:4,seat:{h:[4.42,1.24,.58],g:[4.84,1.45,.21],f:[4.95,.86,.12],lean:.05}},
   CoachA:{label:'Night coach',kind:'bus',len:12,wid:2.55,hgt:3.65,top:29,acc:2.2,brake:6.5,base:6.2,lock:.7,grip:6,turn:3.6,seat:{h:[4.50,1.36,.67],g:[4.93,1.47,.21],f:[5.05,.98,.12],lean:.05}},
   Tata2515:{label:'Old truck',kind:'truck',len:8.6,wid:2.5,hgt:3,top:23,acc:2.2,brake:6,base:4.6,lock:.68,grip:5.8,turn:4,seat:{hide:true}},
@@ -35,7 +36,7 @@ export const SPECS={
   Tipper:{label:'Tipper truck',kind:'truck',tips:true,len:7.64,wid:2.5,hgt:3.1,top:22,acc:2.1,brake:6,base:4.6,lock:.66,grip:5.7,turn:4,seat:{h:[2.42,1.62,.62],g:[3.0,1.93,.2],f:[3.2,1.17,.12],lean:.04}},
   // pulls a trolley of its own (haul.js)
   Tractor:{label:'Tractor and trolley',kind:'tractor',len:3.38,wid:1.82,hgt:2.33,top:8.4,acc:1.9,brake:4.6,base:2.04,lock:.82,grip:5.6,turn:7,seat:{h:[-.8,1.2,0],g:[-.32,1.4,.19],f:[-.22,.74,.25],lean:.05,solo:true},eye:[-.62,1.94,0]},
-  Scooter2:{label:'Maina 125',kind:'moto',two:true,len:1.85,wid:.72,hgt:1.17,top:22,acc:4.9,brake:7.6,base:1.26,lock:.68,grip:9.4,turn:10,seat:{h:[-.22,.83,0],g:[.24,1.0,.29],f:[.16,.31,.12],lean:.26},eye:[.1,1.57,0]},
+  Scooter2:{label:'Newer scooter',kind:'moto',two:true,len:1.85,wid:.72,hgt:1.17,top:22,acc:4.9,brake:7.6,base:1.26,lock:.68,grip:9.4,turn:10,seat:{h:[-.22,.83,0],g:[.24,1.0,.29],f:[.16,.31,.12],lean:.26},eye:[.1,1.57,0]},
   // flown by heli.js; here only what the others need to know
   Heli:{label:'Helicopter',kind:'heli',len:8.2,wid:2.2,hgt:3.1,top:50,acc:5,brake:5,base:2.6,lock:.5,grip:8,turn:5,seat:{h:[.62,1.22,.42],g:[1.04,1.36,.1],f:[1.5,.96,.1],lean:-.06,s:.95},eye:[.86,1.9,.42]},
   // models with a paint and age of their own for each one (data/car, fleetlooks.js); car = the model, which some kinds share
@@ -76,5 +77,7 @@ for(const t in SPECS){const[hz,z,roll,dive,bump,travel,quick]=F[t]||[1.8,.35,.01
 // kg, with the driver (two-wheelers without)
 const KG={bike:18,scooter:105,Pulsar135:125,TVS_Apache:140,FZ16:138,RX100:105,Maruti800:750,WagonR:980,Swift:1080,Scorpio:2050,Innova:1850,HiAce:2300,AutoRickshaw:430,TukTuk:480,IndianBus:11500,Heli:2200,CoachA:14500,Tata2515:14000,ERick:470,ERick2:490,ERick3:430,ELoadOpen:620,ELoadBox:620,ELoadCage:620,ELoadTarp:620,MidiBus:6200,Tipper:13000,Tractor:2900,Scooter2:112,Compact:860,Hatch:1080,Hatch80:820,Sedan:1190,Wagon:1240,OldTaxi:1170,WagonTaxi:1230,EHatch:1120,ECar:1420,VanHire:1780,SchoolVan:1820,Ambulance:1900,PoliceVan:1880,PickupD:1980,Suv:1880,Jeep:1650,EMicro:2650,Hatch2:820,BusLong:11200,TruckNose:9200,HighAmbulance:2450,JeepPolice:1720,JeepLong:1690,Micro2:1950,PickupS:1750,SchoolBus:6400,Coach:14500};
 for(const t in SPECS)SPECS[t].mass=KG[t];
+// what it is called in the game (src/carnames.js); plain = what sort of thing it is
+for(const t in SPECS){SPECS[t].plain=SPECS[t].label;SPECS[t].label=carName(t)||SPECS[t].label}
 // the trolley is no vehicle one can choose, so it is left out when somebody goes through the list
 Object.defineProperty(SPECS,'Trolley',{enumerable:false,value:{label:'Trolley',kind:'trailer',len:3.62,wid:1.94,hgt:1.7,top:8.4,acc:1,brake:4,base:1.2,lock:0,grip:5,turn:1,mass:1100,seat:{hide:true},feel:SPECS.Tata2515.feel}});

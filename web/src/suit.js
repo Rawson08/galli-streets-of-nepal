@@ -137,7 +137,7 @@ export function metres(o){const g=o.geometry,p=g.attributes.position,m=g.attribu
 
 // shade and kind (paint, dull, metal) of the reworked cars: one grey picture with the two halves under each other, given to the graphics card as it is, one byte a point
 // The game fetches it in parts, each with the first car that needs it: a whole one takes 24 MB for a moment on a phone.
-export const CELL={Compact:0,Hatch:1,Sedan:2,Wagon:3,VanHire:4,PickupD:5,Suv:6,Jeep:7};const cells=new Map;
+export const CELL={Compact:0,Hatch:1,Sedan:2,Wagon:3,VanHire:4,Mpv:4,PickupD:5,Suv:6,Jeep:7};const cells=new Map;
 export const carCell=(R,name,low)=>{const i=CELL[name];return i===undefined?null:Promise.all([part(R,'w',low),part(R,i,low)])};   // w = wheels and lamps, for all
 function part(R,i,low){let p=cells.get(i);if(!p)cells.set(i,p=(async()=>{const L=low?768:1024,H=L/2,w=i==='w'?L*2:L,x=i==='w'?0:i%2*L,y=i==='w'?H*4:(i>>1)*H;let t=U.cars.value;
   if(!t){t=U.cars.value=new THREE.DataTexture(null,L*2,L*5,THREE.RedFormat,THREE.UnsignedByteType,undefined,undefined,undefined,THREE.LinearFilter,THREE.LinearMipmapLinearFilter,low?4:8);t.source.dataReady=false;t.generateMipmaps=true;t.unpackAlignment=1;t.needsUpdate=true}

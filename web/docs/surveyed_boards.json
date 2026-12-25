@@ -1,0 +1,7 @@
+{"about":"Boards read in the street survey for single houses. They always keep their own name. x, z = middle of the shop on the wall of the house (metres), facing 0 north 1 east 2 south 3 west, w = width in metres.",
+"keep":["C.S. CYCLE CENTER","Sneha BEAUTY PARLOUR","उज्ज्वल इलेक्ट्रिक","सुमित मोबाइल"],
+"boards":[
+{"house":"w984164866","ne":"","en":"C.S. CYCLE CENTER","bg":"#2e7d32","fg":"#ffffff","kind":"cycle","x":-1.7,"z":2.33,"facing":1,"w":8},
+{"house":"w984056878","ne":"","en":"Sneha BEAUTY PARLOUR","bg":"#c62828","fg":"#ffffff","kind":"beauty parlour","x":-72.5,"z":-19.55,"facing":2,"w":3},
+{"house":"w984183638","ne":"उज्ज्वल इलेक्ट्रिक","en":"","bg":"#ffffff","fg":"#b71c1c","kind":"electrical","x":38.2,"z":62.65,"facing":3,"w":3},
+{"house":"w984183658","ne":"सुमित मोबाइल","en":"","bg":"#ffffff","fg":"#b71c1c","kind":"mobile","x":31.0,"z":16.2,"facing":3,"w":3}]}

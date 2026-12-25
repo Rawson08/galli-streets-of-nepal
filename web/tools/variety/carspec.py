@@ -9,7 +9,7 @@ ROOT=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..
 SRC='build/src/dl_cars/pack/generic_passenger_car_pack.glb';OLD='build/src/dl_cars/hatch/1980s_hatchback.glb'
 SW,SH=2048,2560
 # name: node, body picture, wheel picture, cell, length, width without mirrors, height, wheel cell
-CARS=dict(Compact=('Compact Body',4,2,0,3.50,1.50,1.50,0),Hatch=('Hatchback Body',11,13,1,3.86,1.68,1.49,1),Sedan=('Sedan Body',27,29,2,4.24,1.67,1.46,5),Wagon=('Wagon Body',37,29,3,4.20,1.65,1.52,5),VanHire=('minivan body',17,15,4,4.55,1.72,1.93,2),PickupD=('Pickup Body',25,23,5,5.10,1.79,1.80,4),Suv=('SUV Body',35,23,6,4.50,1.79,1.82,4),Jeep=('Offroad Body',21,19,7,3.92,1.72,1.80,3))
+CARS=dict(Compact=('Compact Body',4,2,0,3.50,1.50,1.50,0),Hatch=('Hatchback Body',11,13,1,3.86,1.68,1.49,1),Sedan=('Sedan Body',27,29,2,4.24,1.67,1.46,5),Wagon=('Wagon Body',37,29,3,4.20,1.65,1.52,5),VanHire=('minivan body',17,15,4,4.55,1.72,1.93,2),Mpv=('minivan body',17,15,4,4.60,1.77,1.74,2),PickupD=('Pickup Body',25,23,5,5.10,1.79,1.80,4),Suv=('SUV Body',35,23,6,4.50,1.79,1.82,4),Jeep=('Offroad Body',21,19,7,3.92,1.72,1.80,3))
 ORM={0:5,1:12,2:28,3:38,4:18,5:26,6:36,7:22};WORM={0:3,1:14,2:16,3:20,4:24,5:30}
 cell=lambda i:(i%2*1024,i//2*512,1024,512)
 wcell=lambda i:(i*256,2048,256,256)

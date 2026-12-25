@@ -8,6 +8,7 @@ function delta(a,b){const p={};
   for(const k of ['best','stars','photos','up','paint','wear','dmg','rec','n'])for(const id in b[k])if(b[k][id]!==a[k][id])(p[k]??={})[id]=b[k][id];
   if(b.day!==a.day){p.day=b.day;p.streak=b.streak}
   if(b.first&&!a.first)p.first=1;
+  if(b.mine&&!a.mine)p.mine=b.mine;
   if(b.kiteReward&&!a.kiteReward){p.kiteReward=true;p.xp=(p.xp||0)-100}
   return p}
 function apply(d,p){
@@ -16,6 +17,7 @@ function apply(d,p){
   for(const k of ['best','stars','photos','up','paint','wear','dmg','rec','n'])for(const id in p[k]){const v=p[k][id],old=d[k][id];d[k][id]=k==='paint'||k==='wear'||k==='dmg'||old==null?v:k==='best'?Math.min(old,v):Math.max(old,v)}
   if(p.day>d.day){d.day=p.day;d.streak=p.streak}
   if(p.first)d.first=1;
+  if(p.mine&&!d.mine)d.mine=p.mine;
   if(p.kiteReward&&!d.kiteReward){d.xp+=100;d.kiteReward=true}
   return d}
 export class Journal{

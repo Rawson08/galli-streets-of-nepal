@@ -6,7 +6,12 @@ import * as THREE from 'three';
 import N from './lanes_data.json';
 const DIP=.17,EDGE=.13,C=4;
 export class Drains{
-  constructor(G){this.G=G;this.list=[];this.grid=new Map;this.box=[1e9,-1e9,1e9,-1e9];this.u={t:{value:0},wet:{value:0}};const W=G.world;W.dip=(x,z)=>this.dip(x,z);this.was=0;this.t=0;this.add(N.drains||[])}
+  constructor(G){this.G=G;this.list=[];this.grid=new Map;this.box=[1e9,-1e9,1e9,-1e9];this.u={t:{value:0},wet:{value:0}};const W=G.world;W.dip=(x,z)=>this.dip(x,z);this.was=0;this.t=0;this.add(N.drains||[]);this.paths(N.paths||[])}
+  // raised footpaths: {w width, p:[x,y,z ..] middle line with the height of the top}. world.rise(x,z) = height one stands on there, or nothing
+  paths(L){const R=this.up=new Map,B=[1e9,-1e9,1e9,-1e9];for(const d of L){const r=d.w/2,p=d.p;for(let a=0;a+5<p.length;a+=3){const x=p[a],z=p[a+2],X=p[a+3],Z=p[a+5],l=Math.hypot(X-x,Z-z);if(l<.01)continue;const g={x,z,l,r,ux:(X-x)/l,uz:(Z-z)/l,y:p[a+1],dy:(p[a+4]-p[a+1])/l};
+      for(let i=Math.floor((Math.min(x,X)-r)/C);i<=Math.floor((Math.max(x,X)+r)/C);i++)for(let j=Math.floor((Math.min(z,Z)-r)/C);j<=Math.floor((Math.max(z,Z)+r)/C);j++){const k=i*65536+j;(R.get(k)||R.set(k,[]).get(k)).push(g)}
+      B[0]=Math.min(B[0],x-r,X-r);B[1]=Math.max(B[1],x+r,X+r);B[2]=Math.min(B[2],z-r,Z-r);B[3]=Math.max(B[3],z+r,Z+r)}}
+    this.G.world.rise=(x,z)=>{if(x<B[0]||x>B[1]||z<B[2]||z>B[3])return-1e9;const q=R.get(Math.floor(x/C)*65536+Math.floor(z/C));if(!q)return-1e9;for(const g of q){const dx=x-g.x,dz=z-g.z,s=dx*g.ux+dz*g.uz;if(s<-.08||s>g.l+.08||Math.abs(dx*g.uz-dz*g.ux)>g.r)continue;return g.y+g.dy*s}return-1e9}}
   add(L){for(const d of L){const n=d.p.length/3;let s=0;for(let i=0;i+1<n;i++){const a=i*3,x=d.p[a],z=d.p[a+2],X=d.p[a+3],Z=d.p[a+5],l=Math.hypot(X-x,Z-z);if(l<.01)continue;const g={d,x,z,l,ux:(X-x)/l,uz:(Z-z)/l,s};s+=l;const r=d.w,B=this.box;
         for(let i=Math.floor((Math.min(x,X)-r)/C);i<=Math.floor((Math.max(x,X)+r)/C);i++)for(let j=Math.floor((Math.min(z,Z)-r)/C);j<=Math.floor((Math.max(z,Z)+r)/C);j++){const k=i*65536+j;(this.grid.get(k)||this.grid.set(k,[]).get(k)).push(g)}
         B[0]=Math.min(B[0],x-r,X-r);B[1]=Math.max(B[1],x+r,X+r);B[2]=Math.min(B[2],z-r,Z-r);B[3]=Math.max(B[3],z+r,Z+r)}this.list.push(d)}

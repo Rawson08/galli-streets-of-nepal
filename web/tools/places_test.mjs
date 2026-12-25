@@ -2,7 +2,7 @@
 // Places without a pack of their own (Golpark, Hatbazar ..) are checked by their map houses. usage: PORT=8420 node tools/places_test.mjs   -> last line "ALL PASSED" or "FAILED", exit code 0 or 1
 import {chromium} from 'playwright-core';import fs from 'fs';
 const COLD=12,JUMP=8,FAR=100;   // seconds after a cold start and after a jump; metres at which a place must stand on a ride
-const need=['data/h/','data/n/','data/m/'].flatMap(d=>Object.keys(JSON.parse(fs.readFileSync(new URL('../public/'+d+'index.json',import.meta.url))).places));
+const need=['data/h/','data/n/','data/m/','data/r/'].flatMap(d=>Object.keys(JSON.parse(fs.readFileSync(new URL('../public/'+d+'index.json',import.meta.url))).places));
 const bad=[],t0=Date.now(),b=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist']});
 const say=(ok,s)=>{console.log((ok?'ok      ':'FAILED  ')+s);if(!ok)bad.push(s)};
 try{const p=await b.newPage({viewport:{width:844,height:390},hasTouch:true});p.on('pageerror',e=>say(false,'page error '+e.message.slice(0,200)));p.on('console',m=>/^landmark /.test(m.text())&&say(false,m.text().slice(0,200)));

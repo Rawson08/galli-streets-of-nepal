@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import {SL,SL_V} from './nightlight.js';
 import SH from './lampshapes.json';
-const ALIAS={JeepPolice:'JeepLong',OldTaxi:'Sedan',WagonTaxi:'Wagon',EHatch:'Compact',ECar:'Hatch',SchoolVan:'VanHire',Ambulance:'VanHire',PoliceVan:'VanHire',Vino:'scooter'},NAMES=Object.keys(SH),N=NAMES.length;
+const ALIAS={HiAce:'Micro2',JeepPolice:'JeepLong',OldTaxi:'Sedan',WagonTaxi:'Wagon',EHatch:'Compact',ECar:'Hatch',SchoolVan:'VanHire',Ambulance:'VanHire',PoliceVan:'VanHire',Vino:'scooter'},NAMES=Object.keys(SH),N=NAMES.length;
 let S=128;   // points along each side of a mask; phones take half (OwnLamps)
 export {SL_V};export const shape=t=>SH[ALIAS[t]||t];
 export const lampNo=t=>NAMES.indexOf(ALIAS[t]||t)+1;

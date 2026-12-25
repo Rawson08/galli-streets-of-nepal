@@ -4,7 +4,7 @@ import {SPECS} from '../specs.js';
 import {GEAR,SPECIAL,special} from './gear.js';
 import {FIT} from './fit.js';
 // what money buys: [id,name,what it does,prices,level needed]
-export const SHOP=[['bag','Warm momo bag','Momo cool a quarter slower.',[350],0],['seat','Soft back seat','Passengers forgive more bumps.',[450],0],['map','Kite map','Every paper kite shows on the map.',[300],0],['two','Two-wheeler tuning','Scooter and motorbikes: faster, better brakes.',[500,1200,2400],0],['car','Car tuning','Cars: faster, better brakes.',[700,1500,3000],1],['big','City Safari and bus tuning','Three-wheelers and buses: faster, better brakes.',[600,1300,2600],1]];
+export const SHOP=[['bag','Warm momo bag','Momo cool a quarter slower.',[350],0],['seat','Soft back seat','Passengers forgive more bumps.',[450],0],['map','Kite map','Every paper kite shows on the map.',[300],0],['two','Two-wheeler tuning','Scooter and motorbikes: faster, better brakes.',[500,1200,2400],0],['car','Car tuning','Cars: faster, better brakes.',[700,1500,3000],1],['big','Three-wheeler and bus tuning','Three-wheelers and buses: faster, better brakes.',[600,1300,2600],1]];
 const GROUP={moto:'two',car:'car',auto:'big',van:'big',bus:'big',tractor:'big'},BASE={};
 // better engines and brakes, 6 and 8 percent a step
 export function tune(up,d){for(const t in SPECS){const s=SPECS[t],n=up[GROUP[s.kind]]||0,b=BASE[t]??={top:s.top,acc:s.acc,brake:s.brake};const x=d&&special(d,t);s.top=b.top*(1+.06*n)*(x?x[4]:1);s.acc=b.acc*(1+.08*n)*(x?x[5]:1);if(b.fast===undefined)b.fast=s.fast;if(b.fast)s.fast=b.fast*(x?x[4]:1);s.brake=b.brake*(1+.08*n)}}
@@ -34,9 +34,9 @@ export class Panel{
   type(){const p=this.J.G.player;return p.mode==='drive'?p.type:p.mode==='bike'||p.mode==='scooter'?p.mode:null}
   // The driving models carry their colours in the vertices (_crm, square roots of the real values). The colour that covers most of a body is its paint.
   parts(){const l=[];this.J.G.player.veh?.body?.traverse(o=>{const g=o.geometry;if(o.isMesh&&g?.attributes._crm&&!o.material.transparent)l.push(g)});return l}
-  canPaint(){return this.type()&&this.parts().length>0}
+  canPaint(){const v=this.J.G.player.veh;return this.type()&&(!!v?.mat||this.parts().length>0)}
   paint(){const D=this.J.G.damage;D?.clean();this.paint_();D?.rub()}   // scratches come off before painting and go on again
-  paint_(){const t=this.type();if(!t)return;const L=this.parts();if(!L.length)return;const c=PAINTS.find(q=>q[0]===(this.J.save.d.paint[t]||'plain'))?.[3];if(!c&&!L[0].userData.own)return;const n=c?[1,3,5].map(i=>Math.sqrt((parseInt(c.slice(i,i+2),16)/255)**2.2)):null;
+  paint_(){const t=this.type();if(!t)return;const c=PAINTS.find(q=>q[0]===(this.J.save.d.paint[t]||'plain'))?.[3],v=this.J.G.player.veh,V=this.J.G.player.cars,rgb=c?[1,3,5].map(i=>(parseInt(c.slice(i,i+2),16)/255)**2.2):null;v.chosen=rgb;V.number(v,v.no??0);/* models that know their paint, and those with a painted picture, are done */if(v.mat||v.own2||v.tint||t==='AutoRickshaw')return;const L=this.parts();if(!L.length)return;const n=v.look.paint.map(Math.sqrt);
     if(!L[0].userData.own){const W=new Map;for(const g of L){const a=g.attributes._crm,p=g.attributes.position,ix=g.index;g.userData.own=a.array.slice();for(let i=0;i+2<(ix?ix.count:p.count);i+=3){const[A,B,C]=[0,1,2].map(k=>ix?ix.getX(i+k):i+k),ux=p.getX(B)-p.getX(A),uy=p.getY(B)-p.getY(A),uz=p.getZ(B)-p.getZ(A),vx=p.getX(C)-p.getX(A),vy=p.getY(C)-p.getY(A),vz=p.getZ(C)-p.getZ(A),s=Math.hypot(uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx),r=a.getX(A),q=a.getY(A),b=a.getZ(A),mx=Math.max(r,q,b),k=[r,q,b].map(v=>Math.round(v*24)).join();if(mx<.2)continue;const w=W.get(k)||W.set(k,{s:0,c:[r,q,b]}).get(k);w.s+=s*(1+2*(mx-Math.min(r,q,b)))}}
       let b=null;for(const w of W.values())if(!b||w.s>b.s)b=w;L[0].userData.main=b?.c}
     const m=L[0].userData.main;if(!m)return;for(const g of L){const a=g.attributes._crm,o=g.userData.own;a.array.set(o);if(n)for(let i=0;i<a.count;i++)if(Math.abs(a.getX(i)-m[0])+Math.abs(a.getY(i)-m[1])+Math.abs(a.getZ(i)-m[2])<.16)a.setXYZ(i,...n);a.needsUpdate=true}}

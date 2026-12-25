@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import {ROW,wide} from './cells.js';
 import {gun} from './world.js';
 import {carts} from './carts.js';
+import {front as cycleShop} from './cycle_shop.js';
 import {PROPS,B,setCells,signBoard,signCard,upright,string,MADE} from './life_props.js';
 import {Boards,look,wares,isBoard,GLSL as BOARD,PAINT,OLD,SHUT,PRINT} from './boards.js';
 import {Animals} from './life_animals.js';
@@ -65,7 +66,7 @@ export class Life{
     // the plain coloured crates in the map give way to real goods; everything else down there counts as occupied
     const dm=t.near.find(m=>m.material===W.solid&&m.geometry.attributes.aCol);if(dm&&!dm.userData.life){dm.userData.life=1;const p=dm.geometry.attributes.position.array,wd=dm.geometry.attributes.position.itemSize,c=dm.geometry.attributes.aCol.array,ix=dm.geometry.index.array,CR=[[221,187,60],[60,152,85],[60,103,179],[194,66,53],[194,179,148]];let n=0;for(let i=0;i<ix.length;i+=3){const v=ix[i]*4;let crate=c[v+3]===1&&CR.some(q=>q[0]===c[v]&&q[1]===c[v+1]&&q[2]===c[v+2]);if(!crate){for(let k=0;k<3;k++){const w=ix[i+k];const x=gx+p[w*wd]/S,z=gz+p[w*wd+2]/S,y=t.yb+p[w*wd+1]/S;if(i%9===0||k===0){const h=W.height(x,z);if(h!==null&&y<h+1.7&&y>h+.12)occ.add(ok(x,z))}}ix[n++]=ix[i];ix[n++]=ix[i+1];ix[n++]=ix[i+2]}if(i%6000===0)yield}
       dm.geometry.setDrawRange(0,n);dm.geometry.index.needsUpdate=true}
-    park(W,t);for(const o of t.obj){const h=W.obj[o.k].half;if(h)mark(o.x,o.z,h[0]*o.s,h[1]*o.s,o.r===undefined?0:Math.PI/2-o.r)}yield;
+    park(W,t);for(const o of t.obj){const h=W.obj[o.k].half;if(h)mark(o.x,o.z,h[0]*o.s,h[1]*o.s,o.r===undefined?0:Math.PI/2-o.r)}cycleShop(this,L,put,mark,inT,W);yield;
     // boards already painted on the map, to know what each shop sells
     const signs=[];let sc=null;const sm=t.mid.find(m=>m.material===W.sign);if(sm){const p=sm.geometry.attributes.position.array,wd=sm.geometry.attributes.position.itemSize,u=sm.geometry.attributes.uv.array,ix=sm.geometry.index.array;sc=sm.geometry.attributes.color.array;for(let i=0;i<ix.length;i+=3){const a=ix[i],b=ix[i+1],c=ix[i+2],U=0;const al=sc[a*4+3];/* its lower edge, end to end */let q=null,l=-1;for(const[e,f]of[[a,b],[b,c],[c,a]]){const d=Math.hypot(p[e*wd]-p[f*wd],p[e*wd+2]-p[f*wd+2]);if(d>l){l=d;q=[e,f]}}const[e,f]=q;signs.push([gx+p[e*wd]/S,t.yb+(p[a*wd+1]+p[b*wd+1]+p[c*wd+1])/600,gz+p[e*wd+2]/S,al>19&&al<60?al-1021:isBoard(al)?500+wares(sc[a*4+1]):-2,(p[f*wd]-p[e*wd])/S,(p[f*wd+2]-p[e*wd+2])/S])}}
     // gather the building parts
