@@ -1,0 +1,14 @@
+title = "Galli"
+
+[extend]
+useDefault = true
+
+# Looked at one by one on 2026-12-25: none of these is a secret.
+[[allowlists]]
+description = "Sketchfab's public id of a licence, and the bundled game code (its source in web/src is still checked)"
+regexTarget = "line"
+regexes = ['''"licence_api_uid"''']
+
+[[allowlists]]
+description = "Built by web/build.mjs from web/src"
+paths = ['''^web/public/[a-z_]+\.js$''']
