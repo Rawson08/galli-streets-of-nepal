@@ -37,10 +37,12 @@ function pick(o,c,side,shadow,reach,gap){const e=o.matrixWorld.elements,s=e[0],t
 // PCs take the plain way: some laptops' graphics drivers turn the combined call and corners of three short numbers into spikes. ?draw=multi, split or whole is for tests
 export const PLAIN=typeof navigator!=='undefined'&&!/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent),WAY=typeof location!=='undefined'&&new URLSearchParams(location.search).get('draw')||(PLAIN?'split':'multi');
 export const wide=p=>{if(!PLAIN||WAY==='multi')return p;const n=p.length/3,o=new p.constructor(n*4);for(let i=0,j=0,k=0;i<n;i++){o[k++]=p[j++];o[k++]=p[j++];o[k++]=p[j++];o[k++]=1}return o};
+// phones after dark: pieces with fewer indices than this throw no shadow, the moon's would not be seen (cockpit.js sets it)
+export const NIGHT={least:0};
 export function install(R){const real=R.renderBufferDirect.bind(R),gl=R.getContext(),ext=WAY==='multi'&&gl.getExtension('WEBGL_multi_draw'),plain=gl.drawElements.bind(gl);let on=WAY!=='whole',left=0;
   gl.drawElements=(mode,count,type,at)=>{const n=left;if(!n)return plain(mode,count,type,at);left=0;const w=type===gl.UNSIGNED_INT?4:2;for(let i=0;i<n;i++)OFF[i]=ST[i]*w;if(ext)ext.multiDrawElementsWEBGL(mode,CT,0,type,OFF,0,n);else for(let i=0;i<n;i++)plain(mode,CT[i],type,OFF[i])};
   R.renderBufferDirect=(c,s,g,m,o,r)=>{const shadow=s===null;if(o.only&&!shadow)return;if(!o.cells||!on||m.wireframe)return real(c,s,g,m,o,r);
-    planes(c);const n=pick(o,c,m.side,shadow,o.reach||0,150);if(!n)return;const D=g.drawRange,d0=D.start,d1=D.count;let sum=0;for(let i=0;i<n;i++)sum+=CT[i];if(shadow&&sum<o.least)return;
+    planes(c);const n=pick(o,c,m.side,shadow,o.reach||0,150);if(!n)return;const D=g.drawRange,d0=D.start,d1=D.count;let sum=0;for(let i=0;i<n;i++)sum+=CT[i];if(shadow&&sum<Math.max(o.least||0,NIGHT.least))return;
     // three counts and draws 'sum' indices; the call itself is caught above and draws the stretches instead
     D.start=n===1?ST[0]:0;D.count=sum;left=n===1?0:n;try{real(c,s,g,m,o,r)}finally{left=0;D.start=d0;D.count=d1}R.info.runs=(R.info.runs||0)+n-1};
   return v=>on=v}

@@ -9,3 +9,10 @@ All plant models, the pictures of far trees and the grass blades are our own wor
 | Bark007, Bark012 | https://ambientcg.com/view?id=Bark007, https://ambientcg.com/view?id=Bark012 | trunks | recoloured, made smaller |
 
 Ideas only, no code or art copied: light shining through leaves and keeping leaves full in small pictures, seen in Sierra Water (MIT, Rehan and Sierra Water contributors).
+
+Where the trees stand (read by `tools/trees_green.py`, kept small in `tools/green.png`):
+
+| Data | Link | Licence | Changes |
+|---|---|---|---|
+| High Resolution Canopy Height Maps (CHM), Meta and World Resources Institute (WRI), 2024, source imagery (c) 2016 Maxar | https://registry.opendata.aws/dataforgood-fb-forests/ | CC BY 4.0 | cut to Butwal, 2 m, single trees and their heights |
+| Copernicus Sentinel-2 L2A, 30 Mar and 16 Oct 2025, 14 Apr and 10 Nov 2026 | https://registry.opendata.aws/sentinel-2-l2a-cogs/ | free and open; contains modified Copernicus Sentinel data 2025 and 2026 | greenness of dry spring and autumn |

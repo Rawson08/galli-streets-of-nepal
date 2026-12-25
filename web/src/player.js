@@ -8,6 +8,7 @@ import {Chute} from './chute.js';
 import {Outfit} from './outfit.js';
 import {SPECS} from './specs.js';
 import {LEAF} from './world.js';
+import {Fell} from './fell.js';
 import {Nearby} from './nearby.js';
 import {Sky} from './sky.js';
 import {Marks} from './marks.js';
@@ -37,7 +38,7 @@ export class Player{
     // box: where the player's vehicle or body is, for traffic and people (same shape as world.movers, never in that set)
     this.box={x:0,y:0,z:0,c:1,n:0,hx:.3,hz:.3,skip:true};
     this.cars=new Vehicles(G);this.rider=new Rider(M.rider,this.susp);this.outfit=new Outfit(this.rider);this.rider.fading();this.chute=new Chute;
-    this.near=new Nearby(world,9);this.air_=new Sky(scene,G);this.marks=new Marks(scene,G.q.low);this.tricks=new Tricks(this);this.wet=new Wet(this);this.mud=new Mud(this);this.spinT=0;this.crash=G.crash=new Crash(this);this.dmg=G.damage=new Damage(this);this.tow=G.tow=new Tow(this);this.extras=G.extras=new Extras(this);this.haul=G.haul=new Haul(this);G.replay=new Replay(G);this.wreck=null;this.hands=G.hands=new Hands(this);this.heave=this.heaveV=this.rough=0;G.on('loaded',()=>this.air_.warm(world));
+    this.near=new Nearby(world,9);this.air_=new Sky(scene,G);this.marks=new Marks(scene,G.q.low);this.tricks=new Tricks(this);this.wet=new Wet(this);this.mud=new Mud(this);this.spinT=0;this.crash=G.crash=new Crash(this);this.dmg=G.damage=new Damage(this);this.tow=G.tow=new Tow(this);this.fell=G.fell=new Fell(this);this.extras=G.extras=new Extras(this);this.haul=G.haul=new Haul(this);G.replay=new Replay(G);this.wreck=null;this.hands=G.hands=new Hands(this);this.heave=this.heaveV=this.rough=0;G.on('loaded',()=>this.air_.warm(world));
     this.bicycle(M);this.setMode('bike')}
   // the bicycle's own moving parts
   bicycle(M){const v={type:'bike',body:this.cars.wrap(),wheels:this.cars.wrap(),spin:[],steer:null,ready:true},g=v.body;g.add(this.cars.dress(M.bike));g.updateWorldMatrix(true,true);
@@ -118,7 +119,7 @@ export class Player{
   // never off a bridge or a retaining wall: slide along the edge instead
   rail(ox,oz,y=this.pos.y){const w=this.w,p=this.pos,q=(x,z)=>{const c=w.cliff(x,z,y);if(!c)return 0;const h=w.height(x,z,y+.3);/* the point itself over the drop: in the corner of a deck the points round it do not tell */return h!==null&&h<y-1.25?c+9:c},c1=q(p.x,p.z);if(!c1)return;const c0=q(ox,oz);if(c1<=c0)return;const nx=p.x,nz=p.z;if(q(nx,oz)<=c0)p.z=oz;else if(q(ox,nz)<=c0)p.x=ox;else{p.x=ox;p.z=oz}return true}
   walk(dt,c){if(this.G.moves?.drive(dt,c))return;const w=this.near.world,p=this.pos,ox=p.x,oz=p.z,py=p.y;let m=Math.min(1,Math.hypot(c.x,c.y));if(m<=.05)this.want=this.h;if(this.stun>0||this.tumble>0){this.stun-=dt;m=0}
-    const push=this.tow.push;let sp=m<.05?0:c.run?6.8*Math.max(.6,m):m<.6?.85+m*1.2:1.57+(m-.6)*8.3;if(push)sp=Math.min(sp,this.tow.go);if(this.steep>.22&&!this.air)sp*=1-(this.down>.15&&sp<1.6?.68:.28)*clamp((this.steep-.22)/.45,0,1);   // stairs: shorter, slower steps   // a full stick runs, a gentle one strolls
+    const push=this.tow.push;let sp=m<.05?0:c.run?6.8*Math.max(.6,m):m<.6?.85+m*1.2:1.57+(m-.6)*8.3;if(push)sp=Math.min(sp,this.tow.go);sp*=this.fell.walk();if(this.steep>.22&&!this.air)sp*=1-(this.down>.15&&sp<1.6?.68:.28)*clamp((this.steep-.22)/.45,0,1);   // stairs: shorter, slower steps   // a full stick runs, a gentle one strolls
     this.runout=(this.runout||0)-dt;if(m<=.05&&this.runout>0){const f=Math.exp(-1.5*dt);this.vx*=f;this.vz*=f}else if(m>.05){const a=c.cam+Math.atan2(-c.x,c.y),d=wrap((this.want=push?this.tow.kh:a)-this.h);this.h+=clamp(d*(1-Math.exp(-(this.air?4:12)*dt)),-9.5*dt,9.5*dt);/* he turns before he goes, and gathers speed over a step or two */if(!this.air&&!push&&this.v<2.2)sp*=clamp(.45+.75*Math.cos(d),.2,1);const k=1-Math.exp(-(this.air?2.2:11)*dt);let ax=(Math.sin(a)*sp-this.vx)*k,az=(Math.cos(a)*sp-this.vz)*k;const q=Math.hypot(ax,az),most=(sp>this.v?16:26)*dt;if(q>most&&!this.air){ax*=most/q;az*=most/q}this.vx+=ax;this.vz+=az}
     else if(!this.air){const k=this.tumble>0?1.6:14,f=Math.max(Math.exp(-k*dt),this.tumble>0?0:1-24*dt/Math.max(.01,Math.hypot(this.vx,this.vz)));this.vx*=f;this.vz*=f}
     if(this.tumble>0)this.tumble-=dt;
@@ -187,7 +188,7 @@ export class Player{
     const hold=(drift?grip*.38:tail?grip*.62:grip*1.05)*U.grip*(spin?.45:1)*dt;this.u-=this.v*this.r*dt;this.v+=this.u*this.r*dt;this.u-=clamp(this.u,-hold,hold);if(Math.abs(this.u)>.6)this.v-=Math.sign(this.v)*Math.min(Math.abs(this.v),Math.abs(this.u)*.35*dt);this.slip=this.u;
     fx=Math.sin(this.h);fz=Math.cos(this.h);const lat=this.u+lr*this.r;p.x+=(fx*this.v+fz*lat+W.dx)*dt;p.z+=(fz*this.v-fx*lat+W.dz)*dt;
     // walls, parked things and traffic, along the whole length
-    const C=this.crash;C.gasNow=Math.max(gas,this.v<.4?brake:0);if(C.player(dt))return;const solid=this.near.solid;let hard=0,touch=C.any,hitX=0,hitZ=0,hnx=0,hnz=0;this.odd=1-(this.odd||0);for(let it=0;it<(two?1:2);it++)if(!it||touch)for(let i=0,n=this.circles.length;i<n;i++){if(n>4&&i&&i<n-1&&(i+this.odd)%2)continue;const o=this.circles[i],X=p.x+Math.sin(this.h)*o,Z=p.z+Math.cos(this.h)*o;v1.set(X,0,Z);if(solid.collide(v1,this.R,p.y+.5)){touch=true;const d=Math.hypot(v1.x-X,v1.z-Z)||1e-6,nx=(v1.x-X)/d,nz=(v1.z-Z)/d,k=this.contact(X-p.x,Z-p.z,nx,nz,Math.min(d,.5));if(k>hard){hard=k;hitX=X;hitZ=Z;hnx=nx;hnz=nz}if(k>.05||!hnx&&!hnz){hitX=X;hitZ=Z;hnx=nx;hnz=nz}}}
+    const C=this.crash;C.gasNow=Math.max(gas,this.v<.4?brake:0);if(this.fell.drive(dt)||C.player(dt))return;const solid=this.near.solid;let hard=0,touch=C.any,hitX=0,hitZ=0,hnx=0,hnz=0;this.odd=1-(this.odd||0);for(let it=0;it<(two?1:2);it++)if(!it||touch)for(let i=0,n=this.circles.length;i<n;i++){if(n>4&&i&&i<n-1&&(i+this.odd)%2)continue;const o=this.circles[i],X=p.x+Math.sin(this.h)*o,Z=p.z+Math.cos(this.h)*o;v1.set(X,0,Z);if(solid.collide(v1,this.R,p.y+.5)){touch=true;const d=Math.hypot(v1.x-X,v1.z-Z)||1e-6,nx=(v1.x-X)/d,nz=(v1.z-Z)/d,k=this.contact(X-p.x,Z-p.z,nx,nz,Math.min(d,.5));if(k>hard){hard=k;hitX=X;hitZ=Z;hnx=nx;hnz=nz}if(k>.05||!hnx&&!hnz){hitX=X;hitZ=Z;hnx=nx;hnz=nz}}}
     if(touch&&(hnx||hnz)&&(hard>2.4||Math.abs(this.v)>3.5)&&C.wall(hitX,hitZ,hnx,hnz,hard,Math.abs(this.v*(fx*hnz-fz*hnx))))return;
     // squeezed between things, walls win
     if(touch&&!two)for(const o of this.circles)if(w.inside(p.x+Math.sin(this.h)*o,p.y+.5,p.z+Math.cos(this.h)*o)&&!w.inside(ox+Math.sin(oh)*o,p.y+.5,oz+Math.cos(oh)*o)){p.x=ox;p.z=oz;this.h=oh;this.v*=.3;this.u=this.r=0;break}

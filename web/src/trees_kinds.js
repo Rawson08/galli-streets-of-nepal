@@ -11,3 +11,5 @@ export const GRID=5;
 export function frameDir(i,j){const u=i/(GRID-1)*2-1,v=j/(GRID-1)*2-1,x=(u+v)/2,z=(u-v)/2,y=1-Math.abs(x)-Math.abs(z),l=Math.hypot(x,y,z);return[x/l,Math.max(0,y)/l,z/l]}
 // right and up of the picture taken from direction d
 export function frameAxes(x,y,z){const l=Math.hypot(x,z),rx=l<1e-4?1:z/l,rz=l<1e-4?0:-x/l;return[rx,0,rz,y*rz,z*rx-x*rz,-y*rx]}
+// how tall a plant is and how thick its trunk is (radius at breast height), metres at size 1; Trees.body(p) gives both for one plant
+export const TALL={mango:8.6,peepal:13.6,sal:15.9,neem:9.9,ashoka:10,royal:11.8,sissoo:11.3,banana:3.3,boug:2.9,hedge:.95,shrub:1.3,kans:1.2,ball:2.3,thuja:2.3,creeper:2.4,weed:.7},TRUNK={mango:.22,peepal:.66,sal:.25,neem:.18,ashoka:.105,royal:.25,sissoo:.14,banana:.11,boug:.05};

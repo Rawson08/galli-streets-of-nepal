@@ -57,7 +57,7 @@ void main(){vec2 g;vec3 H;wave(u,26,g,H);vec2 sl=clamp(g*.055,-.5,.5)+.5;
   level(x,z){return this.depth(x,z)>0?this.surf(x,z):null}
   flow(x,z,o){const D=this.of(z);o.x=o.z=0;if(this.has(x,z)){o.x=this.at(D.fx,x,z,2,D.fw,D.z0)/40;o.z=this.at(D.fz,x,z,2,D.fw,D.z0)/40}return o}
   // ---- pieces. The world calls near() with the place that matters; load(i) asks for a piece, which arrives in got(); drop(i) says that it is not needed any more
-  near(x,z,load,drop){const w=this.w.w,b=w.bounds,za=b?b[2]:-w.half,zb=b?b[3]:w.half,L=this.w.alt>80?1e5:this.low?600:900,dx=Math.max(0,x-X1);this.nx=x;this.nz=z;
+  near(x,z,load,drop){const w=this.w.w,b=w.bounds,za=b?b[2]:-w.half,zb=b?b[3]:w.half,L=this.w.alt>25?1e5:this.low?600:900,dx=Math.max(0,x-X1);this.nx=x;this.nz=z;
     for(let i=ZT/PZ;i<ZT/PZ+NZ;i++){if((i+1)*PZ<=za||i*PZ>=zb)continue;let d=Math.hypot(dx,Math.max(0,i*PZ-z,z-(i+1)*PZ));const to=this.w.destination;if(to)d=Math.min(d,Math.hypot(Math.max(0,to.x-X1),Math.max(0,i*PZ-to.z,to.z-(i+1)*PZ)));if(d<L){if(!this.asked.has(i)){this.asked.add(i);load(i)}else if(d<30){const p=this.pieces.get(i);if(p?.job)this.work(p,1e9)}}else if(d>L+300&&this.asked.has(i)){this.asked.delete(i);this.leave(i);drop?.(i)}}}
   got(i,D){if(!D){this.asked.delete(i);return}if(!this.asked.has(i)||this.pieces.has(i))return;const p={i,D,z0:D.z0,z1:D.z0+D.h-1,group:new THREE.Group,big:[]};this.pieces.set(i,p);this.data=D;p.group.visible=false;this.group.add(p.group);p.job=this.build(p);p.ms=0;
     // at once when he is there already; else a little in every picture
@@ -230,7 +230,7 @@ float rh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}`)
     // the others: a few at a time
     if((this.oT=(this.oT||0)-dt)<0){this.oT=.12;this.others(G.crowd?.list,.55,.14);this.others(G.traffic?.list,.9,.8);this.others(G.life?.animals?.live,.45,.12)}}
   others(L,step,k){if(!L)return;const f=this.focus,R=this.low?28:55;for(const o of L){if(!o||o.x===undefined||o.x>X1||f&&(Math.abs(o.x-f.x)>R||Math.abs(o.z-f.z)>R))continue;const s=this.seen??=new WeakMap,l=s.get(o);if(!l){s.set(o,{x:o.x,z:o.z});continue}const m=Math.hypot(o.x-l.x,o.z-l.z);if(m<step)continue;l.x=o.x;l.z=o.z;if(m<4&&this.depth(o.x,o.z)>.04&&(o.y===undefined||o.y<this.surf(o.x,o.z)))this.splash(o.x,o.z,k)}}
-  frame(dt){const D=this.data,G=this.G;{let q=this.low?2.5:4;for(const p of this.pieces.values())if(p.job){q-=this.work(p,q);if(q<=0)break}}if(!D||!G||!this.stoneMat)return;const u=this.u,K=u.rvK.value,L=G.light,f=this.focus=G.camera?.focus||G.player.pos,cam=G.cam.position,rain=clamp(+G.weather?.rain||0,0,1);
+  frame(dt){const D=this.data,G=this.G;{/* seen from the air a missing piece is a hole in the valley: then a third of each picture's time goes into it, whatever the pace */let q=this.low?2.5:4;if(this.w.alt>25)q=clamp(dt*330,q*1.6,40);for(const p of this.pieces.values())if(p.job){q-=this.work(p,q);if(q<=0)break}}if(!D||!G||!this.stoneMat)return;const u=this.u,K=u.rvK.value,L=G.light,f=this.focus=G.camera?.focus||G.player.pos,cam=G.cam.position,rain=clamp(+G.weather?.rain||0,0,1);
     // the camera stays above the water
     {const y=this.level(cam.x,cam.z);if(y!==null&&cam.y<y+.16&&G.cam.position.y>y-4){cam.y=y+.16;G.cam.updateMatrixWorld()}}
     // rain fills the river slowly, and it falls again slowly

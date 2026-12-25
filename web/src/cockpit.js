@@ -1,6 +1,7 @@
 // The driver's place: what you see from the seat. Hands on the bars, clocks that work, a phone with the real map, mirrors, cloth and garlands.
 // Everything is loaded the first time it is needed (data/k). It is drawn in front of the world whatever the distance, so nothing pokes through walls
 // or is cut off by the camera. The sun comes in through the real openings: a ray per pixel against a simple box with windows.
+import {NIGHT} from './cells.js';
 import {SPECS} from './specs.js';
 import {bits,lend} from './slim.js';
 import * as THREE from 'three';
@@ -95,7 +96,7 @@ export class Cockpit{
     this.live=!G.q.low;   // live mirrors on computers; phones get a drawn street that rolls away
     const u=this.u={kit:{value:null},wearT:{value:null},scr:{value:null},mir:{value:null},kInv:{value:M4()},sway:{value:V()},sunL:{value:V()},sunC:{value:new THREE.Color},tint:{value:new THREE.Color},bA:{value:new THREE.Vector4},bB:{value:new THREE.Vector4},bD:{value:new THREE.Vector2},nightK:{value:0},mirOn:{value:this.live?1:0},glove:{value:0},roll:{value:0}};
     const mk=(defs,x={},o={})=>{const m=new THREE.MeshStandardMaterial({roughness:1,metalness:1,side:THREE.DoubleSide,envMapIntensity:.9,...o});m.defines={...m.defines,...defs};m.userData.u={...u,...x};return patch(m)};
-    this.mat=mk({});this.glass=mk({GLASS:1},{},{transparent:true,depthWrite:false});this.armM={};this.bones={};for(const s of'LR'){const b=this.bones[s]={bH:{value:M4()},bF:{value:M4()},bU:{value:M4()},tB:{value:0}};this.armM[s]=mk({ARM:1},b)}
+    this.mat=mk({});this.glass=mk({GLASS:1},{},{transparent:true,depthWrite:false,forceSinglePass:!!G.q.low});this.armM={};this.bones={};for(const s of'LR'){const b=this.bones[s]={bH:{value:M4()},bF:{value:M4()},bU:{value:M4()},tB:{value:0}};this.armM[s]=mk({ARM:1},b)}
     const c=this.cv=document.createElement('canvas');c.width=c.height=512;this.g=c.getContext('2d');const t=this.scr=new THREE.CanvasTexture(c);t.flipY=false;t.colorSpace=THREE.SRGBColorSpace;t.generateMipmaps=false;t.minFilter=THREE.LinearFilter;t.anisotropy=4;u.scr.value=t;this.dt=0;
     if(this.live){const w=G.q.low?256:512;this.rt=new THREE.WebGLRenderTarget(w,w/2,{type:THREE.HalfFloatType});this.mc=new THREE.PerspectiveCamera(30,2,.3,7000);u.mir.value=this.rt.texture}
     for(const n of['view','enter','mode'])G.on(n,()=>{this.want();this.early(n==='enter'?60:400)});G.on('begin',()=>this.early(300))}
@@ -117,7 +118,7 @@ export class Cockpit{
   // a copy of a material that is cut by the three planes
   cutOf(m){let c=this.clips.get(m);if(!c){c=m.clone();c.onBeforeCompile=m.onBeforeCompile;c.customProgramCacheKey=m.customProgramCacheKey;c.clippingPlanes=this.planes;c.clipIntersection=true;c.clipShadows=false;this.clips.set(m,c)}return c}
   // before every picture: the next piece takes its turn, then the mirrors
-  before(R){const t=this.todo;if(t){const q=this.shown;if(q)q.visible=false;this.shown=t.pop();if(this.shown)this.shown.visible=true;else{this.todo=null;this.dots.removeFromParent();this.dots=null}}this.scout(performance.now());this.mirrors(R)}
+  before(R){if(this.G.q.low)NIGHT.least=this.G.light.night>.5?3000:0;const t=this.todo;if(t){const q=this.shown;if(q)q.visible=false;this.shown=t.pop();if(this.shown)this.shown.visible=true;else{this.todo=null;this.dots.removeFromParent();this.dots=null}}this.scout(performance.now());this.mirrors(R)}
   get seat(){return SEATS[this.G.player.type]}
   // is the kit for this vehicle here? fetch it if not
   want(){const s=this.seat;if(!s||this.G.camera?.view!=='first')return null;const k=this.kits.get(s.kit);if(k!==undefined)return k;this.kits.set(s.kit,null);this.load(s.kit);return null}
@@ -129,14 +130,23 @@ export class Cockpit{
   async load(n){for(let t=0;t<4;t++)try{const[,g]=await Promise.all([this.base(),this.glb(n)]),k={scene:g.scene,needles:[],dangles:[],mirrors:[]};g.scene.traverse(o=>{if(/^needle/.test(o.name))k.needles.push(o);if(/^dangle/.test(o.name))k.dangles.push(o);o.userData.q=o.quaternion.clone();
         if(!o.isMesh)return;o.frustumCulled=false;const gl=o.name==='glass';o.material=gl?this.glass:this.mat;o.renderOrder=gl?20:-3;o.receiveShadow=true;
         if(/^mir/.test(o.name)){k.mirrors.push(o);const a=o.geometry.attributes.uv,s=o.userData.side||0,b=new Float32Array(a.count*2);for(let i=0;i<a.count;i++){const x=a.getX(i);b[i*2]=s>0?1-.5*x:s<0?.5-.5*x:1-x;b[i*2+1]=1-a.getY(i)}o.geometry.setAttribute('uv',new THREE.BufferAttribute(b,2))}});
-      const N=q=>g.scene.getObjectByName(q);k.steer=N('steer');k.gL=N('gripL');k.gR=N('gripR');for(const g of[k.gL,k.gR])if(g)g.userData.p=g.position.clone();this.G.hands?.fit(n,k,this.mat);const h=new THREE.Group;h.add(g.scene.clone(),this.arms.L.clone(),this.arms.R.clone());await this.G.world.warm(h);this.kits.delete(n);this.kits.set(n,k);this.thin(n);return}catch(e){console.warn('cockpit',n,e);await new Promise(r=>setTimeout(r,1500*(t+1)))}this.kits.delete(n)}
+      const N=q=>g.scene.getObjectByName(q);k.steer=N('steer');k.gL=N('gripL');k.gR=N('gripR');for(const g of[k.gL,k.gR])if(g)g.userData.p=g.position.clone();this.G.hands?.fit(n,k,this.mat);if(this.G.q.low)this.loose(k);const h=new THREE.Group;h.add(g.scene.clone(),this.arms.L.clone(),this.arms.R.clone());await this.G.world.warm(h);this.kits.delete(n);this.kits.set(n,k);this.thin(n);return}catch(e){console.warn('cockpit',n,e);await new Promise(r=>setTimeout(r,1500*(t+1)))}this.kits.delete(n)}
+  // phones: mirrors and needles of one holder are one mesh, so one draw. The single ones stay as unseen markers; the few corners of the needles are placed anew in every picture
+  loose(k){k.scene.updateMatrixWorld(true);const J=new Map,I=new THREE.Matrix4;for(const o of[...k.mirrors,...k.needles]){let r=o.parent;while(r&&r!==k.steer&&r!==k.scene)r=r.parent;(J.get(r||k.scene)||J.set(r||k.scene,[]).get(r||k.scene)).push(o)}k.loose=[];
+    for(const[r,L]of J){if(L.length<2)continue;const n=L.reduce((s,o)=>s+o.geometry.attributes.position.count,0),X=[],g=new THREE.BufferGeometry,F=(a,b)=>new THREE.BufferAttribute(a,b),P=F(new Float32Array(n*3),3),N=F(new Float32Array(n*3),3),U=F(new Float32Array(n*2),2),C=F(new Uint8Array(n*4),4,true),M=F(new Uint8Array(n*4),4,true);C.normalized=M.normalized=true;I.copy(r.matrixWorld).invert();let i=0;
+      const l={P,N,L:[]};for(const o of L){const A=o.geometry.attributes,c=A.position.count,x=o.geometry.index;for(let q=0;q<x.count;q++)X.push(x.getX(q)+i);for(let q=0;q<c;q++){U.setXY(i+q,A.uv.getX(q),A.uv.getY(q));for(let e=0;e<4;e++){C.array[(i+q)*4+e]=A._c.array[q*A._c.itemSize+e];M.array[(i+q)*4+e]=A._m.array[q*A._m.itemSize+e]}}
+        const e={o,i,S:I.clone().multiply(o.parent.matrixWorld)};this.lay(l,e);if(k.needles.includes(o))l.L.push(e);o.visible=false;i+=c}
+      g.setAttribute('position',P);g.setAttribute('normal',N);g.setAttribute('uv',U);g.setAttribute('_c',C);g.setAttribute('_m',M);g.setIndex(X);if(l.L.length)P.usage=N.usage=THREE.DynamicDrawUsage;const m=new THREE.Mesh(g,this.mat);m.name='loose';m.frustumCulled=false;m.renderOrder=-3;m.receiveShadow=true;r.add(m);k.loose.push(l)}}
+  lay(l,e){const o=e.o,A=o.geometry.attributes,m=this.m0??=new THREE.Matrix4,v=this.v0??=new THREE.Vector3;o.updateMatrix();m.multiplyMatrices(e.S,o.matrix);for(let q=0;q<A.position.count;q++){v.fromBufferAttribute(A.position,q).applyMatrix4(m).toArray(l.P.array,(e.i+q)*3);v.fromBufferAttribute(A.normal,q).transformDirection(m).toArray(l.N.array,(e.i+q)*3)}l.P.needsUpdate=l.N.needsUpdate=true}
+  // phones, from the seat: own number plate, a car's wheels and a bike's rear wheel are never in the picture; under a car their shadow is lost in its own
+  unseen(on){const v=this.veh,s=SPECS[v?.type];if(!v||!s||!this.G.q.low)return;const pl=v.body.children.find(o=>o.name==='plates');if(pl)pl.visible=!on;if(s.two)v.wheels.traverse(o=>{if(o.isMesh)o.only=on?'shadow':undefined});else if(/^(car|bus|van|truck)$/.test(s.kind))v.wheels.visible=!on}
   // ---- in and out of the driver's view
   show(k,s){const p=this.G.player;if(this.cur!==k){this.root.clear();this.root.add(k.scene,this.arms.L,this.arms.R);this.cur=k}if(this.root.parent!==p.susp)p.susp.add(this.root);const[ax,ay]=s.at||[0,0];this.off=[ax,ay,s.size||1];this.root.scale.setScalar(s.size||1);this.root.visible=true;this.set=s;this.on=true;
     const u=this.u,b=s.box;{const V=this.G.player.veh,k=(SPECS[this.G.player.type]?.car||V?.own2||V?.type==='TukTuk')&&V?.look?.paint;k?u.tint.value.setRGB(...k):u.tint.value.set(s.tint??0xffffff)}u.glove.value=s.glove?1:0;if(b){u.bA.value.set(b[0],b[1],b[2],b[3]);u.bB.value.set(b[4],b[5],b[6],b[7]);u.bD.value.set(b[8],b[9]||0)}else u.bB.value.set(0,0,0,0);
     this.G.R.localClippingEnabled=true;this.clip(true);this.dt=0;this.settled=false}
   hide(){this.told=false;this.wt=0;if(!this.on&&!this.bare)return;this.on=this.settled=this.bare=false;this.root.visible=false;this.clip(false);const p=this.G.player;p.rider.o.visible=!p.spec?.seat?.hide;if(p.outfit)p.outfit.first=false}
   // the outside model is left away where the detailed one takes its place, but still throws its shadow
-  clip(on){if(on)this.veh=this.G.player.veh;const w=this.veh;if(!w)return;for(const g of[w.body,w.wheels])g.traverse(o=>{if(!o.isMesh)return;if(on){const m=o.userData.full||o.material;const c=this.cutOf(m);o.userData.full=m;o.material=c}else if(o.userData.full){o.material=o.userData.full;o.userData.full=null}});this.parts=on?w.ready:null}
+  clip(on){if(on)this.veh=this.G.player.veh;const w=this.veh;if(!w)return;this.unseen(on);for(const g of[w.body,w.wheels])g.traverse(o=>{if(!o.isMesh)return;if(on){const m=o.userData.full||o.material;const c=this.cutOf(m);o.userData.full=m;o.material=c}else if(o.userData.full){o.material=o.userData.full;o.userData.full=null}});this.parts=on?w.ready:null}
   // called by the camera; false = no kit here, use the plain view
   view(C,dt,wide){const G=this.G,p=G.player,s=this.seat,k=s&&p.riding?this.want():null,L=!k&&s&&p.riding&&this.kits.get(s.kit)===null;if(!k&&!L){this.hide();return false}
     // still on its way: already look from the same eyes, at the inside of the outside model, and say so if it takes longer
@@ -161,6 +171,7 @@ export class Cockpit{
       else if(a)k.steer.quaternion.setFromAxisAngle(this.v1.fromArray(a).normalize(),st)}
     const v=Math.abs(p.v)*3.6,gear=p.spec.top*3.6/4,g=clamp(v%gear/gear,0,1);this.kmh=damp(this.kmh||0,v,7,dt);this.rpm=damp(this.rpm,G.sound?.rev??(v<2?.11+.25*(G.ctl.gas||0):.28+.42*g),G.sound?14:6,dt);
     for(const n of k.needles){const e=n.userData,x=e.what==='speed'?this.kmh/e.max:e.what==='rpm'?this.rpm:e.what==='air'?.72:.62-(p.dist%9000)/22000;n.quaternion.copy(e.q).multiply(this.q1.setFromAxisAngle(this.Y,-(e.a0+(e.a1-e.a0)*clamp(x+Math.sin(this.t*47)*.0015,0,1.03))*Math.PI/180))}
+    if(k.loose)for(const l of k.loose)for(const e of l.L)this.lay(l,e);
     for(let i=0;i<k.dangles.length;i++)k.dangles[i].rotation.set(-this.swing.z*2.2+Math.sin(this.t*2.3+i)*.02,0,this.swing.x*2.2+Math.sin(this.t*1.9+i*2)*.02);R.updateWorldMatrix(true,true);
     u.kInv.value.copy(R.matrixWorld).invert();u.sway.value.set(this.swing.x*.09,0,this.swing.z*.09);u.sunL.value.copy(L.dir).transformDirection(u.kInv.value);u.sunC.value.copy(L.sun.color).multiplyScalar(L.sun.intensity);u.nightK.value=L.night;u.roll.value=p.dist%200;
     // the arms: hand on the bar, elbow bent by simple geometry

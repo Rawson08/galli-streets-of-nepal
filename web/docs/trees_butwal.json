@@ -24,10 +24,25 @@
  "kinds": {
   "mango": "also stands for litchi, jackfruit and guava (small ones)", "peepal": "also bar, swami and other figs", "neem": "also mulberry and other middle-sized trees", "sal": "also teak", "ashoka": "mast tree, in rows at gates and walls", "sissoo": "sissoo and khair", "boug": "bougainvillea and other flowering bushes", "royal": "royal palm, only where one was seen; the game has no coconut palms", "ball": "clipped round tree", "thuja": "thuja cone", "creeper": "creepers on walls", "weed": "knee-high broad-leaved scrub", "kans": "kans grass", "shrub": "bush", "hedge": "clipped hedge"
  },
- "keep_free": [[36, 60, -517, -435]],
+ "keep_free": [[36, 60, -517, -435], [-657, -618, -283, -265], [-628, -539, -279, -240], [-618, -566, -245, -216], [-536, -525, -271, -255]],
  "palms_seen": [
   {"where": "Telecom office on Amarpath, behind the blue wall: royal palms", "k": "royal", "x": 42, "z": -470, "n": 5, "at": [[43.3, -486.8, 1.0], [44.3, -477.6, 1.12], [44.8, -472.5, 1.08], [45.6, -466, 1.15], [46.8, -455, 1.12]]},
   {"where": "Campus gate at the highway, south side: three royal palms (1 to 2 m exact)", "k": "royal", "x": 399, "z": -938, "n": 3, "at": [[394, -940.0, 1.2], [393.5, -937.1, 1.38], [409.6, -936.8, 1.12]]},
   {"where": "highway bus stop, west side, mast trees behind the low wall; x estimated (+-3 m)", "k": "ashoka", "x": 295, "z": -406, "n": 9, "at": [[295, -400.8, 1.05], [295, -402.1, 1.00], [295, -406.2, 1.10], [295, -407.1, 1.20], [295, -407.8, 1.10], [295, -409.7, 1.05], [295, -411.1, 0.95], [295, -404.5, 0.55], [295, -412.2, 0.50]]}
+ ],
+ "evidence":"After planting, tools/trees_evidence.mjs keeps in the town only trees with proof: a real crown within 3 m (High Resolution Canopy Height Maps, Meta and World Resources Institute, 1 m, CC BY 4.0), green in the dry spring (Copernicus Sentinel-2, 2025 and 2026), or seen in Street View (known, palms_seen). Mast trees (ashoka) stand only where they were seen.",
+ "known":[
+  {"where": "Traffic Chowk: known street trees, kept", "x": 232, "z": -22, "r": 40, "all": 1, "ashoka": 1},
+  {"where": "B.P. Chowk island: weeping and tall leafy trees seen", "x": 126, "z": -24, "r": 14, "ashoka": 1},
+  {"where": "Buddha garden: huge peepal at its north end", "x": 101, "z": 60, "r": 12},
+  {"where": "Hatbazar: very large leafy tree further north", "x": 17, "z": -556, "r": 14},
+  {"where": "Bus stop at the highway: ashoka row", "x": 295, "z": -406, "r": 12, "ashoka": 1},
+  {"where": "Highway z -528: ashoka clump and two big old trees", "x": 322, "z": -530, "r": 15, "ashoka": 1},
+  {"where": "Campus lane: mango at the corner, one mast tree", "x": 454, "z": -1072, "r": 15, "ashoka": 1},
+  {"where": "Campus front: big mango trees on the lawn", "x": 390, "z": -965, "r": 22, "all": 1},
+  {"where": "Maitri Path: ashoka trees in front of a house", "x": 209.6, "z": 319.2, "r": 9, "ashoka": 1},
+  {"where": "Bus Park", "x": 69, "z": 829, "r": 70, "all": 1},
+  {"where": "Hospital", "x": 52, "z": 540, "r": 70, "all": 1},
+  {"where": "Fulbari and its square", "x": -680, "z": -462, "r": 45, "all": 1}
  ]
 }
