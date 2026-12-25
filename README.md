@@ -18,8 +18,8 @@ This is Butwal, where the hills of Nepal meet the plains. About 2 x 2.3 km of it
 
 ## A look around
 
-<img src="docs/images/cs-cycle-row.jpg" alt="A row of small shops with awnings beside a wide road, a bus passing, green hills behind" width="100%">
-<sub>The shop row at Purano Buspark</sub>
+<img src="docs/images/purano-buspark.jpg" alt="A row of small shops with awnings beside a wide road, a bus passing, green hills behind" width="100%">
+<sub>The shop row at Purano Buspark, seen from above</sub>
 
 <table>
 <tr>
@@ -27,7 +27,7 @@ This is Butwal, where the hills of Nepal meet the plains. About 2 x 2.3 km of it
 <td width="50%"><img src="docs/images/amarpath.jpg" alt="A narrow shopping street with prayer flags, sari shops and people"><br><sub>Amarpath</sub></td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/images/cs-cycle-shop.jpg" alt="A red bicycle shop with tyres on the wall and a man repairing a wheel"><br><sub>C.S. Cycle Center</sub></td>
+<td width="50%"><img src="docs/images/bicycle-shop.jpg" alt="A red bicycle shop with tyres on the wall and a man repairing a wheel"><br><sub>Purano Buspark</sub></td>
 <td width="50%"><img src="docs/images/tinau-bridge.jpg" alt="A bridge with railings over a river, people washing clothes on the bank"><br><sub>The bridge over the Tinau</sub></td>
 </tr>
 <tr>
