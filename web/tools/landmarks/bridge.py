@@ -62,6 +62,14 @@ def build(k):
         # end blocks
         for x in(-.55,L+.1):
             for sd in(-1,1):k.box(x,ZD,sd*(HW+.1)-.32,x+.45,ZD+1.75,sd*(HW+.1)+.32,W,.04,f='fkrlt');k.box(x-.06,ZD+1.75,sd*(HW+.1)-.38,x+.51,ZD+1.9,sd*(HW+.1)+.38,WB,.04)
+    # where the road of the map meets the deck: its end is cut at a slant, which left a slit 18 cm deep. Tarmac a finger's breadth below both fills it, with a dark joint; the footways come down 7 cm on a short ramp
+        k.cur=('joint',0);TAR=M(AS,0x57575a,.95)
+        for x0,d in((0,-1),(L,1)):
+            q=lambda a,b,z0,z1,ya,yb,m:k.quad(*((lambda P:P if d>0 else P[::-1])([(x0+d*a,ya,z1),(x0+d*b,yb,z1),(x0+d*b,yb,z0),(x0+d*a,ya,z0)])),m)
+            q(-.6,1.6,-HC,HC,ZD-.022,ZD-.03,TAR);q(-.05,.03,-HC,HC,ZD-.004,ZD-.004,BLACK)
+            for z0,z1 in((-HW-.3,-HC),(HC,HW+.3)):
+                q(-.04,1.9,z0,z1,ZD+.246,ZD+.165,CON);z=z0 if z0>0 else z1;s=1 if z0>0 else -1   # the side towards the road
+                P=[(x0-d*.04,ZD-.05,z),(x0+d*1.9,ZD-.05,z),(x0+d*1.9,ZD+.165,z),(x0-d*.04,ZD+.246,z)];k.quad(*(P if s*d<0 else P[::-1]),CON)
     # approach rails: thick black and white posts with two pipes
     k.cur=('approach',1)
     for (cx,cz),d in((A0,-1),(A1,1)):

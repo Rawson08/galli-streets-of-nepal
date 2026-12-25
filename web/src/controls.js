@@ -26,7 +26,8 @@ export const controls=t=>{let c=made.get(t);if(!c&&SPECS[t]){c={...KIND[SPECS[t]
 const LONG={sign:['base',[5.02,1.505,.55],[-.93,.36,0],.13],knob:[4.715,1.405,.25],parts:{stick:['base',[4.66,.93,.18],[4.90,1.46,.30],[4.86,.95,.22]]},cord:[4.63,2.05,.36],roof:2.62};
 export const KITS={
   car:{sign:['base',[.618,.897,.352],[-.93,.36,0],.11],wipers:{at:[[1.00,.985,.50],[1.00,.985,-.10]],lean:.77},knob:[.395,.665,0],parts:{stick:['base',[.34,.515,-.062],[.48,.71,.062],[.42,.52,0]]}},bus:LONG,truck:LONG,auto:{bulb:[.02,.075,-.135],sign:['steer',[-.062,.028,0],[-.62,.78,0],.085],parts:{wiper:['base',[.72,1.08,-.33],[1.08,1.575,.0],[.86,1.55,-.02]]},wipeAxis:[1,.25,0],wipeBy:-1.0},
-  moto:{sign:['steer',[.030,.110,0],[-.62,.78,0],.085]},scooter:{sign:['steer',[-.088,.158,0],[-.62,.78,0],.075]},bike:{}};
+  moto:{sign:['steer',[.030,.110,0],[-.62,.78,0],.085]},scooter:{sign:['steer',[-.088,.158,0],[-.62,.78,0],.075]},bike:{},
+  erick:{sign:['steer',[-.113,.145,0],[-.66,.75,0],.10]},tractor:{sign:['base',[-.229,1.231,0],[-.62,.785,0],.095],knob:[-.458,1.195,.04],parts:{stick:['base',[-.50,.985,.0],[-.38,1.24,.085],[-.42,.97,.03]]}}};
 // where the knob goes in each gear: [to the right, ahead], in parts of the lever's play. The last one is reverse
 export const GATE=[[-1,1],[-1,-1],[0,1],[0,-1],[1,1],[1,-1]],BACK=[1,-1];
 // melodies for going back: [half tones from A4, seconds], none = a pause. The truck's is by Beethoven (free for everyone), the others were written for the game

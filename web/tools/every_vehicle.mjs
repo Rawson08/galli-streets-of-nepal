@@ -1,0 +1,21 @@
+// Every vehicle in turn: driver's place, horn, gears, going back, lamps, door, wipers, and everything as before afterwards. PORT=8420 node tools/every_vehicle.mjs [low|high] [types]
+import {chromium} from 'playwright-core';
+const low=process.argv[2]==='low',b=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist']}),p=await b.newPage({viewport:low?{width:932,height:430}:{width:960,height:600}});let bad=0;
+p.on('pageerror',e=>{bad++;console.log('ERR',e.message)});p.on('console',m=>{const t=m.text();if(t.startsWith('T '))console.log(t.slice(2));if(m.type()==='warning'&&/cockpit|door|vehicle/.test(t)){bad++;console.log('WARN',t.slice(0,200))}});
+await p.goto(`http://127.0.0.1:${process.env.PORT||8420}/?q=${low?'low&touch':'high'}&film=0#t=${process.argv[3]||''}`);await p.waitForFunction(()=>window.__people&&window.__galli?.G.moves,null,{timeout:150000});
+bad+=await p.evaluate(async()=>{const only=new URLSearchParams(location.hash.slice(1)).get('t');const g=__galli,G=g.G,P=G.player,K=G.cockpit,H=G.hands,D=()=>G.sound.dt,wait=t=>new Promise(r=>setTimeout(r,t));g.stop();g.begin();G.jobs.save.d.first=1;G.jobs.events.wait=1e9;let bad=0,gas=0;g.setBot(c=>{c.y=gas});const run=n=>{for(let i=0;i<n;i++){g.tick(1/60);g.view(1/60)}};
+  if(K.kits.size){bad++;console.log('T FAIL a driver place was loaded before getting in')}
+  /* the longest straight road, without traffic: a bike that hits a car says nothing about the bike */G.ui.save('traffic',0);let best=[0];for(const r of G.world.roads)if(r.w>=6)for(let i=0;i+3<r.p.length;i+=2){const h=Math.atan2(r.p[i+2]-r.p[i],r.p[i+3]-r.p[i+1]);let L=0;for(let j=i;j+3<r.p.length;j+=2){const a=Math.atan2(r.p[j+2]-r.p[j],r.p[j+3]-r.p[j+1]);if(Math.abs(Math.atan2(Math.sin(a-h),Math.cos(a-h)))>.05)break;L=Math.hypot(r.p[j+2]-r.p[i],r.p[j+3]-r.p[i+1])}if(L>best[0])best=[L,r.p[i],r.p[i+1],h,r.w]}
+  const count=o=>{let n=0;o.traverse(q=>q.isMesh&&n++);return n};
+  for(const t of Object.keys(P.specs)){const s=P.specs[t],F=[];if(s.kind==='heli'||only&&!only.split(',').includes(t))continue;gas=0;G.ui.setView('chase');if(P.spec)P.setMode('walk');{const[,x,z,h,w]=best;P.place(x+Math.sin(h)*4-Math.cos(h)*-w*.2,z+Math.cos(h)*4+Math.sin(h)*-w*.2,h)}for(let i=0;i<200&&P.type!==t;i++){g.view(1/60);g.stream(true);await wait(20);P.enter(t)}for(let i=0;i<200&&!P.veh?.ready;i++){run(1);await wait(20)}run(90);if(P.type!==t){console.log('T '+t+': not entered');bad++;continue}
+    const own=()=>count(P.veh.body)-(P.veh.wipe?count(P.veh.wipe):0),n0=own(),four=!s.two&&s.kind!=='cycle';
+    H.press(true);run(8);if(!G.sound.horns.now)F.push('no horn');H.press(false);run(20);
+    if(four){const L=[];H.sw.lit=true;H.sw.blink=1;H.sw.lamps({glow:(...a)=>L.push(a)});H.sw.lit=false;H.sw.blink=0;if(!L.length)F.push('no lamps')}
+    let door='';if(four&&s.kind!=='auto'&&s.kind!=='tractor'){const A=H.doors,ct=()=>A.count|0;let c=ct();A.open(P.veh,-1,.2);run(1);door+=ct()>c?'driver ':'';A.shut();if(s.kind==='bus'){c=ct();A.board(true);run(20);door+=ct()>c?'passengers ':'';A.board(false);run(60)}if(A.d)F.push('door stays');door=door||'none';if(door==='none')F.push('no door')}
+    let wipe='';if(four&&s.kind!=='tractor'){const w=H.sw.outer();wipe=w?'wipers':'no wipers';if(w)w.visible=false}
+    const n1=own();if(n1!==n0)F.push('pieces '+n0+' -> '+n1);
+    gas=1;let top=0;for(let i=0;i<360;i++){if(i%20===0){g.stream(true);await wait(5)}run(1);top=Math.max(top,D().gear);if(D().dead){F.push('stalled');break}if(P.mode!=='drive'&&P.mode!=='ride'&&!P.spec){F.push('fell off after '+(i/60).toFixed(1)+' s, pitch '+P.pitch?.toFixed(2)+' '+P.mode);break}}const v=P.v;gas=-1;for(let i=0;i<500&&P.v>-.3;i++)run(1);if(P.v>-.25)F.push('does not go back');gas=0;run(30);
+    G.ui.setView('first');for(let i=0;i<300&&!(K.on&&K.settled);i++){run(1);await wait(20)}const kit=K.on?K.seat.kit:'';if(!kit)F.push('no driver place');run(10);G.ui.setView('chase');run(5);if(K.on)F.push('driver place stays');
+    if(F.length)bad++;console.log(`T ${F.length?'FAIL':'ok  '} ${t}: ${kit} | horn ${H.c.horn} | gears to ${top+1} at ${(v*3.6).toFixed(0)} km/h | doors ${door} | ${wipe} ${F.join('; ')}`)}
+  console.log('T driver places loaded: '+[...K.kits.keys()].join(', '));return bad});
+console.log(bad?bad+' FAILED':'all passed');await b.close();process.exit(bad?1:0);

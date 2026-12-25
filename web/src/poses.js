@@ -50,14 +50,14 @@ export function poses(){const L=[];
     // waiting: the left foot is on the road
     L.push([k+'_stop',1,(A,s)=>sit(A,s,{...base,lean:b.lean*.6,knee:m=>[m*.5,.1,1],feet:m=>m>0?[.27,.095,b.seat[0]+.16]:foot(m,b.peg)})]);
     // on the horn: the thumb reaches in, the elbow comes out, the head goes up
-    L.push([k+'_horn',1,(A,s)=>sit(A,s,{...base,lean:b.lean*.6,look:-.12,elbow:m=>m>0?[1,-.5,-.35]:[m*.55,-1,-.35],hands:m=>[m*b.grip[0]-(m>0?.035:0),b.grip[1]+.035,b.grip[2]-.085],knee:m=>[m*.5,.1,1],feet:m=>m>0?[.27,.095,b.seat[0]+.16]:foot(m,b.peg)})]);
+    L.push([k+'_horn',1,(A,s)=>sit(A,s,{...base,lean:b.lean*.25,look:-.24,elbow:m=>m>0?[1.2,.25,-.25]:[m*.55,-1,-.35],hands:m=>[m*b.grip[0]-(m>0?.035:0),b.grip[1]+.035,b.grip[2]-.085],knee:m=>[m*.5,.1,1],feet:m=>m>0?[.27,.095,b.seat[0]+.16]:foot(m,b.peg)})]);
     const bh=[0,b.back[1]+.095,b.back[0]];
     L.push([k+'_back',1,(A,s)=>sit(A,s,{hip:bh,lean:.06,hands:m=>[m*.13,bh[1]+.12,bh[2]+.33],flat:1,fing:m=>[-m*.15,-.35,1],knee:m=>[m*.5,.25,1],feet:m=>foot(m,b.bpeg)})]);
     L.push([k+'_side',1,(A,s)=>sit(A,s,{hip:[.02,bh[1],bh[2]+.03],yaw:Math.PI/2,lean:.02,flat:1,hands:m=>m>0?[.3,bh[1]+.1,bh[2]-.02]:[.16,bh[1]+.13,bh[2]+.17],fing:m=>[1,-.3,m*.3],elbow:m=>[-.3,-1,-m*.55],knee:()=>[1,.4,0],feet:m=>[.4+(m>0?.05:0),bh[1]-.62,bh[2]+.02-m*.09]})])}
   for(const[k,b]of Object.entries(THREEW)){const hip=[0,b.seat[1]+.095,b.seat[0]];L.push([k,1,(A,s)=>sit(A,s,{hip,lean:.05,hands:m=>[m*b.grip[0],b.grip[1]+.035,b.grip[2]-.085],knee:m=>[m*.4,.5,1],feet:m=>[m*b.peg[0],b.peg[1]+.095,b.peg[2]-.05]})]);
     const h=[0,b.bench[1]+.095,b.bench[0]];L.push([k+'_back',1,(A,s)=>sit(A,s,{hip:h,lean:-.08,flat:1,hands:m=>[m*.12,h[1]+.12,h[2]+.32],fing:m=>[-m*.2,-.3,1],knee:m=>[m*.15,.6,1],feet:m=>[m*.11,b.floor?b.floor+.095:Math.max(.42,h[1]-.38),h[2]+.5]})])}
   for(const[k,b]of Object.entries(CAB)){const n=1/(b.s||1),h=[0,b.h[1]*n,b.h[0]*n],lean=Math.max(-.3,b.lean||0);L.push([k,1,(A,s)=>sit(A,s,{hip:h,lean,look:-lean*.5,hands:m=>[m*b.g[2]*n,b.g[1]*n+.02,b.g[0]*n-.09],knee:m=>[m*.35,.8,1],feet:m=>[m*b.f[2]*n,b.f[1]*n,b.f[0]*n]})]);
-    L.push([k+'_horn',1,(A,s)=>sit(A,s,{hip:h,lean:lean+.10,look:-lean*.5-.1,hands:m=>m>0?[b.g[2]*n,b.g[1]*n+.02,b.g[0]*n-.09]:[-.01,b.g[1]*n-.02,b.g[0]*n-.07],elbow:m=>m>0?[.55,-1,-.35]:[-1,-.3,-.2],knee:m=>[m*.35,.8,1],feet:m=>[m*b.f[2]*n,b.f[1]*n,b.f[0]*n]})]);
+    /* a palm on the wheel; in buses and trucks he pulls the cord under the roof */const up=/Bus|Coach|Tata|Truck|Tipper/.test(k);L.push([k+'_horn',1,(A,s)=>sit(A,s,{hip:h,lean:lean+(up?.02:.20),look:-lean*.5-.16,hands:m=>m>0?[b.g[2]*n,b.g[1]*n+.02,b.g[0]*n-.09]:up?[-.17,b.g[1]*n+.60,b.g[0]*n-.20]:[-.01,b.g[1]*n+.01,b.g[0]*n-.07],elbow:m=>m>0?[.75,-.8,-.35]:up?[-1,-.4,.1]:[-1,.25,-.1],knee:m=>[m*.35,.8,1],feet:m=>[m*b.f[2]*n,b.f[1]*n,b.f[0]*n]})]);
     L.push([k+'_ride',1,(A,s)=>sit(A,s,{hip:h,lean:lean*.8,look:-lean*.4,flat:1,hands:m=>[m*.12,h[1]+.13,h[2]+.3],fing:m=>[-m*.2,-.3,1],knee:m=>[m*.15,.8,1],feet:m=>[m*.12,b.f[1]*n,h[2]+Math.max(.5,(b.f[0]-b.h[0])*n*.9)]})])}
   // standing gestures, built on the first moment of standing still: hands together, and an officer directing traffic
   const stand=(A,s,o)=>{A.p[0].y-=0;for(const[m,ua,fa,ha,fi]of[[1,7,8,9,10],[-1,16,17,18,19]]){const h=o.hands(m,A.p[3],s);if(!h)continue;limb(A,s,ua,fa,ha,h.p,h.e);aim(A,ha,fi,h.f);A.chain(s)}};

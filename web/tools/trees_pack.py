@@ -4,7 +4,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
 what,W,O=sys.argv[1:4];os.makedirs(O,exist_ok=True)
-KINDS=['mango','peepal','sal','neem','ashoka','coco','sissoo','banana','boug','clump'];SMALL=['hedge','shrub','kans','ball','thuja','creeper','weed'];G=5
+KINDS=['mango','peepal','sal','neem','ashoka','royal','sissoo','banana','boug','clump'];SMALL=['hedge','shrub','kans','ball','thuja','creeper','weed'];G=5
 def rawim(n,s):return np.frombuffer(open(f'{W}/{n}.raw','rb').read(),np.uint8).reshape(s,s,4)
 def shrink(a,f):   # colour weighted by coverage, in linear light
     a=a.astype(np.float32)/255;al=a[...,3:];c=a[...,:3]**2.2*al;h,w=a.shape[0]//f,a.shape[1]//f

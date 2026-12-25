@@ -31,7 +31,7 @@ export class Hands{
   // ---- gears by hand
   shift(d){const D=this.dt;if(!D||!this.manual||!D.R||!this.p.spec)return;D.ask=d}
   tick(dt){this.t+=dt;this.honk.tick(dt);this.sw.tick(dt);this.doors.tick(dt);const p=this.p,s=p.spec,D=this.dt,W=this.was,up=(k,v)=>this[k]=damp(this[k],v,v>this[k]?16:11,dt);this.flash=Math.max(0,this.flash-dt);if(!s||s.kind==='heli'){this.on=false;return}
-    const bus=s.kind==='bus'||s.kind==='van'?this.G.jobs?.goal:null,inn=!!(bus?.in>0);if(inn&&!this.inn&&bus.wait>1)this.stopTap();this.inn=inn;
+    const bus=s.kind==='bus'||s.kind==='van'?this.G.jobs?.goal:null,inn=!!(bus?.in>0);if(inn&&!this.inn&&bus.wait>1)this.stopTap();if(inn!==this.inn)this.doors.board(inn&&Math.abs(p.v)<1.2);this.inn=inn;
     // the engine starts: he kicks or presses, the body shakes until it runs
     const st=D&&D.E&&!D.E.elec&&!D.dead&&s.kind!=='cycle'&&D.t<D.wait;this.ks=damp(this.ks||0,st&&this.c.kick==='kick'&&D.t%.42<.24?1:0,20,dt);if(st&&D.t>.12){p.srV+=Math.sin(this.t*61)*(s.two?.5:.30)*dt*14;this.shake=.35}else if(this.shake>0){this.shake-=dt;p.srV+=Math.sin(this.t*48)*this.shake*dt*10}
     const c=this.c;if(this.on&&t_(this)&&!this.held()){this.on=false;this.G.sound?.horns?.off()}

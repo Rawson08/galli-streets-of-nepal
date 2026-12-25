@@ -21,6 +21,9 @@ This is Butwal, where the hills of Nepal meet the plains. About 2 x 2.3 km of it
 <img src="docs/images/purano-buspark.jpg" alt="A row of small shops with awnings beside a wide road, a bus passing, green hills behind" width="100%">
 <sub>The shop row at Purano Buspark, seen from above</sub>
 
+<img src="docs/images/galli-air-over-the-tinau.jpg" alt="A white and blue helicopter above a river and a town between forested hills" width="100%">
+<sub>Galli Air over the Tinau</sub>
+
 <table>
 <tr>
 <td width="50%"><img src="docs/images/traffic-chowk.jpg" alt="A busy crossing between hills, with cars, shops and people"><br><sub>Traffic Chowk</sub></td>

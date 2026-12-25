@@ -155,7 +155,7 @@ def pack(M):
 def main(out):
     bodyM,glass,low,rot,tr,dial=[Mesh() for _ in range(6)]
     body(bodyM,glass,1);cowl(bodyM,1);tail(bodyM,1);legs(bodyM,1);inside(bodyM);bits(bodyM);seams(bodyM);n=0
-    for z in(1,-1):n+=letters(bodyM,'GALLI AIR',.06,.98,.3,WHITE,z);n+=letters(bodyM,'9N-GLI',-3.55,1.79,.2,RED,z)
+    for z in(1,-1):n+=letters(bodyM,'GALLI AIR',.06,.825,.3,WHITE,z);n+=letters(bodyM,'9N-GLI',-3.55,1.79,.2,RED,z)
     body(low,None,0);cowl(low,0);tail(low,0);legs(low,0);low.tube([(0,2.7,0),(0,3.1,0)],.08,METAL,4)
     blades(rot,3,.42,5.0,.3,.42,(.06,.065,.07),YEL,10);rot.tube([(0,-.09,0),(0,.1,0)],[.17,.1],METAL,8,.35,.9)
     blades(tr,2,.12,.88,.15,0,(.08,.085,.09),(.85,.05,.05),3);tr.tube([(0,-.05,0),(0,.06,0)],.06,METAL,6)

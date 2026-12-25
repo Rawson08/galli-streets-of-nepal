@@ -3,9 +3,9 @@
 export const CELL={mangoA:[0,0,1,1],mangoB:[1,0,1,1],peepal:[2,0,1,1],sal:[3,0,1,1],ashoka:[0,1,1,1],hedge:[1,1,1,1],boug:[2,1,1,1],bougG:[3,1,1,1],coco:[0,2,1,2],sissoo:[1,2,1,1],vine:[1,3,1,1],banana:[2,2,1,2],grass:[3,2,.5,1],bark:[3.5,2,.5,1],neem:[3,3,1,1]};
 export const cellUV=k=>{const[x,y,w,h]=CELL[k],e=.004;return[x/4+e/4,y/4+e/4,(w-2*e)/4,(h-2*e)/4]};
 // kinds with pictures for far away, in the order of the picture sheet, and kinds that exist only close by
-export const KINDS=['mango','peepal','sal','neem','ashoka','coco','sissoo','banana','boug','clump'],SMALL=['hedge','shrub','kans','ball','thuja','creeper','weed'];
+export const KINDS=['mango','peepal','sal','neem','ashoka','royal','sissoo','banana','boug','clump'],SMALL=['hedge','shrub','kans','ball','thuja','creeper','weed'];
 // half width of the crown in metres at size 1
-export const SPREAD={mango:4.3,peepal:6.2,sal:3,neem:4,ashoka:1,coco:3.6,sissoo:3.2,banana:1.8,boug:1.6,clump:13};
+export const SPREAD={mango:4.3,peepal:6.2,sal:3,neem:4,ashoka:.85,royal:3.2,sissoo:3.2,banana:1.8,boug:1.6,clump:13};
 export const GRID=5;
 // GRID x GRID directions on the upper half of a ball: the middle of the square is straight above, its rim is the horizon
 export function frameDir(i,j){const u=i/(GRID-1)*2-1,v=j/(GRID-1)*2-1,x=(u+v)/2,z=(u-v)/2,y=1-Math.abs(x)-Math.abs(z),l=Math.hypot(x,y,z);return[x/l,Math.max(0,y)/l,z/l]}

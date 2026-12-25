@@ -29,8 +29,8 @@ export class Camera{
   hideHead(on){const h=this.G.player.rider.j.head;if(on!==this.headless){this.headless=on;h.scale.setScalar(on?.001:1)}const o=this.G.player.outfit,s=this.G.player.spec;/* his scarf would fill the picture there */if(o)o.first=!!(on&&s?.eye&&!s.two)}
   frame(dt){this.t+=dt;this.G.player.frame(dt);this.chase.off();if(this.cine)return this.cine.frame(dt);if(this.film.on)return this.film.frame(dt);if(this.mode==='free'){this.G.cockpit?.hide();return this.drone(dt)}this.follow(dt)}
   // behind the player, or in the driver's place
-  follow(dt){const G=this.G,{player:pl,ctl,started}=G,s=pl.spec,m=pl.mode,walk=m==='walk',sky=m==='fall'||m==='chute',v=Math.abs(pl.v),port=innerWidth<innerHeight,h=pl.visH;this.idle+=dt;
-    if(!started)this.yaw+=dt*.12;else if(!ctl.dragging&&this.idle>1.5&&!walk&&(v>1||s?.kind==='heli')){this.yaw*=Math.exp(-2.4*dt);if(this.view!=='first')this.pit=damp(this.pit,m==='fall'?1.02+.22*clamp(pl.dive,-1,1):m==='chute'?.42-.2*clamp(1-pl.alt/30,0,1):s?.kind==='heli'?G.heli.pit:.2,sky?1.4:.9,dt)}
+  follow(dt){const G=this.G,{player:pl,ctl,started}=G,A=pl.seated,s=pl.spec||A?.spec,m=pl.mode,walk=m==='walk'&&!A/* a passenger: ride.js */,sky=m==='fall'||m==='chute',v=Math.abs(A?A.v:pl.v),port=innerWidth<innerHeight,h=A&&this.view!=='first'?A.h:pl.visH;this.idle+=dt;
+    if(!started)this.yaw+=dt*.12;else if(!ctl.dragging&&this.idle>(A?7:1.5)&&!walk&&(v>1||s?.kind==='heli')){this.yaw*=Math.exp(-2.4*dt);if(this.view!=='first')this.pit=damp(this.pit,m==='fall'?1.02+.22*clamp(pl.dive,-1,1):m==='chute'?.42-.2*clamp(1-pl.alt/30,0,1):s?.kind==='heli'?G.heli.pit:.2,sky?1.4:.9,dt)}
     // behind the vehicle, looking a little into the turn; on foot it drifts round behind you as you go
     if(!(walk&&started)||this.first&&!walk){const lead=started?clamp(pl.r*.16,-.2,.2)*(s?1:0):0,d=wrap(h+lead-this.camH);this.camH+=this.first?d:d*(1-Math.exp(-(started?this.view==='first'?14:sky?3.2:s?.two?4.6:4:9)*dt))}
     else if(this.first)this.camH=h-this.yaw;else if(!ctl.dragging&&this.idle>1.2&&v>1.2){const d=wrap(h-this.camH-this.yaw);if(Math.abs(d)<2.2)this.camH+=d*Math.min(1,.75*Math.min(v/4,1.2)*dt)}

@@ -41,7 +41,7 @@ export class Jobs{
   // ---- the player
   kind(){const p=this.G.player;return p.mode==='bike'?'cycle':p.mode==='scooter'?'moto':p.mode==='drive'?p.spec?.kind||'car':p.mode==='walk'?'walk':p.mode}
   size(){return sizeOf(this.kind())}
-  air(){const p=this.G.player,m=p.mode;return m==='fall'||m==='chute'||!!p.aloft}
+  air(){const p=this.G.player,m=p.mode;return m==='fall'||m==='chute'||!!p.aloft||!!p.seated}
   chase(){const c=this.G.camera;if(c.mode==='free'){if(typeof this.G.ui?.free==='function')this.G.ui.free(false);else c.free?.(false)}}
   // sit on something that fits: keep what the player has if it is one of kinds
   ride(kinds,type,force){const p=this.G.player,k=this.kind();if(!force&&kinds.includes(k))return true;this.chase();

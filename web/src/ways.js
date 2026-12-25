@@ -6,7 +6,7 @@ export class Ways{
   // tarmac on all sides: the middle of something wide
   wide(x,z,r=3){const w=this.w;for(let i=0;i<8;i++)if(!w.isPaved(x+Math.cos(i*.785)*r,z+Math.sin(i*.785)*r))return false;return w.isPaved(x,z)}
   cell(e,i,side){const n=Math.floor(e.len/STEP)+2;if(i<0||i>=n)return NONE;const t=e.ways??={'1':new Float32Array(n).fill(NEW),'-1':new Float32Array(n).fill(NEW)},c=t[side];if(c[i]!==NEW)return c[i];const v=this.find(e,Math.min(e.len,i*STEP),side);if(v===null)return NONE;return c[i]=v}
-  find(e,s,side){const w=this.w,m=this.g.at(e,s,1,0,this.o),mx=m.x,mz=m.z,fx=Math.sin(m.h),fz=Math.cos(m.h),nx=fz*side,nz=-fx*side,y0=w.height(mx,mz),half=Math.max(e.w,3)/2;if(y0===null)return null;
+  find(e,s,side){if(e.o1&&side<0)return NONE;/* that is the island */const w=this.w,m=this.g.at(e,s,1,0,this.o),mx=m.x,mz=m.z,fx=Math.sin(m.h),fz=Math.cos(m.h),nx=fz*side,nz=-fx*side,y0=w.height(mx,mz),half=Math.max(e.w,3)/2;if(y0===null)return null;
     // a bridge: the tarmac reaches to where it goes down. The line runs on the footpath inside the railing
     if(w.isPaved(mx,mz)){let d=0;for(let o=Math.max(1.2,half*.6);o<half+6;o+=.35){const on=w.isPaved(mx+nx*o,mz+nz*o),O=on?o:o+.6,h=w.height(mx+nx*O,mz+nz*O);if(h!==null&&h<y0-1.6){d=o;break}if(!on)break}if(d){const free=o=>this.P.ok(mx+nx*o,mz+nz*o,y0)!==null;for(let o=d-.7;o>half*.5;o-=.1)if(free(o)){let i=o;while(o-i<1.6&&free(i-.1))i-=.1;/* the middle of the footpath */(e.deck??=new Set).add(Math.round(s/STEP)*side);return(o+i)/2}return NONE}}
     if(e.w<7){for(let o=half+.9;o>half-.75;o-=.35){const x=mx+nx*o,z=mz+nz*o;if(this.P.ok(x,z,y0)!==null&&!this.wide(x,z))return o}return NONE}

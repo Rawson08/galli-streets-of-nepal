@@ -21,7 +21,7 @@ export const SPECS={
   TukTuk:{label:'Tuk-tuk',kind:'auto',len:2.7,wid:1.3,hgt:1.75,top:12,acc:2.8,brake:6.5,base:2,lock:.78,grip:6.5,turn:8,seat:{h:[.12,.68,0],g:[.6,1.0,.24],f:[.58,.36,.16],lean:.08,s:.88}},
   IndianBus:{label:'Bus',kind:'bus',flip:true,len:11,wid:2.5,hgt:2.95,top:25,acc:2.4,brake:6.5,base:5.41,lock:.72,grip:6,turn:4,seat:{h:[4.42,1.24,.58],g:[4.84,1.45,.21],f:[4.95,.86,.12],lean:.05}},
   CoachA:{label:'Night coach',kind:'bus',len:12,wid:2.55,hgt:3.65,top:29,acc:2.2,brake:6.5,base:6.2,lock:.7,grip:6,turn:3.6,seat:{h:[4.50,1.36,.67],g:[4.93,1.47,.21],f:[5.05,.98,.12],lean:.05}},
-  Tata2515:{label:'Old truck',kind:'truck',len:8.6,wid:2.5,hgt:3,top:23,acc:2.2,brake:6,base:4.6,lock:.68,grip:5.8,turn:4,seat:{hide:true}},
+  Tata2515:{label:'Old truck',kind:'truck',len:8.6,wid:2.5,hgt:3,top:23,acc:2.2,brake:6,base:4.6,lock:.68,grip:5.8,turn:4,seat:{h:[3.0,1.45,.55],g:[3.42,1.82,.2],f:[3.6,1.05,.12],lean:.04}},
   MidiBus:{label:'Midi bus',kind:'bus',len:7.25,wid:2.27,hgt:2.96,top:24,acc:2.3,brake:6.5,base:3.98,lock:.7,grip:5.8,turn:4.2,seat:{h:[2.28,1.22,.63],g:[2.79,1.54,.2],f:[2.95,.78,.12],lean:.05}},
   // e-rickshaws: one driver, two benches behind him that face each other. Slow and quiet
   ERick:{label:'E-rickshaw',kind:'auto',tippy:true,len:3.5,wid:1.24,hgt:2.14,top:7.2,acc:1.9,brake:5.4,base:2.65,lock:.72,grip:6.2,turn:7,seat:{h:[.30,.96,0],g:[.80,1.30,.29],f:[.86,.47,.15],lean:.07},eye:[.35,1.79,0]},

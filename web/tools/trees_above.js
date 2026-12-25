@@ -16,7 +16,13 @@ window.above=(g)=>{const W=g.world,G=g.G,X3=G.THREE,T=W.w.tile,N=768,PAD=16,S=T+
   const under=(x,z,y,r=.55)=>{if(top(x,z)>y+1.2)return true;for(let a=0;a<8&&r;a++)if(top(x+Math.cos(a*.785)*r,z+Math.sin(a*.785)*r)>y+1.2)return true;return false};
   // share of the crown (kind k = its name) that is in a building: 0..1
   const crown=(k,x,y,z,s,q=1)=>{const c=TR.names.SPREAD[k]*s,h=y+TR.K[TR.names.KINDS.indexOf(k)].x*s*q;let m=0;for(let a=0;a<30;a++){const r=c*Math.sqrt((a+.5)/30);if(top(x+Math.cos(a*2.4)*r,z+Math.sin(a*2.4)*r)>h)m++}return m/30};
-  const road=(x,z)=>W.isPaved(x,z)||G.life.road(x,z)<.1;
+  // how far from the edge of a road that vehicles use (the jobs drive there; the graph also lengthens roads to join them to others, which the grid of the street life does not know)
+  const LG=new Map;for(const e of G.graph.edges)if(e.main)for(let i=1;i<e.pts.length;i++){const[a,b]=e.pts[i-1],[c,d]=e.pts[i],s=[a,b,c-a,d-b,e.w/2],m=e.w/2+2;for(let X=Math.floor((Math.min(a,c)-m)/16);X<=Math.floor((Math.max(a,c)+m)/16);X++)for(let Z=Math.floor((Math.min(b,d)-m)/16);Z<=Math.floor((Math.max(b,d)+m)/16);Z++){const k=X+','+Z;LG.has(k)?LG.get(k).push(s):LG.set(k,[s])}}
+  const lane=(x,z)=>{let r=99;for(const[a,b,dx,dz,w]of LG.get(Math.floor(x/16)+','+Math.floor(z/16))||[]){const t=Math.max(0,Math.min(1,((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz||1)));r=Math.min(r,Math.hypot(x-a-dx*t,z-b-dz*t)-w)}return r};
+  // the lines on which the jobs drive (data/jobs.json): measured round what stands in the lanes, so up to some metres beside their middle
+  const JL=new Map;{const N=G.jobs?.nav;if(!N)throw Error('the jobs are not there yet');for(const e of N.ok[0].E)for(const d of e.c==='trunk'&&e.w>=14?[1]:[1,-1])for(let s=0;s<=e.len;s+=.7){const q=N.P(e,s,d),k=Math.floor(q.x/4)+','+Math.floor(q.z/4);JL.has(k)?JL.get(k).push(q.x,q.z):JL.set(k,[q.x,q.z])}}
+  const drive=(x,z)=>{let r=9;const a=Math.floor(x/4),b=Math.floor(z/4);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){const L=JL.get(a+i+','+(b+j));if(L)for(let k=0;k<L.length;k+=2)r=Math.min(r,Math.hypot(L[k]-x,L[k+1]-z))}return r};
+  const road=(x,z)=>W.isPaved(x,z)||G.life.road(x,z)<.1||lane(x,z)<.6||drive(x,z)<1.4;
   // may a tree of this kind and size stand here? null = yes, else why not
   const bad=(k,x,y,z,s,q,lim=1/3)=>under(x,z,y)?'trunk':road(x,z)?'road':crown(k,x,y,z,s,q)>lim?'crown':null;
   // in front of a door, gate or shop: a strip d metres deep and r wider than the opening on both sides
@@ -27,4 +33,4 @@ window.above=(g)=>{const W=g.world,G=g.G,X3=G.THREE,T=W.w.tile,N=768,PAD=16,S=T+
       q.forEach((j,k)=>v[k].fromBufferAttribute(P,j).applyMatrix4(m.matrixWorld));const N=v[1].clone().sub(v[0]).cross(v[2].clone().sub(v[0])).normalize();if(Math.abs(N.y)>.3)continue;const y0=Math.min(...v.map(e=>e.y)),y1=Math.max(...v.map(e=>e.y));if(y1-y0<1.4)continue;const l=Math.hypot(N.x,N.z),cs=N.x/l,sn=N.z/l,t=v.map(e=>e.x*sn-e.z*cs),a=Math.min(...t),b=Math.max(...t);if(b-a<.8)continue;
       const mid=(a+b)/2,d=v[0].x*cs+v[0].z*sn,X=d*cs+mid*sn,Z=d*sn-mid*cs,h=W.height(X+cs*(c[4]+.6),Z+sn*(c[4]+.6));if(h!==null&&Math.abs(y0-h)<2)o.push([X,Z,cs,sn,(b-a)/2,c[4]])}}lo.set(p,o);return o};
   const front=(x,z,d=2.5,r=.5)=>{for(const p of Object.values(G.landmarks?.places||{}))if(p.st===2&&Math.hypot(p.x-x,p.z-z)<p.R+8)for(const[X,Z,c,s,w,e]of shopsOf(p)){const u=(x-X)*c+(z-Z)*s,v=(x-X)*s-(z-Z)*c;if(u>-.3&&u<d+e&&Math.abs(v)<w+r)return true}for(const t of W.near(x,z))for(const[X,Z,c,s,w]of opens(t)){const u=(x-X)*c+(z-Z)*s,v=(x-X)*s-(z-Z)*c;if(u>-.8&&u<d&&Math.abs(v)<w+r)return true}return false};
-  return{front,laid,shopsOf,tile,top,under,crown,road,bad}};
+  return{front,laid,shopsOf,tile,top,under,crown,road,lane,drive,bad}};

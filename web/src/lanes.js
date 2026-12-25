@@ -6,11 +6,12 @@ export class Lanes{
   constructor(G){this.G=G;this.w=G.world;const g=this.g=G.graph;
     for(const e of g.edges){const n=e.rows=Math.max(2,Math.round(e.len/2)+1),o={};e.step=e.len/(n-1);e.X=new Float32Array(n);e.Z=new Float32Array(n);e.TX=new Float32Array(n);e.TZ=new Float32Array(n);e.Y=new Float32Array(n).fill(NaN);e.L=new Float32Array(n).fill(NaN);e.R=new Float32Array(n).fill(NaN);e.L0=new Float32Array(n);e.R0=new Float32Array(n);let i=1;
       for(let k=0;k<n;k++){g.at(e,k*e.step,1,0,o);e.X[k]=o.x;e.Z[k]=o.z;e.TX[k]=Math.sin(o.h);e.TZ[k]=Math.cos(o.h)}
-      e.one=e.c==='trunk'&&e.w>=14;e.rank=RANK[e.c]??1;if(e.w<4)e.rank=Math.min(e.rank,1);e.ring=false;e.todo=n}
+      e.one=!!e.o1||e.c==='trunk'&&e.w>=14;e.rank=RANK[e.c]??1;if(e.w<4)e.rank=Math.min(e.rank,1);e.ring=false;e.todo=n}
     // small one-way circles are roundabouts
     for(const e of g.edges)if(e.one&&e.len<60&&!e.ring){let f=e,L=0;const seen=[];while(f&&L<170&&!seen.includes(f)){seen.push(f);L+=f.len;const a=Math.atan2(f.TX[f.rows-1],f.TZ[f.rows-1]);let best=null,b=-9;for(const x of g.nodes[f.b].e)if(x.one&&x.a===f.b){const t=-wrap(Math.atan2(x.TX[0],x.TZ[0])-a);if(t>b){b=t;best=x}}f=best}if(f===e)for(const x of seen){x.ring=true;x.rank=5}}
     // where a divided road becomes an ordinary one, stay left of the middle
-    for(const e of g.edges)if(e.one){const two=n=>g.nodes[n].e.some(x=>!x.one&&x.c==='trunk');e.tA=two(e.a);e.tB=two(e.b)}
+    for(const e of g.edges)if(e.o1)e.oA=g.nodes[e.a].e.some(x=>x!==e&&x.o1);
+    for(const e of g.edges)if(e.one&&!e.o1){const two=n=>g.nodes[n].e.some(x=>!x.one&&x.c==='trunk');e.tA=two(e.a);e.tB=two(e.b)}
     // way = edge + direction, number 2*id (a to b) or 2*id+1 (b to a). kinds of vehicle: 0 small, 1 car, 2 big
     const N=g.edges.length*2;this.next=new Array(N);this.good=[0,1,2].map(()=>new Uint8Array(N));
     const fits=(e,k)=>e.main&&(k===0||e.w>=(k===1?4.5:6)&&!(k===2&&e.c==='trunk_link'));

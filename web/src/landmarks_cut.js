@@ -1,7 +1,9 @@
 // Runs in the worker: takes away what the map had where a landmark is built by hand, and adds the landmarks' walls.
 import J from './landmarks_data.json';
 import N from './lanes_data.json';   // the lanes built house by house (public/data/n)
+import {inside} from './junction.js';
 for(const k of['hide','walls','gone','clear'])Object.assign(J[k],N[k]);
+if(J.walls.n8)J.walls.n8=J.walls.n8.filter(w=>!inside(w[2][0],w[2][1]));   // what stood in the mouth of the road that is built new
 export const HIDE=Object.values(J.hide).flat();
 // [corners x,z..], only above this height, only these colours (layer,r,g,b) or null = everything built there, 1 = trees and things standing there too
 const box=(a,b,c,d)=>[a,c,b,c,b,d,a,d],OLD=['7,89,55,32','1,76,76,72','1,142,144,146','1,187,60,53','1,53,53,57','1,142,118,85','1,53,76,142','1,154,162,169','1,67,66,63'];

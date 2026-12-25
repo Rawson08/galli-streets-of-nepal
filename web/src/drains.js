@@ -3,10 +3,10 @@
 // One drain: {w width, d depth, p:[x,y,z, ..] middle line with the height of the lane, c:[[from,to],..] metres that are covered by slabs, lip: 0 = none}
 // G.drains.add(list) takes more of them at any time. world.dip(x,z) = how far a foot or wheel sinks in there; world.height counts it in.
 import * as THREE from 'three';
-import N from './lanes_data.json';
+import N from './lanes_data.json';import {paths} from './junction.js';
 const DIP=.17,EDGE=.13,C=4;
 export class Drains{
-  constructor(G){this.G=G;this.list=[];this.grid=new Map;this.box=[1e9,-1e9,1e9,-1e9];this.u={t:{value:0},wet:{value:0}};const W=G.world;W.dip=(x,z)=>this.dip(x,z);this.was=0;this.t=0;this.add(N.drains||[]);this.paths(N.paths||[])}
+  constructor(G){this.G=G;this.list=[];this.grid=new Map;this.box=[1e9,-1e9,1e9,-1e9];this.u={t:{value:0},wet:{value:0}};const W=G.world;W.dip=(x,z)=>this.dip(x,z);this.was=0;this.t=0;this.add(N.drains||[]);this.paths(paths(N.paths||[]))}
   // raised footpaths: {w width, p:[x,y,z ..] middle line with the height of the top}. world.rise(x,z) = height one stands on there, or nothing
   paths(L){const R=this.up=new Map,B=[1e9,-1e9,1e9,-1e9];for(const d of L){const r=d.w/2,p=d.p;for(let a=0;a+5<p.length;a+=3){const x=p[a],z=p[a+2],X=p[a+3],Z=p[a+5],l=Math.hypot(X-x,Z-z);if(l<.01)continue;const g={x,z,l,r,ux:(X-x)/l,uz:(Z-z)/l,y:p[a+1],dy:(p[a+4]-p[a+1])/l};
       for(let i=Math.floor((Math.min(x,X)-r)/C);i<=Math.floor((Math.max(x,X)+r)/C);i++)for(let j=Math.floor((Math.min(z,Z)-r)/C);j<=Math.floor((Math.max(z,Z)+r)/C);j++){const k=i*65536+j;(R.get(k)||R.set(k,[]).get(k)).push(g)}

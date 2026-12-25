@@ -18,7 +18,7 @@ export class Climb{
   aim(c){const m=Math.min(1,Math.hypot(c.x,c.y)),a=c.cam+Math.atan2(-c.x,c.y);return{m,a,x:Math.sin(a),z:Math.cos(a)}}
   emit(n,e,force,surface='ledge'){this.G.emit(n,{x:e.x,y:e.y,z:e.z,surface,force})}
   // ---- start of something. true = he is taken over
-  begin(dt,c){const P=this.P,p=P.pos;this.cool-=dt;if(P.stun>0||P.tumble>0||P.swim>.5||P.carry_||this.cool>0)return false;const j=c.jump&&!P.wasJump,A=this.aim(c),v=Math.hypot(P.vx,P.vz),dx=A.m>.25?A.x:Math.sin(P.h),dz=A.m>.25?A.z:Math.cos(P.h);if(j)this.jt=.16;else this.jt=(this.jt||0)-dt;
+  begin(dt,c){const P=this.P,p=P.pos;this.cool-=dt;if(!P.air||c.jump&&!P.wasJump&&this.cool<=0)this.left=null;if(P.stun>0||P.tumble>0||P.swim>.5||P.carry_||this.cool>0)return false;const j=c.jump&&!P.wasJump,A=this.aim(c),v=Math.hypot(P.vx,P.vz),dx=A.m>.25?A.x:Math.sin(P.h),dz=A.m>.25?A.z:Math.cos(P.h);if(j)this.jt=.16;else this.jt=(this.jt||0)-dt;
     if(!P.air){const g=P.lastG??p.y;if(this.jt>0){const pi=this.H.pipe(p.x,p.z,dx,dz,p.y);if(pi)return this.onPipe(pi,c);this.gap=null;if(this.atEdge(A,v)&&this.over(A)){P.wasJump=c.jump;this.jt=0;return true}if(this.gap){P.wasJump=c.jump;this.jt=0;this.L=this.gap;this.from={x:p.x,y:p.y,z:p.z,h:P.h};this.T=.42+this.L.d*.085+Math.max(0,p.y-this.L.y)*.05;this.go('fly',.14);return true}
         if(this.bonnet(dx,dz,v)){P.wasJump=c.jump;this.jt=0;return true}
         const bus=this.M.ride.near(p.x,p.z);if(bus){P.wasJump=c.jump;this.jt=0;this.M.ride.board(bus);this.T=.95;this.k0=0;this.go('board');return true}
@@ -29,6 +29,8 @@ export class Climb{
       return false}
     // in the air: hands close on an edge he moves or points at
     if(P.vy<0){const b=this.M.ride.over(p.x,p.z,p.y);if(b){this.M.ride.land(b);this.go('ride',.25);this.emit('land',p,.5,'metal');return true}}
+    // a drainpipe in front of him: he takes hold of it on the way up or down, but not of the one he just leapt from
+    if(P.vy>-11){const f=A.m>.25||v<1,pi=this.H.pipe(p.x,p.z,f?dx:P.vx/v,f?dz:P.vz/v,p.y,A.m>.25||v>1?1.02:.8);if(pi&&pi!==this.left)return this.onPipe(pi,c)}
     if(P.vy<2.6){const d=A.m>.25?[A.x,A.z]:v>1.5?[P.vx/v,P.vz/v]:null;if(!d)return false;const e=this.H.find(p.x,p.z,d[0],d[1],p.y+.7,p.y+2.42,.72);if(e)return this.catch_(e)}return false}
   // stairs on the way to that edge: he simply walks up
   steps(e){const P=this.P,p=P.pos,r=P.onRoof,dx=e.x-p.x,dz=e.z-p.z,l=Math.hypot(dx,dz)||1;let n=false;for(let d=0;d<l-.04&&!n;d+=.1){const g=P.support(p.x+dx/l*d,p.z+dz/l*d,e.y-.04,P.near.world)-p.y;n=g>.08&&g<.45}P.onRoof=r;return n}
@@ -45,7 +47,7 @@ export class Climb{
   pull(e,from=0,T=.95){this.e=e;const P=this.P,p=P.pos;this.from={x:p.x,y:p.y,z:p.z,h:P.h};this.k0=from;this.T=T;const n=e.thin?.62:.42;this.to={x:e.x+e.nx*n,y:e.floor,z:e.z+e.nz*n};if(P.near.world.inside(this.to.x,e.floor+1.2,this.to.z))return false;this.go('up');this.emit('grab',e,.5);return true}
   leap(e){const P=this.P,p=P.pos,up=e.y-p.y;this.e=e;this.from={x:p.x,y:p.y,z:p.z,h:P.h};this.T=up>2.7?.55:.34;this.kick=up>2.7;this.go('leap',.12);return true}
   catch_(e){const P=this.P,p=P.pos,r=P.onRoof,g=P.support(e.x-e.nx*HZ,e.z-e.nz*HZ,p.y+.4,P.near.world);P.onRoof=r;this.emit('grab',e,clamp(-P.vy/8,.3,1));if(e.y-p.y<1.5||e.y-g<HY+.1)return e.stand?this.pull(e,.2,.72):false;this.e=e;this.from={x:p.x,y:p.y,z:p.z,h:P.h};this.T=.16;this.sw=clamp(-P.vy/9,0,.5);this.go('leap',.1);return true}
-  onPipe(p,c){const P=this.P;P.wasJump=c.jump;this.jt=0;this.p=p;this.y=P.pos.y+.05;this.from={x:P.pos.x,y:P.pos.y,z:P.pos.z,h:P.h};this.go('pipe',.2);this.ph=0;this.ev=1;this.emit('grab',{x:p.x,y:P.pos.y+1.6,z:p.z},.4,p.ladder?'ladder':'pipe');return true}
+  onPipe(p,c){const P=this.P;this.knows(1);P.wasJump=c.jump;this.jt=0;this.p=p;this.y=P.pos.y+.05;this.from={x:P.pos.x,y:P.pos.y,z:P.pos.z,h:P.h};this.go('pipe',.2);this.ph=0;this.ev=1;this.emit('grab',{x:p.x,y:P.pos.y+1.6,z:p.z},.4,p.ladder?'ladder':'pipe');return true}
   hang(e){if(this.s!=='hop')this.keep=null;this.e=e;this.go('hang',.12);this.ph=0;this.swing=this.sw||0;this.sw=0;this.rest=.12;this.w=0}
   // ---- every step
   tick(dt,c){const P=this.P,p=P.pos,j=c.jump&&!P.wasJump;P.wasJump=c.jump;this.t+=dt;if(this.t>dt*1.5&&(p.x-this.lx)**2+(p.z-this.lz)**2>4){this.stop(0);return}P.vx=P.vz=P.vy=P.v=0;P.air=false;P.alt=0;const f=this[this.s+'_'];f.call(this,dt,c,j,p,P);this.lx=p.x;this.lz=p.z;if(this.s)P.lastG=p.y}
@@ -72,9 +74,11 @@ export class Climb{
   letGo(){this.keep=null;const P=this.P,e=this.e;this.stop(.45);P.air=true;P.vy=-.3;P.vx=-(e?.nx||0)*.5;P.vz=-(e?.nz||0)*.5;this.emit('drop',P.pos,.2)}
   kickOff(back,up){const P=this.P,e=this.e;this.stop(.4);P.h=wrap(e.h+Math.PI);P.vx=-e.nx*back;P.vz=-e.nz*back;P.vy=up;P.air=true;this.M.cut(.25);this.emit('grab',e,.6,'kick')}
   pipe_(dt,c,j,p,P){const q=this.p,A=this.aim(c),into=A.x*q.nx+A.z*q.nz,k=clamp(this.t/.22,0,1);let v=A.m>.25?clamp(Math.abs(into)>.35?into*A.m:0,-1,1)*(into<0?2.6:1.9):0;if(k<1)v=0;if(v)this.ev=v;const o=this.ph;this.y+=v*dt;this.ph+=v*dt/.72;if((this.ph*2|0)!==(o*2|0))this.emit('grab',{x:q.x,y:p.y+1.5,z:q.z},.2,q.ladder?'ladder':'pipe');const z=ease(k);p.x=mix(this.from.x,q.x-q.nx*.36,z);p.z=mix(this.from.z,q.z-q.nz*.36,z);p.y=this.y;this.turn(q.h,k);
-    if(j&&k>=1){this.e={...q,y:p.y};this.kickOff(3.2,3);return}
+    if(j&&k>=1){this.left=q;this.e={...q,y:p.y};this.kickOff(3.2,3);return}
     if(v<0&&this.y<=q.y0+.05){this.y=q.y0;p.y=q.y0;this.stop(.3);P.air=false;P.airT=0;return}
     const y1=(q.o?q.o.top:q.y1)-HY+(q.o&&q.o.top-q.y1>.3?0:.25);if(this.y>y1){this.y=y1;if(v>0){const e=this.H.end(q);if(e&&this.pull(e,e.thin?0:.14,e.thin?1.15:.9))return}}}
+  // how often he has climbed a pipe, up to 3: after that nobody has to tell him how
+  knows(add=0){if(this.kn===undefined)try{this.kn=+localStorage.galliPipe||0}catch(e){this.kn=0}if(add&&this.kn<3){this.kn++;try{localStorage.galliPipe=this.kn}catch(e){}}return this.kn>=3}
   // through his own eyes: the head leans back from the wall and looks where he is going, past the corner next to the pipe
   eye(dt){const E=this.E??={b:0,u:0,p:0,a:0},S=this.s,q=this.p;let b=0,u=0,p=0,a=0;if(S==='pipe'){const f=q.s>q.l/2?1:-1,dx=(q.bx-q.ax)*f,dz=(q.bz-q.az)*f;b=.34;p=this.ev<0?.55:-.42;a=.62*Math.sign(dx*Math.cos(q.h)-dz*Math.sin(q.h))}else if(S==='hang'||S==='hop'||S==='leap'){b=.24;p=-.3;a=.35*(this.w||0)}else if(S==='up'){b=.1;p=-.05}for(const[k,v]of[['b',b],['p',p],['a',a],['u',u]])E[k]=damp(E[k],v,6,dt);return E}
   // ---- pictures
@@ -95,6 +99,6 @@ export class Climb{
       p[FOOT+o]=m*(q.ladder?.12:.1);p[FOOT+o+1]=fy;p[FOOT+o+2]=q.ladder?.1:.215-.08*fl;p[KNEE+o]=m*.2;p[KNEE+o+1]=.6;p[KNEE+o+2]=1;p[FP+i]=q.ladder?0:-1.0+.4*fl;p[FY+i]=m*.1;p[TOE+i]=0}
     this.M.loco.look(p,dt,.6);p[HEAD]-=.25}
   // what the one button would do now
-  frame(dt){if((this.lt-=dt)>0)return;this.lt=.12;const G=this.G,P=this.P;if(P.mode!=='walk'||G.camera.mode==='free'){return}let t='Jump';if(this.s==='hang')t=this.e.stand||this.above(this.e)?'Climb':'Leap';else if(this.s==='pipe')t='Leap';else if(!this.s&&!P.air&&!(P.swim>.5)){const c=G.ctl,A=this.aim(c),v=Math.hypot(P.vx,P.vz),dx=A.m>.25?A.x:Math.sin(P.h),dz=A.m>.25?A.z:Math.cos(P.h);if(this.M.ride.near(P.pos.x,P.pos.z)||this.H.pipe(P.pos.x,P.pos.z,dx,dz,P.pos.y)||this.H.find(P.pos.x,P.pos.z,dx,dz,P.pos.y+.5,P.pos.y+3.6,.95))t='Climb';else if(this.atEdge(A,v))t='Drop';else if(this.gap)t='Leap'}
+  frame(dt){if((this.lt-=dt)>0)return;this.lt=.12;const G=this.G,P=this.P;if(P.mode!=='walk'||G.camera.mode==='free'){return}let t='Jump';if(this.s==='hang')t=this.e.stand||this.above(this.e)?'Climb':'Leap';else if(this.s==='pipe')t='Leap';else if(!this.s&&!P.air&&!(P.swim>.5)){const c=G.ctl,A=this.aim(c),v=Math.hypot(P.vx,P.vz),dx=A.m>.25?A.x:Math.sin(P.h),dz=A.m>.25?A.z:Math.cos(P.h);const pi=this.H.pipe(P.pos.x,P.pos.z,dx,dz,P.pos.y);if(pi&&!this.knows()&&!((this.hT||0)>performance.now())&&G.ui?.screen?.part('tips')!==false){this.hT=performance.now()+12e3;this.told=1;G.ui?.say?.((G.touch?'Tap Climb: up the ':'Space: climb the ')+(pi.ladder?'ladder':'pipe'),3)}if(pi||this.M.ride.near(P.pos.x,P.pos.z)||this.H.find(P.pos.x,P.pos.z,dx,dz,P.pos.y+.5,P.pos.y+3.6,.95))t='Climb';else if(this.atEdge(A,v))t='Drop';else if(this.gap)t='Leap'}
     if(t!==this.label){this.label=t;G.ui?.label?.('bJump',t)}if(t==='Climb'&&!this.told){this.told=1;try{if(!localStorage.galliClimb){localStorage.galliClimb=1;G.ui?.say?.(G.touch?'Tap Climb. Hanging: stick up to pull up, down to let go.':'Space climbs. Hanging: W to pull up, S to let go.',5)}}catch(e){}}}
 }

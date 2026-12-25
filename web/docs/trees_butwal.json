@@ -22,17 +22,12 @@
  },
  "density": {"main": 0.15, "lane": 0.21, "yard": 0.25, "chowk": 0.15, "river": 0.42, "hill": 0.36},
  "kinds": {
-  "mango": "also stands for litchi, jackfruit and guava (small ones)", "peepal": "also bar, swami and other figs", "neem": "also mulberry and other middle-sized trees", "sal": "also teak", "ashoka": "mast tree, in rows at gates and walls", "sissoo": "sissoo and khair", "boug": "bougainvillea and other flowering bushes", "coco": "coconut and other tall palms", "ball": "clipped round tree", "thuja": "thuja cone", "creeper": "creepers on walls", "weed": "knee-high broad-leaved scrub", "kans": "kans grass", "shrub": "bush", "hedge": "clipped hedge"
+  "mango": "also stands for litchi, jackfruit and guava (small ones)", "peepal": "also bar, swami and other figs", "neem": "also mulberry and other middle-sized trees", "sal": "also teak", "ashoka": "mast tree, in rows at gates and walls", "sissoo": "sissoo and khair", "boug": "bougainvillea and other flowering bushes", "royal": "royal palm, only where one was seen; the game has no coconut palms", "ball": "clipped round tree", "thuja": "thuja cone", "creeper": "creepers on walls", "weed": "knee-high broad-leaved scrub", "kans": "kans grass", "shrub": "bush", "hedge": "clipped hedge"
  },
  "keep_free": [[36, 60, -517, -435]],
  "palms_seen": [
-  {"where": "Amarpath, behind the wall on the west side", "x": -55, "z": -786, "n": 2},
-  {"where": "City Office, beside the gate", "x": 9, "z": -700, "n": 2},
-  {"where": "lane north of the campus, garden on its north side", "x": 457, "z": -1084, "n": 2},
-  {"where": "lane in the south", "x": 409, "z": 970, "n": 1},
-  {"where": "Campus gate at the highway, south side: three royal palms (1 to 2 m exact)", "x": 396, "z": -948, "n": 3, "at": [[391, -950.4, 1.2], [390.5, -947.5, 1.38], [406.6, -947.2, 1.12]]},
-  {"where": "B.P. Chowk, garden island", "x": 126, "z": -24, "n": 2},
-  {"where": "Fulbari garden, visitor picture of 2022, number and points not sure", "x": -668, "z": -456, "n": 3},
+  {"where": "Telecom office on Amarpath, behind the blue wall: royal palms", "k": "royal", "x": 42, "z": -470, "n": 5, "at": [[43.3, -486.8, 1.0], [44.3, -477.6, 1.12], [44.8, -472.5, 1.08], [45.6, -466, 1.15], [46.8, -455, 1.12]]},
+  {"where": "Campus gate at the highway, south side: three royal palms (1 to 2 m exact)", "k": "royal", "x": 399, "z": -938, "n": 3, "at": [[394, -940.0, 1.2], [393.5, -937.1, 1.38], [409.6, -936.8, 1.12]]},
   {"where": "highway bus stop, west side, mast trees behind the low wall; x estimated (+-3 m)", "k": "ashoka", "x": 295, "z": -406, "n": 9, "at": [[295, -400.8, 1.05], [295, -402.1, 1.00], [295, -406.2, 1.10], [295, -407.1, 1.20], [295, -407.8, 1.10], [295, -409.7, 1.05], [295, -411.1, 0.95], [295, -404.5, 0.55], [295, -412.2, 0.50]]}
  ]
 }

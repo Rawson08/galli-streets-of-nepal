@@ -4,6 +4,8 @@
 import L from './road_open.json';   // [x, z, direction of the side street x, z, half length along it, half width]
 const S=200,DECK='67,66,63',WALK='76,76,72',PAINTED=new Set(['142,144,146','53,53,57','227,227,223',WALK,DECK]);
 const R=L.map(([x,z,a,b,l,w])=>{const n=Math.hypot(a,b);return{x,z,a:a/n,b:b/n,l,w,r:Math.hypot(l,w)}});
+// is this place on a side street that got its way? (bridge_ends.js leaves the ground there as it is: what was let down to it would stick out again)
+export const opened=(x,z)=>R.some(r=>{const u=x-r.x,v=z-r.z;return Math.abs(u*r.a+v*r.b)<r.l+1&&Math.abs(v*r.a-u*r.b)<r.w+1});
 // one side of a line through a polygon: keep = what lies at f<=c
 const half=(P,f,c)=>{const o=[];for(let i=0,j=P.length-1;i<P.length;j=i++){const a=f(P[j]),b=f(P[i]);if((a<=c)!==(b<=c)){const t=(c-a)/(b-a);o.push(P[j].map((v,k)=>v+(P[i][k]-v)*t))}if(b<=c)o.push(P[i])}return o};
 export function open(out,key,yb){const[a,b]=key.split('_').map(Number),ox=(a+.5)*128,oz=(b+.5)*128,Q=R.filter(r=>r.x+r.r>ox-64&&r.x-r.r<ox+64&&r.z+r.r>oz-64&&r.z-r.r<oz+64);if(!Q.length)return;
