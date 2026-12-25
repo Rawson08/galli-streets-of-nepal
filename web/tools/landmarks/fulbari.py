@@ -103,12 +103,12 @@ def grey(k):
         for yw,x,z,L in((0,-.7,.7,a+1.4),(math.pi/2,a+.7,.7,b+1.4),(-math.pi/2,-.7,-b-.7,b+1.4)):
             with k.at(x,0,z,yw):k.quad((0,4.6,0),(L,4.6,0),(L,5.6,0),(0,5.6,0),P_('m_ftower',.6,.5));k.quad((L,4.6,-.05),(0,4.6,-.05),(0,5.6,-.05),(L,5.6,-.05),CON)
         k.quad((-1.1,6.6,1.4),(a+1.1,6.6,1.4),(a+1.1,7.7,-b-1.1),(-1.1,7.7,-b-1.1),TIN,two=True)
-    k.cur=('blue',0);w,d,H=11,8,7.4;y2=G(k,27,-1.6)+.5
-    with at_(k,22.4,y2,-2.6):
+    k.cur=('blue',0);w,d,H=8,7,7.4;y2=G(k,26,-6.6)+.5   # set back: the lane to the north passes its corner
+    with at_(k,22.4,y2,-7.6):
         put(k,w,d,H)
         for yw,x,z,L in((0,0,0,w),(math.pi/2,w,0,d),(-math.pi/2,0,-d,d),(math.pi,w,-d,w)):
             with k.at(x,0,z,yw):
-                f=Face(k,L,BLU);n=3 if L>9 else 2;b=L/n;[pwin(k,f,a*b+b/2-.55,4.5,1.1,1.5,WH) for a in range(n)];f.win(1,1,1.4,1.4)
+                f=Face(k,L,BLU);n=2;b=L/n;[pwin(k,f,a*b+b/2-.55,4.5,1.1,1.5,WH) for a in range(n)];f.win(1,1,1.4,1.4)
                 if L>9 and yw==0:f.shop(4.2,2.6,7,2.4,y=.03);f.win(8.4,1.1,1.4,1.3)
                 f.done(-1.5,H);k.box(-.05,3.6,-.02,L+.05,3.8,.18,WH,f='frltb')
         roof(k,w,d,H,BLU,.7);tank(k,3,-4,H,0x2f7a45);tank(k,5,-4,H,0x2f7a45)

@@ -290,7 +290,8 @@ def front(k):
         y=k.g(x,z)
         with k.at(x,y,z,1.2):k.quad((-.55,.45,.05),(.55,.45,.05),(.55,1.25,.0),(-.55,1.25,.0),P_('h_nopark',.05),two=True);[k.tube([(q,0,.25),(q,1.25,0),(q,0,-.25)],.018,DARK,4) for q in(-.55,.55)]
     k.cur=('front',0);CW=P(0xddc282,.85)
-    for a,b in(((44,516),(60,517)),((44,512),(60,511)),((60,517),(60,505)) ):
+    for a,b in(((44,516),(53.6,516.6)),((44,512),(54.4,511.4)),((53.6,516.6),(56,505))   # the lane of the map (47,565)-(60,500) stays open
+        ):
         a,b=np.array(a,float),np.array(b,float);L=np.linalg.norm(b-a);t=(b-a)/L
         with k.at(a[0],min(k.g(*a),k.g(*b)),a[1],math.atan2(-t[1],t[0])):
             k.box(0,-.3,-.1,L,.85,.1,CW,f='fkrlt',top=PALE);k.solidbox(0,-.12,L,.12,.9)

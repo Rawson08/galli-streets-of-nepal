@@ -69,8 +69,7 @@ def compound(k):
         x=KX(z)+1.2;y=k.g(x,z)
         with k.at(x,y,z,-math.pi/2):k.tube([(0,-.3,0),(0,6.6,0)],.075,PIPE,6);k.tube([(0,6.1,0),(0,6.7,1.3)],.04,PIPE,5);k.box(-.14,6.62,1.1,.14,6.72,1.75,P(0xd9dcde,.5),f='fkrlt');k.quad((-.12,6.61,1.72),(.12,6.61,1.72),(.12,6.61,1.15),(-.12,6.61,1.15),P(0xfff2d8,.4,em=1.6),two=True);k.quad((-.8,6.8,.3),(.8,6.8,.3),(.8,7.3,-.6),(-.8,7.3,-.6),P(0x1d2a44,.25,metal=.3),two=True);k.solid([(-.1,-.1),(.1,-.1),(.1,.1),(-.1,.1)],y,3)
     # royal palms: seen at these spots (grey straight stems, tall)
-    k.cur=('palms',0)
-    for z,h in((-486.8,11),(-477.6,12.5),(-472.5,12),(-466,12.8),(-455,12.5)):palm(k,WX(z)+3.4,z,h,2.7,16)
+    # planted by the trees' data (one royal palm model for the town): z -486.8 11 m, -477.6 12.5, -472.5 12, -466 12.8, -455 12.5, x WX(z)+3.4
     for z in(-469,-462,-458.5,-450.5,-492):   # clipped trees behind the wall
         x=WX(z)+2.4;y=k.g(x,z);k.tube([(x,y-.2,z),(x,y+2,z)],.09,WOOD,5,False)
         for q,r in((2.3,1.15),(3.2,1.05),(4.1,.75)):leaves(k,x,y+q,z,r,'leafA',6)

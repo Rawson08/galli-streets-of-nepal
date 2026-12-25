@@ -139,8 +139,8 @@ def lane(k):
             with k.at(a[0],y,a[1],yaw):
                 l=L/n;k.box(0,-.6,-.2,l,h,0,m,f='fkrlt',top=OLD);k.box(0,h*.52,-.02,l,h*.52+.22,.015,OLD,f='f');k.box(-.15,-.6,-.24,.15,h+.05,.04,OLD,f='fkrlt');k.solidbox(0,-.2,l,0,h)
                 if i in(2,4):k.quad((l*.3,h*.2,.02),(l*.8,h*.2,.02),(l*.8,h*.8,.02),(l*.3,h*.8,.02),P(0x5a2622,.8,metal=.1))
-    y=k.g(286,-1121)+.15
-    with k.at(279.6,y,-1120.8,0):
+    y=k.g(286,-1121)+.15   # north side at z -1123.4, clear of the lane
+    with k.at(279.6,y,-1117.4,0):
         w=10;d=6;put(k,w,d,2.9);f=Face(k,w,P(0xdf9c84,.85))
         # its open side looks north to the lane
         with k.at(w,0,-d,math.pi):f=Face(k,w,P(0xdf9c84,.85));f.shop(.4,4.2,14,2.4,y=.03);f.shop(5.2,4.3,None,2.4,y=.03);f.done(-.8,2.8);f.board(.6,2.35,3.8,.6,'m_tyre',.1,.3)
@@ -178,12 +178,12 @@ def station(k):
             for z in(D/2,-D/2):k.quad((a,ha-.5,z),(b,hb-.5,z),(b,hb,z),(a,ha,z),LAT,two=True)
             if i%3==0:
                 k.quad((a,ha-.45,-D/2),(a,ha-.45,D/2),(a,ha-.05,D/2),(a,ha-.05,-D/2),LAT,two=True)
-        for x,z in((-2.6,0),(3.6,.4)):
+        for x,z in((-2.9,0),(5.0,.4)):
             u=(x+W/2)/W;t=h(u)-.1
             for a,b in(((-.45,-.45),(.45,-.45)),((.45,-.45),(.45,.45)),((.45,.45),(-.45,.45)),((-.45,.45),(-.45,-.45))):
                 m=5;[k.quad((x+a[0],t*j/m,z+a[1]),(x+b[0],t*j/m,z+b[1]),(x+b[0],t*(j+1)/m,z+b[1]),(x+a[0],t*(j+1)/m,z+a[1]),LAT,two=True) for j in range(m)]
             k.box(x-.6,-.4,z-.6,x+.6,.3,z+.6,OLD,f='fkrlt');k.solidbox(x-.5,z-.5,x+.5,z+.5,4)
-        k.box(.2,-.2,-.35,1.0,.18,.35,OLD,f='fkrlt');k.box(.25,.18,-.28,.95,1.75,.28,P(0x5d6468,.5),f='fkrlt');k.solidbox(.2,-.35,1.0,.35,1.75);k.box(-.2,5.35,-.1,.5,5.5,.1,M(PL,(230,240,255),.4,0,1),f='fb')
+        k.box(-1.5,-.2,-.35,-.7,.18,.35,OLD,f='fkrlt');k.box(-1.45,.18,-.28,-.75,1.75,.28,P(0x5d6468,.5),f='fkrlt');k.solidbox(-1.5,-.35,-.7,.35,1.75);k.box(-.2,5.35,-.1,.5,5.5,.1,M(PL,(230,240,255),.4,0,1),f='fb')
     # red iron gate with spear tops beside the office, low wall with wire mesh
     for a,b in(((270,-1130.6),(276.4,-1130.6)),):
         L,yw=line(k,a,b);y=min(k.g(*a),k.g(*b))

@@ -1,7 +1,7 @@
 """Ram Mandir on Ram Mandir Line as Street View shows it (May 2024): an orange front of two floors with four round columns and white capitals, wide windows with white frames, in the middle a narrow round-arched gate of carved orange plaster with steel bars,
 a red running-light board and a red mat; clothes shops left and right; to the right a lower white annex with the big blue words on an orange board. On the terrace a railing with yellow cloths, two horn loudspeakers, plant pots, an orange flag and a brown tin roof."""
 from parts import *
-CENTRE=(163,-179);OR=M(PL,0xe8691f,.78);OR2=M(PL,0xcf5514,.8);SALM=M(PL,0xe58a68,.8);CR=M(PL,0xf0ebdf,.65);MAR=M(TI,0xe9e4da,.3);TIN=M(CI,0x6a4a3c,.7,.2);YL=M(PL,0xf2d21c,.85);RD=M(PL,0xb0201c,.9);WHF=M(PL,0xe9e9e6,.5)
+CENTRE=(163,-179);OR=M(PL,0xe8691f,.78,0,.07);OR2=M(PL,0xcf5514,.8,0,.07);SALM=M(PL,0xe58a68,.8);CR=M(PL,0xf0ebdf,.65,0,.1);MAR=M(TI,0xe9e4da,.3);TIN=M(CI,0x6a4a3c,.7,.2);YL=M(PL,0xf2d21c,.85);RD=M(PL,0xb0201c,.9);WHF=M(PL,0xe9e9e6,.5)
 HORN=M(PL,0x9a7a5c,.6);FL=M(PL,0xf0741a,.85);POT=M(PL,0xb5593a,.9);CLO=M(PL,0x5c5c70,.95);BLK=M(PL,0x26262c,.95)
 def wide(k,f,a,b,y0,y1):   # window wall: white frame with a high and a low row
     f.win(a,y0,b-a,y1-y0,'win2',WHF,3,sill=False);n=max(2,round((b-a)/.62))

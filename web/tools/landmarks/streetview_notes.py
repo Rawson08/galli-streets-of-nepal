@@ -704,3 +704,244 @@ look(27.6987331,83.4663094,90,90,'east','May 2024',[
  (985,1225,'न्यू दिप ज्योती इलेक्ट्रिकल्स','New Dip Jyoti Electricals','electric',4,'grey-white, balconies; bare side wall','violet/yellow','open',1,'fans and lamps'),
  (1225,1540,None,None,'office',4,'salmon with crimson bands, flower boxes','violet/yellow','shut',0)])
 road('Siddhartha Highway')
+road('Maitri Path')
+look(27.6984425,83.4663329,90,90,'east','May 2024',[
+ (0,280,None,None,'pharmacy',4,'dark salmon with brick-red pillars, dark windows','light blue/white','shut',0,'green shutters'),
+ (285,495,'तपोवन ड्रग हाउस','Tapovan Drug House','pharmacy',3,'cream-yellow, dark brown window shutters, small round pillars','light blue/white','shut',1,'dark brown shutters'),
+ (497,662,'गरिमा सर्जिकल एण्ड केमिकल सप्लायर्स','Garima Surgical and Chemical Suppliers','pharmacy',3,'cream-yellow','light blue/white','shut',1,'dark brown shutters, second long board on the first floor'),
+ (670,930,'बिजी डिजाइनर्स प्रिन्टर्स','BG Designers and Printers','office',3,'white, balconies, tin roof on top','violet/yellow','open',1,'printing press'),
+ (935,1290,'ए टू जेड सर्जिकल्स एण्ड केमिकल्स','A to Z Surgicals and Chemicals','pharmacy',3,'orange-red brick, red-brown wooden windows','light blue/yellow','shut',1,'bright blue shutters'),
+ (1295,1540,None,None,'pharmacy',3,'white brick, balconies','light blue/red','shut',0)])
+look(27.6984425,83.4663329,270,90,'west','May 2024',[
+ (0,200,None,None,'electric',2,'dark salmon','black/red','shut',0),
+ (205,735,None,'Capital Trade','pharmacy',2,'dark salmon, pointed-arch balcony, tiled roof edge','light blue/white','shut',1,'dark brown shutters, big board on a slant'),
+ (750,1110,'आर एण्ड एस इन्टरनेशनल','R and S International','pharmacy',3,'dark red with grey-blue pillars and tin edge, flower pots','white/violet','shut',1,'orange-brown shutters'),
+ (1115,1450,'बैदेही प्रिन्टिङ्ग प्रेस','Baidehi Printing Press','office',3,'dark red with grey-blue pillars','cream/violet','open',1,'wood and glass front')])
+road('Siddhartha Highway')
+road('Maitri Path')
+look(27.6981419,83.4664088,270,90,'west','May 2024',[
+ (330,480,None,None,'pharmacy',3,'peach, balconies with dark iron rails, arched doors, small gable','blue/white','shut',0,'blue shutters'),
+ (485,610,'नमस्ते फार्मा','Namaste Pharma','pharmacy',3,'peach, corner house','light blue/white','shut',1,'blue shutters; clinic board below'),
+ (770,1110,'सिटिजन फर्निचर एण्ड ट्रेडर्स','Citizen Furniture and Traders','furniture',1,'low shed with tin roof, grey wall behind it','yellow-green/violet','open',1,'plastic chairs, ladders, buckets and cupboards out to the footpath'),
+ (1245,1400,None,None,'electric',3,'orange, curved balcony','violet/white','shut',0)])
+road('Siddhartha Highway')
+road('Maitri Path')
+look(27.6978694,83.4663634,270,90,'west','May 2024',[
+ (400,765,'गण्डकी मेडिसिन सेन्टर','Gandaki Medicine Centre','pharmacy',4,'peach, grey solid balconies with white rails','light blue/white','shut',1,'dark brown shutters'),
+ (775,985,'दिपिका हेल्थ केयर प्रा.लि.','Dipika Health Care','pharmacy',4,'white with blue glass','green/white','shut',1,'light blue shutters'),
+ (987,1085,'आयाम फिजियोथेरापी','Aayam Physiotherapy','office',4,'white with blue glass','violet/white','shut',1),
+ (1115,1390,None,None,'pharmacy',4,'white brick with blue-grey window grilles','cream/red','shut',0,'light green shutters'),
+ (1392,1535,'लालीगुराँस फार्मेसी','Laligurans Pharmacy','pharmacy',4,'white brick with blue-grey window grilles','violet/yellow','shut',1,'light green shutters')])
+look(27.6978694,83.4663634,90,90,'east','May 2024',[
+ (155,410,'बालाजी फ्लेक्स प्रिन्ट','Balaji Flex Print','office',4,'white with green glass','red/white','shut',1,'eating house Royal Food Court above it: red board with white letters'),
+ (420,745,'ओमशान्ति डेन्टल केयर प्रा.लि.','Omshanti Dental Care','pharmacy',4,'white with green glass','violet/white','open',1,'glass front'),
+ (910,1240,'आशिर्वाद फार्मेसी','Aashirwad Pharmacy','pharmacy',3,'bright red with white stripes, wide balcony, round holes above the windows','green/white','shut',1,'bright blue shutter'),
+ (1350,1540,'सागर होटेल','Sagar Hotel','snack shop',3,'bright red with white stripes','white/dark red','open',1,'pictures of food on pink frames')])
+road('Siddhartha Highway')
+road('Maitri Path')
+look(27.6976723,83.4663786,270,90,'west','May 2024',[
+ (145,315,'राधा ब्यूटी पार्लर','Radha Beauty Parlour','beauty',4,'cream with grey solid balconies','cream/red','shut',1,'blue-green shutters'),
+ (335,480,'बुद्ध सर्जिकल सप्लायर्स','Buddha Surgical Suppliers','pharmacy',4,'silver-white panels with blue glass','yellow/red','shut',1,'grey shutter, wide dark steps'),
+ (550,680,'दिप हेल्थ क्लिनिक','Dip Health Clinic','pharmacy',4,'silver-white panels with blue glass','light blue/white','open',1),
+ (690,950,'लक्ष्मी निवास स्टील फर्निचर उद्योग','Om Laxmi Niwas Steel Furniture Udyog','furniture',1,'low yellow shed with a tin roof','cream/red','open',1,'cupboard on the footpath; north of it banana plants, old tin sheets and a heap of sand')])
+road('Siddhartha Highway')
+road('Maitri Path')
+look(27.6976723,83.4663786,90,90,'east','May 2024',[
+ (340,720,'सृजना मेडिकल हल','Srijana Medical Hall','pharmacy',3,'walls of white and brown six-sided stones, blue beams','light blue/white','shut',1,'grey-green shutters, dark steps along the whole house; a blue tin kiosk stands north of it'),
+ (735,1080,'कालिका सेक्युरिटिज प्रा.लि.','Kalika Securities','office',3,'walls of white and brown six-sided stones, blue beams','white/violet','shut',1,'wide folding gate with stairs behind'),
+ (1085,1390,None,'Nepal Trade Concern','pharmacy',3,'walls of white and brown six-sided stones, blue beams','light blue/white','shut',1,'grey-green shutters')])
+look(27.6973864,83.466385,270,90,'west','May 2024',[
+ (170,655,'सयपत्री थकाली भान्सा घर','Sayapatri Thakali Kitchen','food',4,'white brick, slanting pillars, balconies','violet/white','open',1,'plants and white rails in front, red generator'),
+ (750,935,None,None,'grocery',4,'yellow with light blue beams','light blue/white','open',1,'bottles, crisps hanging at the door'),
+ (1005,1205,'जनता अप्थाल्मीक प्रा.लि. चश्मा घर','Janata Ophthalmic Spectacles House','cosmetics',4,'yellow with light blue beams','cream/red','open',1,'glasses in a glass front'),
+ (1215,1420,'होटल थासाङ','Hotel Thasang','food',4,'dark salmon brick, balconies','grey/white','shut',1,'tiled roof edge over the door, thakali kitchen')])
+road('Siddhartha Highway')
+road('Maitri Path')
+look(27.6973864,83.466385,90,90,'east','May 2024',[
+ (175,600,'निर्माण हार्डवेयर सेन्टर','Nirman Hardware Centre','hardware',2,'dark pink brick, white balustrade on the roof','yellow/black','open',1,'yellow shutters painted with cement adverts, green hose, pipes; a narrow lane beside it'),
+ (640,840,'लुम्बिनी फिजियोथेरापी','Lumbini Physiotherapy','office',2,'grey with white balustrade','white/violet','shut',1,'board over the lane'),
+ (845,1060,'न्यू बुटवल फार्मा','New Butwal Pharma','pharmacy',2,'grey with white balustrade','light blue/white','shut',1,'bright blue shutters'),
+ (1065,1275,None,None,'food',2,'grey with white balustrade','white/black','open',1,'pictures of dishes on the glass'),
+ (1290,1500,'आर.टि रेष्टुरेण्ट एण्ड खाजा घर','R.T. Restaurant and Khaja Ghar','food',2,'grey with white balustrade','white/black','shut',1,'bright blue shutters')])
+road('Siddhartha Highway')
+road('Maitri Path')
+look(27.6971084,83.4663912,90,90,'east','May 2024',[
+ (185,495,'स्वर्गद्वारी स्वास्थ्य क्लिनिक','Swargadwari Health Clinic','pharmacy',3,'light green beams, walls of brown and cream stones','violet/yellow','shut',1,'light blue shutters, red folding gate'),
+ (505,715,'ओरेन्ज फार्मेसी','Orange Pharmacy','pharmacy',3,'light green beams, walls of brown and cream stones','violet/white','shut',1,'light blue shutters'),
+ (740,1095,None,'Golden Leaf Creation','office',2,'old grey concrete','grey/white','shut',1,'printing press, dark brown shutters'),
+ (1110,1540,'नव सगुन होटल एण्ड रेष्टुरेण्ट','Nawa Sagun Hotel and Restaurant','food',3,'cream with white round pillars, round-arched windows with wooden bars','white/red','open',1,'price boards at the door')])
+look(27.6971084,83.4663912,270,90,'west','May 2024',[
+ (330,490,'बिक्रम चिया पसल','Bikram Tea Shop','tea',2,'pink, wooden window boards','dark red/white','open',1,'coloured plastic stools'),
+ (680,990,'साथी फार्मेसी','Sathi Pharmacy','pharmacy',4,'cream with grey solid balconies and white rails, tin roof on top','green/white','open',1,'glass front, medical laboratory beside it'),
+ (992,1132,'लुम्बिनी एक्स रे','Lumbini X-Ray','pharmacy',4,'white brick, round holes','white/violet','shut',1,'bright blue shutters'),
+ (1134,1300,'महिला रक्षा क्लिनिक प्रा.लि.','Mahila Raksha Clinic','pharmacy',4,'white brick','cream/green','shut',1,'grey shutters'),
+ (1405,1540,'शिव फार्मा','Shiva Pharma','pharmacy',4,'white brick','violet/white','shut',1,'grey shutters')])
+road('Siddhartha Highway')
+road('Maitri Path')
+look(27.6968505,83.4663944,90,90,'east','May 2024',[
+ (165,465,'मर्सि सिटी अस्पताल प्रा.लि.','Mercy City Hospital','pharmacy',4,'cream-white, light green glass','white/violet','open',1,'waiting room open to the street, big generator beside it'),
+ (470,710,None,None,'pharmacy',4,'cream-white, round balconies, light green glass','none','open',1,'medicine counter of the hospital, blue striped awning, yellow front'),
+ (745,1440,'प्रदेश फार्मेसी','Pradesh Pharmacy','pharmacy',4,'cream with green glass and dark brown cornices, wooden half pillars','violet/white','open',1,'blue frames; long brown board of a laboratory above it; corner house')])
+look(27.6968505,83.4663944,270,90,'west','May 2024',[
+ (270,565,None,None,'fruit',1,'low brick shop','none','open',1,'fruit in crates out on the steps'),
+ (567,730,'श्री बालाजी चाट कर्नर','Shree Balaji Chaat Corner','snack shop',1,'low brick shop','yellow/violet','open',1),
+ (732,880,'श्री रेसुङ्गा मोबाईल सेन्टर','Shree Resunga Mobile Centre','mobile',1,'low brick shop','grey/white','open',1),
+ (1055,1200,None,None,'photo',1,'cream','green/yellow','shut',0,'blue shutter'),
+ (1205,1370,'सल्मा जनरल स्टोर्स','Salma General Stores','grocery',1,'cream','light blue/red','open',1,'blue cloth over the door')])
+road('Siddhartha Highway')
+road('Shrawan Path')
+look(27.6966868,83.4664554,180,90,'south','June 2024',[
+ (180,445,'श्री सिद्धिबिनायक ज्वेलर्स','Shree Siddhi Binayak Jewellers','jewellery',4,'dark brown stone, white balustrades, red tile edges','red/yellow','open',1,'yellow front'),
+ (450,740,None,'Hotel Big Boss','food',4,'dark brown stone, white balustrades, red tile edges','light blue/white','open',1,'pictures of dishes on the glass'),
+ (755,1165,'नेशनल मल्टीस्पेसियलिटी क्लिनिक','National Multispeciality Clinic','pharmacy',2,'yellow with a wooden carved gable and a blue tin roof','green/white','open',1),
+ (1200,1390,'रुपन्देही सिटी स्क्यान','Rupandehi CT Scan','pharmacy',3,'cream-white, bare side wall','light blue/white','shut',1)])
+look(27.6966868,83.4664554,0,90,'north','June 2024',[
+ (790,1100,'प्रदेश फार्मेसी','Pradesh Pharmacy','pharmacy',4,'cream with green glass and dark brown cornices','light blue/white','open',1,'fruit stall beside it'),
+ (1110,1540,'थाइरो ल्याब बुटवल प्रा.लि.','Thyro Lab Butwal','pharmacy',4,'cream with green glass and dark brown cornices','dark red/white','shut',1,'blue shutters')])
+road('Siddhartha Highway')
+road('Shrawan Path')
+look(27.6966994,83.4662328,180,90,'south','June 2024',[
+ (175,515,'डेलमण्ड फास्ट फुड एण्ड रेष्टुरेण्ट','Delmond Fast Food and Restaurant','food',1,'white with green door posts, plants on the roof','dark red/white','open',1,'folding boards with pictures of dishes, a study-abroad board on top'),
+ (585,790,'जिनोमिक ल्याब','Genomic Lab','pharmacy',4,'grey-white with one tall blue glass front','violet/white','open',1,'light green folding gate'),
+ (795,985,'करिश्मा पोलिक्लिनिक प्रा.लि.','Karishma Polyclinic','pharmacy',4,'cream with blue beams, small gable on top','light blue/white','open',1,'chequered grey and white steps, pharmacy window'),
+ (1195,1505,'खान कपडा पसल','Khan Cloth Shop','cloth',1,'low, dark red tin roof','violet/yellow','open',1,'clothes hanging out on poles')])
+look(27.6966994,83.4662328,0,90,'north','June 2024',[
+ (30,505,'आले डेन्टल हस्पिटल प्रा.लि.','Aale Dental Hospital','pharmacy',4,'silver-grey panels with a round blue glass front, the next part green glass with orange-brown pillars','violet/white','shut',1,'dark brown shutters'),
+ (515,710,'आर. आर. फेसन कलेक्सन','R.R. Fashion Collection','clothes',1,'low brick shop','light blue/white','open',1,'clothes hanging out, grey awning'),
+ (715,915,None,'Brothers Mobile','mobile',1,'low brick shop','black/white','open',1,'glass counters'),
+ (940,1100,None,None,'grocery',1,'low brick shop','none','shut',0,'blue shutter, dark blue cloth awning')])
+road('Siddhartha Highway')
+road('Shrawan Path')
+look(27.6967129,83.4659257,180,90,'south','June 2024',[
+ (15,240,None,None,'clothes',1,'low, red tin roof','cream/red','open',0,'clothes on poles'),
+ (245,370,None,None,'pharmacy',4,'yellow and orange panels, silver round pillars, green glass','violet/orange','open',0,'dentist'),
+ (610,970,None,None,'sports',1,'low shed with a tin roof','white/red','open',1,'bicycles and toys, yellow shutters painted with a cycle advert'),
+ (1000,1210,None,'Unique General Store','grocery',1,'low shed with a tin roof','cream/red','open',1),
+ (1215,1440,'प्रकाश खाजा घर','Prakash Khaja Ghar','snack shop',1,'low shed with a tin roof','cream/red','open',1)])
+look(27.6967129,83.4659257,0,90,'north','June 2024',[
+ (550,1100,'बि.बि. फार्मेसी प्रा.लि.','B.B. Pharmacy','pharmacy',3,'dark glass panels, cream bands, dark red roof edge','light blue/white','open',1,'orange window frames, high plinth with iron steps; corner house'),
+ (1120,1335,'बुटवल थकाली भान्छा घर एण्ड क्याफे','Butwal Thakali Kitchen and Cafe','food',3,'dark glass panels, cream bands','black/yellow','shut',1,'grey folding gate'),
+ (1338,1540,'लुम्बिनी अप्टिक्स चश्मा पसल','Lumbini Optics','cosmetics',3,'dark glass panels, cream bands','violet/white','open',1)])
+road('Siddhartha Highway')
+road('Shrawan Path')
+look(27.6966779,83.4666725,180,90,'south','June 2024',[
+ (0,310,'लुम्बिनी सिटी अस्पताल','Lumbini City Hospital','pharmacy',2,'cream, bare brick side','dark red/white','open',1),
+ (330,575,'गौरी मेडिकल हल','Gauri Medical Hall','pharmacy',4,'cream with dark red beams and white balustrades','light blue/white','open',1,'white board of a treatment clinic above it'),
+ (580,775,None,'Diva Z Collection','clothes',4,'cream with dark red beams and white balustrades','cream/black','open',1,'dresses on dummies behind glass'),
+ (800,1110,None,None,'food',4,'dark red with thin round pillars, white railings','red/white','open',0,'pictures of dishes on the glass'),
+ (1115,1290,'निदान फार्मेसी','Nidan Pharmacy','pharmacy',4,'dark red with thin round pillars, white railings','grey/white','open',1,'wide stairs, light blue wall')])
+road('Siddhartha Highway')
+road('Shrawan Path')
+look(27.6966779,83.4666725,0,90,'north','June 2024',[
+ (265,545,None,'New Golden Key Fashion Wear','clothes',4,'cream with green glass and dark brown cornices','grey/white','shut',1,'blue shutters'),
+ (550,705,'सुरक्षा फार्मेसी','Suraksha Pharmacy','pharmacy',4,'cream with green glass and dark brown cornices','light blue/white','open',1),
+ (735,1010,'होटल जलजला इन','Hotel Jaljala Inn','food',4,'red-brown brick tiles, dark blue windows, white bands','black/white','open',1,'pots with yellow flowers, small paved yard'),
+ (1012,1185,'सिद्धार्थ डेन्टल क्लिनिक','Siddhartha Dental Clinic','office',4,'red-brown brick tiles, dark blue windows, white bands','violet/white','open',1),
+ (1290,1540,None,None,'clothes',1,'light green, low','green/white','open',1,'clothes hanging out, green awning')])
+look(27.6966611,83.4669951,0,90,'north','June 2024',[
+ (60,185,'क्रिस्ट फर्मा','Krist Pharma','pharmacy',2,'mint green, blue pillars and iron roof frame','green/white','open',1,'blue frames, wide steps'),
+ (190,400,'भाइटल मल्टीस्पेसियलिटी क्लिनिक','Vital Multispeciality Clinic','pharmacy',2,'mint green, blue pillars and iron roof frame','violet/white','open',1),
+ (405,590,None,'MB Collection','clothes',2,'dark green with a dark red gable, red tile edge','yellow/red','open',1,'clothes and dummies outside'),
+ (600,985,'युजन फार्मेसी','Yujan Pharmacy','pharmacy',2,'dark green with a dark red gable, red tile edge','green/white','open',1,'laboratory board on the first floor')])
+road('Siddhartha Highway')
+road('Shrawan Path')
+look(27.6966611,83.4669951,180,90,'south','June 2024',[
+ (235,410,None,None,'clothes',1,'low, blue tin roof','none','open',1,'clothes hanging at the corner'),
+ (495,615,None,None,'grocery',1,'low, blue tin roof','red/white','open',1),
+ (620,785,'उपचार मेडिकल हल','Upachar Medical Hall','pharmacy',2,'low, boards all over the first floor','violet/white','open',1),
+ (790,975,'बुटवल मुटु क्लिनिक','Butwal Heart Clinic','pharmacy',2,'low, boards all over the first floor','violet/white','open',1),
+ (990,1370,'नोभेल पोली क्लिनिक प्रा.लि.','Nobel Poly Clinic','pharmacy',3,'cream with round brick-edged arches, bare brick side','white/blue','open',1)])
+road('Siddhartha Highway')
+road('Shrawan Path')
+look(27.696742,83.46579,180,90,'south','May 2024',[
+ (985,1300,'ताहिर मासु एण्ड माछा पसल','Tahir Meat and Fish Shop','grocery',4,'grey bare plaster, small square windows','green/white','open',1,'red plastic chairs outside; a lane to a hospital goes in left of it under a blue board'),
+ (1310,1540,'ए-वान रेष्टुरेण्ट एण्ड नास्ता','A-One Restaurant and Nasta','snack shop',1,'low, tin roof','black/white','open',1)])
+road('Siddhartha Highway')
+road('Shrawan Path')
+look(27.6965435,83.4673086,300,90,'south','May 2024',[
+ (20,395,'डिजाइनर बुटिक टेलर्स','Designer Boutique Tailors','tailor',4,'dark red, brown wooden window bars, glass top floor','yellow/red','shut',1,'dark brown shutters'),
+ (400,560,'हाम्रो बिजुली पसल','Hamro Bijuli Pasal','electric',4,'dark red, brown wooden window bars, glass top floor','light blue/white','shut',1,'dark brown shutters')])
+road('Siddhartha Highway')
+road('Tilottama Path')
+look(27.6975715,83.4658003,80,90,'east','May 2024',[
+ (640,915,'लाईफ केयर डायग्नोष्टिक ल्याब्रोटरी','Life Care Diagnostic Laboratory','clinic',3,'light green, two round pillars, balcony on every floor','light blue/white','open',1,'dark blue wooden doors; an empty plot with bushes, a tin fence and two generators left of it, a narrow bare concrete house of 5 floors right of it'),
+ (1150,1440,None,'Nint Leaf Foodland','food',3,'bright green, terrace with a green awning','dark green/white','open',0,'picture board of dishes')])
+look(27.6975715,83.4658003,260,90,'west','May 2024',[
+ (20,215,None,None,'clothes',4,'cream and light brown with a yellow round window','red/white','open',1,'clothes hanging out'),
+ (355,495,'सन्तोष मेडिकल हल','Santosh Medical Hall','pharmacy',3,'light brown with white pillars and railings, dark red roof edge','dark blue/white','open',1),
+ (500,1150,'छत्रदेव हेल्थ केयर प्रा. लि.','Chhatradev Health Care','clinic',3,'red frame, blue glass and white boards','white/red','shut',1,'blue shutters, glass door in the middle'),
+ (1155,1540,'सिद्धबाबा इमेजिङ्ग एण्ड डायग्नोष्टिक','Siddhababa Imaging and Diagnostic','clinic',3,'red frame, blue glass','white/orange','open',1,'dark window front with X-ray pictures')])
+road('Siddhartha Highway')
+road('Tilottama Path')
+look(27.6973795,83.4657994,80,90,'east','May 2024',[
+ (400,600,None,'Gastro Centre Butwal','clinic',6,'green glass with a thick red frame','dark blue/white','open',1,'ramp in front'),
+ (605,775,'प्रणाम फार्मेसी','Pranam Pharmacy','pharmacy',5,'cream with open balconies and patterned grey railings, blue feet of the pillars','teal/white','open',1),
+ (778,980,'मेडिक्रस डाएग्नोस्टिक्स','Medicross Diagnostics','clinic',5,'cream with open balconies and patterned grey railings, blue feet of the pillars','teal/white','open',1),
+ (985,1095,'सिद्धार्थ डेरी उद्योग','Siddhartha Dairy Udhyog','dairy',5,'cream with open balconies and patterned grey railings, blue feet of the pillars','yellow/red','shut',1,'dark brown shutters'),
+ (1110,1540,None,'Hotel Sayapatri','hotel',6,'brick with white pillars and dark glass','black/gold','open',1,'front garden with palms in pots, coloured flags over the way in')])
+look(27.6973795,83.4657994,260,90,'west','May 2024',[
+ (385,515,'काना ड्रग डिष्ट्रिब्युटर्स','Kana Drug Distributors','pharmacy',4,'white and pale grey with blue pillars and white railings','teal/white','open',1),
+ (690,1085,None,None,'closed',4,'white and pale grey with blue pillars and white railings','none','shut',1,'grey shutters; ultrasound board on the first floor'),
+ (1110,1395,'धनञ्जय डेन्टल क्लिनिक','Dhananjaya Dental Clinic','clinic',4,'cream with yellow pillars and yellow arched window frames','cream/red','open',1),
+ (1400,1540,None,None,'clothes',4,'cream with yellow pillars and yellow arched window frames','none','open',1)])
+road('Siddhartha Highway')
+road('Tilottama Path')
+look(27.6971063,83.4658016,260,90,'west','May 2024',[
+ (375,800,'बुटवल हस्पिटल प्रा.लि.','Butwal Hospital','clinic',4,'dark red brick with white windows and round balconies','white/blue','shut',1,'blue tin fence with an iron gate in front'),
+ (900,1100,'लक्की चिया नास्ता पसल','Lucky Chiya Nasta Pasal','snack shop',4,'orange with dark red pillars and white railings','red/white','open',1,'bench in front'),
+ (1125,1490,'फर्मा च्वाईस प्रा.लि.','Pharma Choice','pharmacy',3,'mint green','teal/white','open',1)])
+road('Siddhartha Highway')
+road('Tilottama Path')
+look(27.6971063,83.4658016,80,90,'east','May 2024',[
+ (150,390,None,None,'clinic',4,'cream with grey balconies','white/violet','open',0,'health care board, clinic counters behind blue doors'),
+ (425,765,None,'Shree Kasturi Hotel','hotel',4,'bright orange-yellow with dark red pillars, dark glass bays with pointed gables','violet/white','open',1,'white marble steps, plants, two red round pillars at the door'),
+ (770,955,'बुटवल आई केयर सेन्टर प्रा.लि.','Butwal Eye Care Centre','clinic',4,'bright orange-yellow with dark red pillars, dark glass bays with pointed gables','blue/white','open',1,'white marble steps'),
+ (985,1150,'इन्द्रेणी फार्मा','Indreni Pharma','pharmacy',5,'white frame with glass, boards on every floor','grey-blue/white','open',1),
+ (1155,1385,'जोनल फार्मेसी','Zonal Pharmacy','pharmacy',5,'white frame with glass, boards on every floor','violet/white','open',1)])
+road('Siddhartha Highway')
+road('Tilottama Path')
+look(27.6969167,83.4658031,80,90,'east','May 2024',[
+ (270,490,None,None,'clinic',4,'salmon pink with long balconies of open brick','red/white','open',1,'skin clinic boards, green doors'),
+ (505,665,'आकांक्षा मेडिकल हल','Akanksha Medical Hall','pharmacy',2,'violet and grey, low','light blue/white','open',1),
+ (670,885,'सिमिल मेडिकल हल','Simil Medical Hall','pharmacy',2,'violet pillars, tin gable; a restaurant on the first floor behind plastic sheets','violet/white','open',1,'red board of the restaurant above'),
+ (895,1110,'यूनिटी हेल्थ क्लिनिक प्रा.लि.','Unity Health Clinic','clinic',5,'cream with white railings and dark red beams','violet/white','open',1),
+ (1195,1440,'प्रिती','Priti','grocery',5,'cream with white railings and dark red beams','green/yellow','open',0,'blue-grey cloth roof, goods and crates on the pavement')])
+look(27.6969167,83.4658031,260,90,'west','May 2024',[
+ (30,330,None,None,'food',4,'mauve pink brick with white railings and arched white windows','none','open',0,'pictures of dishes on the glass, blue half-open shutters'),
+ (335,650,None,None,'bags',4,'mauve pink brick with white railings and arched white windows','light blue/dark blue','open',1,'shoes and bags hanging out to the pavement'),
+ (735,1070,'सिटिजन्स बैंक','Citizens Bank','bank',5,'cream-yellow with white railings','green/white','open',1,'green shutters, ramp, a generator in a white box'),
+ (1235,1540,None,None,'clinic',5,'green glass','white/violet','shut',1,'low white building in front, blue tin fence')])
+road('Siddhartha Highway')
+road('Tilottama Path')
+look(27.697847,83.465795,80,90,'east','May 2024',[
+ (100,415,None,None,'closed',4,'ochre yellow with white railings, roof garden under tin','none','shut',1,'pale green shutters'),
+ (440,1080,'नेशनल प्याथ ल्याब','National Path Labs','clinic',6,'green glass between dark blue and orange bands','orange/white','open',1,'pharmacy counter left, dark windows of an eye care centre right'),
+ (1155,1490,'प्रदिप रेष्टुरेण्ट','Pradip Restaurant','food',5,'dusty pink with balconies and dark red railings','violet/yellow','open',1,'menu pictures on the glass')])
+look(27.697847,83.465795,260,90,'west','May 2024',[
+ (60,220,'कान्तिपुर प्रयोगशाला','Kantipur Prayogshala','clinic',2,'white, dark roof edge','grey/white','shut',1,'grey shutters'),
+ (310,425,'आले मेडिकल हल','Ale Medical Hall','pharmacy',4,'salmon pink with a violet balcony edge','dark blue/yellow','open',1),
+ (475,925,'डेनिस हेल्थ क्लिनिक','Denis Health Clinic','pharmacy',4,'salmon pink with a violet balcony edge','black/white','open',1,'five white marble steps, a glass wall of medicines'),
+ (970,1390,'सेनामैना हेल्थ सेन्टर','Sainamaina Health Centre','clinic',3,'bare grey-brown plaster','white/violet','shut',1,'dark brown shutters')])
+road('Siddhartha Highway')
+road('Tilottama Path')
+look(27.6980794,83.4657991,80,90,'east','May 2024',[
+ (195,335,'तिनाउ डेण्टल','Tinau Dental','clinic',5,'pale green with boards on every floor','cream/red','open',1),
+ (375,630,'मकर ध्वज सिटी मेडिकल','Makar Dhwaj City Medical','snack shop',4,'dark red brick with cream bands, white windows and arched balconies','teal/white','open',1,'tea place below: stools, green awning, a cart with a yellow and violet umbrella; bright green shutters'),
+ (632,840,'नेशनल डेण्टल','National Dental','closed',4,'dark red brick with cream bands, white windows and arched balconies','violet/yellow','shut',1,'bright green shutters'),
+ (985,1540,None,None,'closed',1,'bare brick upper floor being built over a green shop row','none','shut',1,'bright green shutters')])
+look(27.6980794,83.4657991,260,90,'west','May 2024',[
+ (485,670,'डिमा स्किन सिटी','Dima Skin City','clinic',4,'bare grey-brown plaster, tin roof','cream/violet','shut',1,'an open gravel strip with a transformer on four poles north of the house')])
+road('Siddhartha Highway')
+road('Tilottama Path')
+look(27.6983438,83.4657863,80,90,'east','May 2024',[
+ (0,110,'ॐ डेण्टल क्लिनिक','Om Dental Clinic','clinic',5,'bright yellow with many boards','dark red/white','open',1),
+ (130,320,'नेशनल मेशिनरी हाउस','National Machinery House','machinery',5,'green glass between salmon pillars','yellow/dark blue','shut',1,'grey shutters'),
+ (375,790,'ॐ साई मेडिकल हल','Om Sai Medical Hall','pharmacy',4,'cream-white with violet-grey round pillars and an arched window','violet/white','shut',1,'dark brown shutters, folding iron gate; a cash machine left'),
+ (820,1045,'आयुष मेडिकल हल','Ayush Medical Hall','pharmacy',5,'pale green brick with grey bands','teal/white','open',1,'cream awning over the counter'),
+ (1095,1320,'कान्तिपुर डेण्टल प्रा.लि.','Kantipur Dental','grocery',5,'pale green brick with grey bands','white/red','open',1,'sacks and boxes on the steps, seeds and tools of the shop beside')])
+road('Siddhartha Highway')
+road('Siddhartha Highway')
+look(27.6988987,83.4656427,80,90,'east','July 2024',[
+ (540,620,None,None,'clinic',4,'yellow with many boards','green/white','open',0),
+ (625,820,'शिला मेडिकल हल','Shila Medical Hall','pharmacy',6,'salmon pink and beige with a glass strip','light blue/white','open',1),
+ (850,1110,None,None,'office',6,'grey with dark red bands, tin roof frame on top, dark windows','red/white','open',1,'insurance boards, many air conditioners; ashoka trees in front')])

@@ -1,6 +1,6 @@
 """Real shops (docs/streetview_butwal.json) -> which wall of which map house, which board, which goods.
 usage: python -X utf8 tools/bake_shop_signs.py   -> src/realshops_data.json (walls) and build/boards.json (for bake_shop_signs.mjs)
-Row of realshops_data: [x,z on the wall (dm), facing 0 north 1 east 2 south 3 west, width dm, board (-1 none), goods (-1 stays shut), front 0 shutter 1 glass, what the open shop shows (-1 stays shut)]"""
+Row of realshops_data: [x,z on the wall (dm), facing 0 north 1 east 2 south 3 west, width dm, board (-1 none), goods (-1 stays shut), front 0 shutter 1 glass, what the open shop shows (-1 stays shut), colour of the shutter if noted]. Board -2 = a made-up name of that trade"""
 import json,re,math,collections
 D=json.load(open('docs/streetview_butwal.json',encoding='utf8'))['shops'];HO={h[0]:h for h in json.load(open('build/houses.json',encoding='utf8'))}
 hide=[p for v in json.load(open('src/landmarks_data.json'))['hide'].values() for p in v]
@@ -32,6 +32,7 @@ def name(s):
     if not ne and not en:en=''
     if ne and not all(w[0].isupper() or not w[0].isalpha() for w in en.split()):en=''
     return ne,en
+SHC=[('dark brown',[92,62,50]),('red-brown',[126,62,46]),('orange-brown',[160,96,62]),('brown',[118,78,58]),('dark red',[122,40,36]),('bright blue',[28,116,176]),('sky blue',[96,160,196]),('light blue',[84,162,190]),('blue-green',[70,136,138]),('blue-grey',[104,122,136]),('grey-green',[112,128,116]),('light green',[122,164,122]),('pale green',[150,180,150]),('green',[60,118,84]),('blue',[46,96,150]),('grey',[156,160,160]),('yellow',[206,166,50]),('magenta',[158,50,104]),('pink',[206,160,160])]
 F=[(0,-1),(1,0),(0,1),(-1,0)];FACE=dict(north=2,east=3,south=0,west=1);out=[];boards=[];idx={};lost=[]
 for s in D:
     if s['house'] is None or s['house']['osm'] in hid:continue
@@ -47,15 +48,16 @@ for s in D:
         if best is None or c<best[0]:best=c,X,Z
     if not best or best[0]>13:lost.append(s['en']);continue
     k=s['kind'];shut=s['state']!='open' or k=='closed';ne,en=name(s);c=cols((s['sign'] or '').split('/')[0]);L=cols((s['sign'] or '/').split('/')[-1]);b=-1
-    if not(ne or en) and s['sign'] not in('none',None) and c:ne=WORD.get(k,'')
+    if not(ne or en) and s['sign'] not in('none',None) and c:b=-2   # a board is there, but no name could be read: a made-up shop of the same trade
     if (ne or en):
         bg=c[0] if c else '#e9e4d6';fg=L[0] if L and '/' in (s['sign'] or '') else '#1b2b55';lum=lambda h:sum(int(h[i:i+2],16)*w for i,w in((1,.3),(3,.59),(5,.11)))
         if abs(lum(bg)-lum(fg))<75:fg='#f6f3ea' if lum(bg)<130 else '#22242a'
         r=(ne,en,bg,fg,c[1] if len(c)>1 else '',L[1] if len(L)>1 else '')
         if r not in idx:idx[r]=len(boards);boards.append(r)
         b=idx[r]
-    out.append([round(best[1]*10),round(best[2]*10),f,round(max(2,min(14,s['w']))*10),b,-1 if shut else GOODS.get(k,-1),int(k in GLASS and not shut),-1 if shut else FINE.get(k,-1)])
+    m=re.search(r'([a-z -]*?)\bshutters?\b',s.get('note') or '');sc=next((v for q,v in SHC if m and q in m[1]),None)   # colour of the shutters, if it was noted
+    out.append([round(best[1]*10),round(best[2]*10),f,round(max(2,min(14,s['w']))*10),b,-1 if shut else GOODS.get(k,-1),int(k in GLASS and not shut),-1 if shut else FINE.get(k,-1)]+([sc] if sc else []))
 import sys;sys.path.insert(0,'tools');from surveyed_boards import add;add(out,boards)   # boards read for single houses, always last
 json.dump(out,open('src/realshops_data.json','w'),separators=(',',':'));json.dump(boards,open('build/boards.json','w',encoding='utf8'),ensure_ascii=False)
 from bake_boards_made import made;made(boards,set(WORD.values()))
-print(len(out),'shops',len(boards),'boards; no wall for',len(lost),lost[:8]);assert len(boards)<=336
+print(len(out),'shops',len(boards),'boards; no wall for',len(lost),lost[:8]);assert len(boards)<=420
