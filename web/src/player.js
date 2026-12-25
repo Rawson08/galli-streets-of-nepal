@@ -1,4 +1,5 @@
 // The player: on foot, on or in any vehicle, falling through the air, or under a parachute.
+import {pit} from './pit.js';
 import {parkNo} from './fleet.js';
 import * as THREE from 'three';
 import {Vehicles} from './vehicles.js';
@@ -25,6 +26,9 @@ const G=9.81,P2=Math.PI*2,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),damp=(a,b,k,d
 const ray=new THREE.Raycaster,NONE={x:0,y:0,gas:0,brake:0,hand:false,jump:false,run:false,up:0,cam:0};
 // a two-wheeler that is left leans on its side stand
 const STAND=.15,leg_={};function stand(s){const k=s.flip?-1:1;leg_.g??=new THREE.CylinderGeometry(.011,.013,.34,6).rotateZ(.42);leg_.m??=new THREE.MeshStandardMaterial({color:0x26282b,roughness:.5,metalness:.6});const o=new THREE.Mesh(leg_.g,leg_.m);o.position.set(.15*k,.175,.02*k);if(k<0)o.rotation.y=Math.PI;return o}
+// how a vehicle climbs: pull in the lowest gear (times its usual one), highest step its wheels roll over (m)
+const CLIMB={Tractor:[2.7,.38],Tipper:[2,.28],Tata2515:[2,.28],TruckNose:[2,.28],Scorpio:[1.3,.28],ERick:[1.5,.14],ERick2:[1.5,.14],ERick3:[1.5,.14],ELoadOpen:[1.5,.14],ELoadBox:[1.5,.14],ELoadCage:[1.5,.14],ELoadTarp:[1.5,.14]},climbs=new Map;
+const climb=s=>{let c=climbs.get(s);if(!c){const k=Object.keys(SPECS).find(k=>SPECS[k]===s);climbs.set(s,c=CLIMB[k]||(s.two?[1,0]:s.len>6?[1.7,.24]:/jeep|suv/i.test(k+s.kind)?[1.3,.28]:[1,.17]))}return c};
 export class Player{
   constructor(world,scene,G){this.w=world;this.G=G;this.scene=scene;const M=world.models;this.root=new THREE.Group;scene.add(this.root);this.tilt=new THREE.Group;this.root.add(this.tilt);this.susp=new THREE.Group;this.tilt.add(this.susp);
     this.pos=new THREE.Vector3;this.vis=new THREE.Vector3;this.visH=0;this.old=new THREE.Vector3;this.oldH=0;this.lag=0;
@@ -32,7 +36,7 @@ export class Player{
     this.mode='walk';this.type=null;this.spec=null;this.veh=null;this.bumpT=0;this.stuck=0;this.hits=0;this.tumble=0;this.stun=0;this.airT=0;this.wasJump=false;this.roof=false;this.air=false;this.alt=0;this.swing=0;this.bank=0;this.dive=0;
     // box: where the player's vehicle or body is, for traffic and people (same shape as world.movers, never in that set)
     this.box={x:0,y:0,z:0,c:1,n:0,hx:.3,hz:.3,skip:true};
-    this.cars=new Vehicles(G);this.rider=new Rider(M.rider,this.susp);this.outfit=new Outfit(this.rider);this.rider.fading();this.chute=new Chute;this.pack=new THREE.Mesh(new THREE.CapsuleGeometry(.13,.2,3,10).scale(1.15,1,.62),new THREE.MeshStandardMaterial({color:0x7d1020,roughness:.8}));this.pack.visible=false;this.pack.castShadow=true;this.susp.add(this.pack);
+    this.cars=new Vehicles(G);this.rider=new Rider(M.rider,this.susp);this.outfit=new Outfit(this.rider);this.rider.fading();this.chute=new Chute;
     this.near=new Nearby(world,9);this.air_=new Sky(scene,G);this.marks=new Marks(scene,G.q.low);this.tricks=new Tricks(this);this.wet=new Wet(this);this.mud=new Mud(this);this.spinT=0;this.crash=G.crash=new Crash(this);this.dmg=G.damage=new Damage(this);this.tow=G.tow=new Tow(this);this.extras=G.extras=new Extras(this);this.haul=G.haul=new Haul(this);G.replay=new Replay(G);this.wreck=null;this.hands=G.hands=new Hands(this);this.heave=this.heaveV=this.rough=0;G.on('loaded',()=>this.air_.warm(world));
     this.bicycle(M);this.setMode('bike')}
   // the bicycle's own moving parts
@@ -45,7 +49,7 @@ export class Player{
     this.type=type;const s=this.spec=type?SPECS[type]:null,R=this.rider;this.spinT=0;this.crash.clear();R.o.visible=!s?.seat?.hide;if(this.G.q.low){/* phones: nobody sees the driver's shadow inside a car's */const on=!s||s.two||s.kind==='auto';if(this.shade!==on){this.shade=on;R.o.traverse(o=>{if(o.isMesh){o.userData.cs??=o.castShadow;o.castShadow=on&&o.userData.cs}/* nor his eyelashes and the end of the scarf */if(o.material?.name==='opacity'||o===this.outfit.tail)o.layers.mask=on?1:0})}}R.o.scale.setScalar(s?.seat?.s||1);this.steer=this.input=this.lean=this.leanV=this.u=this.r=this.sp=this.spV=this.sr=this.srV=this.stuck=this.heave=this.heaveV=this.roadV=0;
     if(s){const r=this.R=s.two?.28:s.wid/2*.94,L=s.len/2-r,n=s.two?2:Math.max(3,Math.ceil(2*L/(r*1.5))+1);this.circles=s.two?[.45,-.35]:Array.from({length:n},(_,i)=>L-2*L*i/(n-1));this.k2=s.two?.5:s.len*s.len/9;this.axle=s.two?.5:s.base/2}}
   // the plain switch, without parking anything: 'walk', 'bike', 'scooter', or any type
-  setMode(m){const t=SPECS[m]?m:null;this.rider.blend(.25);if(m!=='chute'&&this.chute.o.visible&&!this.chute.down)this.drop();this.show(t);this.mode=t?(t==='bike'||t==='scooter'?t:'drive'):m;this.tumble=this.stun=0;this.pack.visible=m==='fall'||m==='chute';if(m==='walk'){this.vx=Math.sin(this.h)*this.v;this.vz=Math.cos(this.h)*this.v}this.air=m==='fall'||m==='chute';this.G.emit('mode',this.mode)}
+  setMode(m){const t=SPECS[m]?m:null;this.rider.blend(.25);if(m!=='chute'&&this.chute.o.visible&&!this.chute.down)this.drop();this.show(t);this.mode=t?(t==='bike'||t==='scooter'?t:'drive'):m;this.tumble=this.stun=0;if(m==='walk'){this.vx=Math.sin(this.h)*this.v;this.vz=Math.cos(this.h)*this.v}this.air=m==='fall'||m==='chute';this.G.emit('mode',this.mode)}
   get riding(){return!!this.spec}
   // is this place free for a vehicle of this kind?
   fits(x,z,h,s){const w=this.w,y=w.height(x,z);if(y===null||w.cliff(x,z,y))return false;const r=s.two?.3:s.wid/2,L=s.len/2-r,n=Math.max(2,Math.ceil(L/r)+1);for(let i=0;i<n;i++){const o=L-2*L*i/(n-1),q={x:x+Math.sin(h)*o,z:z+Math.cos(h)*o},g=w.height(q.x,q.z);if(g===null||Math.abs(g-y)>.35+Math.abs(o)*.3||w.collide(q,r,g+.5))return false}return true}
@@ -99,7 +103,7 @@ export class Player{
     this.crash.tick(dt);if(this.spec?.kind!=='heli')this.dmg.tick(dt);this.hands.tick(dt);
     if(this.wreck){const b=this.wreck;b.step(dt);if(b.t>1&&this.G.river?.depth?.(b.x,b.z)>.9&&b.y<this.G.river.surf(b.x,b.z)&&!b.job)b.left=true,b.deep=true;if(this.mode==='walk')c=b.fetch(c,dt)||NONE;if(this.wreck&&(b.deep||this.mode!=='walk'||!b.job&&Math.hypot(b.x-p.x,b.z-p.z)>40))this.leave()}
     this.bumpT-=dt;this.kerbT=(this.kerbT||0)-dt;if(this.mode==='walk'||this.spec&&!this.aloft||!this.spec&&this.alt<60)this.near.at(p.x,p.z,dt,this.spec?this.spec.len/2+(this.haul.on?7:4):5);
-    if(this.carry&&this.mode==='walk')this.carry(dt,c);else if(this.mode==='fall')this.fall(dt,c);else if(this.mode==='chute')this.glide(dt,c);else if(this.spec?.kind==='heli')this.G.heli.step(dt,c);else if(!w.tileAt(p.x,p.z))return;else if(this.mode==='walk')this.walk(dt,c);else{const v=this.v;this.drive(dt,c);this.haul.step(dt,this.old.x,this.old.z,this.oldH);this.border(dt);
+    if(this.carry&&this.mode==='walk')this.carry(dt,c);else if(this.mode==='fall')this.fall(dt,c);else if(this.mode==='chute')this.glide(dt,c);else if(this.spec?.kind==='heli')this.G.heli.step(dt,c);else if(!w.tileAt(p.x,p.z))return;else if(this.mode==='walk')this.walk(dt,c);else{const v=this.v;this.drive(dt,c);if(pit.bar(this,this.old.x,this.old.z)){this.h=this.oldH;if(!((this.barT||0)>this.G.time)){this.barT=this.G.time+5;this.G.emit('say','Too tall for the car park. The bar hangs at 2.2 metres.',2.6)}}/* the bar over the ramp */this.haul.step(dt,this.old.x,this.old.z,this.oldH);this.border(dt);
       // the town ahead has not come yet: he waits at its edge, and can still brake, steer and go back. Before, he slid onto the empty piece and nothing worked until it was there
       if(!w.tileAt(p.x,p.z)&&w.tileAt(this.old.x,this.old.z)){p.copy(this.old);if(Math.abs(this.v)>Math.abs(v))this.v=v;this.v*=1-Math.min(1,3*dt)}}
     if(w.clampIn(p,6)){this.v*=.9;this.edge=true}
@@ -167,7 +171,8 @@ export class Player{
     const W=this.wet;if(W.step(dt,c))return;const back=this.pair,U=this.mud;U.step(dt,c,paved);
     // pushing and slowing
     const D=this.dmg,tow=this.extras.draft(dt);this.extras.spin(dt,c);const boost=cyc&&(c.run||this.tricks.stand>.5),top=(boost?s.fast:s.top)*(paved?1:cyc?.62:.55)*D.top*(1+.1*tow),gear=cyc?0:this.G.sound?.gear|0,shift=(this.shiftT=gear>(this.gear||0)?s.len>6?.44:two?.17:.26:(this.shiftT||0)-dt)>0,gas=clamp(c.gas*1.25,0,1)*(shift?.25:1)*W.gas*U.gas*(this.G.sound?.dt.pull??1),brake=clamp(c.brake,0,1),v0=this.v;let a=0,air=p.y>this.lastG+.25+(this.over||0);this.gear=gear;this.on=paved;
-    if(!air){if(gas>0)a+=this.v<-.3?s.brake*gas:gas*s.acc*(back?.84:1)*D.power*(1+.3*tow)*(boost?1.35:1)*(paved?1:.8)*clamp(1-(Math.max(0,this.v)/top)**2,-.7,1);
+    const low=slope>.06&&gas>0&&this.v>-.3?1+(climb(s)[0]-1)*clamp(slope/.2,0,1)*clamp(1.6-this.v/4,0,1):1;   // uphill in the lowest gear
+    if(!air){if(gas>0)a+=this.v<-.3?s.brake*gas:gas*s.acc*low*(back?.84:1)*D.power*(1+.3*tow)*(boost?1.35:1)*(paved||low>1.05?1:.8)*clamp(1-(Math.max(0,this.v)/top)**2,-.7,1);
       a-=G*Math.sin(Math.atan(slope))*(two?.4:.45);const roll=(gas>0?.08:cyc?.22:.75)+(paved?0:.5);if(brake>.05){if(this.v>.25)a-=s.brake*(back?.85:1)*brake*W.brake;else if(!W.stalled){const back=cyc?2.4:two?3.2:s.kind==='car'?9.5:6;a-=(two?3.6:Math.max(s.acc*1.2,s.len>6?2.6:3.6))*brake*clamp(1+this.v/back,0,1)}}
       if(c.hand)a-=clamp(this.v*6,-1,1)*(two?s.brake*.85:Math.abs(this.v)<4?s.brake:4.5);
       const f=roll+this.v*this.v*.0022;a-=Math.sign(this.v)*Math.min(Math.abs(this.v)/dt,f);this.v+=a*dt;if(c.hand&&Math.abs(this.v)<.15||!gas&&brake<.05&&Math.abs(this.v)<.1&&Math.abs(slope)<.12)this.v=0}
@@ -189,7 +194,10 @@ export class Player{
     // edges
     if(two){if(this.rail(ox,oz))this.v*=1-2.5*dt}else for(const o of[ax*1.15,-ax*1.15]){const X=p.x+Math.sin(this.h)*o,Z=p.z+Math.cos(this.h)*o,n=w.cliff(X,Z,this.ground(X,Z));if(!n)continue;const X0=ox+Math.sin(oh)*o,Z0=oz+Math.cos(oh)*o;if(n>w.cliff(X0,Z0,this.ground(X0,Z0))){p.x=ox;p.z=oz;this.h=oh;let nx=0,nz=0;const y=this.ground(X0,Z0);for(let i=0;i<8;i++){const b=i*.785,g=w.height(X+Math.cos(b)*.8,Z+Math.sin(b)*.8,y+.3);if(g!==null&&g<y-1.2){nx-=Math.cos(b);nz-=Math.sin(b)}}const l=Math.hypot(nx,nz);if(l>.01){hard=this.contact(X0-ox,Z0-oz,nx/l,nz/l,.02)}else this.v*=.8;touch=true}}
     // climbs too steep to take
-    let g=this.ground(p.x,p.z);const run=Math.hypot(p.x-ox,p.z-oz),steep=(a,b,d)=>d>1e-4&&(a-b>.45&&(a-b)/d>1.3||a-b>.05&&(a-b)/d>2.4);let bad=steep(g,this.lastG,run);if(!two&&!bad)for(const o of[ax,-ax]){const X=p.x+Math.sin(this.h)*o,Z=p.z+Math.cos(this.h)*o,X0=ox+Math.sin(oh)*o,Z0=oz+Math.cos(oh)*o;if(steep(this.ground(X,Z),this.ground(X0,Z0),Math.hypot(X-X0,Z-Z0)))bad=true}
+    let g=this.ground(p.x,p.z);const run=Math.hypot(p.x-ox,p.z-oz),steep=(a,b,d)=>d>1e-4&&(a-b>.45&&(a-b)/d>1.3||a-b>.05&&(a-b)/d>2.4);const st=climb(s)[1],
+      // a kerb or a stair the wheel rolls over: low enough, and no wall behind it
+      over=(X,Z,X0,Z0,d,b)=>!two&&d>1e-4&&this.ground(X,Z)-b<=st&&this.ground(X+(X-X0)/d*.4,Z+(Z-Z0)/d*.4)-b<=st+.3;
+    let bad=steep(g,this.lastG,run)&&!over(p.x,p.z,ox,oz,run,this.lastG);if(!two&&!bad)for(const o of[ax,-ax]){const X=p.x+Math.sin(this.h)*o,Z=p.z+Math.cos(this.h)*o,X0=ox+Math.sin(oh)*o,Z0=oz+Math.cos(oh)*o;const b=this.ground(X0,Z0),d=Math.hypot(X-X0,Z-Z0);const y=this.ground(X,Z);if(steep(y,b,d)&&!over(X,Z,X0,Z0,d,b)||d>1e-6&&y-b>1e-5&&this.ground(X+(X-X0)/d*.4,Z+(Z-Z0)/d*.4)-b>Math.max(st+.3,.56))bad=true}   // the second: no creeping up a cliff
     if(bad){p.x=ox;p.z=oz;this.h=oh;this.v*=.2;this.u=this.r=0;g=this.lastG;touch=true}this.lastG=g;if(!two&&!bad)g=Math.max(g-.08,(this.ground(p.x+fx*ax,p.z+fz*ax)+this.ground(p.x-fx*ax,p.z-fz*ax))/2);this.over=Math.max(0,g-this.lastG);   // a long vehicle stands on its axles, above the ground at its middle
 
     if(p.y>g+.05){this.vy-=G*dt;p.y=Math.max(g,p.y+this.vy*dt);if(p.y-g<.3&&this.vy>-3)p.y=damp(p.y,g,18,dt);if(p.y<=g){if(this.vy<-3){this.spV-=this.vy*.12;if(!two)this.crash.roll.slide(lat)}this.vy=0}}else{this.vy=0;p.y=damp(p.y,g,22,dt);if(g-p.y>.5)p.y=g}
@@ -224,7 +232,7 @@ export class Player{
       const d=Math.max(0,this.dive),s=Math.max(0,-this.dive),b=this.bank,q=clamp(-this.vy/60,0,1),w=(Math.sin(j*23)+Math.sin(j*37+1)*.7)*.016*q,w2=(Math.sin(j*29+2)+Math.sin(j*43)*.6)*.016*q;spin(1.42+d*.75-s*.12,0);S.rotation.y=0;T.rotation.z=0;this.root.rotation.z=0;S.rotation.set(Math.sin(j*5.3)*.03*q,b*.95+Math.sin(j*3.1)*.05*q,0);T.rotation.z=b*.18;R.hip.set(0,.95,0);R.lean=[-.12,-.14,-.14,-.12,-.32,-.35+d*.2];const wx=.58-.36*d+.08*s;H.L.set(wx,1.52-.75*d+w-b*.24,-.02-.14*d+w-b*.12);H.R.set(-wx,1.52-.75*d-w2+b*.24,-.02-.14*d-w2+b*.12);const fx=.3-.16*d+.06*s;F.L.set(fx,.28-.1*d,-.4+.34*d+w*2);F.R.set(-fx,.28-.1*d,-.4+.34*d-w2*2);R.knee.set(.35,.05,1);R.elbow.set(.7,-.9,-.5);R.wrist.set(.25,.9-1.8*d,.1);R.toe=1.1}
     else{// hanging under the canopy, hands on the brakes, feet swinging
       const B=this.braked||0,t=this.turn||0,sw=Math.sin(j*1.7)*.05,near=clamp(1-this.alt/9,0,1);T.rotation.set(-.1-this.v*.004+B*.26+sw*.4,0,this.bank*-.8,'YXZ');T.position.set(0,0,0);R.hip.set(0,.95,.03);R.lean=[-.08,.02,.04,.04,.03,.02];const dn=k=>1.98-.62*clamp(k,0,1);H.L.set(.3,dn(B-t*.9),.1);H.R.set(-.3,dn(B+t*.9),.1);F.L.set(.12,.13+.12*near,.12+sw+.2*near);F.R.set(-.12,.13+.05*near,.02-sw+.12*near);R.elbow.set(1,-.2,-.35);R.wrist.set(0,1,.05);R.grip=.95;R.toe=.25-.3*near}
-    R.pose(dt);if(this.pack.visible){R.j.s2.getWorldPosition(v1);this.pack.position.copy(S.worldToLocal(v1));R.j.neck.getWorldPosition(m1);S.worldToLocal(m1);this.pack.position.lerp(m1,.18);const d=m1.sub(this.pack.position).normalize();this.pack.quaternion.setFromUnitVectors(v1.set(0,1,0),d);this.pack.translateZ(-.17)}}
+    R.pose(dt);}
   // on or in a vehicle
   sit(dt,c){const s=this.spec,R=this.rider,T=this.tilt,S=this.susp,v=this.veh,cyc=s.kind==='cycle',b=this.b,H=R.hand,F=R.foot,st=this.steer;
     if(s.two){const sway=cyc?Math.sin(this.crank)*.085*(this.sprint||0):0,still=clamp(1-Math.abs(this.v)/.7,0,1);this.still=damp(this.still||0,still,7,dt);T.rotation.set(this.pitch,0,this.lean+sway+this.still*.05*-1,'YXZ');S.rotation.x=this.sp;S.position.y=this.heave*.55}

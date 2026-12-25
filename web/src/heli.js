@@ -71,7 +71,7 @@ export class Heli{
   bang(sp,k){const G=this.G,p=G.player;if(sp<.7||this.hitT>0)return;this.hitT=.7;const f=clamp(sp/16,.05,1);this.hits=(this.hits||0)+1;this.hp=Math.max(0,this.hp-(sp<2?.02:.06+f*(k===3?.22:.38)));p.dmg.s.hp=.3+.7*this.hp;p.dmg.sign();G.emit('bump',Math.min(9,sp));G.camera?.jolt?.(.3+f*.7);G.emit('crash',{x:p.pos.x,y:p.pos.y+1.5,z:p.pos.z,nx:0,nz:0,force:f*.7,hard:Math.min(2.5,sp),material:k===2||k===3?'metal':'wall',type:'',by:'Heli',player:true});buzz(G,[40,30,60]);this.yaw+=rnd(-1,1)*(.4+f);
     if(this.hp<=0&&!this.fail)return this.failing();if(this.sayT<=0){this.sayT=3;G.emit('say',this.hp<.35?'Warning! One more knock and we go down.':pick(k===3?WIRE:HITS),2.6)}}
   // worn out: it spins down by itself to the nearest road, softly, and everybody climbs out
-  failing(){const p=this.G.player,n=this.G.graph?.nearest(p.pos.x,p.pos.z,false);this.fail=.001;this.to=n&&Math.hypot(n.x-p.pos.x,n.z-p.pos.z)<140?[n.x,n.z]:null;this.G.emit('say','Hold on! We are going down, slowly. Nobody touch the momo.',4)}
+  failing(){this.sk=this.sn=this.no=0;const p=this.G.player,n=this.G.graph?.nearest(p.pos.x,p.pos.z,false);this.fail=.001;this.to=n&&Math.hypot(n.x-p.pos.x,n.z-p.pos.z)<140?[n.x,n.z]:null;this.G.emit('say','Hold on! We are going down, slowly. Nobody touch the momo.',4)}
   // ---- 60 times a second, from player.step
   step(dt,c){const G=this.G,p=G.player,P=p.pos,W=this.w;this.t+=dt;this.hitT-=dt;this.sayT-=dt;
     if(this.last&&Math.hypot(P.x-this.last[0],P.z-this.last[1])>9){/* put somewhere else by the map or a job */this.vx=this.vy=this.vz=this.yaw=0;this.nt=0;this.down=true;this.agl=0;this.g=P.y}
@@ -87,7 +87,7 @@ export class Heli{
     if(this.fail){this.fail+=dt;x=0;y=0;up=0}
     if(this.down){this.vx=this.vz=this.vy=0;this.yaw=0;P.y=damp(P.y,hi,16,dt);this.pitch=damp(this.pitch,clamp((lo-hi)*0,-.1,.1),6,dt);this.roll=damp(this.roll,0,6,dt);if(up>.1&&!ready&&this.sayT<=0&&this.spool<.8){this.sayT=6;G.emit('say','A moment, the rotor is still waking up.',1.8)}
       if(up>.1&&ready&&!this.fail){this.down=false;this.vy=.5;this.lift=true;this.sweep();G.emit('takeoff')}
-      if(this.fail>1&&!this.out){this.out=true;this.on=false;G.emit('say',pick(['Down in one piece. The machine needs a mechanic, you need a chiya.','Everybody is fine! The helicopter is only offended.']),4);setTimeout(()=>{if(this.flying)G.ui?.toggle?.()},900)}}
+      if(this.fail>1&&!this.out){this.out=true;this.on=false;G.emit('say',pick(['Down in one piece. The machine needs a mechanic, you need a chiya.','Everybody is fine! The helicopter is only offended.']),4);setTimeout(()=>{if(this.flying&&this.down)G.ui?.toggle?.();if(this.flying){this.out=false;/* no way out just now: again in a moment, and after three times he is helped to the road */if(++this.no>2){const p=G.player,n=G.graph?.nearest(p.pos.x,p.pos.z,false);this.no=0;if(n&&G.jobs?.jump){p.park();p.setMode('walk');G.jobs.jump(n.x,n.z,p.h)}}}},900)}}
     else{this.out=false;const f0=this.vx*s+this.vz*e,l0=this.vx*e-this.vz*s;   // speed ahead, and to the left
       let want=y>=0?Math.pow(y,1.25)*FAST:y*11,turn=-x*(1.45-.8*clamp(Math.abs(f0)/FAST,0,1)),cl=up*(up>0?7.5:6.5);
       if(up<0&&agl<10)want*=.3+.07*agl;                                   // coming down it goes slowly by itself
@@ -100,7 +100,7 @@ export class Heli{
       const af=Math.tan(this.pitch)*G9*1.7-drag,al=-l0*(Math.abs(x)>.1?1.25:1.7);let F=f0+af*dt,L=l0+al*dt;const ns=Math.sin(p.h),nc=Math.cos(p.h);
       // the bend carries it round: most of the speed follows the nose, the rest slides
       const ks=Math.exp(-2.1*dt),vx=s*F+e*L,vz=e*F-s*L,a=vx*ns+vz*nc,b=vx*nc-vz*ns,b1=b*ks,a1=Math.sign(a||1)*Math.sqrt(Math.max(0,a*a+(b*b-b1*b1)*.96));this.vx=ns*a1+nc*b1+ex*dt;this.vz=nc*a1-ns*b1+ez*dt;
-      if(this.fail){const k=Math.exp(-1.2*dt);this.vx*=k;this.vz*=k;if(this.to){const dx=this.to[0]-P.x,dz=this.to[1]-P.z,q=Math.hypot(dx,dz);if(q>1){this.vx+=dx/q*Math.min(9,q)*1.2*dt;this.vz+=dz/q*Math.min(9,q)*1.2*dt}if(q>4&&agl<13)cl=(13-agl)*.8}}
+      if(this.fail){const k=Math.exp(-1.2*dt);this.vx*=k;this.vz*=k;if(this.to){const dx=this.to[0]-P.x,dz=this.to[1]-P.z,q=Math.hypot(dx,dz);if(q>1){this.vx+=dx/q*Math.min(9,q)*1.2*dt;this.vz+=dz/q*Math.min(9,q)*1.2*dt}if(q>4&&agl<13)cl=(13-agl)*.8;if(this.goal!==this.to){this.goal=this.to;this.near_=q;this.nt_=0}if(q<this.near_-.5){this.near_=q;this.nt_=0}else if(q>4&&(this.nt_+=dt)>2.5)this.to=null/* a wall is between: down right here */}}
       // up and down; the cushion of air over the ground slows the last metres
       const top=CEIL-(P.y-(W.ground(P.x,P.z)??g));if(cl>0)cl*=clamp(top/40,0,1);if(top<0)cl=-2;const soft=1.05+.72*Math.max(0,agl)+(up<-.5?.25:0);if(cl<-soft)cl=-soft;this.vy+=clamp((cl-this.vy)*(agl<5&&this.vy<cl?4.2:cl===0?3.2:1.6),-6.5,agl<5?16:7)*dt;
       if(agl<12)this.vy+=Math.sin(this.t*2.3)*.12*dt;this.rough=damp(this.rough,Math.abs(this.roll)*.8+Math.abs(af)/13+Math.abs(this.vy-(this.vy0||0))/dt/14,2,dt);this.vy0=this.vy;
@@ -110,7 +110,8 @@ export class Heli{
         if(in_){/* already in it: out sideways, and up */P.x+=nx*2.2*q;P.z+=nz*2.2*q;P.y+=Math.max(1.6,this.vy)*q;if(vn<0){this.vx-=nx*vn*1.3;this.vz-=nz*vn*1.3}if(vn<-1)this.bang(-vn,k);continue}
         if(vn<-.05){this.vx-=nx*vn*1.42;this.vz-=nz*vn*1.42;this.bang(-vn,k)}else if(this.vy<0){this.vy=.6;this.vx+=nx*1.2;this.vz+=nz*1.2}else{this.vx+=nx*.8;this.vz+=nz*.8}}
       // touching down
-      if(P.y<=hi+.02){const v=-this.vy,sl=Math.hypot(this.vx,this.vz);P.y=hi;if(!this.flat||flood){/* a car, a person, water or a step: it waits just above */this.vy=Math.max(0,this.vy);P.y=Math.max(P.y,hi);this.vx*=1-dt;this.vz*=1-dt;if(up<-.3&&this.sayT<=0){this.sayT=4;G.emit('say',flood?'Not in the water, captain! Try a sand bank.':who?'Somebody is below. Wait until they step away.':'Not level here. A little to the side.',2.4)}}
+      if(P.y<=hi+.02){const v=-this.vy,sl=Math.hypot(this.vx,this.vz);P.y=hi;if(this.fail>18&&!flood&&!who)this.flat=true;   // going down: in the end any dry place will do
+        if(!this.flat||flood){if(this.fail&&(this.sk+=dt)>.8){/* the island of a crossing, a car, water: up again and on to another piece of road */this.sk=0;const b=++this.sn,a=p.h+b*2.4,R=8+3*b,X=P.x+Math.sin(a)*R,Z=P.z+Math.cos(a)*R,n=this.G.graph?.nearest(X,Z,false);this.to=n&&Math.hypot(n.x-P.x,n.z-P.z)>5&&Math.hypot(n.x-X,n.z-Z)<R*.7?[n.x,n.z]:[X,Z]}/* a car, a person, water or a step: it waits just above */this.vy=Math.max(0,this.vy);P.y=Math.max(P.y,hi);this.vx*=1-dt;this.vz*=1-dt;if(up<-.3&&this.sayT<=0){this.sayT=4;G.emit('say',flood?'Not in the water, captain! Try a sand bank.':who?'Somebody is below. Wait until they step away.':'Not level here. A little to the side.',2.4)}}
         else if(!this.lift||v>1.6){if(v>2.7||sl>6.5){this.bang(Math.max(v*1.6,sl*.6),0);this.vy=Math.min(2.4,v*.55);this.vx*=.5;this.vz*=.5;if(this.sayT<=1){this.sayT=3;G.emit('say',pick(['Hop! That was a goat landing.','Bounce! The skids are asking for mercy.']),2)}}
           else if(sl<3.2){this.down=true;this.soft=v;G.sound?.shot?.('thud',.25+v*.12,1.1);p.heaveV-=v*.1;G.emit('landed',{x:P.x,z:P.z,speed:v,roof})}else{this.vy=0;this.vx*=1-3.5*dt;this.vz*=1-3.5*dt}}}
       else if(agl>.5)this.lift=false}

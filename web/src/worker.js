@@ -5,6 +5,7 @@ import {real,rebuild,on,strip} from './realhouses.js';
 const mid=V=>{let x=0,z=0;for(let i=0;i<V.length;i+=2){x+=V[i];z+=V[i+1]}return[x*2/V.length,z*2/V.length]};   // middle of a house
 import {unzip} from './unzip.js';
 // Downloads, unpacks and expands one city tile off the main thread.
+import {open as openPit} from './pit.js';
 import {unpack,cut as cutRiver,relevel} from './river_data.js';
 import {sortCells,ROW} from './cells.js';
 let cfg;const pieces={};let rivers=null;
@@ -77,6 +78,7 @@ onmessage=async e=>{const m=e.data;
     {const st=n,pos=new Int16Array(n*3);for(let c=0;c<3;c++)for(let i=0;i<n;i++)pos[i*3+c]=b[p+c*2*st+i]|b[p+(c*2+1)*st+i]<<8;p+=6*n;inst.pos=pos;const y=new Uint16Array(n);for(let i=0;i<n;i++)y[i]=b[p+i]|b[p+n+i]<<8;p+=2*n;inst.yaw=y;inst.scale=b.slice(p,p+n)}
     out.inst=inst;[p]=sec();const M=129*129,H=new Uint16Array(M);{let r=0;for(let j=0;j<129;j++){let v=0;for(let i=0;i<129;i++){const q=j*129+i,d=(b[p+q]|b[p+M+q]<<8)<<16>>16;if(i==0){r=(r+d)&65535;v=r}else v=(v+d)&65535;H[q]=v}}}out.height=H;out.paved=b.slice(p+2*M,p+2*M+2048);p+=2*M+2048;if(b[p]){p+=4;const U=new Uint16Array(M);for(let j=0;j<129;j++){let v=0;for(let i=0;i<129;i++){const q=j*129+i;v=(v+(b[p+q]|b[p+M+q]<<8))&65535;U[q]=v}}out.under=U}
     {const[a,c]=m.key.split('_').map(Number),RD=await river(c);if(RD){relevel(H,out.under??=RD.decks.some(d=>Math.floor(d[1]/128)===c)?new Uint16Array(M):undefined,out.paved,RD,a,c,m.yb);if(out.ground)cutRiver(out.ground,RD,(a+.5)*128,(c+.5)*128,1e9,m.yb,H,out.under)}}
+    {const[a,c]=m.key.split('_').map(Number);openPit(out.ground,(a+.5)*128,(c+.5)*128)}   /* the ramp of the car park */
     [p]=sec();const np=dv.getUint32(p,true);p+=4;out.polys=[];for(let i=0;i<np;i++){const c=dv.getUint32(p,true),y=dv.getFloat32(p+4,true),h=dv.getFloat32(p+8,true);p+=12;const v=new Float32Array(c*2);for(let j=0;j<c*2;j++)v[j]=dv.getFloat32(p+j*4,true);p+=c*8;out.polys.push({y,h,v})}
     const homes=[];{let[p]=sec(),nh=dv.getUint32(p,true);p+=4;const[a,b2]=m.key.split('_').map(Number),cx=(a+.5)*128,cz=(b2+.5)*128;for(let i=0;i<nh;i++){const r=record(b,dv,p);p=r.p;const q=out.polys[r.k];q.home=1;if(hide.length&&hide.some(h=>within(q.v,h[0],h[1])))continue;{const[mx,mz]=mid(q.v);r.rec.front=paint(mx,mz,r.rec.front);r.rec.side=paint(mx,mz,r.rec.side);rebuild(q,r.rec,inst,cx,cz,m.yb)}homes.push({V:Float64Array.from(q.v,(t,i)=>t-(i&1?cz:cx)),y:q.y-m.yb,h:q.h,rec:r.rec})}}
     if(hide.length){const Q=out.polys.filter(q=>q.h>=1.5&&hide.some(h=>within(q.v,h[0],h[1])));if(Q.length){out.polys=out.polys.filter(q=>!Q.includes(q));const[a,b]=m.key.split('_').map(Number),ox=(a+.5)*128,oz=(b+.5)*128,yb=m.yb;for(const q of Q){q.v=grown(q.v,1.1);const X=q.v.filter((_,i)=>!(i&1)),Z=q.v.filter((_,i)=>i&1);q.x0=Math.min(...X);q.x1=Math.max(...X);q.z0=Math.min(...Z);q.z1=Math.max(...Z)}for(const k of['build','detail','signs'])clear(out[k],Q,ox,oz,yb);

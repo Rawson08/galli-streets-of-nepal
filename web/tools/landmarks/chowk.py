@@ -261,7 +261,7 @@ def yard(k):
     # umbrellas, baskets and mats
     V=['h_tomato','h_cauli','h_banana','h_marigold']
     for i,(x,z) in enumerate(((224.9,-38.6),(225.4,-41.8),(226.1,-44.6),(226.9,-49.6),(227.4,-52.6))):
-        g=k.g(x,z);umbrella(k,x-.6,z,g,2.05,1.15,[0xb8241c,0x2c6f52,0xc2273f,0x2a4f9a,0xd07a1c][i],[0xe9d9c2,0xe9e4d2,0x7a1a2a,0xe9e4d2,0xf0dfb8][i],tilt=.12*(-1)**i)
+        g=k.g(x,z);umbrella(k,x-.6,z,g,2.42,1.15,[0xb8241c,0x2c6f52,0xc2273f,0x2a4f9a,0xd07a1c][i],[0xe9d9c2,0xe9e4d2,0x7a1a2a,0xe9e4d2,0xf0dfb8][i],tilt=.12*(-1)**i)
         for j in range(4):heap(k,x+.15+(j%2)*.62,z-.75+(j//2)*.75,g+.02,V[(i+j)%4],.3,.24)
         k.box(x-1.0,g+.01,z-.9,x-.35,g+.05,z+.9,P_('sack',0,.95),f='tfkrl')
     # signpost at the lane

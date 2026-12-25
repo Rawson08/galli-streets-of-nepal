@@ -1,3 +1,4 @@
+import {pit} from './pit.js';
 import {SEE} from './see.js';
 import {Signs} from './signs.js';
 import {lend} from './slim.js';
@@ -79,7 +80,7 @@ function tick(dt){G.input.tick(dt);if(bot){bot(G.ctl,player,dt);G.ctl.gas=Math.m
 const vd=new THREE.Vector3;let alt=0,look=0;
 function view(dt){G.camera.frame(dt);const p=G.camera.focus;cam.getWorldDirection(vd);look=Math.atan2(vd.x,vd.z);alt=Math.max(0,cam.position.y-(world.ground(cam.position.x,cam.position.z)??p.y));
   const n=alt>70?1.2:alt>30?.5:.15;if(cam.near!==n){cam.near=n;cam.updateProjectionMatrix()}
-  light.frame(R,cam,p,look,alt);const L=world.U.lampP.value;const beam=player.hands.sw.beam;if(light.night>.15&&beam&&player.mode!=='walk'&&player.mode!=='fall'&&player.mode!=='chute'){const n0=(player.spec?.len||2)*.45;L.set(player.pos.x+Math.sin(player.h)*n0,player.pos.y+.85,player.pos.z+Math.cos(player.h)*n0,light.night*(player.spec?.kind==='cycle'?.5:1.1*beam)*player.dmg.lamp);world.U.lampD.value.set(Math.sin(player.h),player.aloft?-.75:beam>1.2?-.05:-.13,Math.cos(player.h)).normalize();if(player.aloft){L.y-=.5;L.w*=2.2}}else L.w=0;
+  light.frame(R,cam,p,look,alt);{const k=pit.deep(cam.position.x,cam.position.y,cam.position.z);if(k){light.hemi.intensity=light.hi1*=1-.32*k;scene.environmentIntensity=light.env1*=1-.45*k}}const L=world.U.lampP.value;const beam=player.hands.sw.beam;if(light.night>.15&&beam&&player.mode!=='walk'&&player.mode!=='fall'&&player.mode!=='chute'){const n0=(player.spec?.len||2)*.45;L.set(player.pos.x+Math.sin(player.h)*n0,player.pos.y+.85,player.pos.z+Math.cos(player.h)*n0,light.night*(player.spec?.kind==='cycle'?.5:1.1*beam)*player.dmg.lamp);world.U.lampD.value.set(Math.sin(player.h),player.aloft?-.75:beam>1.2?-.05:-.13,Math.cos(player.h)).normalize();if(player.aloft){L.y-=.5;L.w*=2.2}}else L.w=0;
   ownLamps?.frame(dt,light.night);if(!q.shadow)player.shadow(blob)}
 // the lights of vehicles, after the traffic has been put in its place: else they are one picture behind, and shine on for a moment where a vehicle has just gone
 const shine=()=>{lamps.eye=cam.position;lamps.life=G.life;lamps.frame(light.night,G.camera.focus,alt,G.traffic?.list||[],own(),G.camera?.view==='first')};

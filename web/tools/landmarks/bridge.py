@@ -40,7 +40,7 @@ def build(k):
         # lamps on the north footway
         k.cur=('lamps',0);x=9.0;i=0
         while x<L-6:
-            z=-(HW-.28);y=ZD+.25;m=WP
+            z=-(HW-.2);y=ZD+.25;m=WP
             k.lathe([(.16,0),(.16,.06),(.085,.08),(.082,1.5)],BLUE,8,x,z) if 0 else None
             with k.at(x,y,z):
                 k.lathe([(.17,0),(.17,.05),(.09,.08),(.088,1.5)],BLUE,8)
@@ -52,15 +52,13 @@ def build(k):
             x+=35.7;i+=1
         # prayer flags tied from lamp to lamp over the footway, only on the middle part
         k.cur=('flags',1)
-        for a,b in((44.7,80.4),(80.4,116.1),(116.1,151.8)):flagstring(k,(a,ZD+5.4,-(HW-.28)),(b,ZD+5.4,-(HW-.28)),1.5,20,'flags',.36)
-        # name boards on two legs at both ends
+        for a,b in((44.7,80.4),(80.4,116.1),(116.1,151.8)):flagstring(k,(a,ZD+5.4,-(HW-.2)),(b,ZD+5.4,-(HW-.2)),1.5,20,'flags',.36)
+        # the name at both ends: a board bolted to the outer face of the end block and reaching away from the footway. Nothing stands on the footway
         k.cur=('boards',0)
-        for x,yaw in((2.2,-math.pi/2),(L-2.2,math.pi/2)):
-            for sd in(-1,1):
-                if (x<9)!=(sd<0):continue
-                with k.at(x,ZD+.25,sd*(HW-.75),yaw):
-                    for q in(-.62,.62):k.tube([(q,0,0),(q,2.75,0)],.035,RUST,6)
-                    k.box(-.75,1.55,-.03,.75,2.5,.03,M(PL,0xdedacb,.7),.01);k.quad((-.73,1.57,.034),(.73,1.57,.034),(.73,2.48,.034),(-.73,2.48,.034),P_('pul',.1));k.quad((.73,1.57,-.034),(-.73,1.57,-.034),(-.73,2.48,-.034),(.73,2.48,-.034),M(PL,0x9c8f7c,.8,.3))
+        for x,yaw,sd in((-.55,-math.pi/2,-1),(L+.55,math.pi/2,1)):
+            with k.at(x,ZD,sd*(HW+.74),yaw):
+                k.box(-.6,1.02,.0,.6,1.77,.05,M(PL,0xdedacb,.7),.01);k.quad((-.58,1.04,.054),(.58,1.04,.054),(.58,1.75,.054),(-.58,1.75,.054),P_('pul',.1))
+                for q in(-.42,.42):k.quad((q+.05,1.04,-.004),(q-.05,1.04,-.004),(q-.05,1.75,-.004),(q+.05,1.75,-.004),RUST)
         # end blocks
         for x in(-.55,L+.1):
             for sd in(-1,1):k.box(x,ZD,sd*(HW+.1)-.32,x+.45,ZD+1.75,sd*(HW+.1)+.32,W,.04,f='fkrlt');k.box(x-.06,ZD+1.75,sd*(HW+.1)-.38,x+.51,ZD+1.9,sd*(HW+.1)+.38,WB,.04)

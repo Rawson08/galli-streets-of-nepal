@@ -24,6 +24,7 @@ const img=async(u,flip)=>{const r=await fetch(D+u);if(!r.ok)throw Error(u);const
 export const steps=j=>j.d?j.d.map(r=>{let x=0,z=0;const p=[];for(let i=0;i<r.p.length;i+=2){x+=r.p[i];z+=r.p[i+1];p.push(x/10,z/10)}return{...r,p}}):j;
 export const LEAF=new Set(['bush','tree_a','tree_b','grown']);
 const TURNED=new Set(['Pulsar135','TVS_Apache','IndianBus']);   // built with the nose along -x
+import {pit} from './pit.js';
 export class World{
   constructor(scene,q,R){this.scene=scene;this.R=R;this.alt=0;this.look=0;this.sunDir=new THREE.Vector3(-.9,.36,.19);
     // numbers every material of the world can read
@@ -259,7 +260,7 @@ const vec3 DUST=vec3(.40,.325,.235),SOIL=vec3(.30,.235,.165),SAND=vec3(.42,.36,.
   tileAt(x,z){const T=this.w.tile;return this.tiles.get(Math.floor(x/T)+'_'+Math.floor(z/T))}
   // ground height; under a bridge, y (where you are now) decides between the deck and the bank below it
   // dip: how far the open drains beside some lanes let a foot or wheel down (drains.js)
-  height(x,z,y){const h=this.level(x,z,y);if(h===null||!this.dip)return h;const r=this.rise(x,z);return r>h&&r<h+1.2?r:h-this.dip(x,z)}
+  height(x,z,y){let h=this.level(x,z,y);if(h===null)return h;h=pit.height(x,z,y,h);if(!this.dip)return h;const r=this.rise(x,z);return r>h&&r<h+1.2?r:h-this.dip(x,z)}
   level(x,z,y){const T=this.w.tile,t=this.tileAt(x,z);if(!t)return null;const a=x-t.tx*T,b=z-t.tz*T,i=Math.min(127,a|0),j=Math.min(127,b|0),f=a-i,g=b-j,h=t.height,k=j*129+i,top=t.yb+((h[k]*(1-f)+h[k+1]*f)*(1-g)+(h[k+129]*(1-f)+h[k+130]*f)*g)/50,u=t.under;if(y===undefined||!u||!(u[k]|u[k+1]|u[k+129]|u[k+130]))return top;let dk=0;for(const c of[k,k+1,k+129,k+130])if(u[c])dk=Math.max(dk,h[c]);if(y>t.yb+dk/50-1.6)return top;return top-((u[k]*(1-f)+u[k+1]*f)*(1-g)+(u[k+129]*(1-f)+u[k+130]*f)*g)/50}
   // is there a drop within reach (bridge edge, retaining wall)?
   // how steep the ground is over some metres: 0 flat, 1 = 45 degrees

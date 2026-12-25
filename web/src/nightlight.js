@@ -1,6 +1,7 @@
 // How much light street lamps and shop fronts throw at a place, seen from above: a small picture of the 256 m round the player (4 m a point), painted anew when the
 // lamps near him change. Vehicles, steam and dust look themselves up in it. One look a corner, no draw, no real lights.
 import * as THREE from 'three';
+import {lamps as YARD} from './lanes_data.json';
 const N=64,M=4,D=new Uint8Array(N*N*4),A=new Float32Array(N*N*3),t=new THREE.DataTexture(D,N,N);t.minFilter=t.magFilter=THREE.LinearFilter;
 // slO: middle x, z, height of the ground there, strength. slN: how much of the daylight is gone
 export const SL={slT:{value:t},slO:{value:new THREE.Vector4(0,0,0,0)},slN:{value:0}};
@@ -27,6 +28,8 @@ let ox=0,oz=0;const Hw=new Float32Array(N*N),Hy=new Float32Array(N*N);
 function drop(x,z,r,R,G,B,y){const c=(x-ox)/M+N/2-.5,d=(z-oz)/M+N/2-.5,e=Math.ceil(r*2/M),q=M*M/(r*r);for(let j=Math.max(1,Math.ceil(d-e));j<=Math.min(N-2,d+e);j++)for(let i=Math.max(1,Math.ceil(c-e));i<=Math.min(N-2,c+e);i++){const w=Math.exp(-((i-c)**2+(j-d)**2)*q),o=(j*N+i)*3;Hw[j*N+i]+=w;Hy[j*N+i]+=w*y;A[o]+=R*w;A[o+1]+=G*w;A[o+2]+=B*w}}
 // lamps: [{x,z,white}], life: the shops that are open (life.js)
 export function paint(x,z,lamps,life,y0=0){ox=Math.round(x/M)*M;oz=Math.round(z/M)*M;A.fill(0);Hw.fill(1e-6);Hy.fill(0);for(const l of lamps)l.white?drop(l.x,l.z,7,.38,.46,.54,l.y-y0):drop(l.x,l.z,7,.60,.37,.15,l.y-y0);
+  // tubes under the eaves of the market halls, bulbs at its gate: [x, ground, z, r, g, b, reach]
+  for(const l of YARD||[])if(Math.abs(l[0]-ox)<120&&Math.abs(l[2]-oz)<120)drop(l[0],l[2],l[6],l[3],l[4],l[5],l[1]-y0);
   // open shops: the light falls out over pavement and road. S: middle of the front, open: [2.. when open, direction out, width]
   const F=life?.fronts;if(F?.S)for(let i=0;i<F.n;i++){const x=F.S[i*3],z=F.S[i*3+2],o=F.open,k=i*4;if(o[k]<1||Math.abs(x-ox)>120||Math.abs(z-oz)>120)continue;const w=Math.min(1.5,o[k+3]/3),y=F.S[i*3+1]-y0;drop(x+o[k+1]*2,z+o[k+2]*2,5,.20*w,.175*w,.135*w,y)}
   for(let i=0,o=0;i<N*N;i++){for(let k=0;k<3;k++){const v=A[i*3+k];D[o++]=255*v/(1+v*.9)}D[o++]=Math.max(0,Math.min(255,128+4*Hy[i]/Hw[i]))}t.needsUpdate=true;SL.slO.value.x=ox;SL.slO.value.y=oz;SL.slO.value.z=y0}

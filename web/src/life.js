@@ -13,6 +13,7 @@ import {Birds} from './life_birds.js';
 import {Puffs} from './life_puffs.js';
 import {greater} from './greater.js';
 import {stuff,park} from './yards.js';
+import {market,floor as inMarket} from './market.js';
 import {Shopfronts,CTR,STAND} from './shopfronts.js';
 import LMS from './landmark_shops.json';
 const S=200,NAMES=Object.keys(PROPS);
@@ -61,7 +62,7 @@ export class Life{
   // ---------------------------------------------------------------- laying out one tile (a generator, so it can be spread over many frames)
   *lay(t){const W=this.G.world,K=W.w.kinds,L={items:[],shops:[],polys:[],list:[],stalls:[],homes:[],emit:[]},gx=t.g.position.x,gz=t.g.position.z,I=t.inst,occ=new Set,ok=(x,z)=>Math.floor(x*2)*4096+Math.floor(z*2),id=this.id;
     const T=W.w.tile,BD=L.bd=new Boards(t.tx,t.tz,1),inT=(x,z)=>Math.floor(x/T)===t.tx&&Math.floor(z/T)===t.tz,mark=(x,z,hx,hz,a)=>{const c=Math.cos(a),s=Math.sin(a);for(let i=-hx;i<=hx+.01;i+=.35)for(let j=-hz;j<=hz+.01;j+=.35)occ.add(ok(x+s*i+c*j,z-c*i+s*j))};
-    const free=(x,z,hx,hz,a,edge=.15)=>{const c=Math.cos(a),s=Math.sin(a),nx=Math.max(1,Math.ceil(hx/.35)),nz=Math.max(1,Math.ceil(hz/.35));for(let i=-nx;i<=nx;i++)for(let j=-nz;j<=nz;j++){const u=i/nx*hx,v=j/nz*hz,X=x+s*u+c*v,Z=z-c*u+s*v;if(occ.has(ok(X,Z))||this.G.landmarks?.keep(X,Z)||this.road(X,Z)<edge)return false;if(Math.abs(i)===nx||Math.abs(j)===nz||!i&&!j){const y=W.height(X,Z);if(y===null||this.ins(X,y+.6,Z))return false}}return true};
+    const free=(x,z,hx,hz,a,edge=.15)=>{const c=Math.cos(a),s=Math.sin(a),nx=Math.max(1,Math.ceil(hx/.35)),nz=Math.max(1,Math.ceil(hz/.35));for(let i=-nx;i<=nx;i++)for(let j=-nz;j<=nz;j++){const u=i/nx*hx,v=j/nz*hz,X=x+s*u+c*v,Z=z-c*u+s*v;if(occ.has(ok(X,Z))||this.G.landmarks?.keep(X,Z)||inMarket(X,Z)||this.road(X,Z)<edge)return false;if(Math.abs(i)===nx||Math.abs(j)===nz||!i&&!j){const y=W.height(X,Z);if(y===null||this.ins(X,y+.6,Z))return false}}return true};
     const put=(n,x,y,z,a,o={})=>{if(W.trees?.plant(n,x,y,z,a,o))return;const it={g:typeof n==='string'?this.geo[id[n]]:n,x,y,z,a,s:o.s||1,t:o.t||[1,1,1],b:o.b};L.items.push(it);if(o.solid){const h=o.solid,c=Math.cos(a),s=Math.sin(a),v=new Float32Array(8);[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([p,q],i)=>{v[i*2]=x+s*h[0]*p+c*h[1]*q;v[i*2+1]=z-c*h[0]*p+s*h[1]*q});L.polys.push({it,y,h:h[2]||1.4,v,x0:Math.min(v[0],v[2],v[4],v[6]),x1:Math.max(v[0],v[2],v[4],v[6]),z0:Math.min(v[1],v[3],v[5],v[7]),z1:Math.max(v[1],v[3],v[5],v[7]),life:1})}};
     // the plain coloured crates in the map give way to real goods; everything else down there counts as occupied
     const dm=t.near.find(m=>m.material===W.solid&&m.geometry.attributes.aCol);if(dm&&!dm.userData.life){dm.userData.life=1;const p=dm.geometry.attributes.position.array,wd=dm.geometry.attributes.position.itemSize,c=dm.geometry.attributes.aCol.array,ix=dm.geometry.index.array,CR=[[221,187,60],[60,152,85],[60,103,179],[194,66,53],[194,179,148]];let n=0;for(let i=0;i<ix.length;i+=3){const v=ix[i]*4;let crate=c[v+3]===1&&CR.some(q=>q[0]===c[v]&&q[1]===c[v+1]&&q[2]===c[v+2]);if(!crate){for(let k=0;k<3;k++){const w=ix[i+k];const x=gx+p[w*wd]/S,z=gz+p[w*wd+2]/S,y=t.yb+p[w*wd+1]/S;if(i%9===0||k===0){const h=W.height(x,z);if(h!==null&&y<h+1.7&&y>h+.12)occ.add(ok(x,z))}}ix[n++]=ix[i];ix[n++]=ix[i+1];ix[n++]=ix[i+2]}if(i%6000===0)yield}
@@ -111,6 +112,8 @@ export class Life{
     for(const b of[0,1])for(const[q,items]of cells[b]){let e=this.pools[b].get(q);if(!e){let[a,c]=q.split(b?'_':',').map(Number);const z=b?T:CELL;this.pools[b].set(q,e={b,items:[],x:(a+.5)*z,z:(c+.5)*z,r:z*.71,mesh:null,busy:false,v:0})}e.items.push(...items);e.v++;if(e.mesh&&!e.busy)e.stale=true}
     const sr=new Map([['stools',.62],['bench',.7],['teaset',1.02]].map(([n,r])=>[this.geo[id[n]],r]));L.sits=L.items.filter(i=>sr.has(i.g)).map(i=>[i.x,i.z,sr.get(i.g)]);   // people.js keeps people out of these
     delete L.items;return L}
+  // one more small thing after the tile is laid out (the market changes with the hour)
+  add(i){const C=this.G.q.low?96:64,a=Math.floor(i.x/C),c=Math.floor(i.z/C),q=a+','+c;let e=this.pools[0].get(q);if(!e)this.pools[0].set(q,e={b:0,items:[],x:(a+.5)*C,z:(c+.5)*C,r:C*.71,mesh:null,busy:false,v:0});e.items.push(i);e.v++;e.stale=true}
   // boards and cards in steps of 25 cm, each shape built once; what stands on them is said by b of put()
   bd(w){return this.shp('b',Math.round(w*4)/4,Math.round(w*4)/16)}
   card(w,h){return this.shp('c',w,h)}
@@ -186,7 +189,7 @@ export class Life{
   tick(dt){if(!this.ready)return;this.animals.tick(dt);this.birds.tick(dt);this.puffs.tick(dt)}
   frame(dt){if(!this.ready)return;const G=this.G,T=G.time,n=Math.max(0,Math.min(1,+(G.night?.value??G.night)||0));this.u.T.value=T;this.u.glow.value=.3+1.1*n;this.u.room.value=.82+.04*n;this.fronts.frame(dt);
     this.job??=this.work();const e=performance.now()+(!G.started?9:this.late?4.5:G.q.low?1.2:2);let k=0;do{if(this.job.next().value===1)break}while(performance.now()<e&&++k<4000);
-    this.vt=(this.vt||0)-dt;if(this.vt<0){this.vt=.25;this.vis();const c=G.world.tiles.size;if(this.shopDirty||c!==this.tc){this.tc=c;this.shopDirty=false;this.shopsPlace()}this.cook()}
+    this.vt=(this.vt||0)-dt;if(this.vt<0){this.vt=.25;this.vis();market(this);const c=G.world.tiles.size;if(this.shopDirty||c!==this.tc){this.tc=c;this.shopDirty=false;this.shopsPlace()}this.cook()}
     this.dust(dt);this.animals.frame(dt);this.birds.frame(dt);this.puffs.frame(dt);
     for(const[i,g]of this.glide.entries()){const a=T*.045+i*2.6,r=160+i*70;g.position.set(-160+i*260+Math.cos(a)*r,265+i*40+Math.sin(T*.11+i)*18,-780+Math.sin(a)*r*.6);g.rotation.set(0,-a-(0),-.22)}
     const p=(T%170)-60;this.plane.visible=p>0&&p<70;if(this.plane.visible){const x=-2100+p*62;this.plane.position.set(x,520+p*1.5,-900+x*.22);this.plane.rotation.set(-.03,1.35,0)}}

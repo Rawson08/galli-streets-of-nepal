@@ -1,4 +1,5 @@
 // All lengths in metres. Rain is a moving volume. Only the beads on the lens follow the screen.
+import {pit} from './pit.js';
 import {isBoard,tint} from './boards.js';
 import * as T from 'three';
 
@@ -386,7 +387,7 @@ export class Weather {
     if((this.probe-=dt)<=0){
       this.probe=.16;
       const at=camera.focus;
-      this.open=((w.height(p.x,p.z)??-Infinity)>p.y+.55||(w.height(at.x,at.z)??-Infinity)>at.y+1.6||w.inside(p.x,p.y,p.z)) ? .08 : 1;
+      this.open=((w.height(p.x,p.z)??-Infinity)>p.y+.55||(w.height(at.x,at.z)??-Infinity)>at.y+1.6||w.inside(p.x,p.y,p.z) || pit.in(p.x,p.y,p.z)) ? .08 : 1;
     }
     this.shelter+=(this.open-this.shelter)*Math.min(1,dt*9);
     this.velocity.subVectors(p,this.previous);
