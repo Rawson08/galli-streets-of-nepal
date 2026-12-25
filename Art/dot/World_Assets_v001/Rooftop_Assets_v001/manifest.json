@@ -1,0 +1,1045 @@
+{
+  "release": "Rooftop_Assets_v001",
+  "date_utc": "2026-10-15",
+  "blender": "5.2.1 LTS",
+  "units": "metres",
+  "axes": "Blender +X right, +Y depth, +Z up; standard glTF Y-up export",
+  "provenance": "Original new procedural geometry; tank variants recolour the project's original Galli study meshes with exact existing origin/envelopes. No third-party content, textures or downloads.",
+  "existing_kit_overlap": "Existing tank, tank stand, shed roof, stall frame and stairhead found; no duplicate black tank, separate tank stand, shed sheet-only asset or stairhead created. New canopy is an open assembly.",
+  "source_references": [
+    {
+      "path": "Art\\dot\\Galli_Connections_v006_r2\\Galli_Connections_v006\\asset_registry.json",
+      "bytes": 9586,
+      "sha256": "74778c1c37b5c349bb4240cd9abc84e50b2b8e41f9ff010c6baec79cd4291fd6",
+      "use": "read-only original project asset source/dimension reference"
+    },
+    {
+      "path": "Art\\dot\\Galli_Connections_v006_r2\\Galli_Connections_v006\\source\\generate_corrections.py",
+      "bytes": 22409,
+      "sha256": "43324228f98fdff01d770c61a6c334afad188f3f131880bd9c3716f0ea41dbb6",
+      "use": "read-only original project asset source/dimension reference"
+    },
+    {
+      "path": "Art\\dot\\Galli_Connections_v006_r2\\Galli_Connections_v006\\exports\\water_tank_ribbed__r0p58_h1p45_seated_lid.glb",
+      "bytes": 140192,
+      "sha256": "c7ebbbbee74ad454a92e66502398d2245f5d5697e7fb2d32d5b051cf7d32a4a6",
+      "use": "read-only original project asset source/dimension reference"
+    }
+  ],
+  "scope": "Illustrative modelling estimates, not survey dimensions, structural design, pressure vessels or installed systems. No geographic/source binding.",
+  "solar_volume_note": "150 L class proxy: illustrative inner cylinder r=.2 m,length1.25 m =>157.08 L gross geometric volume; outer visible r=.24,length1.4 includes assumed enclosure. No usable capacity certification.",
+  "collision": "not authored",
+  "lightmap_uv": "not authored; UV0 overlapping per-face planar islands",
+  "lod_selection": "separate LOD0/LOD1 files; no engine thresholds or group assigned",
+  "materials": {
+    "Concrete": [
+      0.43,
+      0.42,
+      0.39,
+      1
+    ],
+    "Metal": [
+      0.19,
+      0.22,
+      0.24,
+      1
+    ],
+    "Frame": [
+      0.07,
+      0.1,
+      0.12,
+      1
+    ],
+    "Glass": [
+      0.018,
+      0.07,
+      0.1,
+      1
+    ],
+    "Rebar": [
+      0.29,
+      0.14,
+      0.075,
+      1
+    ],
+    "Plastic_Blue": [
+      0.025,
+      0.19,
+      0.48,
+      1
+    ],
+    "Plastic_White": [
+      0.85,
+      0.87,
+      0.84,
+      1
+    ],
+    "Cord": [
+      0.025,
+      0.03,
+      0.035,
+      1
+    ]
+  },
+  "assets": [
+    {
+      "id": "column_stub_w0p30_d0p30_h0p30",
+      "kind": "column_stub",
+      "param": 0.3,
+      "nominal": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "pivot": "bottom-left-front concrete corner; cage attaches separately at z=stub height",
+      "illustrative_unverified": true,
+      "lods": [
+        {
+          "level": 0,
+          "file": "exports/column_stub_w0p30_d0p30_h0p30__LOD0.glb",
+          "triangles": 44,
+          "vertices": 24,
+          "materials": [
+            "Concrete"
+          ],
+          "bounds": {
+            "min_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "max_m": [
+              0.30000001192092896,
+              0.30000001192092896,
+              0.30000001192092896
+            ],
+            "size_m": [
+              0.30000001192092896,
+              0.30000001192092896,
+              0.30000001192092896
+            ]
+          },
+          "source_closed_manifold": true,
+          "source_positive_volume": true,
+          "identity_transform": true
+        },
+        {
+          "level": 1,
+          "file": "exports/column_stub_w0p30_d0p30_h0p30__LOD1.glb",
+          "triangles": 12,
+          "vertices": 8,
+          "materials": [
+            "Concrete"
+          ],
+          "bounds": {
+            "min_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "max_m": [
+              0.30000001192092896,
+              0.30000001192092896,
+              0.30000001192092896
+            ],
+            "size_m": [
+              0.30000001192092896,
+              0.30000001192092896,
+              0.30000001192092896
+            ]
+          },
+          "source_closed_manifold": true,
+          "source_positive_volume": true,
+          "identity_transform": true
+        }
+      ]
+    },
+    {
+      "id": "rebar_cage_w0p30_d0p30_h0p30",
+      "kind": "rebar_cage",
+      "param": 0.3,
+      "nominal": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "pivot": "nominal 0.3 x 0.3 column footprint corner; rod bottoms at z=0; place at column/cap top",
+      "illustrative_unverified": true,
+      "lods": [
+        {
+          "level": 0,
+          "file": "exports/rebar_cage_w0p30_d0p30_h0p30__LOD0.glb",
+          "triangles": 576,
+          "vertices": 296,
+          "materials": [
+            "Rebar"
+          ],
+          "bounds": {
+            "min_m": [
+              0.04399999976158142,
+              0.04399999976158142,
+              0.0
+            ],
+            "max_m": [
+              0.25600001215934753,
+              0.25600001215934753,
+              0.30000001192092896
+            ],
+            "size_m": [
+              0.2120000123977661,
+              0.2120000123977661,
+              0.30000001192092896
+            ]
+          },
+          "source_closed_manifold": true,
+          "source_positive_volume": true,
+          "identity_transform": true
+        },
+        {
+          "level": 1,
+          "file": "exports/rebar_cage_w0p30_d0p30_h0p30__LOD1.glb",
+          "triangles": 208,
+          "vertices": 112,
+          "materials": [
+            "Rebar"
+          ],
+          "bounds": {
+            "min_m": [
+              0.04399999976158142,
+              0.04399999976158142,
+              0.0
+            ],
+            "max_m": [
+              0.25600001215934753,
+              0.25600001215934753,
+              0.30000001192092896
+            ],
+            "size_m": [
+              0.2120000123977661,
+              0.2120000123977661,
+              0.30000001192092896
+            ]
+          },
+          "source_closed_manifold": true,
+          "source_positive_volume": true,
+          "identity_transform": true
+        }
+      ]
+    },
+    {
+      "id": "column_stub_w0p30_d0p30_h0p55",
+      "kind": "column_stub",
+      "param": 0.55,
+      "nominal": [
+        0.3,
+        0.3,
+        0.55
+      ],
+      "pivot": "bottom-left-front concrete corner; cage attaches separately at z=stub height",
+      "illustrative_unverified": true,
+      "lods": [
+        {
+          "level": 0,
+          "file": "exports/column_stub_w0p30_d0p30_h0p55__LOD0.glb",
+          "triangles": 44,
+          "vertices": 24,
+          "materials": [
+            "Concrete"
+          ],
+          "bounds": {
+            "min_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "max_m": [
+              0.30000001192092896,
+              0.30000001192092896,
+              0.550000011920929
+            ],
+            "size_m": [
+              0.30000001192092896,
+              0.30000001192092896,
+              0.550000011920929
+            ]
+          },
+          "source_closed_manifold": true,
+          "source_positive_volume": true,
+          "identity_transform": true
+        },
+        {
+          "level": 1,
+          "file": "exports/column_stub_w0p30_d0p30_h0p55__LOD1.glb",
+          "triangles": 12,
+          "vertices": 8,
+          "materials": [
+            "Concrete"
+          ],
+          "bounds": {
+            "min_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "max_m": [
+              0.30000001192092896,
+              0.30000001192092896,
+              0.550000011920929
+            ],
+            "size_m": [
+              0.30000001192092896,
+              0.30000001192092896,
+              0.550000011920929
+            ]
+          },
+          "source_closed_manifold": true,
+          "source_positive_volume": true,
+          "identity_transform": true
+        }
+      ]
+    },
+    {
+      "id": "rebar_cage_w0p30_d0p30_h0p55",
+      "kind": "rebar_cage",
+      "param": 0.55,
+      "nominal": [
+        0.3,
+        0.3,
+        0.55
+      ],
+      "pivot": "nominal 0.3 x 0.3 column footprint corner; rod bottoms at z=0; place at column/cap top",
+      "illustrative_unverified": true,
+      "lods": [
+        {
+          "level": 0,
+          "file": "exports/rebar_cage_w0p30_d0p30_h0p55__LOD0.glb",
+          "triangles": 576,
+          "vertices": 296,
+          "materials": [
+            "Rebar"
+          ],
+          "bounds": {
+            "min_m": [
+              0.04399999976158142,
+              0.04399999976158142,
+              0.0
+            ],
+            "max_m": [
+              0.25600001215934753,
+              0.25600001215934753,
+              0.550000011920929
+            ],
+            "size_m": [
+              0.2120000123977661,
+              0.2120000123977661,
+              0.550000011920929
+            ]
+          },
+          "source_closed_manifold": true,
+          "source_positive_volume": true,
+          "identity_transform": true
+        },
+        {
+          "level": 1,
+          "file": "exports/rebar_cage_w0p30_d0p30_h0p55__LOD1.glb",
+          "triangles": 208,
+          "vertices": 112,
+          "materials": [
+            "Rebar"
+          ],
+          "bounds": {
+            "min_m": [
+              0.04399999976158142,
+              0.04399999976158142,
+              0.0
+            ],
+            "max_m": [
+              0.25600001215934753,
+              0.25600001215934753,
+              0.550000011920929
+            ],
+            "size_m": [
+              0.2120000123977661,
+              0.2120000123977661,
+              0.550000011920929
+            ]
+          },
+          "source_closed_manifold": true,
+          "source_positive_volume": true,
+          "identity_transform": true
+        }
+      ]
+    },
+    {
+      "id": "column_stub_w0p30_d0p30_h0p80",
+      "kind": "column_stub",
+      "param": 0.8,
+      "nominal": [
+        0.3,
+        0.3,
+        0.8
+      ],
+      "pivot": "bottom-left-front concrete corner; cage attaches separately at z=stub height",
+      "illustrative_unverified": true,
+      "lods": [
+        {
+          "level": 0,
+          "file": "exports/column_stub_w0p30_d0p30_h0p80__LOD0.glb",
+          "triangles": 44,
+          "vertices": 24,
+          "materials": [
+            "Concrete"
+          ],
+          "bounds": {
+            "min_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "max_m": [
+              0.30000001192092896,
+              0.30000001192092896,
+              0.800000011920929
+            ],
+            "size_m": [
+              0.30000001192092896,
+              0.30000001192092896,
+              0.800000011920929
+            ]
+          },
+          "source_closed_manifold": true,
+          "source_positive_volume": true,
+          "identity_transform": true
+        },
+        {
+          "level": 1,
+          "file": "exports/column_stub_w0p30_d0p30_h0p80__LOD1.glb",
+          "triangles": 12,
+          "vertices": 8,
+          "materials": [
+            "Concrete"
+          ],
+          "bounds": {
+            "min_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "max_m": [
+              0.30000001192092896,
+              0.30000001192092896,
+              0.800000011920929
+            ],
+            "size_m": [
+              0.30000001192092896,
+              0.30000001192092896,
+              0.800000011920929
+            ]
+          },
+          "source_closed_manifold": true,
+          "source_positive_volume": true,
+          "identity_transform": true
+        }
+      ]
+    },
+    {
+      "id": "rebar_cage_w0p30_d0p30_h0p80",
+      "kind": "rebar_cage",
+      "param": 0.8,
+      "nominal": [
+        0.3,
+        0.3,
+        0.8
+      ],
+      "pivot": "nominal 0.3 x 0.3 column footprint corner; rod bottoms at z=0; place at column/cap top",
+      "illustrative_unverified": true,
+      "lods": [
+        {
+          "level": 0,
+          "file": "exports/rebar_cage_w0p30_d0p30_h0p80__LOD0.glb",
+          "triangles": 576,
+          "vertices": 296,
+          "materials": [
+            "Rebar"
+          ],
+          "bounds": {
+            "min_m": [
+              0.04399999976158142,
+              0.04399999976158142,
+              0.0
+            ],
+            "max_m": [
+              0.25600001215934753,
+              0.25600001215934753,
+              0.800000011920929
+            ],
+            "size_m": [
+              0.2120000123977661,
+              0.2120000123977661,
+              0.800000011920929
+            ]
+          },
+          "source_closed_manifold": true,
+          "source_positive_volume": true,
+          "identity_transform": true
+        },
+        {
+          "level": 1,
+          "file": "exports/rebar_cage_w0p30_d0p30_h0p80__LOD1.glb",
+          "triangles": 208,
+          "vertices": 112,
+          "materials": [
+            "Rebar"
+          ],
+          "bounds": {
+            "min_m": [
+              0.04399999976158142,
+              0.04399999976158142,
+              0.0
+            ],
+            "max_m": [
+              0.25600001215934753,
+              0.25600001215934753,
+              0.800000011920929
+            ],
+            "size_m": [
+              0.2120000123977661,
+              0.2120000123977661,
+              0.800000011920929
+            ]
+          },
+          "source_closed_manifold": true,
+          "source_positive_volume": true,
+          "identity_transform": true
+        }
+      ]
+    },
+    {
+      "id": "column_cap_w0p30_d0p30_h0p06",
+      "kind": "column_cap",
+      "param": 0,
+      "nominal": [
+        0.3,
+        0.3,
+        0.06
+      ],
+      "pivot": "bottom-left-front cap corner",
+      "illustrative_unverified": true,
+      "lods": [
+        {
+          "level": 0,
+          "file": "exports/column_cap_w0p30_d0p30_h0p06__LOD0.glb",
+          "triangles": 44,
+          "vertices": 24,
+          "materials": [
+            "Concrete"
+          ],
+          "bounds": {
+            "min_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "max_m": [
+              0.30000001192092896,
+              0.30000001192092896,
+              0.05999999865889549
+            ],
+            "size_m": [
+              0.30000001192092896,
+              0.30000001192092896,
+              0.05999999865889549
+            ]
+          },
+          "source_closed_manifold": true,
+          "source_positive_volume": true,
+          "identity_transform": true
+        },
+        {
+          "level": 1,
+          "file": "exports/column_cap_w0p30_d0p30_h0p06__LOD1.glb",
+          "triangles": 12,
+          "vertices": 8,
+          "materials": [
+            "Concrete"
+          ],
+          "bounds": {
+            "min_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "max_m": [
+              0.30000001192092896,
+              0.30000001192092896,
+              0.05999999865889549
+            ],
+            "size_m": [
+              0.30000001192092896,
+              0.30000001192092896,
+              0.05999999865889549
+            ]
+          },
+          "source_closed_manifold": true,
+          "source_positive_volume": true,
+          "identity_transform": true
+        }
+      ]
+    },
+    {
+      "id": "solar_heater_collector2x1_tank150proxy",
+      "kind": "solar_heater",
+      "param": 0,
+      "nominal": [
+        2,
+        1,
+        null
+      ],
+      "pivot": "collector footprint lower-left/front ground plane; collector tilted 35 degrees",
+      "illustrative_unverified": true,
+      "lods": [
+        {
+          "level": 0,
+          "file": "exports/solar_heater_collector2x1_tank150proxy__LOD0.glb",
+          "triangles": 964,
+          "vertices": 520,
+          "materials": [
+            "Frame",
+            "Glass",
+            "Metal"
+          ],
+          "bounds": {
+            "min_m": [
+              0.0,
+              -0.02581094019114971,
+              -0.0013629570603370667
+            ],
+            "max_m": [
+              2.0,
+              1.1899999380111694,
+              1.3100001811981201
+            ],
+            "size_m": [
+              2.0,
+              1.2158108782023191,
+              1.3113631382584572
+            ]
+          },
+          "source_closed_manifold": true,
+          "source_positive_volume": true,
+          "identity_transform": true
+        },
+        {
+          "level": 1,
+          "file": "exports/solar_heater_collector2x1_tank150proxy__LOD1.glb",
+          "triangles": 448,
+          "vertices": 256,
+          "materials": [
+            "Frame",
+            "Glass",
+            "Metal"
+          ],
+          "bounds": {
+            "min_m": [
+              0.0,
+              -0.02581094019114971,
+              -0.0013629570603370667
+            ],
+            "max_m": [
+              2.0,
+              1.1899999380111694,
+              1.3100001811981201
+            ],
+            "size_m": [
+              2.0,
+              1.2158108782023191,
+              1.3113631382584572
+            ]
+          },
+          "source_closed_manifold": true,
+          "source_positive_volume": true,
+          "identity_transform": true
+        }
+      ]
+    },
+    {
+      "id": "water_tank_blue_existing_dimensions",
+      "kind": "tank",
+      "param": "Plastic_Blue",
+      "nominal": [
+        1.206,
+        1.343,
+        1.581
+      ],
+      "pivot": "exact v006 seated-lid tank origin preserved; body axis x=.58,y=.58; outlet projects toward -Y",
+      "illustrative_unverified": true,
+      "lods": [
+        {
+          "level": 0,
+          "file": "exports/water_tank_blue_existing_dimensions__LOD0.glb",
+          "triangles": 2888,
+          "vertices": 1488,
+          "materials": [
+            "Metal",
+            "Plastic_Blue"
+          ],
+          "bounds": {
+            "min_m": [
+              -0.023000001907348633,
+              -0.1600000113248825,
+              0.0
+            ],
+            "max_m": [
+              1.1829999685287476,
+              1.1829999685287476,
+              1.5809999704360962
+            ],
+            "size_m": [
+              1.2059999704360962,
+              1.34299997985363,
+              1.5809999704360962
+            ]
+          },
+          "source_closed_manifold": true,
+          "source_positive_volume": true,
+          "identity_transform": true
+        },
+        {
+          "level": 1,
+          "file": "exports/water_tank_blue_existing_dimensions__LOD1.glb",
+          "triangles": 2360,
+          "vertices": 1200,
+          "materials": [
+            "Metal",
+            "Plastic_Blue"
+          ],
+          "bounds": {
+            "min_m": [
+              -0.023000001907348633,
+              -0.1600000113248825,
+              0.0
+            ],
+            "max_m": [
+              1.1829999685287476,
+              1.1829999685287476,
+              1.5809999704360962
+            ],
+            "size_m": [
+              1.2059999704360962,
+              1.34299997985363,
+              1.5809999704360962
+            ]
+          },
+          "source_closed_manifold": true,
+          "source_positive_volume": true,
+          "identity_transform": true
+        }
+      ]
+    },
+    {
+      "id": "water_tank_white_existing_dimensions",
+      "kind": "tank",
+      "param": "Plastic_White",
+      "nominal": [
+        1.206,
+        1.343,
+        1.581
+      ],
+      "pivot": "exact v006 seated-lid tank origin preserved; body axis x=.58,y=.58; outlet projects toward -Y",
+      "illustrative_unverified": true,
+      "lods": [
+        {
+          "level": 0,
+          "file": "exports/water_tank_white_existing_dimensions__LOD0.glb",
+          "triangles": 2888,
+          "vertices": 1488,
+          "materials": [
+            "Metal",
+            "Plastic_White"
+          ],
+          "bounds": {
+            "min_m": [
+              -0.023000001907348633,
+              -0.1600000113248825,
+              0.0
+            ],
+            "max_m": [
+              1.1829999685287476,
+              1.1829999685287476,
+              1.5809999704360962
+            ],
+            "size_m": [
+              1.2059999704360962,
+              1.34299997985363,
+              1.5809999704360962
+            ]
+          },
+          "source_closed_manifold": true,
+          "source_positive_volume": true,
+          "identity_transform": true
+        },
+        {
+          "level": 1,
+          "file": "exports/water_tank_white_existing_dimensions__LOD1.glb",
+          "triangles": 2360,
+          "vertices": 1200,
+          "materials": [
+            "Metal",
+            "Plastic_White"
+          ],
+          "bounds": {
+            "min_m": [
+              -0.023000001907348633,
+              -0.1600000113248825,
+              0.0
+            ],
+            "max_m": [
+              1.1829999685287476,
+              1.1829999685287476,
+              1.5809999704360962
+            ],
+            "size_m": [
+              1.2059999704360962,
+              1.34299997985363,
+              1.5809999704360962
+            ]
+          },
+          "source_closed_manifold": true,
+          "source_positive_volume": true,
+          "identity_transform": true
+        }
+      ]
+    },
+    {
+      "id": "open_monopitch_canopy_w4_d3",
+      "kind": "canopy",
+      "param": 0,
+      "nominal": [
+        4,
+        3,
+        2.86
+      ],
+      "pivot": "Actual LOW ROOF CORNER at (0,0,0), top surface x0/y0; +X along 4 m low edge, +Y toward high edge; legs extend down to Z=-2.26 m. For ground placement translate Z=+2.26 m.",
+      "illustrative_unverified": true,
+      "lods": [
+        {
+          "level": 0,
+          "file": "exports/open_monopitch_canopy_w4_d3__LOD0.glb",
+          "triangles": 956,
+          "vertices": 500,
+          "materials": [
+            "Frame",
+            "Metal"
+          ],
+          "bounds": {
+            "min_m": [
+              0.0,
+              0.0,
+              -2.259999990463257
+            ],
+            "max_m": [
+              4.0,
+              3.0,
+              0.5999999046325684
+            ],
+            "size_m": [
+              4.0,
+              3.0,
+              2.859999895095825
+            ]
+          },
+          "source_closed_manifold": true,
+          "source_positive_volume": true,
+          "identity_transform": true
+        },
+        {
+          "level": 1,
+          "file": "exports/open_monopitch_canopy_w4_d3__LOD1.glb",
+          "triangles": 220,
+          "vertices": 132,
+          "materials": [
+            "Frame",
+            "Metal"
+          ],
+          "bounds": {
+            "min_m": [
+              0.0,
+              0.0,
+              -2.259999990463257
+            ],
+            "max_m": [
+              4.0,
+              3.0,
+              0.5999999046325684
+            ],
+            "size_m": [
+              4.0,
+              3.0,
+              2.859999895095825
+            ]
+          },
+          "source_closed_manifold": true,
+          "source_positive_volume": true,
+          "identity_transform": true
+        }
+      ],
+      "roof_corner_to_ground_m": [
+        0,
+        0,
+        -2.26
+      ]
+    },
+    {
+      "id": "dish_d0p80",
+      "kind": "dish",
+      "param": 0,
+      "nominal": [
+        0.8,
+        null,
+        null
+      ],
+      "pivot": "base-plate lower-left-front ground corner; bowl projects outside base; faces -Y/up",
+      "illustrative_unverified": true,
+      "lods": [
+        {
+          "level": 0,
+          "file": "exports/dish_d0p80__LOD0.glb",
+          "triangles": 1152,
+          "vertices": 586,
+          "materials": [
+            "Frame",
+            "Metal",
+            "Plastic_White"
+          ],
+          "bounds": {
+            "min_m": [
+              -0.25,
+              -0.411835640668869,
+              0.0
+            ],
+            "max_m": [
+              0.550000011920929,
+              0.36410561203956604,
+              1.1264101266860962
+            ],
+            "size_m": [
+              0.800000011920929,
+              0.7759412527084351,
+              1.1264101266860962
+            ]
+          },
+          "source_closed_manifold": true,
+          "source_positive_volume": true,
+          "identity_transform": true
+        },
+        {
+          "level": 1,
+          "file": "exports/dish_d0p80__LOD1.glb",
+          "triangles": 480,
+          "vertices": 250,
+          "materials": [
+            "Frame",
+            "Metal",
+            "Plastic_White"
+          ],
+          "bounds": {
+            "min_m": [
+              -0.25,
+              -0.411835640668869,
+              0.0
+            ],
+            "max_m": [
+              0.550000011920929,
+              0.36410561203956604,
+              1.1264101266860962
+            ],
+            "size_m": [
+              0.800000011920929,
+              0.7759412527084351,
+              1.1264101266860962
+            ]
+          },
+          "source_closed_manifold": true,
+          "source_positive_volume": true,
+          "identity_transform": true
+        }
+      ]
+    },
+    {
+      "id": "clothes_line_frame_w3_d1p5",
+      "kind": "clothes_frame",
+      "param": 0,
+      "nominal": [
+        3,
+        1.5,
+        1.825
+      ],
+      "pivot": "nominal lower-left-front ground corner; lines run +X",
+      "illustrative_unverified": true,
+      "lods": [
+        {
+          "level": 0,
+          "file": "exports/clothes_line_frame_w3_d1p5__LOD0.glb",
+          "triangles": 1728,
+          "vertices": 898,
+          "materials": [
+            "Cord",
+            "Frame",
+            "Metal"
+          ],
+          "bounds": {
+            "min_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "max_m": [
+              3.0,
+              1.5,
+              1.8250000476837158
+            ],
+            "size_m": [
+              3.0,
+              1.5,
+              1.8250000476837158
+            ]
+          },
+          "source_closed_manifold": true,
+          "source_positive_volume": true,
+          "identity_transform": true
+        },
+        {
+          "level": 1,
+          "file": "exports/clothes_line_frame_w3_d1p5__LOD1.glb",
+          "triangles": 512,
+          "vertices": 300,
+          "materials": [
+            "Cord",
+            "Frame",
+            "Metal"
+          ],
+          "bounds": {
+            "min_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "max_m": [
+              3.0,
+              1.5,
+              1.8250000476837158
+            ],
+            "size_m": [
+              3.0,
+              1.5,
+              1.8250000476837158
+            ]
+          },
+          "source_closed_manifold": true,
+          "source_positive_volume": true,
+          "identity_transform": true
+        }
+      ]
+    }
+  ]
+}

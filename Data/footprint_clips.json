@@ -1,0 +1,259 @@
+{
+ "_source": "Hand-maintained footprint clips, read by Tools/footprint_clips.py (make_facade_specs -> Blender facades + parts, make_meshes, make_street, make_props). A building intersecting a clip keeps footprint - clip; slivers (< 6 m2 or < 1.5 m wide) are skipped and logged. Remove a clip to revert it.",
+ "clips": [
+  {
+   "id": "tinau_gadhi_tole_underpass_passage",
+   "polygon_local_m": [
+    [
+     -685.66,
+     262.64
+    ],
+    [
+     -685.42,
+     262.58
+    ],
+    [
+     -695.37,
+     225.45
+    ],
+    [
+     -695.99,
+     223.17
+    ],
+    [
+     -696.34,
+     222.26
+    ],
+    [
+     -703.62,
+     224.21
+    ],
+    [
+     -703.15,
+     225.45
+    ],
+    [
+     -702.67,
+     227.19
+    ],
+    [
+     -692.67,
+     264.52
+    ],
+    [
+     -692.43,
+     264.45
+    ],
+    [
+     -692.04,
+     265.88
+    ],
+    [
+     -691.48,
+     265.73
+    ],
+    [
+     -689.99,
+     269.84
+    ],
+    [
+     -689.53,
+     271.54
+    ],
+    [
+     -688.84,
+     275.64
+    ],
+    [
+     -683.01,
+     274.08
+    ],
+    [
+     -683.7,
+     270.07
+    ],
+    [
+     -684.29,
+     267.92
+    ],
+    [
+     -685.68,
+     264.18
+    ],
+    [
+     -685.28,
+     264.07
+    ],
+    [
+     -685.66,
+     262.64
+    ]
+   ],
+   "basis": "Straight passage (level_overrides straight_passages tinau_gadhi_tole_underpass_axis, bearing 195.0 deg, axis ESTIMATE): 21.5 m each side of the highway crossing (fill toe = highway half 3.75 + 1 + 6.75 m side slope, + 10 m), passage width 5.0 m + 1.0 m each side for the concrete sidewalls, plus the retaining-wall cut corridor (+0.25 m) through the north 10 m blend (NOT measured; survey: width, wall edges and mouth stations unknown). Replaces the earlier corridor along the kinked OSM ways.",
+   "src": "Playtest 2026-10-14 ('building inside the underpass or right at the exit'); survey TERRAIN-SURFACE-20261014-002 portal_access_addendum (June 2024: clear continuous paved passage between concrete sidewalls under the highway roof; real flanking fronts kept).",
+   "known_hits": {
+    "w983910303": "OSM footprint overlaps the straight passage by 47.2 m2 (347 m2 footprint); clipped, not deleted"
+   }
+  },
+  {
+   "id": "ganesh_path_lane_north_of_underpass",
+   "polygon_local_m": [
+    [
+     -679.33,
+     297.77
+    ],
+    [
+     -681.96,
+     288.24
+    ],
+    [
+     -684.36,
+     272.51
+    ],
+    [
+     -684.75,
+     270.44
+    ],
+    [
+     -685.28,
+     268.45
+    ],
+    [
+     -688.95,
+     269.44
+    ],
+    [
+     -688.45,
+     271.29
+    ],
+    [
+     -688.11,
+     273.14
+    ],
+    [
+     -685.68,
+     289.04
+    ],
+    [
+     -682.99,
+     298.79
+    ],
+    [
+     -679.33,
+     297.77
+    ]
+   ],
+   "basis": "ESTIMATE (NOT measured): OSM 117484949 (Ganesh Path / New Road) 3.5 m lane + 0.15 m each side, n 269-298 just north of the underpass. The OSM footprints w983910306 (west) and w983910317 (east) reach up to 0.64 / 0.9 m into the mapped lane, leaving ~1.5-2 m between them, so a car cannot pass (drive test stop 47 stuck at 42 m against w983910317's facade parts). Lane kept clear; the buildings keep the rest of their footprints. Remove this clip to revert.",
+   "src": "Drive QA 2026-10-14 (Saved/Tour/20261014_072014 and 072452 drive.txt, stop 47).",
+   "known_hits": {
+    "w983910306": "OSM footprint overlaps the mapped lane by 0.7 m2 (39 m2 footprint); clipped, not deleted",
+    "w983910312": "OSM footprint overlaps the mapped lane by 0.0 m2 (120 m2 footprint); clipped, not deleted",
+    "w983910317": "OSM footprint overlaps the mapped lane by 2.1 m2 (54 m2 footprint); clipped, not deleted"
+   }
+  },
+  {
+   "id": "hwy_west_stairs_s3_clear",
+   "polygon_local_m": [
+    [
+     -603.66,
+     211.13
+    ],
+    [
+     -600.89,
+     229.12
+    ],
+    [
+     -598.22,
+     228.71
+    ],
+    [
+     -600.99,
+     210.72
+    ],
+    [
+     -603.66,
+     211.13
+    ]
+   ],
+   "basis": "Project rule 2026-10-14 (roads over footprints: trim anything that disturbs the road). FABDEM terrain pass 2026-10-15: the Tinau west-end south stairs S3 now need 56 risers (~9.5 m drop to the lower south ground), the 17.6 m flight touched one footprint by 0.52 m2. Stair polygon + 0.3 m clip. Remove to revert.",
+   "src": "test_road_profile stairs-clear-of-footprints check, r7 Data regen."
+  }
+ ],
+ "auto_carriageway": {
+  "enabled": true,
+  "margin_m": 0.15,
+  "exclude_classes": [
+   "path",
+   "footway",
+   "steps",
+   "pedestrian",
+   "cycleway",
+   "bridleway",
+   "corridor",
+   "elevator"
+  ],
+  "basis": "Playtest 2026-10-14: 'yes trim anything that disturbs the road, I dont think real buildings wouldve disturbed the road either'. Generated building footprints are clipped against every drawn ground carriageway (roads_v2 Road/RoadMinor/Track section width, straight passages included; footpaths, medians and bridge decks not) + margin 0.15 m (ESTIMATE). Pedestrian classes are excluded (OSM runs them through arcades/passages). Slivers < 6 m2 or < 1.5 m wide are suppressed and logged. Set enabled false to revert; butwal_data is never edited. 2026-10-15: margin 0.15 -> 0.35 m so facade parts (shutters protrude ~0.21 m) stay off the carriageway (drive test stop 43 grazed a rolling shutter at (-674.2,316.5) on 3.5 m lane 117484949_0, facade 0.1 m from the edge). 2026-10-15 11:15Z: margin back to 0.15 m; the stop-43 shutter is handled by the local clip ganesh_path_lane_shutter_w983910287 (a town-wide 0.35 m stays a prepared option pending the impact count)."
+ },
+ "inactive_clips": [
+  {
+   "id": "ganesh_path_lane_shutter_w983910287",
+   "polygon_local_m": [
+    [
+     -673.95,
+     316.49
+    ],
+    [
+     -677.96,
+     301.98
+    ],
+    [
+     -682.01,
+     303.09
+    ],
+    [
+     -677.72,
+     318.59
+    ],
+    [
+     -677.46,
+     319.17
+    ],
+    [
+     -677.2,
+     319.5
+    ],
+    [
+     -676.5,
+     319.97
+    ],
+    [
+     -673.47,
+     321.22
+    ],
+    [
+     -663.03,
+     323.35
+    ],
+    [
+     -661.45,
+     319.46
+    ],
+    [
+     -662.22,
+     319.19
+    ],
+    [
+     -672.25,
+     317.19
+    ],
+    [
+     -673.95,
+     316.49
+    ]
+   ],
+   "basis": "ESTIMATE (NOT measured): OSM 117484949 (Ganesh Path / New Road) 3.5 m lane + 0.35 m each side, 30 m around the drive-test contact. Footprint w983910287 faces the lane 0.1 m from its edge and its rolling-shutter facade parts (~0.21 m deep) reached over the lane by ~0.1 m (drive test stop 43 contact at (-674.2,316.5), 2026-10-15). LOCAL clip only; the building keeps the rest of its footprint. Remove this clip to revert.",
+   "src": "Drive QA 2026-10-15 (Saved/Tour/20261015_035956/drive.txt, stop 43); survey 11:08Z asked for a local remedy first.",
+   "inactive_basis": "Project decision 2026-10-15 12:09Z: fix the shutter placement instead, preserving w983910287 and w983910286 footprints (Data/part_overrides.json). Kept here as inactive history; Tools/footprint_clips.py reads only \"clips\"."
+  }
+ ]
+}

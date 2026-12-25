@@ -1,0 +1,361 @@
+{
+  "lamp_mirror_max_vertex_residual_m": 2.384185791015625e-07,
+  "checks": [
+    {
+      "pair": [
+        "SM_seat_L_LOD0",
+        "SM_roll_hoops_LOD0"
+      ],
+      "axis_separation_m": 0.11250001192092896,
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "SM_seat_L_LOD0",
+        "SM_roof_stowed_LOD0"
+      ],
+      "axis_separation_m": 0.2279999852180481,
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "SM_seat_L_LOD0",
+        "SM_windscreen_LOD0"
+      ],
+      "axis_separation_m": 0.015011332929134369,
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "SM_seat_L_LOD0",
+        "SM_body_LOD0"
+      ],
+      "axis_separation_m": -0.6361426413059235,
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "SM_seat_L_LOD0",
+        "SM_glass_LOD0"
+      ],
+      "axis_separation_m": 0.04807347431778908,
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "SM_seat_L_LOD0",
+        "SM_dashboard_LOD0"
+      ],
+      "axis_separation_m": 0.21400000154972076,
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "SM_seat_L_LOD0",
+        "SM_steering_LOD0"
+      ],
+      "axis_separation_m": 0.03833544999361038,
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "SM_seat_L_LOD0",
+        "SM_wind_blocker_LOD0"
+      ],
+      "axis_separation_m": 0.1850000023841858,
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "SM_seat_R_LOD0",
+        "SM_roll_hoops_LOD0"
+      ],
+      "axis_separation_m": 0.11250001192092896,
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "SM_seat_R_LOD0",
+        "SM_roof_stowed_LOD0"
+      ],
+      "axis_separation_m": 0.2279999852180481,
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "SM_seat_R_LOD0",
+        "SM_windscreen_LOD0"
+      ],
+      "axis_separation_m": 0.015011332929134369,
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "SM_seat_R_LOD0",
+        "SM_body_LOD0"
+      ],
+      "axis_separation_m": -0.6361426413059235,
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "SM_seat_R_LOD0",
+        "SM_glass_LOD0"
+      ],
+      "axis_separation_m": 0.04807347431778908,
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "SM_seat_R_LOD0",
+        "SM_dashboard_LOD0"
+      ],
+      "axis_separation_m": 0.21400000154972076,
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "SM_seat_R_LOD0",
+        "SM_steering_LOD0"
+      ],
+      "axis_separation_m": 0.2925366833806038,
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "SM_seat_R_LOD0",
+        "SM_wind_blocker_LOD0"
+      ],
+      "axis_separation_m": 0.1850000023841858,
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "SM_body_LOD0",
+        "SM_Wheel_FL_LOD0"
+      ],
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "SM_body_LOD0",
+        "SM_Wheel_FR_LOD0"
+      ],
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "SM_body_LOD0",
+        "SM_Wheel_RL_LOD0"
+      ],
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "SM_body_LOD0",
+        "SM_Wheel_RR_LOD0"
+      ],
+      "surface_triangle_intersections": 0,
+      "pass": true
+    }
+  ],
+  "topology": [
+    {
+      "object": "SM_body_LOD0",
+      "triangles": 137309,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "boundary_edges": 4999,
+      "nonmanifold_edges": 5117
+    },
+    {
+      "object": "SM_undercarriage_LOD0",
+      "triangles": 1352,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "boundary_edges": 628,
+      "nonmanifold_edges": 628
+    },
+    {
+      "object": "SM_interior_LOD0",
+      "triangles": 32906,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "boundary_edges": 428,
+      "nonmanifold_edges": 428
+    },
+    {
+      "object": "SM_panel_gaps_LOD0",
+      "triangles": 10380,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "boundary_edges": 480,
+      "nonmanifold_edges": 480
+    },
+    {
+      "object": "SM_detail_LOD0",
+      "triangles": 6440,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "boundary_edges": 72,
+      "nonmanifold_edges": 72
+    },
+    {
+      "object": "SM_lamps_LOD0",
+      "triangles": 26272,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "boundary_edges": 1408,
+      "nonmanifold_edges": 1408
+    },
+    {
+      "object": "SM_grille_LOD0",
+      "triangles": 6340,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "boundary_edges": 708,
+      "nonmanifold_edges": 708
+    },
+    {
+      "object": "SM_glass_LOD0",
+      "triangles": 4098,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "boundary_edges": 6,
+      "nonmanifold_edges": 6
+    },
+    {
+      "object": "SM_windscreen_LOD0",
+      "triangles": 19488,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "object": "SM_mirrors_LOD0",
+      "triangles": 5052,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "boundary_edges": 72,
+      "nonmanifold_edges": 72
+    },
+    {
+      "object": "SM_seat_L_LOD0",
+      "triangles": 7492,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "boundary_edges": 84,
+      "nonmanifold_edges": 84
+    },
+    {
+      "object": "SM_seat_R_LOD0",
+      "triangles": 7492,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "boundary_edges": 84,
+      "nonmanifold_edges": 84
+    },
+    {
+      "object": "SM_roll_hoops_LOD0",
+      "triangles": 2528,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "object": "SM_roof_stowed_LOD0",
+      "triangles": 8364,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "boundary_edges": 152,
+      "nonmanifold_edges": 152
+    },
+    {
+      "object": "SM_wind_blocker_LOD0",
+      "triangles": 884,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "object": "SM_dashboard_LOD0",
+      "triangles": 7904,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "boundary_edges": 1128,
+      "nonmanifold_edges": 1128
+    },
+    {
+      "object": "SM_steering_LOD0",
+      "triangles": 3024,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "object": "SM_Wheel_FL_LOD0",
+      "triangles": 20116,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "boundary_edges": 2400,
+      "nonmanifold_edges": 2400
+    },
+    {
+      "object": "SM_brakes_LOD0",
+      "triangles": 368,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "object": "SM_Wheel_FR_LOD0",
+      "triangles": 20116,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "boundary_edges": 2400,
+      "nonmanifold_edges": 2400
+    },
+    {
+      "object": "SM_Wheel_RL_LOD0",
+      "triangles": 20116,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "boundary_edges": 2400,
+      "nonmanifold_edges": 2400
+    },
+    {
+      "object": "SM_Wheel_RR_LOD0",
+      "triangles": 20116,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "boundary_edges": 2400,
+      "nonmanifold_edges": 2400
+    }
+  ],
+  "fatal_issues": [],
+  "scope": "Rest-pose mesh-surface tests and conservative axis-separation checks. No swept steering, suspension travel, animation, UE import, game performance or physics validation. Open panels are intentional rendering surfaces, not watertight CAD."
+}

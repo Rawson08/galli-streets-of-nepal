@@ -1,0 +1,5813 @@
+{
+ "1745c92e50b441c6bf6588e11cdba538": {
+  "name": "Overhead Water tank",
+  "author": "Nodeaxis Interactive",
+  "licence": "CC Attribution",
+  "dest": "/Game/Butwal/Assets/Overhead_Water_tank",
+  "meshes": [
+   {
+    "path": "/Game/Butwal/Assets/Overhead_Water_tank/model/StaticMeshes/model.model",
+    "class": "StaticMesh",
+    "size_cm": [
+     345,
+     114,
+     129
+    ]
+   }
+  ]
+ },
+ "17ab00cb733443a2b552a2b620a68087": {
+  "name": "Old Bicycle",
+  "author": "Tidominer",
+  "licence": "CC Attribution",
+  "dest": "/Game/Butwal/Assets/Old_Bicycle",
+  "meshes": [
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-Back-Gear-Spikes__0.Bicycle-Back-Gear-Spikes__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     52,
+     3,
+     52
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-Back-Gear__0.Bicycle-Back-Gear__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     40,
+     3,
+     40
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-Back-Tire-Pattern_Bicycle-Tire_0.Bicycle-Back-Tire-Pattern_Bicycle-Tire_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     586,
+     35,
+     586
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-Back-Tire-Ring_Bicycle-Iron_0.Bicycle-Back-Tire-Ring_Bicycle-Iron_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     529,
+     97,
+     529
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-Back-Tire_Bicycle-Tire_0.Bicycle-Back-Tire_Bicycle-Tire_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     584,
+     32,
+     584
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-Body_Bicycle-Body_0.Bicycle-Body_Bicycle-Body_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     966,
+     99,
+     491
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-Body_Bicycle-Iron_0.Bicycle-Body_Bicycle-Iron_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     793,
+     119,
+     577
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-Center-Gear-Spikes_Bicycle-Gear_0.Bicycle-Center-Gear-Spikes_Bicycle-Gear_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     170,
+     5,
+     170
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-Center-Gear_Bicycle-Gear_0.Bicycle-Center-Gear_Bicycle-Gear_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     157,
+     5,
+     157
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-Chain_Bicycle-Chain_0.Bicycle-Chain_Bicycle-Chain_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     531,
+     7,
+     172
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-Chain_Bicycle-Chain_0_a67bc69cda2dcfdc4313129f3c0e71f3.Bicycle-Chain_Bicycle-Chain_0_a67bc69cda2dcfdc4313129f3c0e71f3",
+    "class": "StaticMesh",
+    "size_cm": [
+     91,
+     7,
+     101
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-Front-Tire-Pattern_Bicycle-Tire_0.Bicycle-Front-Tire-Pattern_Bicycle-Tire_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     586,
+     35,
+     586
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-Front-Tire-Ring_Bicycle-Iron_0.Bicycle-Front-Tire-Ring_Bicycle-Iron_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     529,
+     81,
+     529
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-Front-Tire_Bicycle-Tire_0.Bicycle-Front-Tire_Bicycle-Tire_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     584,
+     32,
+     584
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-HandleBars_Bicycle-HandleBars_0.Bicycle-HandleBars_Bicycle-HandleBars_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     91,
+     381,
+     28
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-HandleBars_Bicycle-Iron_0.Bicycle-HandleBars_Bicycle-Iron_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     73,
+     357,
+     66
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-Hub_Bicycle-Iron_0.Bicycle-Hub_Bicycle-Iron_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     40,
+     64,
+     23
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-Left-Back-Spokes-Mesh1__0.Bicycle-Left-Back-Spokes-Mesh1__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     478,
+     20,
+     481
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-Left-Back-Spokes-Mesh2__0.Bicycle-Left-Back-Spokes-Mesh2__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     480,
+     20,
+     480
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-Left-Front-Spokes-Mesh1__0.Bicycle-Left-Front-Spokes-Mesh1__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     478,
+     20,
+     481
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-Left-Front-Spokes-Mesh2__0.Bicycle-Left-Front-Spokes-Mesh2__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     480,
+     20,
+     480
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-Left-Pedal_Bicycle-Iron_0.Bicycle-Left-Pedal_Bicycle-Iron_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     64,
+     71,
+     13
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-Left-Pedal_Bicycle-Pedal_0.Bicycle-Left-Pedal_Bicycle-Pedal_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     63,
+     66,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-Pedals__0.Bicycle-Pedals__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     142,
+     273,
+     260
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-Right-Back-Spokes-Mesh1__0.Bicycle-Right-Back-Spokes-Mesh1__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     480,
+     20,
+     480
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-Right-Back-Spokes-Mesh2__0.Bicycle-Right-Back-Spokes-Mesh2__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     478,
+     20,
+     481
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-Right-Front-Spokes-Mesh1__0.Bicycle-Right-Front-Spokes-Mesh1__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     480,
+     20,
+     480
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-Right-Front-Spokes-Mesh2__0.Bicycle-Right-Front-Spokes-Mesh2__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     478,
+     20,
+     481
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-Right-Pedal_Bicycle-Iron_0.Bicycle-Right-Pedal_Bicycle-Iron_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     64,
+     71,
+     13
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-Right-Pedal_Bicycle-Pedal_0.Bicycle-Right-Pedal_Bicycle-Pedal_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     63,
+     66,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-Seat-Spring_Bicycle-Iron_0.Bicycle-Seat-Spring_Bicycle-Iron_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     43,
+     35,
+     78
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-Seat_Bicycle-Iron_0.Bicycle-Seat_Bicycle-Iron_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     136,
+     92,
+     54
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-Seat_Bicycle-Seat_0.Bicycle-Seat_Bicycle-Seat_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     235,
+     136,
+     77
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Old_Bicycle/model/StaticMeshes/Bicycle-Tark_Bicycle-Iron_0.Bicycle-Tark_Bicycle-Iron_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     389,
+     90,
+     45
+    ]
+   }
+  ]
+ },
+ "3140bc0547e1475ea76295b0cb4fc3a8": {
+  "name": "Mahindra Bolero camper Model",
+  "author": "dkdatta1983",
+  "licence": "CC Attribution",
+  "dest": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model",
+  "meshes": [
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/SkeletalMeshes/Object_336.Object_336",
+    "class": "SkeletalMesh",
+    "size_cm": [
+     11,
+     120,
+     48
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/SkeletalMeshes/Object_402.Object_402",
+    "class": "SkeletalMesh",
+    "size_cm": [
+     186,
+     7,
+     68
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/SkeletalMeshes/Object_414.Object_414",
+    "class": "SkeletalMesh",
+    "size_cm": [
+     25,
+     178,
+     73
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/SkeletalMeshes/Object_416.Object_416",
+    "class": "SkeletalMesh",
+    "size_cm": [
+     27,
+     178,
+     73
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/SkeletalMeshes/Object_418.Object_418",
+    "class": "SkeletalMesh",
+    "size_cm": [
+     24,
+     74,
+     25
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/SkeletalMeshes/Object_420.Object_420",
+    "class": "SkeletalMesh",
+    "size_cm": [
+     22,
+     75,
+     25
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/SkeletalMeshes/Object_498.Object_498",
+    "class": "SkeletalMesh",
+    "size_cm": [
+     170,
+     10,
+     36
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/SkeletalMeshes/Object_500.Object_500",
+    "class": "SkeletalMesh",
+    "size_cm": [
+     33,
+     85,
+     14
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/SkeletalMeshes/Object_502.Object_502",
+    "class": "SkeletalMesh",
+    "size_cm": [
+     7,
+     19,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/SkeletalMeshes/Object_504.Object_504",
+    "class": "SkeletalMesh",
+    "size_cm": [
+     24,
+     74,
+     64
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/SkeletalMeshes/Object_506.Object_506",
+    "class": "SkeletalMesh",
+    "size_cm": [
+     24,
+     74,
+     64
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_10.Object_10",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     7,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_100.Object_100",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     12,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_102.Object_102",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     12,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_104.Object_104",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     7,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_106.Object_106",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     7,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_108.Object_108",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     9,
+     4
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_110.Object_110",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     9,
+     4
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_112.Object_112",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     7,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_114.Object_114",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     5,
+     9
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_116.Object_116",
+    "class": "StaticMesh",
+    "size_cm": [
+     2,
+     2,
+     9
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_118.Object_118",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     4,
+     9
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_12.Object_12",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     7,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_120.Object_120",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     7,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_122.Object_122",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     9,
+     5
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_124.Object_124",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     9,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_126.Object_126",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     7,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_128.Object_128",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     5,
+     9
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_130.Object_130",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     2,
+     9
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_132.Object_132",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     4,
+     8
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_134.Object_134",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     7,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_136.Object_136",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     8,
+     5
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_138.Object_138",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     8,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_14.Object_14",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     12,
+     11
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_140.Object_140",
+    "class": "StaticMesh",
+    "size_cm": [
+     32,
+     83,
+     83
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_142.Object_142",
+    "class": "StaticMesh",
+    "size_cm": [
+     148,
+     429,
+     14
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_144.Object_144",
+    "class": "StaticMesh",
+    "size_cm": [
+     193,
+     17,
+     16
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_146.Object_146",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     12,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_148.Object_148",
+    "class": "StaticMesh",
+    "size_cm": [
+     31,
+     38,
+     38
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_150.Object_150",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     12,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_152.Object_152",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     7,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_154.Object_154",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     7,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_156.Object_156",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     12,
+     11
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_158.Object_158",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     12,
+     11
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_16.Object_16",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     12,
+     11
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_160.Object_160",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     11,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_162.Object_162",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     11,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_164.Object_164",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     12,
+     10
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_166.Object_166",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     12,
+     10
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_168.Object_168",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     10,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_170.Object_170",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     10,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_172.Object_172",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     12,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_174.Object_174",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     12,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_176.Object_176",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     7,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_178.Object_178",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     7,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_18.Object_18",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     11,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_180.Object_180",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     9,
+     4
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_182.Object_182",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     9,
+     4
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_184.Object_184",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     7,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_186.Object_186",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     5,
+     9
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_188.Object_188",
+    "class": "StaticMesh",
+    "size_cm": [
+     2,
+     2,
+     9
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_190.Object_190",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     4,
+     9
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_192.Object_192",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     7,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_194.Object_194",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     9,
+     5
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_196.Object_196",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     9,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_198.Object_198",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     7,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_20.Object_20",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     11,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_200.Object_200",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     5,
+     9
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_202.Object_202",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     2,
+     9
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_204.Object_204",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     4,
+     8
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_206.Object_206",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     7,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_208.Object_208",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     8,
+     5
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_210.Object_210",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     8,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_212.Object_212",
+    "class": "StaticMesh",
+    "size_cm": [
+     32,
+     83,
+     83
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_214.Object_214",
+    "class": "StaticMesh",
+    "size_cm": [
+     203,
+     182,
+     5
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_216.Object_216",
+    "class": "StaticMesh",
+    "size_cm": [
+     9,
+     28,
+     61
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_218.Object_218",
+    "class": "StaticMesh",
+    "size_cm": [
+     10,
+     75,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_22.Object_22",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     12,
+     10
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_220.Object_220",
+    "class": "StaticMesh",
+    "size_cm": [
+     8,
+     18,
+     26
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_222.Object_222",
+    "class": "StaticMesh",
+    "size_cm": [
+     9,
+     74,
+     10
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_224.Object_224",
+    "class": "StaticMesh",
+    "size_cm": [
+     8,
+     25,
+     61
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_226.Object_226",
+    "class": "StaticMesh",
+    "size_cm": [
+     9,
+     74,
+     10
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_228.Object_228",
+    "class": "StaticMesh",
+    "size_cm": [
+     8,
+     25,
+     61
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_230.Object_230",
+    "class": "StaticMesh",
+    "size_cm": [
+     9,
+     27,
+     61
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_232.Object_232",
+    "class": "StaticMesh",
+    "size_cm": [
+     9,
+     74,
+     10
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_234.Object_234",
+    "class": "StaticMesh",
+    "size_cm": [
+     8,
+     25,
+     61
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_236.Object_236",
+    "class": "StaticMesh",
+    "size_cm": [
+     9,
+     74,
+     10
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_238.Object_238",
+    "class": "StaticMesh",
+    "size_cm": [
+     8,
+     25,
+     61
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_24.Object_24",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     12,
+     11
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_240.Object_240",
+    "class": "StaticMesh",
+    "size_cm": [
+     9,
+     27,
+     61
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_242.Object_242",
+    "class": "StaticMesh",
+    "size_cm": [
+     8,
+     74,
+     10
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_244.Object_244",
+    "class": "StaticMesh",
+    "size_cm": [
+     8,
+     25,
+     61
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_246.Object_246",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     12,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_248.Object_248",
+    "class": "StaticMesh",
+    "size_cm": [
+     32,
+     38,
+     39
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_250.Object_250",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     12,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_252.Object_252",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     7,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_254.Object_254",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     7,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_256.Object_256",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     12,
+     11
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_258.Object_258",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     12,
+     11
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_26.Object_26",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     10,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_260.Object_260",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     11,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_262.Object_262",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     11,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_264.Object_264",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     12,
+     10
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_266.Object_266",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     12,
+     11
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_268.Object_268",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     10,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_270.Object_270",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     11,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_272.Object_272",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     12,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_274.Object_274",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     12,
+     8
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_276.Object_276",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     7,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_278.Object_278",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     7,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_28.Object_28",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     11,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_280.Object_280",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     9,
+     4
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_282.Object_282",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     9,
+     4
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_284.Object_284",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     7,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_286.Object_286",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     5,
+     8
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_288.Object_288",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     1,
+     9
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_290.Object_290",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     4,
+     9
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_292.Object_292",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     7,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_294.Object_294",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     9,
+     5
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_296.Object_296",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     9,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_298.Object_298",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     8,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_30.Object_30",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     12,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_300.Object_300",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     5,
+     9
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_302.Object_302",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     2,
+     9
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_304.Object_304",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     4,
+     8
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_306.Object_306",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     7,
+     8
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_308.Object_308",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     8,
+     5
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_310.Object_310",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     8,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_312.Object_312",
+    "class": "StaticMesh",
+    "size_cm": [
+     33,
+     83,
+     83
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_314.Object_314",
+    "class": "StaticMesh",
+    "size_cm": [
+     9,
+     28,
+     63
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_316.Object_316",
+    "class": "StaticMesh",
+    "size_cm": [
+     10,
+     75,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_318.Object_318",
+    "class": "StaticMesh",
+    "size_cm": [
+     8,
+     18,
+     26
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_32.Object_32",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     12,
+     8
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_320.Object_320",
+    "class": "StaticMesh",
+    "size_cm": [
+     208,
+     25,
+     49
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_322.Object_322",
+    "class": "StaticMesh",
+    "size_cm": [
+     124,
+     17,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_324.Object_324",
+    "class": "StaticMesh",
+    "size_cm": [
+     91,
+     16,
+     6
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_326.Object_326",
+    "class": "StaticMesh",
+    "size_cm": [
+     19,
+     19,
+     32
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_328.Object_328",
+    "class": "StaticMesh",
+    "size_cm": [
+     18,
+     22,
+     34
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_330.Object_330",
+    "class": "StaticMesh",
+    "size_cm": [
+     25,
+     10,
+     24
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_332.Object_332",
+    "class": "StaticMesh",
+    "size_cm": [
+     121,
+     27,
+     35
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_334.Object_334",
+    "class": "StaticMesh",
+    "size_cm": [
+     11,
+     120,
+     48
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_338.Object_338",
+    "class": "StaticMesh",
+    "size_cm": [
+     188,
+     112,
+     32
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_34.Object_34",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     7,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_340.Object_340",
+    "class": "StaticMesh",
+    "size_cm": [
+     4,
+     124,
+     32
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_342.Object_342",
+    "class": "StaticMesh",
+    "size_cm": [
+     5,
+     121,
+     31
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_344.Object_344",
+    "class": "StaticMesh",
+    "size_cm": [
+     4,
+     29,
+     46
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_346.Object_346",
+    "class": "StaticMesh",
+    "size_cm": [
+     4,
+     29,
+     46
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_348.Object_348",
+    "class": "StaticMesh",
+    "size_cm": [
+     180,
+     15,
+     46
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_350.Object_350",
+    "class": "StaticMesh",
+    "size_cm": [
+     76,
+     20,
+     15
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_352.Object_352",
+    "class": "StaticMesh",
+    "size_cm": [
+     76,
+     20,
+     15
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_354.Object_354",
+    "class": "StaticMesh",
+    "size_cm": [
+     16,
+     46,
+     16
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_356.Object_356",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     19,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_358.Object_358",
+    "class": "StaticMesh",
+    "size_cm": [
+     16,
+     46,
+     16
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_36.Object_36",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     7,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_360.Object_360",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     19,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_362.Object_362",
+    "class": "StaticMesh",
+    "size_cm": [
+     99,
+     16,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_364.Object_364",
+    "class": "StaticMesh",
+    "size_cm": [
+     112,
+     16,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_366.Object_366",
+    "class": "StaticMesh",
+    "size_cm": [
+     57,
+     10,
+     14
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_368.Object_368",
+    "class": "StaticMesh",
+    "size_cm": [
+     43,
+     1,
+     11
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_370.Object_370",
+    "class": "StaticMesh",
+    "size_cm": [
+     22,
+     24,
+     30
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_372.Object_372",
+    "class": "StaticMesh",
+    "size_cm": [
+     22,
+     24,
+     30
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_374.Object_374",
+    "class": "StaticMesh",
+    "size_cm": [
+     22,
+     24,
+     30
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_376.Object_376",
+    "class": "StaticMesh",
+    "size_cm": [
+     22,
+     24,
+     30
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_378.Object_378",
+    "class": "StaticMesh",
+    "size_cm": [
+     22,
+     24,
+     30
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_38.Object_38",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     9,
+     4
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_380.Object_380",
+    "class": "StaticMesh",
+    "size_cm": [
+     22,
+     24,
+     30
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_382.Object_382",
+    "class": "StaticMesh",
+    "size_cm": [
+     22,
+     24,
+     30
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_384.Object_384",
+    "class": "StaticMesh",
+    "size_cm": [
+     6,
+     24,
+     34
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_386.Object_386",
+    "class": "StaticMesh",
+    "size_cm": [
+     6,
+     24,
+     34
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_388.Object_388",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     15,
+     10
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_390.Object_390",
+    "class": "StaticMesh",
+    "size_cm": [
+     77,
+     16,
+     6
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_392.Object_392",
+    "class": "StaticMesh",
+    "size_cm": [
+     109,
+     16,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_394.Object_394",
+    "class": "StaticMesh",
+    "size_cm": [
+     25,
+     10,
+     24
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_396.Object_396",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     19,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_398.Object_398",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     19,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_4.Object_4",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     12,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_40.Object_40",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     9,
+     4
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_400.Object_400",
+    "class": "StaticMesh",
+    "size_cm": [
+     152,
+     103,
+     8
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_404.Object_404",
+    "class": "StaticMesh",
+    "size_cm": [
+     145,
+     157,
+     21
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_406.Object_406",
+    "class": "StaticMesh",
+    "size_cm": [
+     17,
+     107,
+     48
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_408.Object_408",
+    "class": "StaticMesh",
+    "size_cm": [
+     17,
+     108,
+     48
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_410.Object_410",
+    "class": "StaticMesh",
+    "size_cm": [
+     25,
+     82,
+     11
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_412.Object_412",
+    "class": "StaticMesh",
+    "size_cm": [
+     25,
+     82,
+     11
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_42.Object_42",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     7,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_422.Object_422",
+    "class": "StaticMesh",
+    "size_cm": [
+     8,
+     5,
+     9
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_424.Object_424",
+    "class": "StaticMesh",
+    "size_cm": [
+     62,
+     5,
+     4
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_426.Object_426",
+    "class": "StaticMesh",
+    "size_cm": [
+     4,
+     5,
+     13
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_428.Object_428",
+    "class": "StaticMesh",
+    "size_cm": [
+     67,
+     4,
+     13
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_430.Object_430",
+    "class": "StaticMesh",
+    "size_cm": [
+     1,
+     7,
+     8
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_432.Object_432",
+    "class": "StaticMesh",
+    "size_cm": [
+     9,
+     5,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_434.Object_434",
+    "class": "StaticMesh",
+    "size_cm": [
+     9,
+     5,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_436.Object_436",
+    "class": "StaticMesh",
+    "size_cm": [
+     9,
+     5,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_438.Object_438",
+    "class": "StaticMesh",
+    "size_cm": [
+     2,
+     5,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_44.Object_44",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     5,
+     8
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_440.Object_440",
+    "class": "StaticMesh",
+    "size_cm": [
+     9,
+     5,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_442.Object_442",
+    "class": "StaticMesh",
+    "size_cm": [
+     1,
+     7,
+     8
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_444.Object_444",
+    "class": "StaticMesh",
+    "size_cm": [
+     1,
+     7,
+     8
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_446.Object_446",
+    "class": "StaticMesh",
+    "size_cm": [
+     9,
+     5,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_448.Object_448",
+    "class": "StaticMesh",
+    "size_cm": [
+     9,
+     5,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_450.Object_450",
+    "class": "StaticMesh",
+    "size_cm": [
+     9,
+     5,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_452.Object_452",
+    "class": "StaticMesh",
+    "size_cm": [
+     2,
+     5,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_454.Object_454",
+    "class": "StaticMesh",
+    "size_cm": [
+     9,
+     5,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_456.Object_456",
+    "class": "StaticMesh",
+    "size_cm": [
+     1,
+     7,
+     8
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_458.Object_458",
+    "class": "StaticMesh",
+    "size_cm": [
+     1,
+     7,
+     8
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_46.Object_46",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     1,
+     9
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_460.Object_460",
+    "class": "StaticMesh",
+    "size_cm": [
+     9,
+     5,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_462.Object_462",
+    "class": "StaticMesh",
+    "size_cm": [
+     9,
+     5,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_464.Object_464",
+    "class": "StaticMesh",
+    "size_cm": [
+     9,
+     5,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_466.Object_466",
+    "class": "StaticMesh",
+    "size_cm": [
+     2,
+     5,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_468.Object_468",
+    "class": "StaticMesh",
+    "size_cm": [
+     9,
+     5,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_470.Object_470",
+    "class": "StaticMesh",
+    "size_cm": [
+     1,
+     7,
+     8
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_472.Object_472",
+    "class": "StaticMesh",
+    "size_cm": [
+     1,
+     7,
+     8
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_474.Object_474",
+    "class": "StaticMesh",
+    "size_cm": [
+     9,
+     5,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_476.Object_476",
+    "class": "StaticMesh",
+    "size_cm": [
+     9,
+     5,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_478.Object_478",
+    "class": "StaticMesh",
+    "size_cm": [
+     9,
+     5,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_48.Object_48",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     4,
+     9
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_480.Object_480",
+    "class": "StaticMesh",
+    "size_cm": [
+     2,
+     5,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_482.Object_482",
+    "class": "StaticMesh",
+    "size_cm": [
+     9,
+     5,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_484.Object_484",
+    "class": "StaticMesh",
+    "size_cm": [
+     1,
+     7,
+     8
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_486.Object_486",
+    "class": "StaticMesh",
+    "size_cm": [
+     13,
+     9,
+     13
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_488.Object_488",
+    "class": "StaticMesh",
+    "size_cm": [
+     14,
+     6,
+     8
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_490.Object_490",
+    "class": "StaticMesh",
+    "size_cm": [
+     14,
+     6,
+     8
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_492.Object_492",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     7,
+     11
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_494.Object_494",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     7,
+     11
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_496.Object_496",
+    "class": "StaticMesh",
+    "size_cm": [
+     30,
+     7,
+     5
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_50.Object_50",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     7,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_508.Object_508",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     19,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_510.Object_510",
+    "class": "StaticMesh",
+    "size_cm": [
+     45,
+     55,
+     18
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_512.Object_512",
+    "class": "StaticMesh",
+    "size_cm": [
+     45,
+     19,
+     84
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_514.Object_514",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     9,
+     14
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_516.Object_516",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     7,
+     5
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_518.Object_518",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     9,
+     14
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_52.Object_52",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     9,
+     5
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_520.Object_520",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     7,
+     5
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_522.Object_522",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     7,
+     5
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_524.Object_524",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     9,
+     14
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_526.Object_526",
+    "class": "StaticMesh",
+    "size_cm": [
+     45,
+     55,
+     18
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_528.Object_528",
+    "class": "StaticMesh",
+    "size_cm": [
+     45,
+     19,
+     84
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_530.Object_530",
+    "class": "StaticMesh",
+    "size_cm": [
+     8,
+     8,
+     8
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_532.Object_532",
+    "class": "StaticMesh",
+    "size_cm": [
+     133,
+     55,
+     18
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_534.Object_534",
+    "class": "StaticMesh",
+    "size_cm": [
+     132,
+     19,
+     84
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_536.Object_536",
+    "class": "StaticMesh",
+    "size_cm": [
+     145,
+     81,
+     16
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_538.Object_538",
+    "class": "StaticMesh",
+    "size_cm": [
+     141,
+     23,
+     65
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_54.Object_54",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     9,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_540.Object_540",
+    "class": "StaticMesh",
+    "size_cm": [
+     9,
+     9,
+     9
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_542.Object_542",
+    "class": "StaticMesh",
+    "size_cm": [
+     18,
+     7,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_544.Object_544",
+    "class": "StaticMesh",
+    "size_cm": [
+     2,
+     7,
+     25
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_546.Object_546",
+    "class": "StaticMesh",
+    "size_cm": [
+     2,
+     7,
+     25
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_548.Object_548",
+    "class": "StaticMesh",
+    "size_cm": [
+     5,
+     5,
+     5
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_550.Object_550",
+    "class": "StaticMesh",
+    "size_cm": [
+     18,
+     7,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_552.Object_552",
+    "class": "StaticMesh",
+    "size_cm": [
+     18,
+     7,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_554.Object_554",
+    "class": "StaticMesh",
+    "size_cm": [
+     18,
+     7,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_556.Object_556",
+    "class": "StaticMesh",
+    "size_cm": [
+     18,
+     7,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_558.Object_558",
+    "class": "StaticMesh",
+    "size_cm": [
+     9,
+     9,
+     9
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_56.Object_56",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     8,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_560.Object_560",
+    "class": "StaticMesh",
+    "size_cm": [
+     18,
+     7,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_562.Object_562",
+    "class": "StaticMesh",
+    "size_cm": [
+     2,
+     7,
+     25
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_564.Object_564",
+    "class": "StaticMesh",
+    "size_cm": [
+     2,
+     7,
+     25
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_566.Object_566",
+    "class": "StaticMesh",
+    "size_cm": [
+     5,
+     5,
+     5
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_568.Object_568",
+    "class": "StaticMesh",
+    "size_cm": [
+     18,
+     7,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_570.Object_570",
+    "class": "StaticMesh",
+    "size_cm": [
+     18,
+     7,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_572.Object_572",
+    "class": "StaticMesh",
+    "size_cm": [
+     18,
+     7,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_574.Object_574",
+    "class": "StaticMesh",
+    "size_cm": [
+     18,
+     7,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_576.Object_576",
+    "class": "StaticMesh",
+    "size_cm": [
+     26,
+     3,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_578.Object_578",
+    "class": "StaticMesh",
+    "size_cm": [
+     14,
+     5,
+     13
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_58.Object_58",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     5,
+     9
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_580.Object_580",
+    "class": "StaticMesh",
+    "size_cm": [
+     26,
+     3,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_582.Object_582",
+    "class": "StaticMesh",
+    "size_cm": [
+     14,
+     5,
+     13
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_584.Object_584",
+    "class": "StaticMesh",
+    "size_cm": [
+     185,
+     147,
+     14
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_587.Object_587",
+    "class": "StaticMesh",
+    "size_cm": [
+     15,
+     14,
+     130
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_589.Object_589",
+    "class": "StaticMesh",
+    "size_cm": [
+     15,
+     14,
+     130
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_591.Object_591",
+    "class": "StaticMesh",
+    "size_cm": [
+     15,
+     14,
+     86
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_593.Object_593",
+    "class": "StaticMesh",
+    "size_cm": [
+     15,
+     14,
+     86
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_595.Object_595",
+    "class": "StaticMesh",
+    "size_cm": [
+     15,
+     58,
+     82
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_597.Object_597",
+    "class": "StaticMesh",
+    "size_cm": [
+     17,
+     57,
+     81
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_599.Object_599",
+    "class": "StaticMesh",
+    "size_cm": [
+     147,
+     24,
+     65
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_6.Object_6",
+    "class": "StaticMesh",
+    "size_cm": [
+     32,
+     38,
+     39
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_60.Object_60",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     2,
+     9
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_601.Object_601",
+    "class": "StaticMesh",
+    "size_cm": [
+     30,
+     14,
+     65
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_603.Object_603",
+    "class": "StaticMesh",
+    "size_cm": [
+     30,
+     14,
+     65
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_605.Object_605",
+    "class": "StaticMesh",
+    "size_cm": [
+     147,
+     14,
+     19
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_607.Object_607",
+    "class": "StaticMesh",
+    "size_cm": [
+     220,
+     24,
+     19
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_609.Object_609",
+    "class": "StaticMesh",
+    "size_cm": [
+     12,
+     45,
+     19
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_611.Object_611",
+    "class": "StaticMesh",
+    "size_cm": [
+     12,
+     45,
+     19
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_613.Object_613",
+    "class": "StaticMesh",
+    "size_cm": [
+     137,
+     0,
+     24
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_615.Object_615",
+    "class": "StaticMesh",
+    "size_cm": [
+     64,
+     4,
+     16
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_617.Object_617",
+    "class": "StaticMesh",
+    "size_cm": [
+     53,
+     0,
+     10
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_619.Object_619",
+    "class": "StaticMesh",
+    "size_cm": [
+     14,
+     16,
+     4
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_62.Object_62",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     4,
+     8
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_621.Object_621",
+    "class": "StaticMesh",
+    "size_cm": [
+     14,
+     16,
+     4
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_623.Object_623",
+    "class": "StaticMesh",
+    "size_cm": [
+     14,
+     16,
+     4
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_625.Object_625",
+    "class": "StaticMesh",
+    "size_cm": [
+     14,
+     16,
+     4
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_627.Object_627",
+    "class": "StaticMesh",
+    "size_cm": [
+     25,
+     15,
+     4
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_629.Object_629",
+    "class": "StaticMesh",
+    "size_cm": [
+     4,
+     4,
+     45
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_631.Object_631",
+    "class": "StaticMesh",
+    "size_cm": [
+     179,
+     154,
+     14
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_633.Object_633",
+    "class": "StaticMesh",
+    "size_cm": [
+     172,
+     32,
+     33
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_635.Object_635",
+    "class": "StaticMesh",
+    "size_cm": [
+     46,
+     22,
+     43
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_64.Object_64",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     7,
+     8
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_66.Object_66",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     8,
+     5
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_68.Object_68",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     8,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_70.Object_70",
+    "class": "StaticMesh",
+    "size_cm": [
+     33,
+     83,
+     83
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_72.Object_72",
+    "class": "StaticMesh",
+    "size_cm": [
+     193,
+     17,
+     16
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_74.Object_74",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     12,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_76.Object_76",
+    "class": "StaticMesh",
+    "size_cm": [
+     31,
+     38,
+     38
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_78.Object_78",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     12,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_8.Object_8",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     12,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_80.Object_80",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     7,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_82.Object_82",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     7,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_84.Object_84",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     12,
+     11
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_86.Object_86",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     12,
+     11
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_88.Object_88",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     11,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_90.Object_90",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     11,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_92.Object_92",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     12,
+     10
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_94.Object_94",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     12,
+     10
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_96.Object_96",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     10,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mahindra_Bolero_camper_Model/model/StaticMeshes/Object_98.Object_98",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     10,
+     12
+    ]
+   }
+  ]
+ },
+ "36d04d99171e4d59b540c25d8650dbd5": {
+  "name": "pulsar 135 ls",
+  "author": "e-restrepo1114",
+  "licence": "CC Attribution",
+  "dest": "/Game/Butwal/Assets/pulsar_135_ls",
+  "meshes": [
+   {
+    "path": "/Game/Butwal/Assets/pulsar_135_ls/model/StaticMeshes/defaultMaterial.defaultMaterial",
+    "class": "StaticMesh",
+    "size_cm": [
+     16428,
+     14069,
+     16556
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/pulsar_135_ls/model/StaticMeshes/defaultMaterial_47c4d4dd5f5d86b598af698b96ccafb2.defaultMaterial_47c4d4dd5f5d86b598af698b96ccafb2",
+    "class": "StaticMesh",
+    "size_cm": [
+     44238,
+     87557,
+     55911
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/pulsar_135_ls/model/StaticMeshes/defaultMaterial_53efb446547c0ac5846fd80b05f6bac6.defaultMaterial_53efb446547c0ac5846fd80b05f6bac6",
+    "class": "StaticMesh",
+    "size_cm": [
+     18451,
+     84621,
+     24287
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/pulsar_135_ls/model/StaticMeshes/defaultMaterial_9981564dc6e312f9f120e75633ca11b8.defaultMaterial_9981564dc6e312f9f120e75633ca11b8",
+    "class": "StaticMesh",
+    "size_cm": [
+     42537,
+     80375,
+     51023
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/pulsar_135_ls/model/StaticMeshes/defaultMaterial_b6ee2be2973933af2ea7e0926162dab1.defaultMaterial_b6ee2be2973933af2ea7e0926162dab1",
+    "class": "StaticMesh",
+    "size_cm": [
+     36458,
+     92632,
+     49393
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/pulsar_135_ls/model/StaticMeshes/defaultMaterial_c2183f50f996880bc2b9c30e612383b7.defaultMaterial_c2183f50f996880bc2b9c30e612383b7",
+    "class": "StaticMesh",
+    "size_cm": [
+     18856,
+     76180,
+     33155
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/pulsar_135_ls/model/StaticMeshes/defaultMaterial_c3d833667666e2beec8b704620d7aef4.defaultMaterial_c3d833667666e2beec8b704620d7aef4",
+    "class": "StaticMesh",
+    "size_cm": [
+     22776,
+     67339,
+     12332
+    ]
+   }
+  ]
+ },
+ "44776bcb34e04c1a8b9c18a70376304e": {
+  "name": "Auto Rickshaw",
+  "author": "rSquare",
+  "licence": "CC Attribution",
+  "dest": "/Game/Butwal/Assets/Auto_Rickshaw",
+  "meshes": [
+   {
+    "path": "/Game/Butwal/Assets/Auto_Rickshaw/model/StaticMeshes/persp5_blinn1_0.persp5_blinn1_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     149,
+     224,
+     47
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Auto_Rickshaw/model/StaticMeshes/persp5_lambert1_0.persp5_lambert1_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     150,
+     272,
+     174
+    ]
+   }
+  ]
+ },
+ "4b186052228d43d8b3fbb63213677de8": {
+  "name": "Mango Tree",
+  "author": "stealth86",
+  "licence": "CC Attribution",
+  "dest": "/Game/Butwal/Assets/Mango_Tree",
+  "meshes": [
+   {
+    "path": "/Game/Butwal/Assets/Mango_Tree/model/StaticMeshes/leaves_Material_001_0.leaves_Material_001_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     669,
+     676,
+     593
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mango_Tree/model/StaticMeshes/tree_Material_002_0.tree_Material_002_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     580,
+     606,
+     643
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Mango_Tree/model/StaticMeshes/tree_Material_004_0.tree_Material_004_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     488,
+     483,
+     391
+    ]
+   }
+  ]
+ },
+ "52bb6a5e030c4fde8c3e0ee977447f4f": {
+  "name": "TATA TRUCK",
+  "author": "@ShreyanshChaurasia_12",
+  "licence": "CC Attribution",
+  "dest": "/Game/Butwal/Assets/TATA_TRUCK",
+  "meshes": [
+   {
+    "path": "/Game/Butwal/Assets/TATA_TRUCK/model/StaticMeshes/model.model",
+    "class": "StaticMesh",
+    "size_cm": [
+     93,
+     45,
+     50
+    ]
+   }
+  ]
+ },
+ "67b7998f0f3341a8a96655f96adc1a77": {
+  "name": "Indian  Bus",
+  "author": "Parth",
+  "licence": "CC Attribution",
+  "dest": "/Game/Butwal/Assets/Indian_Bus",
+  "meshes": [
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__555636__0004_HotPink__0.G-__555636__0004_HotPink__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     10,
+     24,
+     24
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__555636__Color_006__0.G-__555636__Color_006__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     18,
+     59,
+     59
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__555636__Color_A05__0.G-__555636__Color_A05__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     54,
+     108,
+     108
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__555636__Color_C04__0.G-__555636__Color_C04__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     28,
+     67,
+     67
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__555636__Color_E03__0.G-__555636__Color_E03__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     10,
+     44,
+     44
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__555636__Color_F01_1_0.G-__555636__Color_F01_1_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     64,
+     108,
+     108
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__555717__0004_HotPink__0.G-__555717__0004_HotPink__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     10,
+     24,
+     24
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__555717__Color_006__0.G-__555717__Color_006__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     18,
+     59,
+     59
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__555717__Color_A05__0.G-__555717__Color_A05__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     54,
+     108,
+     108
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__555717__Color_C04__0.G-__555717__Color_C04__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     28,
+     67,
+     67
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__555717__Color_E03__0.G-__555717__Color_E03__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     10,
+     44,
+     44
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__555717__Color_F01_1_0.G-__555717__Color_F01_1_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     65,
+     108,
+     108
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__555735__0019_Crimson__0.G-__555735__0019_Crimson__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     30,
+     67,
+     67
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__555735__Color_006__0.G-__555735__Color_006__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     10,
+     44,
+     44
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__555735__Color_007_2_0.G-__555735__Color_007_2_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     27,
+     27
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__555735__Color_A05__0.G-__555735__Color_A05__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     19,
+     108,
+     108
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__555735__Color_D22__0.G-__555735__Color_D22__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     4,
+     27,
+     27
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__555735__Color_E20__0.G-__555735__Color_E20__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     4,
+     46,
+     46
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__555735__Color_F01_1_0.G-__555735__Color_F01_1_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     30,
+     108,
+     108
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__555735__Color_H03__0.G-__555735__Color_H03__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     46,
+     46
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__555762__0019_Crimson__0.G-__555762__0019_Crimson__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     30,
+     67,
+     67
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__555762__Color_006__0.G-__555762__Color_006__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     10,
+     44,
+     44
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__555762__Color_007_2_0.G-__555762__Color_007_2_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     27,
+     27
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__555762__Color_A05__0.G-__555762__Color_A05__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     19,
+     108,
+     108
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__555762__Color_D22__0.G-__555762__Color_D22__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     4,
+     27,
+     27
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__555762__Color_E20__0.G-__555762__Color_E20__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     4,
+     46,
+     46
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__555762__Color_F01_1_0.G-__555762__Color_F01_1_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     30,
+     108,
+     108
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__555762__Color_H03__0.G-__555762__Color_H03__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     46,
+     46
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556257_001__Color_006__0.G-__556257_001__Color_006__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     5,
+     108,
+     140
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556257_001__Color_006__0_5e2d242ff674317287e4782d3b639584.G-__556257_001__Color_006__0_5e2d242ff674317287e4782d3b639584",
+    "class": "StaticMesh",
+    "size_cm": [
+     6,
+     3,
+     60
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556257_001__Color_007__0.G-__556257_001__Color_007__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     6,
+     110,
+     143
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556257_001__Color_008__0.G-__556257_001__Color_008__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     6,
+     109,
+     141
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556257_001__Translucent_Glass_Gray__0.G-__556257_001__Translucent_Glass_Gray__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     1,
+     0,
+     103
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556257_001_Doorrfok0051Mtl_0.G-__556257_001_Doorrfok0051Mtl_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     59,
+     54
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556257_001_metal_0.G-__556257_001_metal_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     5,
+     103,
+     4
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556257_001_poo_0.G-__556257_001_poo_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     101,
+     79
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001_0120_0.G-__556545_001_0120_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     258,
+     1077,
+     151
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__0001_PaleVioletRed__0.G-__556545_001__0001_PaleVioletRed__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     249,
+     603,
+     19
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__0002_MediumVioletRed__0.G-__556545_001__0002_MediumVioletRed__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     97,
+     49,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__0048_PaleGoldenrod__0.G-__556545_001__0048_PaleGoldenrod__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     257,
+     720,
+     88
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__0064_Chartreuse__0.G-__556545_001__0064_Chartreuse__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     254,
+     1193,
+     93
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__0115_MediumPurple__0.G-__556545_001__0115_MediumPurple__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     84,
+     329,
+     87
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_000__0.G-__556545_001__Color_000__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_001_1_0.G-__556545_001__Color_001_1_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     18,
+     1020,
+     1
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_002_1_0.G-__556545_001__Color_002_1_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     11,
+     1,
+     4
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_003__0.G-__556545_001__Color_003__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     244,
+     1019,
+     66
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_004__0.G-__556545_001__Color_004__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     251,
+     1156,
+     190
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_005__0.G-__556545_001__Color_005__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     253,
+     1176,
+     199
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_006__0.G-__556545_001__Color_006__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     255,
+     1151,
+     259
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_006__0_dc22df9481255db72864f0f9ecfd82d9.G-__556545_001__Color_006__0_dc22df9481255db72864f0f9ecfd82d9",
+    "class": "StaticMesh",
+    "size_cm": [
+     254,
+     1157,
+     210
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_006__2_0.G-__556545_001__Color_006__2_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     73,
+     668,
+     57
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_007_2_0.G-__556545_001__Color_007_2_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     296,
+     1187,
+     85
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_007__0.G-__556545_001__Color_007__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     256,
+     1196,
+     265
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_008__0.G-__556545_001__Color_008__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     304,
+     1181,
+     296
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_009_1_0.G-__556545_001__Color_009_1_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     252,
+     47,
+     208
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_A02_2_0.G-__556545_001__Color_A02_2_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     2,
+     6,
+     5
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_A03__0.G-__556545_001__Color_A03__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     229,
+     2,
+     53
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_A05_1_0.G-__556545_001__Color_A05_1_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     241,
+     988,
+     65
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_A06__0.G-__556545_001__Color_A06__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     150,
+     615,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_A12__0.G-__556545_001__Color_A12__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     2,
+     6,
+     5
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_B01__0.G-__556545_001__Color_B01__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     86,
+     120,
+     87
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_B03__0.G-__556545_001__Color_B03__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     99,
+     137,
+     146
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_B07__0.G-__556545_001__Color_B07__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     151,
+     675,
+     1
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_B16__0.G-__556545_001__Color_B16__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     5,
+     415,
+     2
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_B20__0.G-__556545_001__Color_B20__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     59,
+     8,
+     43
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_C03__0.G-__556545_001__Color_C03__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     150,
+     382,
+     6
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_C04_1_0.G-__556545_001__Color_C04_1_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     15,
+     9,
+     6
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_C12__0.G-__556545_001__Color_C12__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     41,
+     54,
+     18
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_D01__0.G-__556545_001__Color_D01__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     39,
+     0,
+     5
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_D03__0.G-__556545_001__Color_D03__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     87,
+     0,
+     67
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_D04_1_0.G-__556545_001__Color_D04_1_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     231,
+     1123,
+     19
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_D05_1_0.G-__556545_001__Color_D05_1_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     251,
+     97,
+     38
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_D15__0.G-__556545_001__Color_D15__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     182,
+     3,
+     24
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_E06__0.G-__556545_001__Color_E06__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     4,
+     2,
+     1
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_F06__0.G-__556545_001__Color_F06__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     246,
+     915,
+     38
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_G07__0.G-__556545_001__Color_G07__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     49,
+     7,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_G11_1_0.G-__556545_001__Color_G11_1_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     246,
+     999,
+     4
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_G12__0.G-__556545_001__Color_G12__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     257,
+     1158,
+     246
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_G14__0.G-__556545_001__Color_G14__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     1,
+     0,
+     1
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_H02__0.G-__556545_001__Color_H02__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     17,
+     22,
+     15
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_H19__0.G-__556545_001__Color_H19__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     17,
+     15,
+     6
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_I03__0.G-__556545_001__Color_I03__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     240,
+     839,
+     68
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_I14__0.G-__556545_001__Color_I14__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     0,
+     0,
+     80
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_I20__0.G-__556545_001__Color_I20__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     301,
+     49,
+     37
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_I21__0.G-__556545_001__Color_I21__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     153,
+     1,
+     6
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_I25__0.G-__556545_001__Color_I25__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     262,
+     1033,
+     26
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_J23__0.G-__556545_001__Color_J23__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     301,
+     48,
+     26
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_K14__0.G-__556545_001__Color_K14__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     84,
+     28,
+     27
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_K16__0.G-__556545_001__Color_K16__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     8,
+     1,
+     1
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_K19__0.G-__556545_001__Color_K19__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     52,
+     12,
+     11
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Color_L24__0.G-__556545_001__Color_L24__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     25,
+     84,
+     4
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Metal_Aluminum_Anodized_2_0.G-__556545_001__Metal_Aluminum_Anodized_2_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     250,
+     1157,
+     244
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Metal_Aluminum_Anodized__0.G-__556545_001__Metal_Aluminum_Anodized__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     231,
+     3,
+     25
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Translucent_Glass_Blue__0.G-__556545_001__Translucent_Glass_Blue__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     81,
+     1,
+     69
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001__Translucent_Glass_Gray__0.G-__556545_001__Translucent_Glass_Gray__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     76,
+     1,
+     27
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001_BLACK_GLASS_0.G-__556545_001_BLACK_GLASS_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     250,
+     1132,
+     38
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001_Doorrfok0051Mtl_0.G-__556545_001_Doorrfok0051Mtl_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     253,
+     1203,
+     160
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001_fkn_couro_cl_0.G-__556545_001_fkn_couro_cl_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     33,
+     105,
+     46
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001_fkn_mano_vw_0.G-__556545_001_fkn_mano_vw_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     8,
+     12
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001_fkn_piso_tori_op2_0.G-__556545_001_fkn_piso_tori_op2_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     26,
+     17,
+     3
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001_fkn_tori07_int1v_0.G-__556545_001_fkn_tori07_int1v_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     16,
+     24,
+     13
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001_metal_0.G-__556545_001_metal_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     80,
+     18
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001_po_0.G-__556545_001_po_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     259,
+     1212,
+     64
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__556545_001_poo_0.G-__556545_001_poo_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     262,
+     1208,
+     278
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__558597__Color_006__0.G-__558597__Color_006__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     6,
+     81,
+     217
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__558597__Color_008__0.G-__558597__Color_008__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     5,
+     81,
+     226
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__558597__Color_D04__0.G-__558597__Color_D04__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     2,
+     18
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__558597__Color_G12__0.G-__558597__Color_G12__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     2,
+     61,
+     37
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__558597__Translucent_Glass_Blue__0.G-__558597__Translucent_Glass_Blue__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     1,
+     2,
+     18
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__558597__Translucent_Glass_Gray__0.G-__558597__Translucent_Glass_Gray__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     66,
+     150
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__558597_Doorrfok0051Mtl_0.G-__558597_Doorrfok0051Mtl_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     63,
+     44
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__558597_metal_0.G-__558597_metal_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     6,
+     81,
+     226
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__558597_po_0.G-__558597_po_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     1,
+     81,
+     28
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/G-__558597_poo_0.G-__558597_poo_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     81,
+     145
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Indian_Bus/model/StaticMeshes/strring_whell__Color_008__0.strring_whell__Color_008__0",
+    "class": "StaticMesh",
+    "size_cm": [
+     49,
+     46,
+     25
+    ]
+   }
+  ]
+ },
+ "6a585922ed344639824958d82d15d0f5": {
+  "name": "Tractor Low Poly",
+  "author": "bhagathgoud",
+  "licence": "CC Attribution",
+  "dest": "/Game/Butwal/Assets/Tractor_Low_Poly",
+  "meshes": [
+   {
+    "path": "/Game/Butwal/Assets/Tractor_Low_Poly/model/StaticMeshes/model.model",
+    "class": "StaticMesh",
+    "size_cm": [
+     996,
+     1620,
+     1182
+    ]
+   }
+  ]
+ },
+ "7771b94124954cf28006b7fc9b4ce018": {
+  "name": "Electric pole",
+  "author": "neverfollow81",
+  "licence": "CC Attribution",
+  "dest": "/Game/Butwal/Assets/Electric_pole",
+  "meshes": [
+   {
+    "path": "/Game/Butwal/Assets/Electric_pole/model/StaticMeshes/defaultMaterial.defaultMaterial",
+    "class": "StaticMesh",
+    "size_cm": [
+     8,
+     40,
+     200
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Electric_pole/model/StaticMeshes/defaultMaterial_9981564dc6e312f9f120e75633ca11b8.defaultMaterial_9981564dc6e312f9f120e75633ca11b8",
+    "class": "StaticMesh",
+    "size_cm": [
+     6,
+     19,
+     12
+    ]
+   }
+  ]
+ },
+ "916198718ea84dd5932b324a1dc5fb61": {
+  "name": "Tvs apache rtr 180",
+  "author": "@ShreyanshChaurasia_12",
+  "licence": "CC Attribution",
+  "dest": "/Game/Butwal/Assets/Tvs_apache_rtr_180",
+  "meshes": [
+   {
+    "path": "/Game/Butwal/Assets/Tvs_apache_rtr_180/model/StaticMeshes/Material2.Material2",
+    "class": "StaticMesh",
+    "size_cm": [
+     666,
+     293,
+     393
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Tvs_apache_rtr_180/model/StaticMeshes/Material2_13c2bc7b359f02fdd0564d6744da18e0.Material2_13c2bc7b359f02fdd0564d6744da18e0",
+    "class": "StaticMesh",
+    "size_cm": [
+     103,
+     116,
+     118
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Tvs_apache_rtr_180/model/StaticMeshes/Material2_47344eade0ace74b05054fc64f7b91d2.Material2_47344eade0ace74b05054fc64f7b91d2",
+    "class": "StaticMesh",
+    "size_cm": [
+     80,
+     116,
+     62
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Tvs_apache_rtr_180/model/StaticMeshes/Material2_847911612e37795193254e1325dae5f4.Material2_847911612e37795193254e1325dae5f4",
+    "class": "StaticMesh",
+    "size_cm": [
+     39,
+     40,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Tvs_apache_rtr_180/model/StaticMeshes/Material2_a1439cf01ab590943269204d8e273367.Material2_a1439cf01ab590943269204d8e273367",
+    "class": "StaticMesh",
+    "size_cm": [
+     98,
+     94,
+     73
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Tvs_apache_rtr_180/model/StaticMeshes/Material2_b6ee2be2973933af2ea7e0926162dab1.Material2_b6ee2be2973933af2ea7e0926162dab1",
+    "class": "StaticMesh",
+    "size_cm": [
+     722,
+     313,
+     396
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Tvs_apache_rtr_180/model/StaticMeshes/Material2_bb947d0da36bd8533054c8e5fa77c3d6.Material2_bb947d0da36bd8533054c8e5fa77c3d6",
+    "class": "StaticMesh",
+    "size_cm": [
+     588,
+     129,
+     318
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Tvs_apache_rtr_180/model/StaticMeshes/Material3.Material3",
+    "class": "StaticMesh",
+    "size_cm": [
+     656,
+     55,
+     163
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Tvs_apache_rtr_180/model/StaticMeshes/Material3_34712d3d6686d83f5ae8c0bc897e4e8e.Material3_34712d3d6686d83f5ae8c0bc897e4e8e",
+    "class": "StaticMesh",
+    "size_cm": [
+     236,
+     99,
+     239
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Tvs_apache_rtr_180/model/StaticMeshes/Material3_53efb446547c0ac5846fd80b05f6bac6.Material3_53efb446547c0ac5846fd80b05f6bac6",
+    "class": "StaticMesh",
+    "size_cm": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Tvs_apache_rtr_180/model/StaticMeshes/Material3_9dbbd253cacf6cc30799e5157b5052f0.Material3_9dbbd253cacf6cc30799e5157b5052f0",
+    "class": "StaticMesh",
+    "size_cm": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Tvs_apache_rtr_180/model/StaticMeshes/Material3_bfdead1ccb555227a02ba0b0d8b13953.Material3_bfdead1ccb555227a02ba0b0d8b13953",
+    "class": "StaticMesh",
+    "size_cm": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Tvs_apache_rtr_180/model/StaticMeshes/Material3_c3d833667666e2beec8b704620d7aef4.Material3_c3d833667666e2beec8b704620d7aef4",
+    "class": "StaticMesh",
+    "size_cm": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Tvs_apache_rtr_180/model/StaticMeshes/Material4.Material4",
+    "class": "StaticMesh",
+    "size_cm": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Tvs_apache_rtr_180/model/StaticMeshes/Material4_2d2ee827dca60184b1d97e04279d6009.Material4_2d2ee827dca60184b1d97e04279d6009",
+    "class": "StaticMesh",
+    "size_cm": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Tvs_apache_rtr_180/model/StaticMeshes/Material4_c2183f50f996880bc2b9c30e612383b7.Material4_c2183f50f996880bc2b9c30e612383b7",
+    "class": "StaticMesh",
+    "size_cm": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Tvs_apache_rtr_180/model/StaticMeshes/Material5.Material5",
+    "class": "StaticMesh",
+    "size_cm": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Tvs_apache_rtr_180/model/StaticMeshes/Material6.Material6",
+    "class": "StaticMesh",
+    "size_cm": [
+     0,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "93f52b0eba8a42aea3bba2c67be1bfdf": {
+  "name": "Vintage Copper Tea Boiler (Indian Style)",
+  "author": "Praveen Kumar",
+  "licence": "CC Attribution",
+  "dest": "/Game/Butwal/Assets/Vintage_Copper_Tea_Boiler_Indian_Style",
+  "meshes": [
+   {
+    "path": "/Game/Butwal/Assets/Vintage_Copper_Tea_Boiler_Indian_Style/model/StaticMeshes/Circle_001_Copper_0.Circle_001_Copper_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     148,
+     148,
+     249
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Vintage_Copper_Tea_Boiler_Indian_Style/model/StaticMeshes/Circle_002_Copper_0.Circle_002_Copper_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     13,
+     45,
+     17
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Vintage_Copper_Tea_Boiler_Indian_Style/model/StaticMeshes/Circle_003_Copper_0.Circle_003_Copper_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     28,
+     52,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Vintage_Copper_Tea_Boiler_Indian_Style/model/StaticMeshes/Circle_004_Copper_0.Circle_004_Copper_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     28,
+     52,
+     7
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Vintage_Copper_Tea_Boiler_Indian_Style/model/StaticMeshes/Circle_005_Copper_0.Circle_005_Copper_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     15,
+     45,
+     17
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Vintage_Copper_Tea_Boiler_Indian_Style/model/StaticMeshes/Circle_Steel_0.Circle_Steel_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     19,
+     20,
+     36
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Vintage_Copper_Tea_Boiler_Indian_Style/model/StaticMeshes/Cylinder_001_Copper_0.Cylinder_001_Copper_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     1,
+     3,
+     3
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Vintage_Copper_Tea_Boiler_Indian_Style/model/StaticMeshes/Cylinder_002_Copper_0.Cylinder_002_Copper_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     2,
+     3,
+     3
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Vintage_Copper_Tea_Boiler_Indian_Style/model/StaticMeshes/Cylinder_003_Copper_0.Cylinder_003_Copper_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     1,
+     3,
+     3
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Vintage_Copper_Tea_Boiler_Indian_Style/model/StaticMeshes/Cylinder_004_Copper_0.Cylinder_004_Copper_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     2,
+     3,
+     3
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Vintage_Copper_Tea_Boiler_Indian_Style/model/StaticMeshes/Cylinder_Steel_0.Cylinder_Steel_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     37,
+     36,
+     57
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Vintage_Copper_Tea_Boiler_Indian_Style/model/StaticMeshes/tap_Copper_0.tap_Copper_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     13,
+     36,
+     35
+    ]
+   }
+  ]
+ },
+ "943594369dc84239bc140e6e7d07a005": {
+  "name": "Bodhi Tree",
+  "author": "Ashim Shakya",
+  "licence": "CC Attribution",
+  "dest": "/Game/Butwal/Assets/Bodhi_Tree",
+  "meshes": [
+   {
+    "path": "/Game/Butwal/Assets/Bodhi_Tree/model/StaticMeshes/Bodhi_Tree_Bark_Mat_0.Bodhi_Tree_Bark_Mat_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     2856,
+     2351,
+     4094
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Bodhi_Tree/model/StaticMeshes/Bodhi_Tree_Bark_Mat_0_9981564dc6e312f9f120e75633ca11b8.Bodhi_Tree_Bark_Mat_0_9981564dc6e312f9f120e75633ca11b8",
+    "class": "StaticMesh",
+    "size_cm": [
+     2833,
+     2483,
+     3823
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Bodhi_Tree/model/StaticMeshes/Bodhi_Tree_Bodhi_front_2_Mat_0.Bodhi_Tree_Bodhi_front_2_Mat_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     2914,
+     2590,
+     3563
+    ]
+   }
+  ]
+ },
+ "9f1e594c45e24012b50992bbfeeecda0": {
+  "name": "Bolero",
+  "author": "Waseem Kadri",
+  "licence": "CC Attribution",
+  "dest": "/Game/Butwal/Assets/Bolero",
+  "meshes": [
+   {
+    "path": "/Game/Butwal/Assets/Bolero/model/StaticMeshes/BackLight_Bolero_0.BackLight_Bolero_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     171,
+     8,
+     28
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Bolero/model/StaticMeshes/BFootrest_Bolero_0.BFootrest_Bolero_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     36,
+     27,
+     17
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Bolero/model/StaticMeshes/Bumpers_Bolero_0.Bumpers_Bolero_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     189,
+     406,
+     62
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Bolero/model/StaticMeshes/CarBody_Bolero_0.CarBody_Bolero_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     201,
+     391,
+     153
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Bolero/model/StaticMeshes/Dark_Bolero_0.Dark_Bolero_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     99,
+     17,
+     28
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Bolero/model/StaticMeshes/Flaps_Bolero_0.Flaps_Bolero_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     189,
+     256,
+     38
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Bolero/model/StaticMeshes/footrest_Bolero_0.footrest_Bolero_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     189,
+     148,
+     20
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Bolero/model/StaticMeshes/Grill_Bolero_0.Grill_Bolero_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     99,
+     18,
+     28
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Bolero/model/StaticMeshes/Logo_Bolero_0.Logo_Bolero_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     18,
+     7,
+     11
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Bolero/model/StaticMeshes/Rim008_Bolero_0.Rim008_Bolero_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     47,
+     47
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Bolero/model/StaticMeshes/Rim009_Bolero_0.Rim009_Bolero_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     47,
+     47
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Bolero/model/StaticMeshes/Rim010_Bolero_0.Rim010_Bolero_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     47,
+     47
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Bolero/model/StaticMeshes/Rim011_Bolero_0.Rim011_Bolero_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     7,
+     47,
+     47
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Bolero/model/StaticMeshes/Rim5_Bolero_0.Rim5_Bolero_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     47,
+     7,
+     47
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Bolero/model/StaticMeshes/Tyre004_Bolero_0.Tyre004_Bolero_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     42,
+     75,
+     75
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Bolero/model/StaticMeshes/Tyre005_Bolero_0.Tyre005_Bolero_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     42,
+     75,
+     75
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Bolero/model/StaticMeshes/Tyre006_Bolero_0.Tyre006_Bolero_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     42,
+     75,
+     75
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Bolero/model/StaticMeshes/Tyre007_Bolero_0.Tyre007_Bolero_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     42,
+     75,
+     75
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Bolero/model/StaticMeshes/Tyre_Bolero_0.Tyre_Bolero_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     75,
+     42,
+     75
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Bolero/model/StaticMeshes/wiper_Bolero_0.wiper_Bolero_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     119,
+     11,
+     10
+    ]
+   }
+  ]
+ },
+ "bd01deecf45d4b429e97c0cb23116f06": {
+  "name": "Rolling Shutter",
+  "author": "Origicube",
+  "licence": "CC Attribution",
+  "dest": "/Game/Butwal/Assets/Rolling_Shutter",
+  "meshes": [
+   {
+    "path": "/Game/Butwal/Assets/Rolling_Shutter/model/StaticMeshes/model.model",
+    "class": "StaticMesh",
+    "size_cm": [
+     458,
+     50,
+     428
+    ]
+   }
+  ]
+ },
+ "cf586acbb3034a8d8b862de46635b350": {
+  "name": "Momo Stall",
+  "author": "scalevalue",
+  "licence": "CC Attribution",
+  "dest": "/Game/Butwal/Assets/Momo_Stall",
+  "meshes": [
+   {
+    "path": "/Game/Butwal/Assets/Momo_Stall/model/StaticMeshes/model.model",
+    "class": "StaticMesh",
+    "size_cm": [
+     62,
+     97,
+     100
+    ]
+   }
+  ]
+ },
+ "e9ca331f6e394d498ccdf295c561f2ef": {
+  "name": "Big plastic water tank",
+  "author": "Mouad Hsaine",
+  "licence": "CC Attribution",
+  "dest": "/Game/Butwal/Assets/Big_plastic_water_tank",
+  "meshes": [
+   {
+    "path": "/Game/Butwal/Assets/Big_plastic_water_tank/model/StaticMeshes/Material2.Material2",
+    "class": "StaticMesh",
+    "size_cm": [
+     7165,
+     7190,
+     7026
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Big_plastic_water_tank/model/StaticMeshes/Material2_47c4d4dd5f5d86b598af698b96ccafb2.Material2_47c4d4dd5f5d86b598af698b96ccafb2",
+    "class": "StaticMesh",
+    "size_cm": [
+     6830,
+     6885,
+     6512
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Big_plastic_water_tank/model/StaticMeshes/Material3.Material3",
+    "class": "StaticMesh",
+    "size_cm": [
+     7165,
+     7190,
+     6696
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Big_plastic_water_tank/model/StaticMeshes/Material4.Material4",
+    "class": "StaticMesh",
+    "size_cm": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Big_plastic_water_tank/model/StaticMeshes/Material4_9981564dc6e312f9f120e75633ca11b8.Material4_9981564dc6e312f9f120e75633ca11b8",
+    "class": "StaticMesh",
+    "size_cm": [
+     0,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "e9f9fa5397814f81bf85ad06acf5bf30": {
+  "name": "Free Bamboo Set",
+  "author": "JonhGillessen",
+  "licence": "CC Attribution",
+  "dest": "/Game/Butwal/Assets/Free_Bamboo_Set",
+  "meshes": [
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_10.Object_10",
+    "class": "StaticMesh",
+    "size_cm": [
+     46,
+     237,
+     379
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_11.Object_11",
+    "class": "StaticMesh",
+    "size_cm": [
+     441,
+     456,
+     325
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_13.Object_13",
+    "class": "StaticMesh",
+    "size_cm": [
+     35,
+     39,
+     904
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_15.Object_15",
+    "class": "StaticMesh",
+    "size_cm": [
+     289,
+     486,
+     1021
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_16.Object_16",
+    "class": "StaticMesh",
+    "size_cm": [
+     803,
+     923,
+     978
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_18.Object_18",
+    "class": "StaticMesh",
+    "size_cm": [
+     23,
+     23,
+     75
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_20.Object_20",
+    "class": "StaticMesh",
+    "size_cm": [
+     23,
+     23,
+     75
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_22.Object_22",
+    "class": "StaticMesh",
+    "size_cm": [
+     23,
+     23,
+     75
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_24.Object_24",
+    "class": "StaticMesh",
+    "size_cm": [
+     23,
+     23,
+     75
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_26.Object_26",
+    "class": "StaticMesh",
+    "size_cm": [
+     23,
+     23,
+     75
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_28.Object_28",
+    "class": "StaticMesh",
+    "size_cm": [
+     23,
+     23,
+     75
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_30.Object_30",
+    "class": "StaticMesh",
+    "size_cm": [
+     23,
+     23,
+     75
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_32.Object_32",
+    "class": "StaticMesh",
+    "size_cm": [
+     23,
+     23,
+     75
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_34.Object_34",
+    "class": "StaticMesh",
+    "size_cm": [
+     133,
+     123,
+     2766
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_35.Object_35",
+    "class": "StaticMesh",
+    "size_cm": [
+     1130,
+     1401,
+     3380
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_36.Object_36",
+    "class": "StaticMesh",
+    "size_cm": [
+     490,
+     673,
+     3310
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_38.Object_38",
+    "class": "StaticMesh",
+    "size_cm": [
+     118,
+     114,
+     2700
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_39.Object_39",
+    "class": "StaticMesh",
+    "size_cm": [
+     525,
+     612,
+     2715
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_4.Object_4",
+    "class": "StaticMesh",
+    "size_cm": [
+     32,
+     332,
+     140
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_40.Object_40",
+    "class": "StaticMesh",
+    "size_cm": [
+     1171,
+     1298,
+     3405
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_42.Object_42",
+    "class": "StaticMesh",
+    "size_cm": [
+     572,
+     521,
+     973
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_43.Object_43",
+    "class": "StaticMesh",
+    "size_cm": [
+     1538,
+     1253,
+     910
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_44.Object_44",
+    "class": "StaticMesh",
+    "size_cm": [
+     145,
+     129,
+     3205
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_46.Object_46",
+    "class": "StaticMesh",
+    "size_cm": [
+     1520,
+     1403,
+     1447
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_47.Object_47",
+    "class": "StaticMesh",
+    "size_cm": [
+     702,
+     614,
+     1452
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_48.Object_48",
+    "class": "StaticMesh",
+    "size_cm": [
+     142,
+     158,
+     3236
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_5.Object_5",
+    "class": "StaticMesh",
+    "size_cm": [
+     805,
+     714,
+     344
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_50.Object_50",
+    "class": "StaticMesh",
+    "size_cm": [
+     528,
+     532,
+     914
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_51.Object_51",
+    "class": "StaticMesh",
+    "size_cm": [
+     1426,
+     1278,
+     854
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_52.Object_52",
+    "class": "StaticMesh",
+    "size_cm": [
+     133,
+     121,
+     3009
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_54.Object_54",
+    "class": "StaticMesh",
+    "size_cm": [
+     662,
+     523,
+     1041
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_55.Object_55",
+    "class": "StaticMesh",
+    "size_cm": [
+     1487,
+     1553,
+     973
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_56.Object_56",
+    "class": "StaticMesh",
+    "size_cm": [
+     150,
+     144,
+     3428
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_58.Object_58",
+    "class": "StaticMesh",
+    "size_cm": [
+     1521,
+     1573,
+     922
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_59.Object_59",
+    "class": "StaticMesh",
+    "size_cm": [
+     583,
+     733,
+     735
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_60.Object_60",
+    "class": "StaticMesh",
+    "size_cm": [
+     180,
+     165,
+     3722
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_62.Object_62",
+    "class": "StaticMesh",
+    "size_cm": [
+     672,
+     530,
+     1056
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_63.Object_63",
+    "class": "StaticMesh",
+    "size_cm": [
+     1509,
+     1575,
+     988
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_64.Object_64",
+    "class": "StaticMesh",
+    "size_cm": [
+     152,
+     147,
+     3478
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_66.Object_66",
+    "class": "StaticMesh",
+    "size_cm": [
+     118,
+     114,
+     2700
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_67.Object_67",
+    "class": "StaticMesh",
+    "size_cm": [
+     522,
+     412,
+     820
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_68.Object_68",
+    "class": "StaticMesh",
+    "size_cm": [
+     1171,
+     1223,
+     767
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_7.Object_7",
+    "class": "StaticMesh",
+    "size_cm": [
+     138,
+     166,
+     161
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_70.Object_70",
+    "class": "StaticMesh",
+    "size_cm": [
+     108,
+     108,
+     300
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_72.Object_72",
+    "class": "StaticMesh",
+    "size_cm": [
+     113,
+     113,
+     300
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_74.Object_74",
+    "class": "StaticMesh",
+    "size_cm": [
+     112,
+     112,
+     300
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_76.Object_76",
+    "class": "StaticMesh",
+    "size_cm": [
+     110,
+     110,
+     300
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_78.Object_78",
+    "class": "StaticMesh",
+    "size_cm": [
+     110,
+     110,
+     300
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_8.Object_8",
+    "class": "StaticMesh",
+    "size_cm": [
+     428,
+     434,
+     262
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_80.Object_80",
+    "class": "StaticMesh",
+    "size_cm": [
+     108,
+     108,
+     300
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_82.Object_82",
+    "class": "StaticMesh",
+    "size_cm": [
+     109,
+     109,
+     300
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_84.Object_84",
+    "class": "StaticMesh",
+    "size_cm": [
+     109,
+     109,
+     300
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_86.Object_86",
+    "class": "StaticMesh",
+    "size_cm": [
+     382,
+     387,
+     414
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_87.Object_87",
+    "class": "StaticMesh",
+    "size_cm": [
+     234,
+     53,
+     331
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Free_Bamboo_Set/model/StaticMeshes/Object_89.Object_89",
+    "class": "StaticMesh",
+    "size_cm": [
+     341,
+     437,
+     221
+    ]
+   }
+  ]
+ },
+ "ec06d06938f24660bb244712ac82f1ad": {
+  "name": "TVS Jupiter Grande Scooter",
+  "author": "Shyam Barange",
+  "licence": "CC Attribution",
+  "dest": "/Game/Butwal/Assets/TVS_Jupiter_Grande_Scooter",
+  "meshes": [
+   {
+    "path": "/Game/Butwal/Assets/TVS_Jupiter_Grande_Scooter/model/StaticMeshes/model.model",
+    "class": "StaticMesh",
+    "size_cm": [
+     3475,
+     3703,
+     1399
+    ]
+   }
+  ]
+ },
+ "f83b4ed4d8534efb81def77b6c1b642d": {
+  "name": "Low Poly 2013 Toyota HiAce",
+  "author": "Alvin.Woodly",
+  "licence": "CC Attribution",
+  "dest": "/Game/Butwal/Assets/Low_Poly_2013_Toyota_HiAce",
+  "meshes": [
+   {
+    "path": "/Game/Butwal/Assets/Low_Poly_2013_Toyota_HiAce/model/StaticMeshes/front_left_wheel_002_hubcaps_0.front_left_wheel_002_hubcaps_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     48,
+     48
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Low_Poly_2013_Toyota_HiAce/model/StaticMeshes/front_left_wheel_002_rubber_0.front_left_wheel_002_rubber_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     31,
+     76,
+     76
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Low_Poly_2013_Toyota_HiAce/model/StaticMeshes/front_left_wheel_002_wheel_0.front_left_wheel_002_wheel_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     23,
+     48,
+     48
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Low_Poly_2013_Toyota_HiAce/model/StaticMeshes/front_right_wheel_hubcaps_0.front_right_wheel_hubcaps_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     3,
+     48,
+     48
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Low_Poly_2013_Toyota_HiAce/model/StaticMeshes/front_right_wheel_rubber_0.front_right_wheel_rubber_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     31,
+     76,
+     76
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Low_Poly_2013_Toyota_HiAce/model/StaticMeshes/front_right_wheel_wheel_0.front_right_wheel_wheel_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     23,
+     48,
+     48
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Low_Poly_2013_Toyota_HiAce/model/StaticMeshes/HiAce_Body__indicator_light_0.HiAce_Body__indicator_light_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     174,
+     423,
+     6
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Low_Poly_2013_Toyota_HiAce/model/StaticMeshes/HiAce_Body_BADGE_CHROME_0.HiAce_Body_BADGE_CHROME_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     156,
+     470,
+     94
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Low_Poly_2013_Toyota_HiAce/model/StaticMeshes/HiAce_Body_base_0.HiAce_Body_base_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     185,
+     471,
+     169
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Low_Poly_2013_Toyota_HiAce/model/StaticMeshes/HiAce_Body_bottom_black_0.HiAce_Body_bottom_black_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     185,
+     467,
+     99
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Low_Poly_2013_Toyota_HiAce/model/StaticMeshes/HiAce_Body_brake_lights_0.HiAce_Body_brake_lights_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     179,
+     13,
+     91
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Low_Poly_2013_Toyota_HiAce/model/StaticMeshes/HiAce_Body_chrome_0.HiAce_Body_chrome_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     182,
+     461,
+     53
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Low_Poly_2013_Toyota_HiAce/model/StaticMeshes/HiAce_Body_glass_0.HiAce_Body_glass_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     169,
+     18,
+     24
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Low_Poly_2013_Toyota_HiAce/model/StaticMeshes/HiAce_Body_glass_with_squares_0.HiAce_Body_glass_with_squares_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     182,
+     19,
+     23
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Low_Poly_2013_Toyota_HiAce/model/StaticMeshes/HiAce_Body_headlight_0.HiAce_Body_headlight_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     145,
+     3,
+     5
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Low_Poly_2013_Toyota_HiAce/model/StaticMeshes/HiAce_Body_reverse_lights_0.HiAce_Body_reverse_lights_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     171,
+     3,
+     4
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Low_Poly_2013_Toyota_HiAce/model/StaticMeshes/HiAce_Body_secondary_0.HiAce_Body_secondary_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     229,
+     472,
+     158
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Low_Poly_2013_Toyota_HiAce/model/StaticMeshes/HiAce_Body_tail_light_glass_0.HiAce_Body_tail_light_glass_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     182,
+     13,
+     53
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Low_Poly_2013_Toyota_HiAce/model/StaticMeshes/HiAce_Body_tail_light_glass_white_0.HiAce_Body_tail_light_glass_white_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     181,
+     11,
+     17
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Low_Poly_2013_Toyota_HiAce/model/StaticMeshes/HiAce_Body_third_brake_light_glass_0.HiAce_Body_third_brake_light_glass_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     25,
+     1,
+     5
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Low_Poly_2013_Toyota_HiAce/model/StaticMeshes/HiAce_Body_window_0.HiAce_Body_window_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     182,
+     441,
+     61
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Low_Poly_2013_Toyota_HiAce/model/StaticMeshes/rear_left_wheel_hubcaps_0.rear_left_wheel_hubcaps_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     4,
+     48,
+     48
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Low_Poly_2013_Toyota_HiAce/model/StaticMeshes/rear_left_wheel_rubber_0.rear_left_wheel_rubber_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     32,
+     76,
+     76
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Low_Poly_2013_Toyota_HiAce/model/StaticMeshes/rear_left_wheel_wheel_0.rear_left_wheel_wheel_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     24,
+     48,
+     48
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Low_Poly_2013_Toyota_HiAce/model/StaticMeshes/rear_right_wheel_hubcaps_0.rear_right_wheel_hubcaps_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     4,
+     48,
+     48
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Low_Poly_2013_Toyota_HiAce/model/StaticMeshes/rear_right_wheel_rubber_0.rear_right_wheel_rubber_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     32,
+     76,
+     76
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Low_Poly_2013_Toyota_HiAce/model/StaticMeshes/rear_right_wheel_wheel_0.rear_right_wheel_wheel_0",
+    "class": "StaticMesh",
+    "size_cm": [
+     24,
+     48,
+     48
+    ]
+   }
+  ]
+ },
+ "fd30810e3fa84866b1b4f767c083ea6d": {
+  "name": "Hindu Temple Bell",
+  "author": "Rush At Games",
+  "licence": "CC Attribution",
+  "dest": "/Game/Butwal/Assets/Hindu_Temple_Bell",
+  "meshes": [
+   {
+    "path": "/Game/Butwal/Assets/Hindu_Temple_Bell/model/StaticMeshes/Object_4.Object_4",
+    "class": "StaticMesh",
+    "size_cm": [
+     329,
+     329,
+     354
+    ]
+   },
+   {
+    "path": "/Game/Butwal/Assets/Hindu_Temple_Bell/model/StaticMeshes/Object_6.Object_6",
+    "class": "StaticMesh",
+    "size_cm": [
+     37,
+     108,
+     355
+    ]
+   }
+  ]
+ }
+}

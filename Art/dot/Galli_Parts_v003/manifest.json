@@ -1,0 +1,504 @@
+{
+  "producer": {
+    "application": "Blender",
+    "version": "4.3.2",
+    "preview_renderer": "Cycles CPU",
+    "denoising": false
+  },
+  "version": "0.3.0",
+  "delivery_type": "joined_budgeted_whole_parts",
+  "units": "metres",
+  "axes": {
+    "X": "along wall left-to-right",
+    "Y": "inward",
+    "Z": "up",
+    "street_front": "-Y"
+  },
+  "pivot": "bottom-left nominal opening/part on wall plane Y=0; documented sill/cap overhangs can extend below/left/front of pivot",
+  "allowed_material_roles": [
+    "Frame",
+    "Glass",
+    "Bars",
+    "ShutterSlat",
+    "ShutterHood",
+    "Plaster",
+    "Trim",
+    "Concrete",
+    "Metal",
+    "Wood",
+    "SignFace"
+  ],
+  "unreal_tested": false,
+  "source_match": "illustrative_unverified; no observed building identity or survey binding",
+  "original_procedural_geometry": true,
+  "third_party_assets": [],
+  "parts": [
+    {
+      "part_id": "rolling_shutter_w2p70_h2p70",
+      "asset_id": "rolling_shutter",
+      "variant_id": "w2p70_h2p70",
+      "width": 2.7,
+      "height": 2.7,
+      "triangle_budget": 800,
+      "glb": "exports/rolling_shutter_w2p70_h2p70.glb",
+      "preview": "previews/rolling_shutter_w2p70_h2p70.png",
+      "source_master": "MASTER__rolling_shutter_w2p70_h2p70",
+      "export_object": "rolling_shutter_w2p70_h2p70",
+      "qa": {
+        "triangles": 540,
+        "vertices": 328,
+        "closed_shells": 29,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0,
+        "all_shells_outward": true,
+        "uv0_finite_0_1": true,
+        "single_mesh_object": true,
+        "single_mesh_datablock": true,
+        "identity_transform": true,
+        "budget": 800,
+        "budget_pass": true,
+        "material_roles": [
+          "Frame",
+          "ShutterHood",
+          "Metal",
+          "ShutterSlat"
+        ],
+        "bounds_min_m": [
+          0.0,
+          -0.15000000596046448,
+          0.0
+        ],
+        "bounds_max_m": [
+          2.700000047683716,
+          0.05999999865889549,
+          2.700000047683716
+        ],
+        "envelope_m": [
+          2.700000047683716,
+          0.21000000461935997,
+          2.700000047683716
+        ],
+        "collision": "not_authored_in_this_export; engine-side assignment pending",
+        "lightmap_uv": "not_authored",
+        "LOD1": "not_in_first_priority_pack",
+        "normals": "outward closed solid shells; source face normals checked"
+      }
+    },
+    {
+      "part_id": "rolling_shutter_w3p00_h2p70",
+      "asset_id": "rolling_shutter",
+      "variant_id": "w3p00_h2p70",
+      "width": 3.0,
+      "height": 2.7,
+      "triangle_budget": 800,
+      "glb": "exports/rolling_shutter_w3p00_h2p70.glb",
+      "preview": "previews/rolling_shutter_w3p00_h2p70.png",
+      "source_master": "MASTER__rolling_shutter_w3p00_h2p70",
+      "export_object": "rolling_shutter_w3p00_h2p70",
+      "qa": {
+        "triangles": 540,
+        "vertices": 328,
+        "closed_shells": 29,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0,
+        "all_shells_outward": true,
+        "uv0_finite_0_1": true,
+        "single_mesh_object": true,
+        "single_mesh_datablock": true,
+        "identity_transform": true,
+        "budget": 800,
+        "budget_pass": true,
+        "material_roles": [
+          "Frame",
+          "ShutterHood",
+          "Metal",
+          "ShutterSlat"
+        ],
+        "bounds_min_m": [
+          0.0,
+          -0.15000000596046448,
+          0.0
+        ],
+        "bounds_max_m": [
+          3.0,
+          0.05999999865889549,
+          2.700000047683716
+        ],
+        "envelope_m": [
+          3.0,
+          0.21000000461935997,
+          2.700000047683716
+        ],
+        "collision": "not_authored_in_this_export; engine-side assignment pending",
+        "lightmap_uv": "not_authored",
+        "LOD1": "not_in_first_priority_pack",
+        "normals": "outward closed solid shells; source face normals checked"
+      }
+    },
+    {
+      "part_id": "window_grill_w1p20_h1p40",
+      "asset_id": "window_grill",
+      "variant_id": "w1p20_h1p40",
+      "width": 1.2,
+      "height": 1.4,
+      "triangle_budget": 400,
+      "glb": "exports/window_grill_w1p20_h1p40.glb",
+      "preview": "previews/window_grill_w1p20_h1p40.png",
+      "source_master": "MASTER__window_grill_w1p20_h1p40",
+      "export_object": "window_grill_w1p20_h1p40",
+      "qa": {
+        "triangles": 180,
+        "vertices": 120,
+        "closed_shells": 15,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0,
+        "all_shells_outward": true,
+        "uv0_finite_0_1": true,
+        "single_mesh_object": true,
+        "single_mesh_datablock": true,
+        "identity_transform": true,
+        "budget": 400,
+        "budget_pass": true,
+        "material_roles": [
+          "Glass",
+          "Frame",
+          "Bars",
+          "Trim"
+        ],
+        "bounds_min_m": [
+          -0.03999999910593033,
+          -0.08299999684095383,
+          -0.03999999910593033
+        ],
+        "bounds_max_m": [
+          1.2400000095367432,
+          0.09000000357627869,
+          1.399999976158142
+        ],
+        "envelope_m": [
+          1.2800000086426735,
+          0.1730000004172325,
+          1.4399999752640724
+        ],
+        "collision": "not_authored_in_this_export; engine-side assignment pending",
+        "lightmap_uv": "not_authored",
+        "LOD1": "not_in_first_priority_pack",
+        "normals": "outward closed solid shells; source face normals checked"
+      }
+    },
+    {
+      "part_id": "window_grill_w1p60_h1p40",
+      "asset_id": "window_grill",
+      "variant_id": "w1p60_h1p40",
+      "width": 1.6,
+      "height": 1.4,
+      "triangle_budget": 400,
+      "glb": "exports/window_grill_w1p60_h1p40.glb",
+      "preview": "previews/window_grill_w1p60_h1p40.png",
+      "source_master": "MASTER__window_grill_w1p60_h1p40",
+      "export_object": "window_grill_w1p60_h1p40",
+      "qa": {
+        "triangles": 204,
+        "vertices": 136,
+        "closed_shells": 17,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0,
+        "all_shells_outward": true,
+        "uv0_finite_0_1": true,
+        "single_mesh_object": true,
+        "single_mesh_datablock": true,
+        "identity_transform": true,
+        "budget": 400,
+        "budget_pass": true,
+        "material_roles": [
+          "Glass",
+          "Frame",
+          "Bars",
+          "Trim"
+        ],
+        "bounds_min_m": [
+          -0.03999999910593033,
+          -0.08299999684095383,
+          -0.03999999910593033
+        ],
+        "bounds_max_m": [
+          1.6399999856948853,
+          0.09000000357627869,
+          1.399999976158142
+        ],
+        "envelope_m": [
+          1.6799999848008156,
+          0.1730000004172325,
+          1.4399999752640724
+        ],
+        "collision": "not_authored_in_this_export; engine-side assignment pending",
+        "lightmap_uv": "not_authored",
+        "LOD1": "not_in_first_priority_pack",
+        "normals": "outward closed solid shells; source face normals checked"
+      }
+    },
+    {
+      "part_id": "metal_gate_w2p65_h2p70",
+      "asset_id": "metal_gate",
+      "variant_id": "w2p65_h2p70",
+      "width": 2.65,
+      "height": 2.7,
+      "triangle_budget": 600,
+      "glb": "exports/metal_gate_w2p65_h2p70.glb",
+      "preview": "previews/metal_gate_w2p65_h2p70.png",
+      "source_master": "MASTER__metal_gate_w2p65_h2p70",
+      "export_object": "metal_gate_w2p65_h2p70",
+      "qa": {
+        "triangles": 360,
+        "vertices": 240,
+        "closed_shells": 30,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0,
+        "all_shells_outward": true,
+        "uv0_finite_0_1": true,
+        "single_mesh_object": true,
+        "single_mesh_datablock": true,
+        "identity_transform": true,
+        "budget": 600,
+        "budget_pass": true,
+        "material_roles": [
+          "Bars",
+          "Frame",
+          "Metal"
+        ],
+        "bounds_min_m": [
+          0.006000000052154064,
+          -0.0949999988079071,
+          0.0
+        ],
+        "bounds_max_m": [
+          2.6440000534057617,
+          0.03500000387430191,
+          2.700000047683716
+        ],
+        "envelope_m": [
+          2.6380000533536077,
+          0.13000000268220901,
+          2.700000047683716
+        ],
+        "collision": "not_authored_in_this_export; engine-side assignment pending",
+        "lightmap_uv": "not_authored",
+        "LOD1": "not_in_first_priority_pack",
+        "normals": "outward closed solid shells; source face normals checked"
+      }
+    },
+    {
+      "part_id": "balcony_rail_w2p50_h1p00_d0p90",
+      "asset_id": "balcony_rail",
+      "variant_id": "w2p50_h1p00_d0p90",
+      "width": 2.5,
+      "height": 1.0,
+      "depth": 0.9,
+      "triangle_budget": 500,
+      "glb": "exports/balcony_rail_w2p50_h1p00_d0p90.glb",
+      "preview": "previews/balcony_rail_w2p50_h1p00_d0p90.png",
+      "source_master": "MASTER__balcony_rail_w2p50_h1p00_d0p90",
+      "export_object": "balcony_rail_w2p50_h1p00_d0p90",
+      "qa": {
+        "triangles": 384,
+        "vertices": 256,
+        "closed_shells": 32,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0,
+        "all_shells_outward": true,
+        "uv0_finite_0_1": true,
+        "single_mesh_object": true,
+        "single_mesh_datablock": true,
+        "identity_transform": true,
+        "budget": 500,
+        "budget_pass": true,
+        "material_roles": [
+          "Bars",
+          "Frame"
+        ],
+        "bounds_min_m": [
+          0.0,
+          -0.8999999761581421,
+          0.0
+        ],
+        "bounds_max_m": [
+          2.5,
+          0.0,
+          1.0
+        ],
+        "envelope_m": [
+          2.5,
+          0.8999999761581421,
+          1.0
+        ],
+        "collision": "not_authored_in_this_export; engine-side assignment pending",
+        "lightmap_uv": "not_authored",
+        "LOD1": "not_in_first_priority_pack",
+        "normals": "outward closed solid shells; source face normals checked"
+      }
+    },
+    {
+      "part_id": "parapet_w2p40_h0p80_d0p20",
+      "asset_id": "parapet",
+      "variant_id": "w2p40_h0p80_d0p20",
+      "width": 2.4,
+      "height": 0.8,
+      "depth": 0.2,
+      "triangle_budget": 100,
+      "glb": "exports/parapet_w2p40_h0p80_d0p20.glb",
+      "preview": "previews/parapet_w2p40_h0p80_d0p20.png",
+      "source_master": "MASTER__parapet_w2p40_h0p80_d0p20",
+      "export_object": "parapet_w2p40_h0p80_d0p20",
+      "qa": {
+        "triangles": 24,
+        "vertices": 16,
+        "closed_shells": 2,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0,
+        "all_shells_outward": true,
+        "uv0_finite_0_1": true,
+        "single_mesh_object": true,
+        "single_mesh_datablock": true,
+        "identity_transform": true,
+        "budget": 100,
+        "budget_pass": true,
+        "material_roles": [
+          "Concrete",
+          "Plaster"
+        ],
+        "bounds_min_m": [
+          -0.019999999552965164,
+          -0.03500000014901161,
+          0.0
+        ],
+        "bounds_max_m": [
+          2.4200000762939453,
+          0.23500001430511475,
+          0.8550000190734863
+        ],
+        "envelope_m": [
+          2.4400000758469105,
+          0.27000001445412636,
+          0.8550000190734863
+        ],
+        "collision": "not_authored_in_this_export; engine-side assignment pending",
+        "lightmap_uv": "not_authored",
+        "LOD1": "not_in_first_priority_pack",
+        "normals": "outward closed solid shells; source face normals checked"
+      }
+    },
+    {
+      "part_id": "wall_pillar_w0p30_h3p00_d0p25",
+      "asset_id": "wall_pillar",
+      "variant_id": "w0p30_h3p00_d0p25",
+      "width": 0.3,
+      "height": 3.0,
+      "depth": 0.25,
+      "triangle_budget": 100,
+      "glb": "exports/wall_pillar_w0p30_h3p00_d0p25.glb",
+      "preview": "previews/wall_pillar_w0p30_h3p00_d0p25.png",
+      "source_master": "MASTER__wall_pillar_w0p30_h3p00_d0p25",
+      "export_object": "wall_pillar_w0p30_h3p00_d0p25",
+      "qa": {
+        "triangles": 44,
+        "vertices": 24,
+        "closed_shells": 1,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0,
+        "all_shells_outward": true,
+        "uv0_finite_0_1": true,
+        "single_mesh_object": true,
+        "single_mesh_datablock": true,
+        "identity_transform": true,
+        "budget": 100,
+        "budget_pass": true,
+        "material_roles": [
+          "Concrete"
+        ],
+        "bounds_min_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bounds_max_m": [
+          0.30000001192092896,
+          0.25,
+          3.0
+        ],
+        "envelope_m": [
+          0.30000001192092896,
+          0.25,
+          3.0
+        ],
+        "collision": "not_authored_in_this_export; engine-side assignment pending",
+        "lightmap_uv": "not_authored",
+        "LOD1": "not_in_first_priority_pack",
+        "normals": "outward closed solid shells; source face normals checked"
+      }
+    },
+    {
+      "part_id": "floor_beam_w3p00_h0p25_d0p25",
+      "asset_id": "floor_beam",
+      "variant_id": "w3p00_h0p25_d0p25",
+      "width": 3.0,
+      "height": 0.25,
+      "depth": 0.25,
+      "triangle_budget": 100,
+      "glb": "exports/floor_beam_w3p00_h0p25_d0p25.glb",
+      "preview": "previews/floor_beam_w3p00_h0p25_d0p25.png",
+      "source_master": "MASTER__floor_beam_w3p00_h0p25_d0p25",
+      "export_object": "floor_beam_w3p00_h0p25_d0p25",
+      "qa": {
+        "triangles": 44,
+        "vertices": 24,
+        "closed_shells": 1,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0,
+        "all_shells_outward": true,
+        "uv0_finite_0_1": true,
+        "single_mesh_object": true,
+        "single_mesh_datablock": true,
+        "identity_transform": true,
+        "budget": 100,
+        "budget_pass": true,
+        "material_roles": [
+          "Concrete"
+        ],
+        "bounds_min_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bounds_max_m": [
+          3.0,
+          0.25,
+          0.25
+        ],
+        "envelope_m": [
+          3.0,
+          0.25,
+          0.25
+        ],
+        "collision": "not_authored_in_this_export; engine-side assignment pending",
+        "lightmap_uv": "not_authored",
+        "LOD1": "not_in_first_priority_pack",
+        "normals": "outward closed solid shells; source face normals checked"
+      }
+    }
+  ],
+  "reuse_evidence": {
+    "editable_component_objects": 156,
+    "unique_component_meshes": 33,
+    "whole_part_export_objects": 9,
+    "workflow": "Edit linked source components, rebuild one joined export per dimension variant, instance the whole exported part in the engine."
+  }
+}

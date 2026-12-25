@@ -1,0 +1,275 @@
+Distill these visual notes into JSON array entries with keys name, spec, evidence_date, era_caveat. Cover each distinct photographed structure and visual street/junction landmark. Keep measurements, materials, inscriptions, appearance. Do not invent positions, orientation or unseen details. Group complex features when appropriate. Era 2024; flag post-2024 photo evidence. No private sites.
+# Local answers and references (2026-10-11)
+
+These notes describe public photos seen in Google Maps and Street View, in our own words. The images themselves are not stored in the game.
+
+## Decisions and answers
+
+- **Era: 2024**, matching the Google Street View capture:
+  - One Tinau bridge on the Mahendra Highway, built in 1981, about 235 m long, at km 589+000.
+  - Road widening partly done.
+  - No new twin or "signature" bridge.
+- **Mainabagar** is the main spelling. Some people say "Mainanagar". Use Mainabagar.
+- **Pakhapani** is around the ward-2 office (about 27.7021, 83.4548).
+- **Buddhanagar:** not well known; it may be near the bank of the Tinau. Keep the survey candidate on the west bank, at the west end of the Devinagar bridge, as medium confidence.
+- **Hatbazar Line** is a bit west ("a little further left") of Amarpath. It has a market and **Kanti Secondary School**.
+- **Ramnagar** is near Amarpath, roughly north of it ("kinda above Amarpath").
+- **Belbas mosque:** include it only if it can be seen in Street View; otherwise leave it out.
+- **Fulbari** has a playground with a **Ferris wheel** and other rides (an amusement corner).
+- **Jitgadhi:** not much of it could be seen.
+
+## Reference photo notes (Manimukunda Sen Park / Fulbari, Butwal-2)
+
+1. **Park gate** (Street View, Feb 2019):
+   - Newari-style red brick gateway: two square brick pillars with carved stone or terracotta panels and moulded bands.
+   - A brick and terracotta round arch carries the white Devanagari text "मणिमुकुन्द सेन उद्यान" with "बुटवल रूपन्देही" below.
+   - A small square pagoda pavilion with a red-tiled roof and gold finial sits on top of the arch.
+   - Two yellow and gold lion statues stand on the pillar tops.
+   - A curved polycarbonate canopy forms the tunnel entrance, with iron gates.
+   - 2–3 concrete steps lead up from the street; a security guard stands at the gate.
+   - Pastel green and peach 2–3 storey buildings stand right beside it.
+   - Inside: palm trees and a paved path.
+2. **"I ❤ BUTWAL FULBARI" sign** (photo, Dec 2023):
+   - Big white 3D letters with an orange-red heart outline, on black steel posts.
+   - Set on a dirt and grass patch with potted plants.
+   - Behind it: a low flower bed with a crazy-paving stone and white edge.
+   - Palms, a Norfolk pine and flowering shrubs, with the forested Chure hills behind.
+3. **Palace ruin** (photo, Oct 2018):
+   - The tall eroded mud-brick and stone ruin of the Sen palace, about 6–7 m high.
+   - Light pinkish-brown plaster weathered into rough, lumpy shapes.
+   - Small arched niches and windows in two rows, with plants growing from the top.
+   - A red brick-tiled platform around its base, and a few stone steps on the right.
+   - People touch and worship at it.
+4. **Temple in the park** (photo, Jul 2025):
+   - A 2-tier, near-3-tier pagoda temple of red brick with dark timber columns all around its ground floor (a wrap-around veranda).
+   - Corrugated metal or dark roofs with a gilt finial.
+   - Raised on a 3-step brick plinth.
+   - The courtyard is paved with grey stone slabs and has green border edging.
+   - A golden lion or bull statue on a red brick pedestal to the right.
+   - Palms and broadleaf trees around it.
+5. **Jitgadhi Fort entrance** (Street View, Jun 2024; at "Gadhi Tole"):
+   - A red-painted brick gatehouse with two half-round towers on each side.
+   - Each tower is topped by white cylindrical columns carrying a big round red "umbrella" canopy, like a mushroom roof with a white underside.
+   - A crenellated brick parapet runs between the towers.
+   - A dark board with "स्वागतम्" and "WELCOME TO JITGADI" above a barred iron gate.
+   - A wide tiled ramp leads up to it.
+   - A Nepal flag, barbed wire and a telecom mast are behind.
+   - Neighbouring unplastered brick houses stand on the left.
+   - The forested Chure hills are behind. It sits right by the Tinau and the highway, which matches the bridgehead placement.
+6. **Tinau bridge name board** (cropped photo): a rusted white enamel board with Devanagari text, mostly illegible ("…पुल" readable), on posts at the bridge end. Model it as a weathered prop at both ends of the bridge.
+
+## Jitgadhi Fort, Gadhi Tole (west bank by the Tinau and Mahendra Hwy bridge) — reference photos, 2018-2025
+Keep the "Greater Nepal" content.
+
+7. **Steel lattice viewing tower**, about 30–35 m tall:
+   - A tapering steel lattice, like a small Eiffel-type pylon, with X-bracing.
+   - Spiral stairs inside the lower part and an intermediate platform at about 1/4 height.
+   - At the top, a square platform with a deck about 4–5 m across. A white parapet board on it carries green raised letters "JITGADHI FORT".
+   - A big Nepal flag flies on a pole above.
+   - It is visible from the bridge and the town, so it is a landmark.
+8. **Fort earthworks and walls:**
+   - The low ruins of the 1815 fort: curved, sloping (battered) walls of dark brown, almost purple old brick.
+   - The walls rise about 2.5–3.5 m above a grassed dry moat or ditch.
+   - The tops are flat, rounded, lime-plastered parapets about 1–1.5 m thick that snake in S-curves and bastion shapes.
+   - Inside the walls is a raised flat bare-earth plateau with lower inner walls.
+   - An outer low concrete or plaster kerb wall follows the moat's outer edge.
+   - A huge spreading peepal or banyan-like tree sits on the rampart; its trunk band is painted red and white.
+   - The Tinau's wide dry boulder bed and the Butwal town across the river (east bank, 3–5 storey colourful houses, the hills behind) are visible over the wall. The fort is right on the river bank.
+9. **Life-size bronze-coloured soldier statues of the 1814-16 Anglo-Nepal war:**
+   - Gorkhali soldiers in round helmets or caps with a crescent badge, long tunics and sashes.
+   - Poses: kneeling and firing a musket, charging with a bayonet, an archer drawing a bow, a soldier with a raised khukuri or sword and a round shield with 4 bosses, others aiming.
+   - Most are spread over the lawn outside the moat; some stand on the rampart.
+   - Some figures in hats look like British redcoats, painted as bronze.
+10. **Cannon:** a bronze-coloured cannon on a black wooden carriage with two big spoked black wheels, placed on the rampart and manned by two crouching statues.
+11. **Statue of Col. Ujir Singh Thapa**, the defender of Butwal:
+    - A dark grey or black larger-than-life statue on a pedestal behind a white tubular railing.
+    - Rana-style: a plumed crown or helmet (sirpech) with a crescent, an embroidered long coat with flared cuffs, and hands on hips.
+    - Trees behind it.
+12. **"GREATER NEPAL" mural wall:**
+    - A long white wall about 2.5 m high and 15–20 m long with a blue border, standing on a grey stone-tiled plaza with black cube benches.
+    - It shows a big painted map of Greater Nepal "(BEFORE 1816 AD / वि.सं. १८७३)": present Nepal in green, the lost territories (Kumaon, Garhwal/Kangra in the west; Sikkim/Darjeeling in the east) in orange.
+    - Labels: CHINA, TIBET, INDIA, BHUTAN, BANGLADESH, and peaks marked with blue triangles.
+    - A Nepal flag sits on the left with "GREATER NEPAL" in orange and green letters.
+    - On the right is a list, "Nepal Axis Point / Commander", e.g. "Butwal: Col. Ujir Singh Thapa [Major Gen. Wood]", "Nalapani: Capt. Balbhadra Kunwar [Major Gen. Gillespie]", "Makwanpur: Col. Ranabir S. Thapa", "Jitgadh: Kaji Ranjor Thapa", "Deuthal: Sardar Bhakti Thapa", "Almora: Chautariya Bam Shah", "Morang: Kaji Bakhtabar Thapa".
+    - A small red-roofed pagoda shrine stands behind the wall.
+    - Game: recreate it as a mural, and add an info board or loading-screen fact about the Anglo-Nepal war and Greater Nepal.
+13. **Other parts of the fort park:**
+    - A curved row of red-brick pedestals with white bust statues (martyrs/commanders) beside a round blue fountain pool, on a grey stone-paved plaza.
+    - A modern blue-grey two-storey visitor or museum building with glazed upper walls and external steel stairs.
+    - A black steel truss footbridge or skywalk over part of the walls on concrete pillars.
+    - A small green-and-white single-storey office with a tin roof; razor wire on the boundary walls.
+    - The red mushroom-tower gate faces Gadhi Tole (note 5).
+
+## Butwal Multiple Campus (BMC), reference photo, Oct 2022
+14. **Main block:**
+    - Long, roughly **L-shaped**, 3 storeys, about 80–100 m on the long arm.
+    - Repetitive bays: salmon-red/terracotta pilasters and floor bands framing white or cream infill walls.
+    - Recessed open corridors or verandas on the courtyard side, with dark brown wooden windows in each bay.
+    - A flat roof with a thin parapet. Part of the left end is weathered or stained.
+    - A small central entrance with a white canopy and a sign board.
+    - A big open grass field or quad in front, with young trees and shrubs along the building.
+    - The forested Chure hills rise right behind it, so it sits close to the hill foot on the north side of town.
+    - A side wing has the same red/cream scheme with a maroon base band.
+    - Blue signboards: "Butwal Multiple Campus" logo board high on the gable, "B.Sc.CSIT", and a "THIS WAY" arrow.
+    - Concrete paths edged with palms and cycads.
+
+# Butwal build references (modeller notes from Google Maps photos / Street View, 2026-10-11)
+
+Our own descriptions and eye estimates only (no images saved, nothing traced or copied). Era 2024. Sizes are eye estimates
+(about ±20%). Evidence tag per item: SV = Google car Street View (capture month), photo = place gallery / user photo (date).
+Complements google_survey.md and owner_refs.md; facts already there are not repeated unless refined.
+
+---
+
+## 1. Traffic Chowk (Siddhartha Hwy x Amarpath / AH2 link)
+Coords used: [location supplied separately] and [location supplied separately]. Evidence: SV Jul 2024.
+* Form: a wide open, roughly T/X junction with **no roundabout and no signals**. The open tarmac at the centre is about 35–40 m
+  across corner to corner; the dusty paved corners double as informal parking for cars, scooters and e-rickshaws.
+* **High-mast light**: on a small raised island in the N part of the junction, in the highway centreline. Galvanised grey tapering
+  octagonal pole ~22–25 m, crowned by a ring carrier with ~8 floodlight heads. At its foot a **2-sided billboard (~4 x 2.5 m)** on
+  legs (education/IELTS ads), and a low base painted blue/white. A small blue-and-white umbrella/canopy near the base is the
+  likely traffic-police spot (no booth, no signal heads).
+* N of the junction the highway continues straight to the Chure (forested ridge closes the view, ~1.5 km). S of it the divided
+  section starts (median, see google_survey §3).
+* **W corner (towards Amarpath)**: a raised paved corner apron with a low red-kerbed planter island; behind it a 3-storey grey
+  commercial block with a long glazed upper band (dark tinted strip windows) and a deep shop arcade at ground floor; to its right
+  a 4-storey glass-front block and a narrow 6-storey block with a **"Black Forest" bakery** fascia. A **lattice telecom mast
+  (~10 m)** sits on a red-roofed 6-storey building on this side; a **red-framed rooftop LED/billboard frame** on the building
+  NW of the corner.
+* **E side (shop row, 5–6 storeys, narrow 4–6 m frontages)**, signage stacked floor by floor, read N to S: "GRAND GLORY",
+  "HORIZON", "MUSIC HUB", Devanagari "पुतली…/सुपर…" board, **OPPO green boards repeated on 4 floors**, "ICCC IELTS" (Canadian
+  flag), "COMPUTER HOUSE" (yellow-on-black), "JAPAN" + "Canon" boards, "SAMSUNG" + orange "Xiaomi", "Mobile Planet", "AXIS"
+  (red), "LIQUORLAND" / "ASCOL…" (blue), "vivo" (blue). Another telecom mast on the roof at the SE corner.
+* Colours: buildings pastel (cream, mint, peach, pale blue, grey) with brand boards in green/orange/red/blue; dense cable sag
+  across every frontage.
+* Ground: asphalt, worn; footpaths ~2 m slab, kerb ~0.2 m, shop floors 1–2 steps (0.2–0.4 m) up. Wooden/concrete poles every ~25 m.
+* Traffic mix: blue-canopy e-rickshaws, white microbuses with green stripes, scooters, bicycle rickshaw.
+
+## 2. Amarpath Road (shop fronts)
+Coords used: [location supplied separately] (S part) and [location supplied separately] (N part, Hatbazar frontage). Evidence: SV Jul 2024.
+* S part (27.7026): canyon street, carriageway ~6 m asphalt with a **yellow edge line**, raised footway only on the E side
+  (~1.2 m, black/white striped kerb ~0.25 m); W side shops open straight onto a 0.3 m tiled plinth with motorbikes parked
+  nose-in. Buildings 4–5 storeys, frontages 4–6 m, exposed red brick or cream plaster, small cantilever balconies with steel rails.
+* Trade here: **cosmetics/bangle (pote) and saree shops**. Fascias are full-width printed flex boards, ~1.2–1.8 m tall, red or
+  green ground with yellow Devanagari, product photos, phone numbers and "बुटवल-८, अमरपथ". Readable names: "फिरोजा कस्मेटिक्स …",
+  "सपना साडी सेन्टर", "… कस्मेटिक्स", "लोटस ज्वेलर्स" (red with gold letters, glass shopfront, green mat).
+* Shopfronts: fully open rolling-shutter bays; goods (bangles, garlands, red tika packets, cloth) hung on the shutter frame and
+  stacked on low tables onto the footway; 1–2 red tiled steps.
+* Overhead: very dense black cable bundles; poles (concrete/steel) right at the kerb edge, painted white at the base.
+* N part (27.7066, opposite Kanti school): W side is a **long 2-storey RCC market row** (Hatbazar frontage, ~60 m+) with grey
+  rolling shutters upstairs and ground-floor shops on a 0.4–0.6 m plinth with 2–3 steps; boards "नारायण ब्याग हाउस", a red
+  Coca-Cola board, "MIRROR", "IN LOOK", "BTL CITY"; orange-painted columns. Kerb: **yellow/black striped**, then a ~1.5 m paved strip.
+
+## 3. Hatbazar (Haat Bazzar, "Daily Consumption Market Area") + Kanti Secondary School
+Coords: Haat Bazzar pin [location supplied separately] (PF47+MG3; 892 reviews; reviewers say busy Wed and Sat). Kanti school pin
+[location supplied separately] (PF48+M2). Evidence: SV Jul 2024 (Amarpath frontage, school wall); place photos (school video Jul 2025,
+other school/market photos undated). A second "Butwal Haat Bazar" pin (PF47+RGC) is marked permanently closed: ignore.
+* **Hatbazar layout**: a block W of Amarpath and E of the Tinau bank road, roughly 120 x 80 m. Inside: rows of **open steel-frame
+  sheds** (thin pipe columns ~3 m, low-pitch corrugated roofs, mostly grey) plus **blue tarpaulin awnings** strung between them;
+  bare earth/concrete aisles 4–6 m wide; trees (big shade tree at the edge). Perimeter on Amarpath = the 2-storey shop row above.
+* A side lane runs E from Amarpath at ~27.7066 with **fruit/veg stalls under green and blue awnings** on its N side.
+* **Kanti Secondary School** sits E of Amarpath, between Amarpath and the Siddhartha Hwy, with a **large grass playing field**
+  (~90 x 60 m) N of the buildings.
+  * Main building: **4 storeys**, long (~70–90 m) with a **projecting central tower block** that rises a half storey above the
+    wings; parapet carries a navy board "KANTI SECONDARY SCHOOL" (white letters). Walls **pale yellow/cream**, slab edges and
+    floor bands **maroon-red**, columns cream. Wings have **continuous open corridors/balconies** with white steel railings on
+    every floor facing the field. Flat roof.
+  * Wide concrete/tiled steps (5–7) up to the central entrance; blue-painted downpipes; potted plants along the front.
+  * Gate (photo): navy steel **portal arch**, board "कान्ति माध्यमिक विद्यालय" in white on navy with an emblem; pillars painted
+    blue with red Devanagari letters; **blue steel lattice gates**. Students in light-blue shirts.
+  * Compound wall on the Amarpath side lane: ~2 m, painted **pale blue** with a row of painted panels/murals on top.
+
+## 4. Hospital Line + Lumbini Provincial Hospital
+Coords: pin [location supplied separately] ("Hospital Rd", MFX7+4M); SV at AH2 [location supplied separately] and [location supplied separately]. Evidence: SV May 2024;
+gate user photo Sep 2021. New-block interior not seen.
+* **AH2 frontage (W side of AH2, S of Mahendra Chowk)**: a continuous **blue corrugated-steel hoarding ~2.5 m** runs ~150 m
+  along the road; behind it a large **cleared/graded site** (the new block works). Old blocks visible beyond: **3–4 storey
+  white/cream and pale-pink flat-roofed ward blocks** with regular small windows, set back ~80–120 m.
+* Next to the hoarding at the N end: a **white steel bus shelter** (flat roof, ad panel, bench) and an old **concrete
+  overhead water tank** (cylindrical cream tank ~5 m dia on a **4-leg braced concrete frame** ~15 m, weathered) poking above; a peach 3-storey
+  building with a green Devanagari board and a big grey truss shed roof on its top floor at the corner.
+* Kerb and verge: ~0.25 m kerb, dusty 3–4 m earth/paver strip used by microbuses and buses (stand area).
+* **Main gate (photo, Sep 2021)**: a cream/pale-yellow concrete gateway ~6 m wide, ~6 m tall:
+  * two square pillars (~0.8 m) each capped by a **small tiered pagoda-style cap**; a painted bird (peacock-blue) on each cap face;
+  * a **red-bordered cream lintel band** with red Devanagari "लुम्बिनी प्रादेशिक अस्पताल";
+  * above the centre a **semicircular arch carrying a mini stupa top** (harmika with painted Buddha eyes) and a **small golden
+    seated Buddha** under the arch;
+  * pillars painted with lotus and pot-plant motifs; a paved lane runs in, with notice boards and a green-roofed 2-storey block
+    inside. Gate location not pinned in SV; the pin address "Hospital Rd" suggests it faces **Hospital Line** (W/NW of
+    AH2) rather than AH2 (unconfirmed).
+
+## 5. Lions Eye Hospital (Pari Butwal, Mahendra Hwy N side)
+Coords: SV [location supplied separately] looking N. Evidence: SV Jul 2024.
+* Main block: **4 storeys** (ground floor hidden behind sheds; the building stands ~1–2 m below road level), ~30–35 m long,
+  ~12 m deep, plastered **mustard yellow**. Every upper floor has a **full-length open balcony** with a cream concrete
+  balustrade (small square balusters) and slim cream columns; windows aluminium, some blue-tinted; split-AC units on the facade.
+* Top floor partly open under a **light steel roof canopy with a dark overhanging edge** (added storey look). An **external steel
+  stair** runs up the W end.
+* Signage: a **navy blue banner** across the 2nd-floor balcony, white Devanagari "बुटवल लायन्स आँखा अस्पताल" (roughly; Lions
+  logo at the end); a small red board on the top balcony.
+* In front, at road level, a long **blue corrugated tin roof** (~30 x 8 m) of a low shed/OPD queue area, then a rough grass and
+  earth verge with concrete poles. No footpath.
+* E neighbour: a 3-storey **yellow building with maroon pilasters and window frames** and a red-sheet sloped roof edge, with a
+  long ground-floor board (Ayurvedic dispensary/treatment centre wording). W: a low red-brick wall with faded painted text and a
+  pagoda-roofed small red building beyond, Chure forest behind.
+
+## 6. Milan Chowk (AH2 / Mahendra Hwy x Siddhartha Hwy, S end of town)
+Coords: SV [location supplied separately]. Evidence: SV May 2024 (road under widening).
+* Form: a very wide, **unmarked, dusty graded junction** (~45–55 m across) with no finished island; AH2 painted on the patchy
+  asphalt; earth heaps, construction plant (yellow excavator) and black/white posts with steel pipe rails at the edges.
+* **Pedestrian overbridge (foot over-bridge)** on the SW side, spanning the highway: **concrete stairs ~3 m wide** in two
+  flights with a mid landing, **brown/rust steel handrails**, deck ~5.5–6 m clear above the road; the deck fascia carries a
+  long **green lane-guidance sign**: "LANE-C ONLY TWO WHEELERS", "LANE-B PUBLIC / HEAVY VEHICLES 30-50 KM/HR", "LANE-A …"
+  and "DEPARTMENT OF ROADS". A small **green steel pyramid-roofed canopy** sits over the stair head.
+* NW corner (in the junction): a **yellow-painted stepped triangular/pyramid plinth (~3 m)** with a dark figure statue on top
+  (detail not resolvable), on a rough earth patch.
+* Solar street-light poles (panel on a tilted frame) at the corners; concrete poles with extreme cable tangles.
+* Buildings 3–6 storeys: a **blue glass curtain-wall 5–6 storey block** with stepped glazing on the SE corner, "FRIENDS" fast-food
+  stall below; "समाज डेन्टल केयर प्रा.लि." (white board, red letters) and a red "…मोबाइल" board with "बुटवल-१०, राजमार्ग चौराहा";
+  NE corner a long **4-storey cream arcade building** with ground-floor arches; SW "Daiwa"/"EVEREST TAILORS" boards on a
+  4-storey cream/blue block; NW a tall plain **grey 6-storey blank-walled block** (unfinished side wall).
+* Microbuses here are white with **black-and-white chequer stripe** livery.
+
+## 7. Mahendra Chowk (AH2 x Siddhartha Hwy merge; Amarpath S end)
+Coords: SV [location supplied separately], [location supplied separately], [location supplied separately]. Evidence: SV May and Jul 2024; elevated user photo Aug 2022.
+* Island: round, ~14–18 m across, on a **yellow/black striped kerb**, ringed by a **black steel bar railing ~1.1 m**, grass inside.
+* **Monument** at the centre: a **white/light-grey tapering pillar ~8 m**, square-ish in plan (~1.2 m at base to ~0.6 m at top),
+  with **two recessed dark plaque panels** on each face (at ~2.5 m and ~5 m), topped by a **vertical round disc ~1 m** (cream/gold
+  medallion, emblem not legible). Stands on a 2–3 step pale stone base. No statue.
+* Roads: Siddhartha Hwy from the N arrives divided (low median, yellow/black kerb, grass); AH2 leaves S with a **red-faced
+  raised median + yellow/black kerb, steel fence and solar lights** (panel on top of each pole). An **overhead green direction
+  gantry** S of the island (Nepali + English, "Tansen", "Pokhara 157" legible) on grey steel posts; a **high-mast light** nearby.
+* SW quadrant = the hospital site behind the **blue hoarding**; a **green piling/drilling rig** mast (~20 m) stood inside in
+  May 2024; the old water tank (§4) rises above the hoarding.
+* NW/N side: 4–6 storey shophouses (grey/unpainted concrete, mint, cream) with phone-brand and bank boards; a dark glass and
+  green-panel 6-storey block on the corner; Amarpath (6 m, yellow edge line) enters from the N here.
+* Billboard on legs S of the island; bus/microbus stand activity on the E side.
+
+## 8. Golpark (Siddhartha Hwy, N end of town)
+Coords: SV [location supplied separately] (all four headings). Evidence: SV May 2024. No round "park" seen at the junction itself.
+* Form: a **median-break junction** on the divided Siddhartha Hwy. Median ~1.5 m raised, **yellow/black kerb**, white tubular
+  steel fence (2 rails) on it; the median ends in rounded noses at the gap. Each carriageway 2 lanes (~7 m), white dashed lines.
+* **W arm** (to the north Tinau bridge / Pari Butwal): a gravel-and-rubble apron ~15 m wide, piles of excavated earth, loose
+  concrete jersey blocks; parked buses. Unfinished widening look.
+* **E arm**: asphalt lane heading E into Golpark housing, with the **Chure slope rising immediately behind** (forest with a bare
+  eroded scar mid-slope, ~150 m above road).
+* Buildings 3–5 storeys right at the road: **turquoise/sky-blue 4-storey** block with full-width balconies and white
+  balustrades (NE corner; ground-floor "NIKE"-style shoe shop board, "KC … Suppliers"), a **cream 5-storey narrow tower**, pink
+  and peach 3-storey houses with red sloping tin eaves, a red-roofed 2-storey shop row on the W side; small food cart (yellow) and
+  umbrella stalls on the W footway.
+* Kerbs yellow/black; footway ~2 m paver on the E side; concrete poles with transformers.
+* Traffic: long-distance buses with dolphin graphics ("Aditi"), Tata tippers with orange tarps, microbuses.
+
+## 9. Butwal Bus Park (W side of AH2, S of the hospital)
+Coords: pin "Butwal Bus Park" bus depot [location supplied separately] (MFW7+4M8, 1,971 reviews); SV [location supplied separately] looking W.
+Evidence: SV May 2024; place photo (undated, recent) of the yard.
+* Frontage on AH2: an **unpaved/patched forecourt ~25 m deep** used as a **taxi rank** (two rows of small hatchbacks/sedans with
+  yellow roof signs, nose-in), then a **low steel railing fence** with gaps for buses; bus yard beyond.
+* Two **giant billboards** (~10 x 4 m each) on single fat steel columns (~10 m) at the forecourt edge (instant-noodle ads), plus
+  a smaller blue info board (~4 x 2 m) on posts.
+* N side of the forecourt: a **5-storey blue/grey glass curtain-wall commercial complex** with a rounded/stepped corner, grey ACP
+  bands, ground-floor shop row with red/white boards; an older 3-storey cream block next to it.
+* Yard (photo): wide open asphalt/earth apron ~120 x 80 m, many **decorated long-distance buses** (white/blue/red liveries) and
+  green-white local buses, a few shade trees, 3–5 storey hotels and lodges around the edges (e.g. "Hotel Park Plaza And
+  Restaurant" pin on the W/S edge), Chure ridge visible to the N.
+* Kerb/footway on AH2: ~2 m concrete slab footway, kerb ~0.25 m (see google_survey §3).

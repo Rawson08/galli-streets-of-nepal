@@ -1,0 +1,423 @@
+{
+  "scope": "Reduced LOD0 component surface-intersection tests in rest pose, all LOD finite/degenerate/duplicate triangle checks, convex proxy topology. No swept motion, containment proof, game physics or UE import test.",
+  "component_triangle_counts": {
+    "seat_L": 2621,
+    "seat_R": 2621,
+    "roll_hoops": 1060,
+    "roof_stowed": 4012,
+    "windscreen": 4676,
+    "body": 37070,
+    "glass": 2786,
+    "dashboard": 2328,
+    "steering": 1450,
+    "wind_blocker": 248
+  },
+  "rest_pose_checks": [
+    {
+      "pair": [
+        "seat_L",
+        "roll_hoops"
+      ],
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "seat_L",
+        "roof_stowed"
+      ],
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "seat_L",
+        "windscreen"
+      ],
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "seat_L",
+        "body"
+      ],
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "seat_L",
+        "glass"
+      ],
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "seat_L",
+        "dashboard"
+      ],
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "seat_L",
+        "steering"
+      ],
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "seat_L",
+        "wind_blocker"
+      ],
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "seat_R",
+        "roll_hoops"
+      ],
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "seat_R",
+        "roof_stowed"
+      ],
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "seat_R",
+        "windscreen"
+      ],
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "seat_R",
+        "body"
+      ],
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "seat_R",
+        "glass"
+      ],
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "seat_R",
+        "dashboard"
+      ],
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "seat_R",
+        "steering"
+      ],
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "seat_R",
+        "wind_blocker"
+      ],
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "body",
+        "SM_Roadster_Wheel_FL_LOD0"
+      ],
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "body",
+        "SM_Roadster_Wheel_FR_LOD0"
+      ],
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "body",
+        "SM_Roadster_Wheel_RL_LOD0"
+      ],
+      "surface_triangle_intersections": 0,
+      "pass": true
+    },
+    {
+      "pair": [
+        "body",
+        "SM_Roadster_Wheel_RR_LOD0"
+      ],
+      "surface_triangle_intersections": 0,
+      "pass": true
+    }
+  ],
+  "mesh_checks": [
+    {
+      "lod": "10_Game_LOD0",
+      "object": "SM_Roadster_Wheel_FL_LOD0",
+      "triangles": 5430,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "duplicate_index_triangles": 0,
+      "pass": true
+    },
+    {
+      "lod": "10_Game_LOD0",
+      "object": "SM_Roadster_Wheel_FR_LOD0",
+      "triangles": 5430,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "duplicate_index_triangles": 0,
+      "pass": true
+    },
+    {
+      "lod": "10_Game_LOD0",
+      "object": "SM_Roadster_Wheel_RL_LOD0",
+      "triangles": 5430,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "duplicate_index_triangles": 0,
+      "pass": true
+    },
+    {
+      "lod": "10_Game_LOD0",
+      "object": "SM_Roadster_Wheel_RR_LOD0",
+      "triangles": 5430,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "duplicate_index_triangles": 0,
+      "pass": true
+    },
+    {
+      "lod": "10_Game_LOD0",
+      "object": "SM_Roadster_Chassis_LOD0",
+      "triangles": 79736,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "duplicate_index_triangles": 0,
+      "pass": true
+    },
+    {
+      "lod": "10_Game_LOD0",
+      "object": "SM_Roadster_Glass_LOD0",
+      "triangles": 2988,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "duplicate_index_triangles": 0,
+      "pass": true
+    },
+    {
+      "lod": "10_Game_LOD1",
+      "object": "SM_Roadster_Wheel_FL_LOD1",
+      "triangles": 2151,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "duplicate_index_triangles": 0,
+      "pass": true
+    },
+    {
+      "lod": "10_Game_LOD1",
+      "object": "SM_Roadster_Wheel_FR_LOD1",
+      "triangles": 2151,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "duplicate_index_triangles": 0,
+      "pass": true
+    },
+    {
+      "lod": "10_Game_LOD1",
+      "object": "SM_Roadster_Wheel_RL_LOD1",
+      "triangles": 2151,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "duplicate_index_triangles": 0,
+      "pass": true
+    },
+    {
+      "lod": "10_Game_LOD1",
+      "object": "SM_Roadster_Wheel_RR_LOD1",
+      "triangles": 2151,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "duplicate_index_triangles": 0,
+      "pass": true
+    },
+    {
+      "lod": "10_Game_LOD1",
+      "object": "SM_Roadster_Chassis_LOD1",
+      "triangles": 33455,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "duplicate_index_triangles": 0,
+      "pass": true
+    },
+    {
+      "lod": "10_Game_LOD1",
+      "object": "SM_Roadster_Glass_LOD1",
+      "triangles": 1434,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "duplicate_index_triangles": 0,
+      "pass": true
+    },
+    {
+      "lod": "10_Game_LOD2",
+      "object": "SM_Roadster_Wheel_FL_LOD2",
+      "triangles": 610,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "duplicate_index_triangles": 0,
+      "pass": true
+    },
+    {
+      "lod": "10_Game_LOD2",
+      "object": "SM_Roadster_Wheel_FR_LOD2",
+      "triangles": 610,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "duplicate_index_triangles": 0,
+      "pass": true
+    },
+    {
+      "lod": "10_Game_LOD2",
+      "object": "SM_Roadster_Wheel_RL_LOD2",
+      "triangles": 610,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "duplicate_index_triangles": 0,
+      "pass": true
+    },
+    {
+      "lod": "10_Game_LOD2",
+      "object": "SM_Roadster_Wheel_RR_LOD2",
+      "triangles": 610,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "duplicate_index_triangles": 0,
+      "pass": true
+    },
+    {
+      "lod": "10_Game_LOD2",
+      "object": "SM_Roadster_Chassis_LOD2",
+      "triangles": 11503,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "duplicate_index_triangles": 0,
+      "pass": true
+    },
+    {
+      "lod": "10_Game_LOD2",
+      "object": "SM_Roadster_Glass_LOD2",
+      "triangles": 1434,
+      "nonfinite_vertices": 0,
+      "degenerate_triangles": 0,
+      "duplicate_index_triangles": 0,
+      "pass": true
+    }
+  ],
+  "collision_checks": [
+    {
+      "name": "UCX_SM_Roadster_Chassis_LOD0_00",
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "signed_volume_m3": 1.0455033892754424,
+      "maximum_convex_plane_violation_m": 0.0,
+      "pass": true
+    },
+    {
+      "name": "UCX_SM_Roadster_Chassis_LOD0_01",
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "signed_volume_m3": 0.76882506427765,
+      "maximum_convex_plane_violation_m": 0.0,
+      "pass": true
+    },
+    {
+      "name": "UCX_SM_Roadster_Chassis_LOD0_02",
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "signed_volume_m3": 0.8845848017779824,
+      "maximum_convex_plane_violation_m": 0.0,
+      "pass": true
+    },
+    {
+      "name": "UCX_SM_Roadster_Chassis_LOD0_03",
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "signed_volume_m3": 0.04388999916434197,
+      "maximum_convex_plane_violation_m": 0.0,
+      "pass": true
+    },
+    {
+      "name": "UCX_SM_Roadster_Chassis_LOD0_04",
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "signed_volume_m3": 0.04388999916434197,
+      "maximum_convex_plane_violation_m": 0.0,
+      "pass": true
+    },
+    {
+      "name": "UCX_SM_Roadster_Chassis_LOD0_05",
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "signed_volume_m3": 0.026827519542977886,
+      "maximum_convex_plane_violation_m": 1.0058283805847168e-07,
+      "pass": true
+    },
+    {
+      "name": "UCX_SM_Roadster_Wheel_FL_LOD0_00",
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "signed_volume_m3": 0.05695860391937887,
+      "maximum_convex_plane_violation_m": 0.0,
+      "pass": true
+    },
+    {
+      "name": "UCX_SM_Roadster_Wheel_FR_LOD0_00",
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "signed_volume_m3": 0.05695860391937887,
+      "maximum_convex_plane_violation_m": 0.0,
+      "pass": true
+    },
+    {
+      "name": "UCX_SM_Roadster_Wheel_RL_LOD0_00",
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "signed_volume_m3": 0.05695860391937887,
+      "maximum_convex_plane_violation_m": 0.0,
+      "pass": true
+    },
+    {
+      "name": "UCX_SM_Roadster_Wheel_RR_LOD0_00",
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "signed_volume_m3": 0.05695860391937887,
+      "maximum_convex_plane_violation_m": 0.0,
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+v005 PALETTE MATERIAL AND UE SETUP
+
+Scope
+This is a small material consolidation pass, not a texture bake or new
+geometry revision. One opaque shader replaces nineteen opaque constants.
+Windshield glass and lamp covers remain separate core BLEND materials.
+All meshes use the same four original 256-square images. Source palette
+values, encoded bytes and UV repair records are in qa/palette_manifest.json.
+
+Texture assignments for a later authorized UE import
+Use TextureCoordinate channel 0 for all four palette maps.
+Roadster_Palette_BaseColor.png RGB -> Base Color, sRGB enabled.
+Roadster_Palette_ORM.png G -> Roughness, B -> Metallic, sRGB disabled.
+ORM R is white and conveys no baked occlusion; do not invent an AO bake.
+Roadster_Palette_Coat.png R -> Clear Coat, sRGB disabled.
+Shared Clear Coat Roughness is 0.15. Use a compatible coat shading model if
+matching this optional glTF extension; core-only imports can lose the coat.
+Roadster_Palette_Emission.png RGB -> Emissive Color, sRGB enabled.
+Emission radiance already includes the original strength; multiply by 1,
+not by the old lamp-red 0.12 a second time. Other occupied emission cells
+are black. Keep the opaque shader's opacity at 1. Its unused palette cells
+may have zero alpha, but are not used by the model and core OPAQUE ignores it.
+
+Filtering and mipmaps
+For all four textures, check Filter = Nearest and Mip Gen Settings = NoMipmaps
+in the installed UE version's Texture Asset Editor. The final GLB explicitly
+uses minFilter=9728, magFilter=9728 and CLAMP_TO_EDGE. Blender's Closest setting
+alone would export a mipmapped minification sampler, so the script patches
+that GLB field after export. This sampler behavior was inspected in the file;
+it has not been tested in UE.
+
+Each 32-pixel cell is uniformly filled with one original material's values.
+The original UV charts fit in a 24 x 20-pixel interior rectangle. An upper
+strip contains a few independent repair charts for tiny triangles that would
+otherwise collapse under float32 atlas scaling. All occupy the correct cell,
+with uniform surrounding gutters. Keeping mipmaps off avoids unrelated cell
+colors averaging together at very small mip levels. This exception is suitable
+for this constant-color palette; it is not general advice for normal textured
+3D assets. No fine surface detail depends on texture resolution here.
+
+Compression can add further color/mask error beyond the measured PNG
+quantization. Inspect the actual imported texture format and values before
+choosing production compression/streaming settings. The supplied raw RGBA8
+maps total 1,048,576 bytes without mips. That arithmetic is not a measurement
+of UE residency, upload overhead or total asset GPU memory.
+
+UV channels and customization
+UV0 is the palette lookup, not a conventional paint/detail unwrap. UV1 is the
+unchanged v004 packed layout. Use UV1 or a deliberate new unwrap as the basis
+for future bespoke texture baking; replacing UV0 blindly breaks the palette.
+Keep the copied UV1 only as a lightmap candidate until padding/resolution and
+actual baked results have been checked. The two channels are no longer equal.
+
+Export behavior
+GLB contains all four PNGs, UV0/UV1, clearcoat extension and core translucent
+materials. Its actual decoded data passed the documented checks. FBX is also
+provided for geometry/component transport, but its general shader mapping
+may not recreate all of the PBR atlas graph. External textures are included
+so the shader can be wired explicitly. Inspect material connections rather
+than assuming successful geometry import proves visual fidelity.
+
+Measured improvement and tradeoff
+Seven instantiated material sections at every LOD instead of 40/40/39,
+with no triangle-count reduction or geometry change in this pass. Four
+small shared texture reads replace many constant-material sections. This
+is a practical reduction in avoidable section count, but only an engine
+profile can establish actual draw-call, shader and frame-time savings.
+
+Primary sources reviewed 13 October 2026
+Epic Games, Texture Asset Editor (sRGB, filters, mip controls):
+https://dev.epicgames.com/documentation/en-us/unreal-engine/texture-asset-editor-in-unreal-engine
+Epic Games, TextureMipGenSettings (NoMipmaps enum):
+https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/TextureMipGenSettings
+Khronos, glTF 2.0 specification (textures, sampling and PBR):
+https://github.com/KhronosGroup/glTF/blob/main/specification/2.0/Specification.adoc
+Khronos, KHR_materials_clearcoat (channels/factors):
+https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_clearcoat/README.md
+Installed Blender 5.2.1 exporter code and a synthetic export also confirmed
+node/channel mapping. Current online UE labels can vary by engine version.

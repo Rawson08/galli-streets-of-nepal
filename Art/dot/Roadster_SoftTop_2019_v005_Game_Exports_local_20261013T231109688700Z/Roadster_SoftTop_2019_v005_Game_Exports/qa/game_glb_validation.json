@@ -1,0 +1,4852 @@
+{
+  "baseline_requirement": "All four original v004 GLBs required; full material-only regression comparison performed, no skip mode.",
+  "preparation_completion_log": "prepare_game_palette_02.log",
+  "status": "PASS",
+  "created_utc": "2026-10-13T19:31:26.562642+00:00",
+  "validator": "source/validate_game_glb.py",
+  "manifest_sha256": "78ec0db5b1af54b60fbc4df2c21897da53b27879aebdeb08fa11f1fc7088ac71",
+  "palette_manifest_sha256": "467077ee0e55b8a7ed3f546d5115b9bd46a6f59e85d728e9908842c56d1398a9",
+  "validation_scope": "Read-only binary, geometry, UV, hierarchy, material and authoring-manifest consistency checks for all final GLB exports.",
+  "limitations": [
+    "Not a Khronos validator conformance certificate.",
+    "No Unreal Engine import, rendering, physics, collision association or driving test.",
+    "UV0 and UV1 triangle intersection is tested per unique mesh above area 1e-12, sharing a result only for exactly equal channels. Island padding, mip bleed, texture density and baked lightmap quality are not certified.",
+    "No visual similarity or full manifold/intersection proof; no FBX validation."
+  ],
+  "tolerances": {
+    "bounds_and_hub_position_m": 2e-05,
+    "normal_length": 0.001,
+    "uv_tile": 1e-06,
+    "zero_uv_area": 1e-16,
+    "uv_overlap_area": 1e-12,
+    "zero_geometry_cross_product_squared": 1e-24
+  },
+  "files": [
+    {
+      "file": "Roadster_SoftTop_2019_LOD0.glb",
+      "bytes": 4299536,
+      "sha256": "01ffed2b4be546f9db0f586154363a94a539833784c20f7eb25e3400ecaa968b",
+      "mtime_utc": "2026-10-13T19:27:28.376814+00:00",
+      "kind": "render_lod",
+      "errors": [],
+      "warnings": [],
+      "checks_passed": [
+        "GLB 2.0 header, total length, JSON/BIN chunk order, 4-byte chunk alignment and embedded buffer",
+        "All bufferView references, byte ranges, targets and explicit strides",
+        "All embedded PNG images decoded; PNG structure/CRC/zlib/pixel filters and texture/sampler/material references validated",
+        "Every accessor decoded; storage ranges/alignment, counts, types, finiteness and declared min/max checked",
+        "Every primitive index and attribute reference, count, semantic type, vertex alignment and index bound",
+        "All scenes and node references; acyclic single-parent hierarchy; finite nonsingular affine/TRS transforms",
+        "Finite unit normals; UV0/UV1 present, finite, in tile and nonzero area for render meshes",
+        "No exact coincident duplicate or zero-area triangles within any mesh",
+        "Instantiated counts, object names, object origins and axis-mapped world bounds match authoring manifest",
+        "Exactly four named wheel hubs at mapped coordinates, each with matching identity-local wheel child",
+        "Used glass and lamp_cover materials have core alphaMode BLEND and alpha below 1"
+      ],
+      "primitive_details": [
+        {
+          "mesh": 0,
+          "primitive": 0,
+          "material": "Roadster_Opaque_Palette",
+          "vertices": 9756,
+          "triangles": 5430,
+          "normal_length_min": 0.9999999225958341,
+          "normal_length_max": 1.0000001153665001,
+          "tangents": {
+            "present": false
+          },
+          "uv": {
+            "TEXCOORD_0": {
+              "minimum": [
+                0.140625,
+                0.6824386119842529
+              ],
+              "maximum": [
+                0.9811403751373291,
+                0.984375
+              ],
+              "outside_tile_vertices": 0,
+              "minimum_triangle_area": 1.5950787357610352e-09,
+              "exact_zero_area_triangles": 0,
+              "zero_or_near_zero_area_triangles": 0,
+              "bad_triangle_examples": []
+            },
+            "TEXCOORD_1": {
+              "minimum": [
+                0.0,
+                5.960464477539063e-08
+              ],
+              "maximum": [
+                1.0,
+                1.0
+              ],
+              "outside_tile_vertices": 0,
+              "minimum_triangle_area": 2.177311415607619e-07,
+              "exact_zero_area_triangles": 0,
+              "zero_or_near_zero_area_triangles": 0,
+              "bad_triangle_examples": []
+            }
+          },
+          "uv1_equals_uv0_components": false,
+          "uv1_equals_uv0_float32_bytes": false,
+          "exact_coincident_duplicate_triangles": 0,
+          "zero_or_near_zero_geometric_area_triangles": 0
+        },
+        {
+          "mesh": 1,
+          "primitive": 0,
+          "material": "Roadster_Opaque_Palette",
+          "vertices": 70519,
+          "triangles": 79736,
+          "normal_length_min": 0.9999999073507017,
+          "normal_length_max": 1.0000001369056548,
+          "tangents": {
+            "present": false
+          },
+          "uv": {
+            "TEXCOORD_0": {
+              "minimum": [
+                0.015911603346467018,
+                0.656488835811615
+              ],
+              "maximum": [
+                0.9828475117683411,
+                0.984136164188385
+              ],
+              "outside_tile_vertices": 0,
+              "minimum_triangle_area": 8.526512829121202e-14,
+              "exact_zero_area_triangles": 0,
+              "zero_or_near_zero_area_triangles": 0,
+              "bad_triangle_examples": []
+            },
+            "TEXCOORD_1": {
+              "minimum": [
+                0.0030570512171834707,
+                0.0030570626258850098
+              ],
+              "maximum": [
+                0.9968053102493286,
+                0.996942937374115
+              ],
+              "outside_tile_vertices": 0,
+              "minimum_triangle_area": 2.113864638886298e-13,
+              "exact_zero_area_triangles": 0,
+              "zero_or_near_zero_area_triangles": 0,
+              "bad_triangle_examples": []
+            }
+          },
+          "uv1_equals_uv0_components": false,
+          "uv1_equals_uv0_float32_bytes": false,
+          "exact_coincident_duplicate_triangles": 0,
+          "zero_or_near_zero_geometric_area_triangles": 0
+        },
+        {
+          "mesh": 2,
+          "primitive": 0,
+          "material": "lamp_cover",
+          "vertices": 134,
+          "triangles": 202,
+          "normal_length_min": 0.9999999379992616,
+          "normal_length_max": 1.0000001214926775,
+          "tangents": {
+            "present": false
+          },
+          "uv": {
+            "TEXCOORD_0": {
+              "minimum": [
+                0.8513861298561096,
+                0.38551539182662964
+              ],
+              "maximum": [
+                0.9331357479095459,
+                1.0
+              ],
+              "outside_tile_vertices": 0,
+              "minimum_triangle_area": 1.488443761132885e-06,
+              "exact_zero_area_triangles": 0,
+              "zero_or_near_zero_area_triangles": 0,
+              "bad_triangle_examples": []
+            },
+            "TEXCOORD_1": {
+              "minimum": [
+                0.8513861298561096,
+                0.38551539182662964
+              ],
+              "maximum": [
+                0.9331357479095459,
+                1.0
+              ],
+              "outside_tile_vertices": 0,
+              "minimum_triangle_area": 1.488443761132885e-06,
+              "exact_zero_area_triangles": 0,
+              "zero_or_near_zero_area_triangles": 0,
+              "bad_triangle_examples": []
+            }
+          },
+          "uv1_equals_uv0_components": true,
+          "uv1_equals_uv0_float32_bytes": true,
+          "exact_coincident_duplicate_triangles": 0,
+          "zero_or_near_zero_geometric_area_triangles": 0
+        },
+        {
+          "mesh": 2,
+          "primitive": 1,
+          "material": "glass",
+          "vertices": 1612,
+          "triangles": 2786,
+          "normal_length_min": 0.9999999242762669,
+          "normal_length_max": 1.0000001011436084,
+          "tangents": {
+            "present": false
+          },
+          "uv": {
+            "TEXCOORD_0": {
+              "minimum": [
+                0.0,
+                5.960464477539063e-08
+              ],
+              "maximum": [
+                1.0,
+                1.0
+              ],
+              "outside_tile_vertices": 0,
+              "minimum_triangle_area": 1.2202045722276011e-05,
+              "exact_zero_area_triangles": 0,
+              "zero_or_near_zero_area_triangles": 0,
+              "bad_triangle_examples": []
+            },
+            "TEXCOORD_1": {
+              "minimum": [
+                0.0,
+                5.960464477539063e-08
+              ],
+              "maximum": [
+                1.0,
+                1.0
+              ],
+              "outside_tile_vertices": 0,
+              "minimum_triangle_area": 1.2202045722276011e-05,
+              "exact_zero_area_triangles": 0,
+              "zero_or_near_zero_area_triangles": 0,
+              "bad_triangle_examples": []
+            }
+          },
+          "uv1_equals_uv0_components": true,
+          "uv1_equals_uv0_float32_bytes": true,
+          "exact_coincident_duplicate_triangles": 0,
+          "zero_or_near_zero_geometric_area_triangles": 0
+        }
+      ],
+      "extensions_used": [
+        "KHR_materials_clearcoat"
+      ],
+      "texture_data": {
+        "images": [
+          {
+            "format": "PNG",
+            "width": 256,
+            "height": 256,
+            "bit_depth": 8,
+            "color_type": 6,
+            "color_type_name": "RGBA",
+            "interlace": 0,
+            "channels_in_file": 4,
+            "pixel_count": 65536,
+            "decoded_rgba16_sha256": "4d281ea5ebe2d41979770110d92041b8f050c8b31f15a2fb6ce9adce1c609b0f",
+            "png_sha256": "9c7f64904b510da938a0d40d5d988ffc178f3e1ea1979f2fe4a86e1ba7dfe1f5",
+            "png_bytes": 575,
+            "chunks": [
+              "IHDR",
+              "IDAT",
+              "IEND"
+            ],
+            "filters_used": [
+              0
+            ],
+            "channel_min_rgba16": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "channel_max_rgba16": [
+              16962,
+              257,
+              771,
+              65535
+            ],
+            "unique_pixel_colors": 3,
+            "color_histogram_sample_rgba16": [
+              {
+                "rgba": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "pixels": 46080
+              },
+              {
+                "rgba": [
+                  0,
+                  0,
+                  0,
+                  65535
+                ],
+                "pixels": 18432
+              },
+              {
+                "rgba": [
+                  16962,
+                  257,
+                  771,
+                  65535
+                ],
+                "pixels": 1024
+              }
+            ],
+            "sample_is_complete": true,
+            "image": 0,
+            "name": "Roadster_Palette_Emission",
+            "bufferView": 5,
+            "mimeType": "image/png"
+          },
+          {
+            "format": "PNG",
+            "width": 256,
+            "height": 256,
+            "bit_depth": 8,
+            "color_type": 6,
+            "color_type_name": "RGBA",
+            "interlace": 0,
+            "channels_in_file": 4,
+            "pixel_count": 65536,
+            "decoded_rgba16_sha256": "c574cac7a77c8cd634ac7624e3e50f08050e3f80adbd5d4d89c84239ac533095",
+            "png_sha256": "f377a8fc0e64a600b672ac15f95dda01d5203b053c4e1e76cb41a9887db20b43",
+            "png_bytes": 682,
+            "chunks": [
+              "IHDR",
+              "IDAT",
+              "IEND"
+            ],
+            "filters_used": [
+              0
+            ],
+            "channel_min_rgba16": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "channel_max_rgba16": [
+              42662,
+              0,
+              0,
+              65535
+            ],
+            "unique_pixel_colors": 6,
+            "color_histogram_sample_rgba16": [
+              {
+                "rgba": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "pixels": 46080
+              },
+              {
+                "rgba": [
+                  0,
+                  0,
+                  0,
+                  65535
+                ],
+                "pixels": 15360
+              },
+              {
+                "rgba": [
+                  42662,
+                  0,
+                  0,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  5140,
+                  0,
+                  0,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  24929,
+                  0,
+                  0,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  29555,
+                  0,
+                  0,
+                  65535
+                ],
+                "pixels": 1024
+              }
+            ],
+            "sample_is_complete": true,
+            "image": 1,
+            "name": "Roadster_Palette_Coat",
+            "bufferView": 6,
+            "mimeType": "image/png"
+          },
+          {
+            "format": "PNG",
+            "width": 256,
+            "height": 256,
+            "bit_depth": 8,
+            "color_type": 6,
+            "color_type_name": "RGBA",
+            "interlace": 0,
+            "channels_in_file": 4,
+            "pixel_count": 65536,
+            "decoded_rgba16_sha256": "897df165ab8dff6ba7bee81f3bd722165bb0a9663672e053f63681d68642ba5a",
+            "png_sha256": "698637041f17307ba2b66365d9c0a67f2016f595be7815d3b41ec952571aa765",
+            "png_bytes": 861,
+            "chunks": [
+              "IHDR",
+              "IDAT",
+              "IEND"
+            ],
+            "filters_used": [
+              0
+            ],
+            "channel_min_rgba16": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "channel_max_rgba16": [
+              59367,
+              60909,
+              62194,
+              65535
+            ],
+            "unique_pixel_colors": 20,
+            "color_histogram_sample_rgba16": [
+              {
+                "rgba": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "pixels": 46080
+              },
+              {
+                "rgba": [
+                  6425,
+                  8738,
+                  10023,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  22873,
+                  22873,
+                  23901,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  9252,
+                  10537,
+                  11565,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  46003,
+                  2570,
+                  5140,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  9766,
+                  10280,
+                  11308,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  12593,
+                  13364,
+                  14135,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  41634,
+                  44975,
+                  47288,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  57311,
+                  59624,
+                  60909,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  57054,
+                  57568,
+                  57825,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  54227,
+                  7967,
+                  6425,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  7453,
+                  7967,
+                  8995,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  51143,
+                  52171,
+                  53713,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  3341,
+                  4626,
+                  6168,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  59367,
+                  60909,
+                  62194,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  11308,
+                  12336,
+                  13621,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  56026,
+                  57311,
+                  57054,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  38293,
+                  39321,
+                  41120,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  7967,
+                  8738,
+                  10023,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  56026,
+                  28527,
+                  5654,
+                  65535
+                ],
+                "pixels": 1024
+              }
+            ],
+            "sample_is_complete": true,
+            "image": 2,
+            "name": "Roadster_Palette_BaseColor",
+            "bufferView": 7,
+            "mimeType": "image/png"
+          },
+          {
+            "format": "PNG",
+            "width": 256,
+            "height": 256,
+            "bit_depth": 8,
+            "color_type": 6,
+            "color_type_name": "RGBA",
+            "interlace": 0,
+            "channels_in_file": 4,
+            "pixel_count": 65536,
+            "decoded_rgba16_sha256": "f1896f020981ec2fd2e34a75fb81392da8aa9c4272411a28ee7fecf2f13590c4",
+            "png_sha256": "061f9042652eeabb2ba596e6261f88122ab15c500dbb123cb0f5cc5507ae67f1",
+            "png_bytes": 831,
+            "chunks": [
+              "IHDR",
+              "IDAT",
+              "IEND"
+            ],
+            "filters_used": [
+              0
+            ],
+            "channel_min_rgba16": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "channel_max_rgba16": [
+              65535,
+              62194,
+              64250,
+              65535
+            ],
+            "unique_pixel_colors": 19,
+            "color_histogram_sample_rgba16": [
+              {
+                "rgba": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "pixels": 46080
+              },
+              {
+                "rgba": [
+                  65535,
+                  42662,
+                  0,
+                  65535
+                ],
+                "pixels": 2048
+              },
+              {
+                "rgba": [
+                  65535,
+                  11822,
+                  3341,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  28270,
+                  5140,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  13107,
+                  13107,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  34695,
+                  0,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  7967,
+                  8481,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  2570,
+                  64250,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  17990,
+                  5140,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  32896,
+                  6682,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  49087,
+                  0,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  14392,
+                  57568,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  54998,
+                  0,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  6939,
+                  64250,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  17733,
+                  49087,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  39321,
+                  6682,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  27499,
+                  57568,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  62194,
+                  0,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  15677,
+                  16448,
+                  65535
+                ],
+                "pixels": 1024
+              }
+            ],
+            "sample_is_complete": true,
+            "image": 3,
+            "name": "Roadster_Palette_ORM",
+            "bufferView": 8,
+            "mimeType": "image/png"
+          }
+        ],
+        "textures": [
+          {
+            "texture": 0,
+            "source_image": 0,
+            "sampler": 0,
+            "name": null
+          },
+          {
+            "texture": 1,
+            "source_image": 1,
+            "sampler": 0,
+            "name": null
+          },
+          {
+            "texture": 2,
+            "source_image": 2,
+            "sampler": 0,
+            "name": null
+          },
+          {
+            "texture": 3,
+            "source_image": 3,
+            "sampler": 0,
+            "name": null
+          }
+        ],
+        "samplers": [
+          {
+            "sampler": 0,
+            "magFilter": 9728,
+            "minFilter": 9728,
+            "wrapS": 33071,
+            "wrapT": 33071
+          }
+        ],
+        "materials": [
+          {
+            "material": 0,
+            "name": "Roadster_Opaque_Palette",
+            "alphaMode": "OPAQUE",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "metallicFactor": 1,
+            "roughnessFactor": 1,
+            "texture_references": [
+              {
+                "slot": "emissiveTexture",
+                "texture": 0,
+                "source_image": 0,
+                "texCoord": 0
+              },
+              {
+                "slot": "extensions.KHR_materials_clearcoat.clearcoatTexture",
+                "texture": 1,
+                "source_image": 1,
+                "texCoord": 0
+              },
+              {
+                "slot": "pbrMetallicRoughness.baseColorTexture",
+                "texture": 2,
+                "source_image": 2,
+                "texCoord": 0
+              },
+              {
+                "slot": "pbrMetallicRoughness.metallicRoughnessTexture",
+                "texture": 3,
+                "source_image": 3,
+                "texCoord": 0
+              }
+            ],
+            "image_alpha_min_rgba16": 0,
+            "image_alpha_ignored_by_core_opaque_mode": true
+          },
+          {
+            "material": 1,
+            "name": "lamp_cover",
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              0.1899999976158142,
+              0.23000000417232513,
+              0.27000001072883606,
+              0.12999999523162842
+            ],
+            "metallicFactor": 0.07999999821186066,
+            "roughnessFactor": 0.10000000149011612,
+            "texture_references": []
+          },
+          {
+            "material": 2,
+            "name": "glass",
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              0.30000001192092896,
+              0.4099999964237213,
+              0.46000000834465027,
+              0.23000000417232513
+            ],
+            "metallicFactor": 0.07999999821186066,
+            "roughnessFactor": 0.0949999988079071,
+            "texture_references": []
+          }
+        ]
+      },
+      "accessors_checked": 20,
+      "buffer_views_checked": 24,
+      "uv0_overlap_checks": [
+        {
+          "channel": "TEXCOORD_0",
+          "method": "128x128 spatial grid and Sutherland-Hodgman triangle clipping across all material primitives of each unique mesh; distinct mesh tiles are not compared",
+          "triangles": 5430,
+          "degenerate_triangles_skipped": 0,
+          "candidate_pairs_clipped": 7419,
+          "positive_area_epsilon": 1e-12,
+          "overlapping_pairs_above_epsilon": 0,
+          "maximum_intersection_area": 0.0,
+          "sum_of_pair_intersection_areas_not_union": 0.0,
+          "examples": [],
+          "mesh": 0,
+          "mesh_name": "SM_Wheel_FL_LOD0_Mesh.001",
+          "applies_to_uv_channels": [
+            "TEXCOORD_0"
+          ]
+        },
+        {
+          "channel": "TEXCOORD_0",
+          "method": "128x128 spatial grid and Sutherland-Hodgman triangle clipping across all material primitives of each unique mesh; distinct mesh tiles are not compared",
+          "triangles": 79736,
+          "degenerate_triangles_skipped": 0,
+          "candidate_pairs_clipped": 208668,
+          "positive_area_epsilon": 1e-12,
+          "overlapping_pairs_above_epsilon": 0,
+          "maximum_intersection_area": 0.0,
+          "sum_of_pair_intersection_areas_not_union": 0.0,
+          "examples": [],
+          "mesh": 1,
+          "mesh_name": "SM_Roadster_Chassis_LOD0_Mesh",
+          "applies_to_uv_channels": [
+            "TEXCOORD_0"
+          ]
+        },
+        {
+          "channel": "TEXCOORD_0",
+          "method": "128x128 spatial grid and Sutherland-Hodgman triangle clipping across all material primitives of each unique mesh; distinct mesh tiles are not compared",
+          "triangles": 2988,
+          "degenerate_triangles_skipped": 0,
+          "candidate_pairs_clipped": 8197,
+          "positive_area_epsilon": 1e-12,
+          "overlapping_pairs_above_epsilon": 0,
+          "maximum_intersection_area": 0.0,
+          "sum_of_pair_intersection_areas_not_union": 0.0,
+          "examples": [],
+          "mesh": 2,
+          "mesh_name": "SM_Roadster_Glass_LOD0_Mesh",
+          "applies_to_uv_channels": [
+            "TEXCOORD_0",
+            "TEXCOORD_1"
+          ]
+        }
+      ],
+      "uv1_overlap_checks": [
+        {
+          "channel": "TEXCOORD_1",
+          "method": "128x128 spatial grid and Sutherland-Hodgman triangle clipping across all material primitives of each unique mesh; distinct mesh tiles are not compared",
+          "triangles": 5430,
+          "degenerate_triangles_skipped": 0,
+          "candidate_pairs_clipped": 7438,
+          "positive_area_epsilon": 1e-12,
+          "overlapping_pairs_above_epsilon": 0,
+          "maximum_intersection_area": 0.0,
+          "sum_of_pair_intersection_areas_not_union": 0.0,
+          "examples": [],
+          "mesh": 0,
+          "mesh_name": "SM_Wheel_FL_LOD0_Mesh.001",
+          "applies_to_uv_channels": [
+            "TEXCOORD_1"
+          ]
+        },
+        {
+          "channel": "TEXCOORD_1",
+          "method": "128x128 spatial grid and Sutherland-Hodgman triangle clipping across all material primitives of each unique mesh; distinct mesh tiles are not compared",
+          "triangles": 79736,
+          "degenerate_triangles_skipped": 0,
+          "candidate_pairs_clipped": 210599,
+          "positive_area_epsilon": 1e-12,
+          "overlapping_pairs_above_epsilon": 0,
+          "maximum_intersection_area": 0.0,
+          "sum_of_pair_intersection_areas_not_union": 0.0,
+          "examples": [],
+          "mesh": 1,
+          "mesh_name": "SM_Roadster_Chassis_LOD0_Mesh",
+          "applies_to_uv_channels": [
+            "TEXCOORD_1"
+          ]
+        },
+        {
+          "channel": "TEXCOORD_1",
+          "method": "Exact UV1=UV0 component equality; reuses independently tested UV0 triangle results",
+          "triangles": 2988,
+          "degenerate_triangles_skipped": 0,
+          "candidate_pairs_clipped": 8197,
+          "positive_area_epsilon": 1e-12,
+          "overlapping_pairs_above_epsilon": 0,
+          "maximum_intersection_area": 0.0,
+          "sum_of_pair_intersection_areas_not_union": 0.0,
+          "examples": [],
+          "mesh": 2,
+          "mesh_name": "SM_Roadster_Glass_LOD0_Mesh",
+          "applies_to_uv_channels": [
+            "TEXCOORD_0",
+            "TEXCOORD_1"
+          ]
+        }
+      ],
+      "triangles_instanced": 104444,
+      "mesh_objects": 6,
+      "material_sections_instanced": 7,
+      "mesh_definitions": 3,
+      "node_count": 11,
+      "default_scene_reachable_nodes": 11,
+      "material_definitions": 3,
+      "unique_materials_used": 3,
+      "material_names_used": [
+        "Roadster_Opaque_Palette",
+        "glass",
+        "lamp_cover"
+      ],
+      "bounds_min_gltf_m": [
+        -1.9575002193450928,
+        -0.0005663037300109863,
+        -0.9912417531013489
+      ],
+      "bounds_max_gltf_m": [
+        1.9573578834533691,
+        1.2354732751846313,
+        0.9912417531013489
+      ],
+      "expected_bounds_min_gltf_m": [
+        -1.9575002193450928,
+        -0.0005663037300109863,
+        -0.9912417531013489
+      ],
+      "expected_bounds_max_gltf_m": [
+        1.9573578834533691,
+        1.2354732751846313,
+        0.9912417531013489
+      ],
+      "bounds_max_abs_error_m": 0.0,
+      "objects": [
+        {
+          "node": 0,
+          "name": "SM_Roadster_Wheel_FL_LOD0",
+          "mesh": 0,
+          "triangles": 5430,
+          "sections": 1,
+          "world_origin_m": [
+            1.1699999570846558,
+            0.3081499934196472,
+            -0.7475000023841858
+          ],
+          "local_origin_m": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "node": 2,
+          "name": "SM_Roadster_Wheel_FR_LOD0",
+          "mesh": 0,
+          "triangles": 5430,
+          "sections": 1,
+          "world_origin_m": [
+            1.1699999570846558,
+            0.3081499934196472,
+            0.7475000023841858
+          ],
+          "local_origin_m": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "node": 4,
+          "name": "SM_Roadster_Wheel_RL_LOD0",
+          "mesh": 0,
+          "triangles": 5430,
+          "sections": 1,
+          "world_origin_m": [
+            -1.1399999856948853,
+            0.3081499934196472,
+            -0.7524999976158142
+          ],
+          "local_origin_m": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "node": 6,
+          "name": "SM_Roadster_Wheel_RR_LOD0",
+          "mesh": 0,
+          "triangles": 5430,
+          "sections": 1,
+          "world_origin_m": [
+            -1.1399999856948853,
+            0.3081499934196472,
+            0.7524999976158142
+          ],
+          "local_origin_m": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "node": 8,
+          "name": "SM_Roadster_Chassis_LOD0",
+          "mesh": 1,
+          "triangles": 79736,
+          "sections": 1,
+          "world_origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "local_origin_m": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "node": 9,
+          "name": "SM_Roadster_Glass_LOD0",
+          "mesh": 2,
+          "triangles": 2988,
+          "sections": 2,
+          "world_origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "local_origin_m": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "transparent_materials": [
+        {
+          "name": "glass",
+          "alphaMode": "BLEND",
+          "base_color_alpha": 0.23000000417232513
+        },
+        {
+          "name": "lamp_cover",
+          "alphaMode": "BLEND",
+          "base_color_alpha": 0.12999999523162842
+        }
+      ],
+      "opaque_atlas_material": {
+        "material": 0,
+        "name": "Roadster_Opaque_Palette",
+        "alphaMode": "OPAQUE",
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "metallicFactor": 1,
+        "roughnessFactor": 1,
+        "texture_references": [
+          {
+            "slot": "emissiveTexture",
+            "texture": 0,
+            "source_image": 0,
+            "texCoord": 0
+          },
+          {
+            "slot": "extensions.KHR_materials_clearcoat.clearcoatTexture",
+            "texture": 1,
+            "source_image": 1,
+            "texCoord": 0
+          },
+          {
+            "slot": "pbrMetallicRoughness.baseColorTexture",
+            "texture": 2,
+            "source_image": 2,
+            "texCoord": 0
+          },
+          {
+            "slot": "pbrMetallicRoughness.metallicRoughnessTexture",
+            "texture": 3,
+            "source_image": 3,
+            "texCoord": 0
+          }
+        ],
+        "image_alpha_min_rgba16": 0,
+        "image_alpha_ignored_by_core_opaque_mode": true
+      },
+      "palette_pixel_validation": {
+        "atlas_material": "Roadster_Opaque_Palette",
+        "maps": [
+          {
+            "kind": "BaseColor",
+            "texture": 2,
+            "image": 2,
+            "populated_cells_checked": 19,
+            "populated_pixels_checked": 19456,
+            "pixels_match_manifest": true,
+            "encoding": "sRGB RGB",
+            "channels": "RGB base color, A ignored by OPAQUE mode"
+          },
+          {
+            "kind": "ORM",
+            "texture": 3,
+            "image": 3,
+            "populated_cells_checked": 19,
+            "populated_pixels_checked": 19456,
+            "pixels_match_manifest": true,
+            "encoding": "linear non-color data",
+            "channels": "R=occlusion (not bound here), G=roughness, B=metallic"
+          },
+          {
+            "kind": "Emission",
+            "texture": 0,
+            "image": 0,
+            "populated_cells_checked": 19,
+            "populated_pixels_checked": 19456,
+            "pixels_match_manifest": true,
+            "encoding": "sRGB RGB",
+            "channels": "RGB emissive radiance factor"
+          },
+          {
+            "kind": "Coat",
+            "texture": 1,
+            "image": 1,
+            "populated_cells_checked": 19,
+            "populated_pixels_checked": 19456,
+            "pixels_match_manifest": true,
+            "encoding": "linear non-color data",
+            "channels": "R=clearcoat weight"
+          }
+        ],
+        "unused_cells": 45,
+        "unused_cell_alpha_note": "Unused transparent-black pixels are valid: core OPAQUE ignores alpha; per-triangle cell assignment is checked separately.",
+        "clearcoat_note": "KHR_materials_clearcoat is optional; engines without support use core PBR only."
+      },
+      "wheel_hubs": [
+        {
+          "name": "Hub_FL_LOD0",
+          "world_position_gltf_m": [
+            1.1699999570846558,
+            0.3081499934196472,
+            -0.7475000023841858
+          ],
+          "expected_position_gltf_m": [
+            1.1699999570846558,
+            0.3081499934196472,
+            -0.7475000023841858
+          ],
+          "children": [
+            "SM_Roadster_Wheel_FL_LOD0"
+          ]
+        },
+        {
+          "name": "Hub_FR_LOD0",
+          "world_position_gltf_m": [
+            1.1699999570846558,
+            0.3081499934196472,
+            0.7475000023841858
+          ],
+          "expected_position_gltf_m": [
+            1.1699999570846558,
+            0.3081499934196472,
+            0.7475000023841858
+          ],
+          "children": [
+            "SM_Roadster_Wheel_FR_LOD0"
+          ]
+        },
+        {
+          "name": "Hub_RL_LOD0",
+          "world_position_gltf_m": [
+            -1.1399999856948853,
+            0.3081499934196472,
+            -0.7524999976158142
+          ],
+          "expected_position_gltf_m": [
+            -1.1399999856948853,
+            0.3081499934196472,
+            -0.7524999976158142
+          ],
+          "children": [
+            "SM_Roadster_Wheel_RL_LOD0"
+          ]
+        },
+        {
+          "name": "Hub_RR_LOD0",
+          "world_position_gltf_m": [
+            -1.1399999856948853,
+            0.3081499934196472,
+            0.7524999976158142
+          ],
+          "expected_position_gltf_m": [
+            -1.1399999856948853,
+            0.3081499934196472,
+            0.7524999976158142
+          ],
+          "children": [
+            "SM_Roadster_Wheel_RR_LOD0"
+          ]
+        }
+      ],
+      "uv1_exactly_equals_uv0_components": false,
+      "uv1_exactly_equals_uv0_float32_bytes": false,
+      "tangents_present": false,
+      "status": "PASS",
+      "material_only_invariance": {
+        "baseline_sha256": "f5ce6db5dcd04d58d907f93b3580fbfdfd2ee44c9549a15caa9cbea163024dba",
+        "method": "Compare sorted, cyclically canonical triangle corner float32 POSITION/NORMAL/UV1 bytes; preserves winding and is independent of primitive/material/vertex ordering. Validate every opaque triangle stays inside its original material palette cell.",
+        "objects": [
+          {
+            "object": "SM_Roadster_Wheel_FL_LOD0",
+            "triangle_corners_position_normal_uv1_exactly_unchanged": true,
+            "triangle_count": 5430,
+            "invariant_sha256": "04b65b0bd8494be4d768d2006f46ae7fd5913eaf21f162b37a45461454a132a3",
+            "atlas_triangle_counts_by_original_material": {
+              "rubber": 780,
+              "cavity": 1216,
+              "dark_alloy": 2500,
+              "disc": 166,
+              "trim": 768
+            },
+            "atlas_triangles_in_correct_original_material_cell": true
+          },
+          {
+            "object": "SM_Roadster_Wheel_FR_LOD0",
+            "triangle_corners_position_normal_uv1_exactly_unchanged": true,
+            "triangle_count": 5430,
+            "invariant_sha256": "04b65b0bd8494be4d768d2006f46ae7fd5913eaf21f162b37a45461454a132a3",
+            "atlas_triangle_counts_by_original_material": {
+              "rubber": 780,
+              "cavity": 1216,
+              "dark_alloy": 2500,
+              "disc": 166,
+              "trim": 768
+            },
+            "atlas_triangles_in_correct_original_material_cell": true
+          },
+          {
+            "object": "SM_Roadster_Wheel_RL_LOD0",
+            "triangle_corners_position_normal_uv1_exactly_unchanged": true,
+            "triangle_count": 5430,
+            "invariant_sha256": "04b65b0bd8494be4d768d2006f46ae7fd5913eaf21f162b37a45461454a132a3",
+            "atlas_triangle_counts_by_original_material": {
+              "rubber": 780,
+              "cavity": 1216,
+              "dark_alloy": 2500,
+              "disc": 166,
+              "trim": 768
+            },
+            "atlas_triangles_in_correct_original_material_cell": true
+          },
+          {
+            "object": "SM_Roadster_Wheel_RR_LOD0",
+            "triangle_corners_position_normal_uv1_exactly_unchanged": true,
+            "triangle_count": 5430,
+            "invariant_sha256": "04b65b0bd8494be4d768d2006f46ae7fd5913eaf21f162b37a45461454a132a3",
+            "atlas_triangle_counts_by_original_material": {
+              "rubber": 780,
+              "cavity": 1216,
+              "dark_alloy": 2500,
+              "disc": 166,
+              "trim": 768
+            },
+            "atlas_triangles_in_correct_original_material_cell": true
+          },
+          {
+            "object": "SM_Roadster_Chassis_LOD0",
+            "triangle_corners_position_normal_uv1_exactly_unchanged": true,
+            "triangle_count": 79736,
+            "invariant_sha256": "2591971ed18f16612fd6cb9ed086cde13a1a8db57d67083581ffff2a0b677bf4",
+            "atlas_triangle_counts_by_original_material": {
+              "paint": 37024,
+              "cavity": 4695,
+              "trim": 15895,
+              "chrome": 1678,
+              "rubber": 1176,
+              "mirror": 74,
+              "fabric": 3496,
+              "leather": 7220,
+              "dark_alloy": 2478,
+              "alloy": 548,
+              "lens": 1926,
+              "lamp_amber": 131,
+              "lamp_red": 2112,
+              "leather_insert": 828,
+              "stitch": 264,
+              "red_needle": 111,
+              "dial": 39,
+              "screen": 41
+            },
+            "atlas_triangles_in_correct_original_material_cell": true
+          },
+          {
+            "object": "SM_Roadster_Glass_LOD0",
+            "triangle_corners_position_normal_uv1_exactly_unchanged": true,
+            "triangle_count": 2988,
+            "invariant_sha256": "74d4e1e2afa6b6bf2fc661f6c591acdff80a80588c876b366e695edeafb72e73",
+            "atlas_triangle_counts_by_original_material": {},
+            "atlas_triangles_in_correct_original_material_cell": true
+          }
+        ]
+      }
+    },
+    {
+      "file": "Roadster_SoftTop_2019_LOD1.glb",
+      "bytes": 2015912,
+      "sha256": "cb66c6f03910dd291b28de0307d9301a2a01c184b05e4b4f8c0bb7a1b04f615b",
+      "mtime_utc": "2026-10-13T19:27:28.448613+00:00",
+      "kind": "render_lod",
+      "errors": [],
+      "warnings": [],
+      "checks_passed": [
+        "GLB 2.0 header, total length, JSON/BIN chunk order, 4-byte chunk alignment and embedded buffer",
+        "All bufferView references, byte ranges, targets and explicit strides",
+        "All embedded PNG images decoded; PNG structure/CRC/zlib/pixel filters and texture/sampler/material references validated",
+        "Every accessor decoded; storage ranges/alignment, counts, types, finiteness and declared min/max checked",
+        "Every primitive index and attribute reference, count, semantic type, vertex alignment and index bound",
+        "All scenes and node references; acyclic single-parent hierarchy; finite nonsingular affine/TRS transforms",
+        "Finite unit normals; UV0/UV1 present, finite, in tile and nonzero area for render meshes",
+        "No exact coincident duplicate or zero-area triangles within any mesh",
+        "Instantiated counts, object names, object origins and axis-mapped world bounds match authoring manifest",
+        "Exactly four named wheel hubs at mapped coordinates, each with matching identity-local wheel child",
+        "Used glass and lamp_cover materials have core alphaMode BLEND and alpha below 1"
+      ],
+      "primitive_details": [
+        {
+          "mesh": 0,
+          "primitive": 0,
+          "material": "Roadster_Opaque_Palette",
+          "vertices": 3352,
+          "triangles": 2151,
+          "normal_length_min": 0.9999999344410805,
+          "normal_length_max": 1.0000001276819663,
+          "tangents": {
+            "present": false
+          },
+          "uv": {
+            "TEXCOORD_0": {
+              "minimum": [
+                0.1414281129837036,
+                0.6757019758224487
+              ],
+              "maximum": [
+                0.9825716614723206,
+                0.984375
+              ],
+              "outside_tile_vertices": 0,
+              "minimum_triangle_area": 2.61761288200546e-08,
+              "exact_zero_area_triangles": 0,
+              "zero_or_near_zero_area_triangles": 0,
+              "bad_triangle_examples": []
+            },
+            "TEXCOORD_1": {
+              "minimum": [
+                0.0,
+                0.0
+              ],
+              "maximum": [
+                1.0,
+                1.0
+              ],
+              "outside_tile_vertices": 0,
+              "minimum_triangle_area": 3.575983413384165e-06,
+              "exact_zero_area_triangles": 0,
+              "zero_or_near_zero_area_triangles": 0,
+              "bad_triangle_examples": []
+            }
+          },
+          "uv1_equals_uv0_components": false,
+          "uv1_equals_uv0_float32_bytes": false,
+          "exact_coincident_duplicate_triangles": 0,
+          "zero_or_near_zero_geometric_area_triangles": 0
+        },
+        {
+          "mesh": 1,
+          "primitive": 0,
+          "material": "Roadster_Opaque_Palette",
+          "vertices": 40311,
+          "triangles": 33455,
+          "normal_length_min": 0.9999999178827947,
+          "normal_length_max": 1.0000001351676489,
+          "tangents": {
+            "present": false
+          },
+          "uv": {
+            "TEXCOORD_0": {
+              "minimum": [
+                0.015915192663669586,
+                0.6570103168487549
+              ],
+              "maximum": [
+                0.9840689301490784,
+                0.9841331839561462
+              ],
+              "outside_tile_vertices": 0,
+              "minimum_triangle_area": 8.526512829121202e-14,
+              "exact_zero_area_triangles": 0,
+              "zero_or_near_zero_area_triangles": 0,
+              "bad_triangle_examples": []
+            },
+            "TEXCOORD_1": {
+              "minimum": [
+                0.003095359308645129,
+                0.009690821170806885
+              ],
+              "maximum": [
+                0.9969045519828796,
+                0.9969046711921692
+              ],
+              "outside_tile_vertices": 0,
+              "minimum_triangle_area": 3.632649736573512e-12,
+              "exact_zero_area_triangles": 0,
+              "zero_or_near_zero_area_triangles": 0,
+              "bad_triangle_examples": []
+            }
+          },
+          "uv1_equals_uv0_components": false,
+          "uv1_equals_uv0_float32_bytes": false,
+          "exact_coincident_duplicate_triangles": 0,
+          "zero_or_near_zero_geometric_area_triangles": 0
+        },
+        {
+          "mesh": 2,
+          "primitive": 0,
+          "material": "lamp_cover",
+          "vertices": 132,
+          "triangles": 198,
+          "normal_length_min": 0.9999999379992616,
+          "normal_length_max": 1.0000001214926775,
+          "tangents": {
+            "present": false
+          },
+          "uv": {
+            "TEXCOORD_0": {
+              "minimum": [
+                0.8511760830879211,
+                0.3948243260383606
+              ],
+              "maximum": [
+                0.9329313635826111,
+                0.9999998211860657
+              ],
+              "outside_tile_vertices": 0,
+              "minimum_triangle_area": 1.4629538860333469e-06,
+              "exact_zero_area_triangles": 0,
+              "zero_or_near_zero_area_triangles": 0,
+              "bad_triangle_examples": []
+            },
+            "TEXCOORD_1": {
+              "minimum": [
+                0.8511760830879211,
+                0.3948243260383606
+              ],
+              "maximum": [
+                0.9329313635826111,
+                0.9999998211860657
+              ],
+              "outside_tile_vertices": 0,
+              "minimum_triangle_area": 1.4629538860333469e-06,
+              "exact_zero_area_triangles": 0,
+              "zero_or_near_zero_area_triangles": 0,
+              "bad_triangle_examples": []
+            }
+          },
+          "uv1_equals_uv0_components": true,
+          "uv1_equals_uv0_float32_bytes": true,
+          "exact_coincident_duplicate_triangles": 0,
+          "zero_or_near_zero_geometric_area_triangles": 0
+        },
+        {
+          "mesh": 2,
+          "primitive": 1,
+          "material": "glass",
+          "vertices": 763,
+          "triangles": 1236,
+          "normal_length_min": 0.9999999302215705,
+          "normal_length_max": 1.0000001094502222,
+          "tangents": {
+            "present": false
+          },
+          "uv": {
+            "TEXCOORD_0": {
+              "minimum": [
+                0.0,
+                0.0
+              ],
+              "maximum": [
+                0.9999999403953552,
+                1.0
+              ],
+              "outside_tile_vertices": 0,
+              "minimum_triangle_area": 1.2747946222191331e-05,
+              "exact_zero_area_triangles": 0,
+              "zero_or_near_zero_area_triangles": 0,
+              "bad_triangle_examples": []
+            },
+            "TEXCOORD_1": {
+              "minimum": [
+                0.0,
+                0.0
+              ],
+              "maximum": [
+                0.9999999403953552,
+                1.0
+              ],
+              "outside_tile_vertices": 0,
+              "minimum_triangle_area": 1.2747946222191331e-05,
+              "exact_zero_area_triangles": 0,
+              "zero_or_near_zero_area_triangles": 0,
+              "bad_triangle_examples": []
+            }
+          },
+          "uv1_equals_uv0_components": true,
+          "uv1_equals_uv0_float32_bytes": true,
+          "exact_coincident_duplicate_triangles": 0,
+          "zero_or_near_zero_geometric_area_triangles": 0
+        }
+      ],
+      "extensions_used": [
+        "KHR_materials_clearcoat"
+      ],
+      "texture_data": {
+        "images": [
+          {
+            "format": "PNG",
+            "width": 256,
+            "height": 256,
+            "bit_depth": 8,
+            "color_type": 6,
+            "color_type_name": "RGBA",
+            "interlace": 0,
+            "channels_in_file": 4,
+            "pixel_count": 65536,
+            "decoded_rgba16_sha256": "4d281ea5ebe2d41979770110d92041b8f050c8b31f15a2fb6ce9adce1c609b0f",
+            "png_sha256": "9c7f64904b510da938a0d40d5d988ffc178f3e1ea1979f2fe4a86e1ba7dfe1f5",
+            "png_bytes": 575,
+            "chunks": [
+              "IHDR",
+              "IDAT",
+              "IEND"
+            ],
+            "filters_used": [
+              0
+            ],
+            "channel_min_rgba16": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "channel_max_rgba16": [
+              16962,
+              257,
+              771,
+              65535
+            ],
+            "unique_pixel_colors": 3,
+            "color_histogram_sample_rgba16": [
+              {
+                "rgba": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "pixels": 46080
+              },
+              {
+                "rgba": [
+                  0,
+                  0,
+                  0,
+                  65535
+                ],
+                "pixels": 18432
+              },
+              {
+                "rgba": [
+                  16962,
+                  257,
+                  771,
+                  65535
+                ],
+                "pixels": 1024
+              }
+            ],
+            "sample_is_complete": true,
+            "image": 0,
+            "name": "Roadster_Palette_Emission",
+            "bufferView": 5,
+            "mimeType": "image/png"
+          },
+          {
+            "format": "PNG",
+            "width": 256,
+            "height": 256,
+            "bit_depth": 8,
+            "color_type": 6,
+            "color_type_name": "RGBA",
+            "interlace": 0,
+            "channels_in_file": 4,
+            "pixel_count": 65536,
+            "decoded_rgba16_sha256": "c574cac7a77c8cd634ac7624e3e50f08050e3f80adbd5d4d89c84239ac533095",
+            "png_sha256": "f377a8fc0e64a600b672ac15f95dda01d5203b053c4e1e76cb41a9887db20b43",
+            "png_bytes": 682,
+            "chunks": [
+              "IHDR",
+              "IDAT",
+              "IEND"
+            ],
+            "filters_used": [
+              0
+            ],
+            "channel_min_rgba16": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "channel_max_rgba16": [
+              42662,
+              0,
+              0,
+              65535
+            ],
+            "unique_pixel_colors": 6,
+            "color_histogram_sample_rgba16": [
+              {
+                "rgba": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "pixels": 46080
+              },
+              {
+                "rgba": [
+                  0,
+                  0,
+                  0,
+                  65535
+                ],
+                "pixels": 15360
+              },
+              {
+                "rgba": [
+                  42662,
+                  0,
+                  0,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  5140,
+                  0,
+                  0,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  24929,
+                  0,
+                  0,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  29555,
+                  0,
+                  0,
+                  65535
+                ],
+                "pixels": 1024
+              }
+            ],
+            "sample_is_complete": true,
+            "image": 1,
+            "name": "Roadster_Palette_Coat",
+            "bufferView": 6,
+            "mimeType": "image/png"
+          },
+          {
+            "format": "PNG",
+            "width": 256,
+            "height": 256,
+            "bit_depth": 8,
+            "color_type": 6,
+            "color_type_name": "RGBA",
+            "interlace": 0,
+            "channels_in_file": 4,
+            "pixel_count": 65536,
+            "decoded_rgba16_sha256": "897df165ab8dff6ba7bee81f3bd722165bb0a9663672e053f63681d68642ba5a",
+            "png_sha256": "698637041f17307ba2b66365d9c0a67f2016f595be7815d3b41ec952571aa765",
+            "png_bytes": 861,
+            "chunks": [
+              "IHDR",
+              "IDAT",
+              "IEND"
+            ],
+            "filters_used": [
+              0
+            ],
+            "channel_min_rgba16": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "channel_max_rgba16": [
+              59367,
+              60909,
+              62194,
+              65535
+            ],
+            "unique_pixel_colors": 20,
+            "color_histogram_sample_rgba16": [
+              {
+                "rgba": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "pixels": 46080
+              },
+              {
+                "rgba": [
+                  6425,
+                  8738,
+                  10023,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  22873,
+                  22873,
+                  23901,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  9252,
+                  10537,
+                  11565,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  46003,
+                  2570,
+                  5140,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  9766,
+                  10280,
+                  11308,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  12593,
+                  13364,
+                  14135,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  41634,
+                  44975,
+                  47288,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  57311,
+                  59624,
+                  60909,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  57054,
+                  57568,
+                  57825,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  54227,
+                  7967,
+                  6425,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  7453,
+                  7967,
+                  8995,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  51143,
+                  52171,
+                  53713,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  3341,
+                  4626,
+                  6168,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  59367,
+                  60909,
+                  62194,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  11308,
+                  12336,
+                  13621,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  56026,
+                  57311,
+                  57054,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  38293,
+                  39321,
+                  41120,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  7967,
+                  8738,
+                  10023,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  56026,
+                  28527,
+                  5654,
+                  65535
+                ],
+                "pixels": 1024
+              }
+            ],
+            "sample_is_complete": true,
+            "image": 2,
+            "name": "Roadster_Palette_BaseColor",
+            "bufferView": 7,
+            "mimeType": "image/png"
+          },
+          {
+            "format": "PNG",
+            "width": 256,
+            "height": 256,
+            "bit_depth": 8,
+            "color_type": 6,
+            "color_type_name": "RGBA",
+            "interlace": 0,
+            "channels_in_file": 4,
+            "pixel_count": 65536,
+            "decoded_rgba16_sha256": "f1896f020981ec2fd2e34a75fb81392da8aa9c4272411a28ee7fecf2f13590c4",
+            "png_sha256": "061f9042652eeabb2ba596e6261f88122ab15c500dbb123cb0f5cc5507ae67f1",
+            "png_bytes": 831,
+            "chunks": [
+              "IHDR",
+              "IDAT",
+              "IEND"
+            ],
+            "filters_used": [
+              0
+            ],
+            "channel_min_rgba16": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "channel_max_rgba16": [
+              65535,
+              62194,
+              64250,
+              65535
+            ],
+            "unique_pixel_colors": 19,
+            "color_histogram_sample_rgba16": [
+              {
+                "rgba": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "pixels": 46080
+              },
+              {
+                "rgba": [
+                  65535,
+                  42662,
+                  0,
+                  65535
+                ],
+                "pixels": 2048
+              },
+              {
+                "rgba": [
+                  65535,
+                  11822,
+                  3341,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  28270,
+                  5140,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  13107,
+                  13107,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  34695,
+                  0,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  7967,
+                  8481,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  2570,
+                  64250,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  17990,
+                  5140,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  32896,
+                  6682,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  49087,
+                  0,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  14392,
+                  57568,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  54998,
+                  0,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  6939,
+                  64250,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  17733,
+                  49087,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  39321,
+                  6682,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  27499,
+                  57568,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  62194,
+                  0,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  15677,
+                  16448,
+                  65535
+                ],
+                "pixels": 1024
+              }
+            ],
+            "sample_is_complete": true,
+            "image": 3,
+            "name": "Roadster_Palette_ORM",
+            "bufferView": 8,
+            "mimeType": "image/png"
+          }
+        ],
+        "textures": [
+          {
+            "texture": 0,
+            "source_image": 0,
+            "sampler": 0,
+            "name": null
+          },
+          {
+            "texture": 1,
+            "source_image": 1,
+            "sampler": 0,
+            "name": null
+          },
+          {
+            "texture": 2,
+            "source_image": 2,
+            "sampler": 0,
+            "name": null
+          },
+          {
+            "texture": 3,
+            "source_image": 3,
+            "sampler": 0,
+            "name": null
+          }
+        ],
+        "samplers": [
+          {
+            "sampler": 0,
+            "magFilter": 9728,
+            "minFilter": 9728,
+            "wrapS": 33071,
+            "wrapT": 33071
+          }
+        ],
+        "materials": [
+          {
+            "material": 0,
+            "name": "Roadster_Opaque_Palette",
+            "alphaMode": "OPAQUE",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "metallicFactor": 1,
+            "roughnessFactor": 1,
+            "texture_references": [
+              {
+                "slot": "emissiveTexture",
+                "texture": 0,
+                "source_image": 0,
+                "texCoord": 0
+              },
+              {
+                "slot": "extensions.KHR_materials_clearcoat.clearcoatTexture",
+                "texture": 1,
+                "source_image": 1,
+                "texCoord": 0
+              },
+              {
+                "slot": "pbrMetallicRoughness.baseColorTexture",
+                "texture": 2,
+                "source_image": 2,
+                "texCoord": 0
+              },
+              {
+                "slot": "pbrMetallicRoughness.metallicRoughnessTexture",
+                "texture": 3,
+                "source_image": 3,
+                "texCoord": 0
+              }
+            ],
+            "image_alpha_min_rgba16": 0,
+            "image_alpha_ignored_by_core_opaque_mode": true
+          },
+          {
+            "material": 1,
+            "name": "lamp_cover",
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              0.1899999976158142,
+              0.23000000417232513,
+              0.27000001072883606,
+              0.12999999523162842
+            ],
+            "metallicFactor": 0.07999999821186066,
+            "roughnessFactor": 0.10000000149011612,
+            "texture_references": []
+          },
+          {
+            "material": 2,
+            "name": "glass",
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              0.30000001192092896,
+              0.4099999964237213,
+              0.46000000834465027,
+              0.23000000417232513
+            ],
+            "metallicFactor": 0.07999999821186066,
+            "roughnessFactor": 0.0949999988079071,
+            "texture_references": []
+          }
+        ]
+      },
+      "accessors_checked": 20,
+      "buffer_views_checked": 24,
+      "uv0_overlap_checks": [
+        {
+          "channel": "TEXCOORD_0",
+          "method": "128x128 spatial grid and Sutherland-Hodgman triangle clipping across all material primitives of each unique mesh; distinct mesh tiles are not compared",
+          "triangles": 2151,
+          "degenerate_triangles_skipped": 0,
+          "candidate_pairs_clipped": 2722,
+          "positive_area_epsilon": 1e-12,
+          "overlapping_pairs_above_epsilon": 0,
+          "maximum_intersection_area": 0.0,
+          "sum_of_pair_intersection_areas_not_union": 0.0,
+          "examples": [],
+          "mesh": 0,
+          "mesh_name": "SM_Wheel_FL_LOD0_Mesh.002",
+          "applies_to_uv_channels": [
+            "TEXCOORD_0"
+          ]
+        },
+        {
+          "channel": "TEXCOORD_0",
+          "method": "128x128 spatial grid and Sutherland-Hodgman triangle clipping across all material primitives of each unique mesh; distinct mesh tiles are not compared",
+          "triangles": 33455,
+          "degenerate_triangles_skipped": 0,
+          "candidate_pairs_clipped": 65479,
+          "positive_area_epsilon": 1e-12,
+          "overlapping_pairs_above_epsilon": 0,
+          "maximum_intersection_area": 0.0,
+          "sum_of_pair_intersection_areas_not_union": 0.0,
+          "examples": [],
+          "mesh": 1,
+          "mesh_name": "SM_Roadster_Chassis_LOD0_Mesh.001",
+          "applies_to_uv_channels": [
+            "TEXCOORD_0"
+          ]
+        },
+        {
+          "channel": "TEXCOORD_0",
+          "method": "128x128 spatial grid and Sutherland-Hodgman triangle clipping across all material primitives of each unique mesh; distinct mesh tiles are not compared",
+          "triangles": 1434,
+          "degenerate_triangles_skipped": 0,
+          "candidate_pairs_clipped": 3890,
+          "positive_area_epsilon": 1e-12,
+          "overlapping_pairs_above_epsilon": 0,
+          "maximum_intersection_area": 0.0,
+          "sum_of_pair_intersection_areas_not_union": 0.0,
+          "examples": [],
+          "mesh": 2,
+          "mesh_name": "SM_Roadster_Glass_LOD0_Mesh.001",
+          "applies_to_uv_channels": [
+            "TEXCOORD_0",
+            "TEXCOORD_1"
+          ]
+        }
+      ],
+      "uv1_overlap_checks": [
+        {
+          "channel": "TEXCOORD_1",
+          "method": "128x128 spatial grid and Sutherland-Hodgman triangle clipping across all material primitives of each unique mesh; distinct mesh tiles are not compared",
+          "triangles": 2151,
+          "degenerate_triangles_skipped": 0,
+          "candidate_pairs_clipped": 2722,
+          "positive_area_epsilon": 1e-12,
+          "overlapping_pairs_above_epsilon": 0,
+          "maximum_intersection_area": 0.0,
+          "sum_of_pair_intersection_areas_not_union": 0.0,
+          "examples": [],
+          "mesh": 0,
+          "mesh_name": "SM_Wheel_FL_LOD0_Mesh.002",
+          "applies_to_uv_channels": [
+            "TEXCOORD_1"
+          ]
+        },
+        {
+          "channel": "TEXCOORD_1",
+          "method": "128x128 spatial grid and Sutherland-Hodgman triangle clipping across all material primitives of each unique mesh; distinct mesh tiles are not compared",
+          "triangles": 33455,
+          "degenerate_triangles_skipped": 0,
+          "candidate_pairs_clipped": 65895,
+          "positive_area_epsilon": 1e-12,
+          "overlapping_pairs_above_epsilon": 0,
+          "maximum_intersection_area": 0.0,
+          "sum_of_pair_intersection_areas_not_union": 0.0,
+          "examples": [],
+          "mesh": 1,
+          "mesh_name": "SM_Roadster_Chassis_LOD0_Mesh.001",
+          "applies_to_uv_channels": [
+            "TEXCOORD_1"
+          ]
+        },
+        {
+          "channel": "TEXCOORD_1",
+          "method": "Exact UV1=UV0 component equality; reuses independently tested UV0 triangle results",
+          "triangles": 1434,
+          "degenerate_triangles_skipped": 0,
+          "candidate_pairs_clipped": 3890,
+          "positive_area_epsilon": 1e-12,
+          "overlapping_pairs_above_epsilon": 0,
+          "maximum_intersection_area": 0.0,
+          "sum_of_pair_intersection_areas_not_union": 0.0,
+          "examples": [],
+          "mesh": 2,
+          "mesh_name": "SM_Roadster_Glass_LOD0_Mesh.001",
+          "applies_to_uv_channels": [
+            "TEXCOORD_0",
+            "TEXCOORD_1"
+          ]
+        }
+      ],
+      "triangles_instanced": 43493,
+      "mesh_objects": 6,
+      "material_sections_instanced": 7,
+      "mesh_definitions": 3,
+      "node_count": 11,
+      "default_scene_reachable_nodes": 11,
+      "material_definitions": 3,
+      "unique_materials_used": 3,
+      "material_names_used": [
+        "Roadster_Opaque_Palette",
+        "glass",
+        "lamp_cover"
+      ],
+      "bounds_min_gltf_m": [
+        -1.9574553966522217,
+        -8.565187454223633e-05,
+        -0.9909873008728027
+      ],
+      "bounds_max_gltf_m": [
+        1.9579232931137085,
+        1.2356473207473755,
+        0.9909873008728027
+      ],
+      "expected_bounds_min_gltf_m": [
+        -1.9574553966522217,
+        -8.565187454223633e-05,
+        -0.9909873008728027
+      ],
+      "expected_bounds_max_gltf_m": [
+        1.9579232931137085,
+        1.2356473207473755,
+        0.9909873008728027
+      ],
+      "bounds_max_abs_error_m": 0.0,
+      "objects": [
+        {
+          "node": 0,
+          "name": "SM_Roadster_Wheel_FL_LOD1",
+          "mesh": 0,
+          "triangles": 2151,
+          "sections": 1,
+          "world_origin_m": [
+            1.1699999570846558,
+            0.3081499934196472,
+            -0.7475000023841858
+          ],
+          "local_origin_m": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "node": 2,
+          "name": "SM_Roadster_Wheel_FR_LOD1",
+          "mesh": 0,
+          "triangles": 2151,
+          "sections": 1,
+          "world_origin_m": [
+            1.1699999570846558,
+            0.3081499934196472,
+            0.7475000023841858
+          ],
+          "local_origin_m": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "node": 4,
+          "name": "SM_Roadster_Wheel_RL_LOD1",
+          "mesh": 0,
+          "triangles": 2151,
+          "sections": 1,
+          "world_origin_m": [
+            -1.1399999856948853,
+            0.3081499934196472,
+            -0.7524999976158142
+          ],
+          "local_origin_m": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "node": 6,
+          "name": "SM_Roadster_Wheel_RR_LOD1",
+          "mesh": 0,
+          "triangles": 2151,
+          "sections": 1,
+          "world_origin_m": [
+            -1.1399999856948853,
+            0.3081499934196472,
+            0.7524999976158142
+          ],
+          "local_origin_m": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "node": 8,
+          "name": "SM_Roadster_Chassis_LOD1",
+          "mesh": 1,
+          "triangles": 33455,
+          "sections": 1,
+          "world_origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "local_origin_m": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "node": 9,
+          "name": "SM_Roadster_Glass_LOD1",
+          "mesh": 2,
+          "triangles": 1434,
+          "sections": 2,
+          "world_origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "local_origin_m": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "transparent_materials": [
+        {
+          "name": "glass",
+          "alphaMode": "BLEND",
+          "base_color_alpha": 0.23000000417232513
+        },
+        {
+          "name": "lamp_cover",
+          "alphaMode": "BLEND",
+          "base_color_alpha": 0.12999999523162842
+        }
+      ],
+      "opaque_atlas_material": {
+        "material": 0,
+        "name": "Roadster_Opaque_Palette",
+        "alphaMode": "OPAQUE",
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "metallicFactor": 1,
+        "roughnessFactor": 1,
+        "texture_references": [
+          {
+            "slot": "emissiveTexture",
+            "texture": 0,
+            "source_image": 0,
+            "texCoord": 0
+          },
+          {
+            "slot": "extensions.KHR_materials_clearcoat.clearcoatTexture",
+            "texture": 1,
+            "source_image": 1,
+            "texCoord": 0
+          },
+          {
+            "slot": "pbrMetallicRoughness.baseColorTexture",
+            "texture": 2,
+            "source_image": 2,
+            "texCoord": 0
+          },
+          {
+            "slot": "pbrMetallicRoughness.metallicRoughnessTexture",
+            "texture": 3,
+            "source_image": 3,
+            "texCoord": 0
+          }
+        ],
+        "image_alpha_min_rgba16": 0,
+        "image_alpha_ignored_by_core_opaque_mode": true
+      },
+      "palette_pixel_validation": {
+        "atlas_material": "Roadster_Opaque_Palette",
+        "maps": [
+          {
+            "kind": "BaseColor",
+            "texture": 2,
+            "image": 2,
+            "populated_cells_checked": 19,
+            "populated_pixels_checked": 19456,
+            "pixels_match_manifest": true,
+            "encoding": "sRGB RGB",
+            "channels": "RGB base color, A ignored by OPAQUE mode"
+          },
+          {
+            "kind": "ORM",
+            "texture": 3,
+            "image": 3,
+            "populated_cells_checked": 19,
+            "populated_pixels_checked": 19456,
+            "pixels_match_manifest": true,
+            "encoding": "linear non-color data",
+            "channels": "R=occlusion (not bound here), G=roughness, B=metallic"
+          },
+          {
+            "kind": "Emission",
+            "texture": 0,
+            "image": 0,
+            "populated_cells_checked": 19,
+            "populated_pixels_checked": 19456,
+            "pixels_match_manifest": true,
+            "encoding": "sRGB RGB",
+            "channels": "RGB emissive radiance factor"
+          },
+          {
+            "kind": "Coat",
+            "texture": 1,
+            "image": 1,
+            "populated_cells_checked": 19,
+            "populated_pixels_checked": 19456,
+            "pixels_match_manifest": true,
+            "encoding": "linear non-color data",
+            "channels": "R=clearcoat weight"
+          }
+        ],
+        "unused_cells": 45,
+        "unused_cell_alpha_note": "Unused transparent-black pixels are valid: core OPAQUE ignores alpha; per-triangle cell assignment is checked separately.",
+        "clearcoat_note": "KHR_materials_clearcoat is optional; engines without support use core PBR only."
+      },
+      "wheel_hubs": [
+        {
+          "name": "Hub_FL_LOD1",
+          "world_position_gltf_m": [
+            1.1699999570846558,
+            0.3081499934196472,
+            -0.7475000023841858
+          ],
+          "expected_position_gltf_m": [
+            1.1699999570846558,
+            0.3081499934196472,
+            -0.7475000023841858
+          ],
+          "children": [
+            "SM_Roadster_Wheel_FL_LOD1"
+          ]
+        },
+        {
+          "name": "Hub_FR_LOD1",
+          "world_position_gltf_m": [
+            1.1699999570846558,
+            0.3081499934196472,
+            0.7475000023841858
+          ],
+          "expected_position_gltf_m": [
+            1.1699999570846558,
+            0.3081499934196472,
+            0.7475000023841858
+          ],
+          "children": [
+            "SM_Roadster_Wheel_FR_LOD1"
+          ]
+        },
+        {
+          "name": "Hub_RL_LOD1",
+          "world_position_gltf_m": [
+            -1.1399999856948853,
+            0.3081499934196472,
+            -0.7524999976158142
+          ],
+          "expected_position_gltf_m": [
+            -1.1399999856948853,
+            0.3081499934196472,
+            -0.7524999976158142
+          ],
+          "children": [
+            "SM_Roadster_Wheel_RL_LOD1"
+          ]
+        },
+        {
+          "name": "Hub_RR_LOD1",
+          "world_position_gltf_m": [
+            -1.1399999856948853,
+            0.3081499934196472,
+            0.7524999976158142
+          ],
+          "expected_position_gltf_m": [
+            -1.1399999856948853,
+            0.3081499934196472,
+            0.7524999976158142
+          ],
+          "children": [
+            "SM_Roadster_Wheel_RR_LOD1"
+          ]
+        }
+      ],
+      "uv1_exactly_equals_uv0_components": false,
+      "uv1_exactly_equals_uv0_float32_bytes": false,
+      "tangents_present": false,
+      "status": "PASS",
+      "material_only_invariance": {
+        "baseline_sha256": "479d5a670da04ede4fa63c2d995b1a24b39e04680e6ca82c0ea4f9b328303605",
+        "method": "Compare sorted, cyclically canonical triangle corner float32 POSITION/NORMAL/UV1 bytes; preserves winding and is independent of primitive/material/vertex ordering. Validate every opaque triangle stays inside its original material palette cell.",
+        "objects": [
+          {
+            "object": "SM_Roadster_Wheel_FL_LOD1",
+            "triangle_corners_position_normal_uv1_exactly_unchanged": true,
+            "triangle_count": 2151,
+            "invariant_sha256": "6921238cc1f77430444cbc1c8d3815674d268628e945d8de85a3e6405d1f3652",
+            "atlas_triangle_counts_by_original_material": {
+              "rubber": 335,
+              "cavity": 384,
+              "dark_alloy": 905,
+              "disc": 86,
+              "trim": 441
+            },
+            "atlas_triangles_in_correct_original_material_cell": true
+          },
+          {
+            "object": "SM_Roadster_Wheel_FR_LOD1",
+            "triangle_corners_position_normal_uv1_exactly_unchanged": true,
+            "triangle_count": 2151,
+            "invariant_sha256": "6921238cc1f77430444cbc1c8d3815674d268628e945d8de85a3e6405d1f3652",
+            "atlas_triangle_counts_by_original_material": {
+              "rubber": 335,
+              "cavity": 384,
+              "dark_alloy": 905,
+              "disc": 86,
+              "trim": 441
+            },
+            "atlas_triangles_in_correct_original_material_cell": true
+          },
+          {
+            "object": "SM_Roadster_Wheel_RL_LOD1",
+            "triangle_corners_position_normal_uv1_exactly_unchanged": true,
+            "triangle_count": 2151,
+            "invariant_sha256": "6921238cc1f77430444cbc1c8d3815674d268628e945d8de85a3e6405d1f3652",
+            "atlas_triangle_counts_by_original_material": {
+              "rubber": 335,
+              "cavity": 384,
+              "dark_alloy": 905,
+              "disc": 86,
+              "trim": 441
+            },
+            "atlas_triangles_in_correct_original_material_cell": true
+          },
+          {
+            "object": "SM_Roadster_Wheel_RR_LOD1",
+            "triangle_corners_position_normal_uv1_exactly_unchanged": true,
+            "triangle_count": 2151,
+            "invariant_sha256": "6921238cc1f77430444cbc1c8d3815674d268628e945d8de85a3e6405d1f3652",
+            "atlas_triangle_counts_by_original_material": {
+              "rubber": 335,
+              "cavity": 384,
+              "dark_alloy": 905,
+              "disc": 86,
+              "trim": 441
+            },
+            "atlas_triangles_in_correct_original_material_cell": true
+          },
+          {
+            "object": "SM_Roadster_Chassis_LOD1",
+            "triangle_corners_position_normal_uv1_exactly_unchanged": true,
+            "triangle_count": 33455,
+            "invariant_sha256": "41bc63809fc4ba86fd8e34294d6595f85041faad60307bf591ec0511dbfb4d70",
+            "atlas_triangle_counts_by_original_material": {
+              "paint": 8997,
+              "cavity": 2959,
+              "trim": 8739,
+              "chrome": 1036,
+              "rubber": 856,
+              "mirror": 70,
+              "fabric": 678,
+              "leather": 5048,
+              "dark_alloy": 1146,
+              "alloy": 548,
+              "lens": 907,
+              "lamp_amber": 109,
+              "lamp_red": 1316,
+              "leather_insert": 732,
+              "stitch": 148,
+              "red_needle": 95,
+              "dial": 39,
+              "screen": 32
+            },
+            "atlas_triangles_in_correct_original_material_cell": true
+          },
+          {
+            "object": "SM_Roadster_Glass_LOD1",
+            "triangle_corners_position_normal_uv1_exactly_unchanged": true,
+            "triangle_count": 1434,
+            "invariant_sha256": "e5ad527e91589d04fc32ee512e92591ae0d2852e9f758b1f27f44f550d80b27a",
+            "atlas_triangle_counts_by_original_material": {},
+            "atlas_triangles_in_correct_original_material_cell": true
+          }
+        ]
+      }
+    },
+    {
+      "file": "Roadster_SoftTop_2019_LOD2.glb",
+      "bytes": 903648,
+      "sha256": "ce6849941bc6e4ff0e7f3dd2bd78df6b849ebbda79c3912fe5d8639afa1346f7",
+      "mtime_utc": "2026-10-13T19:27:28.487663+00:00",
+      "kind": "render_lod",
+      "errors": [],
+      "warnings": [],
+      "checks_passed": [
+        "GLB 2.0 header, total length, JSON/BIN chunk order, 4-byte chunk alignment and embedded buffer",
+        "All bufferView references, byte ranges, targets and explicit strides",
+        "All embedded PNG images decoded; PNG structure/CRC/zlib/pixel filters and texture/sampler/material references validated",
+        "Every accessor decoded; storage ranges/alignment, counts, types, finiteness and declared min/max checked",
+        "Every primitive index and attribute reference, count, semantic type, vertex alignment and index bound",
+        "All scenes and node references; acyclic single-parent hierarchy; finite nonsingular affine/TRS transforms",
+        "Finite unit normals; UV0/UV1 present, finite, in tile and nonzero area for render meshes",
+        "No exact coincident duplicate or zero-area triangles within any mesh",
+        "Instantiated counts, object names, object origins and axis-mapped world bounds match authoring manifest",
+        "Exactly four named wheel hubs at mapped coordinates, each with matching identity-local wheel child",
+        "Used glass and lamp_cover materials have core alphaMode BLEND and alpha below 1"
+      ],
+      "primitive_details": [
+        {
+          "mesh": 0,
+          "primitive": 0,
+          "material": "Roadster_Opaque_Palette",
+          "vertices": 1167,
+          "triangles": 610,
+          "normal_length_min": 0.9999999430307629,
+          "normal_length_max": 1.000000108385887,
+          "tangents": {
+            "present": false
+          },
+          "uv": {
+            "TEXCOORD_0": {
+              "minimum": [
+                0.14075130224227905,
+                0.7006761431694031
+              ],
+              "maximum": [
+                0.9533746242523193,
+                0.9842671751976013
+              ],
+              "outside_tile_vertices": 0,
+              "minimum_triangle_area": 9.601402339853848e-09,
+              "exact_zero_area_triangles": 0,
+              "zero_or_near_zero_area_triangles": 0,
+              "bad_triangle_examples": []
+            },
+            "TEXCOORD_1": {
+              "minimum": [
+                0.0013472394784912467,
+                0.0013182759284973145
+              ],
+              "maximum": [
+                0.9604344367980957,
+                0.9986196756362915
+              ],
+              "outside_tile_vertices": 0,
+              "minimum_triangle_area": 1.311357806343949e-06,
+              "exact_zero_area_triangles": 0,
+              "zero_or_near_zero_area_triangles": 0,
+              "bad_triangle_examples": []
+            }
+          },
+          "uv1_equals_uv0_components": false,
+          "uv1_equals_uv0_float32_bytes": false,
+          "exact_coincident_duplicate_triangles": 0,
+          "zero_or_near_zero_geometric_area_triangles": 0
+        },
+        {
+          "mesh": 1,
+          "primitive": 0,
+          "material": "Roadster_Opaque_Palette",
+          "vertices": 18214,
+          "triangles": 11503,
+          "normal_length_min": 0.9999999031355844,
+          "normal_length_max": 1.0000001353474508,
+          "tangents": {
+            "present": false
+          },
+          "uv": {
+            "TEXCOORD_0": {
+              "minimum": [
+                0.01590615138411522,
+                0.6564860343933105
+              ],
+              "maximum": [
+                0.9834588766098022,
+                0.9841406941413879
+              ],
+              "outside_tile_vertices": 0,
+              "minimum_triangle_area": 1.3677947663381929e-13,
+              "exact_zero_area_triangles": 0,
+              "zero_or_near_zero_area_triangles": 0,
+              "bad_triangle_examples": []
+            },
+            "TEXCOORD_1": {
+              "minimum": [
+                0.002998919924721122,
+                0.0029988884925842285
+              ],
+              "maximum": [
+                0.9904945492744446,
+                0.9970011115074158
+              ],
+              "outside_tile_vertices": 0,
+              "minimum_triangle_area": 4.306777157125907e-12,
+              "exact_zero_area_triangles": 0,
+              "zero_or_near_zero_area_triangles": 0,
+              "bad_triangle_examples": []
+            }
+          },
+          "uv1_equals_uv0_components": false,
+          "uv1_equals_uv0_float32_bytes": false,
+          "exact_coincident_duplicate_triangles": 0,
+          "zero_or_near_zero_geometric_area_triangles": 0
+        },
+        {
+          "mesh": 2,
+          "primitive": 0,
+          "material": "lamp_cover",
+          "vertices": 132,
+          "triangles": 198,
+          "normal_length_min": 0.9999999379992616,
+          "normal_length_max": 1.0000001214926775,
+          "tangents": {
+            "present": false
+          },
+          "uv": {
+            "TEXCOORD_0": {
+              "minimum": [
+                0.8511760830879211,
+                0.3948243260383606
+              ],
+              "maximum": [
+                0.9329313635826111,
+                0.9999998211860657
+              ],
+              "outside_tile_vertices": 0,
+              "minimum_triangle_area": 1.4629538860333469e-06,
+              "exact_zero_area_triangles": 0,
+              "zero_or_near_zero_area_triangles": 0,
+              "bad_triangle_examples": []
+            },
+            "TEXCOORD_1": {
+              "minimum": [
+                0.8511760830879211,
+                0.3948243260383606
+              ],
+              "maximum": [
+                0.9329313635826111,
+                0.9999998211860657
+              ],
+              "outside_tile_vertices": 0,
+              "minimum_triangle_area": 1.4629538860333469e-06,
+              "exact_zero_area_triangles": 0,
+              "zero_or_near_zero_area_triangles": 0,
+              "bad_triangle_examples": []
+            }
+          },
+          "uv1_equals_uv0_components": true,
+          "uv1_equals_uv0_float32_bytes": true,
+          "exact_coincident_duplicate_triangles": 0,
+          "zero_or_near_zero_geometric_area_triangles": 0
+        },
+        {
+          "mesh": 2,
+          "primitive": 1,
+          "material": "glass",
+          "vertices": 763,
+          "triangles": 1236,
+          "normal_length_min": 0.9999999302215705,
+          "normal_length_max": 1.0000001094502222,
+          "tangents": {
+            "present": false
+          },
+          "uv": {
+            "TEXCOORD_0": {
+              "minimum": [
+                0.0,
+                0.0
+              ],
+              "maximum": [
+                0.9999999403953552,
+                1.0
+              ],
+              "outside_tile_vertices": 0,
+              "minimum_triangle_area": 1.2747946222191331e-05,
+              "exact_zero_area_triangles": 0,
+              "zero_or_near_zero_area_triangles": 0,
+              "bad_triangle_examples": []
+            },
+            "TEXCOORD_1": {
+              "minimum": [
+                0.0,
+                0.0
+              ],
+              "maximum": [
+                0.9999999403953552,
+                1.0
+              ],
+              "outside_tile_vertices": 0,
+              "minimum_triangle_area": 1.2747946222191331e-05,
+              "exact_zero_area_triangles": 0,
+              "zero_or_near_zero_area_triangles": 0,
+              "bad_triangle_examples": []
+            }
+          },
+          "uv1_equals_uv0_components": true,
+          "uv1_equals_uv0_float32_bytes": true,
+          "exact_coincident_duplicate_triangles": 0,
+          "zero_or_near_zero_geometric_area_triangles": 0
+        }
+      ],
+      "extensions_used": [
+        "KHR_materials_clearcoat"
+      ],
+      "texture_data": {
+        "images": [
+          {
+            "format": "PNG",
+            "width": 256,
+            "height": 256,
+            "bit_depth": 8,
+            "color_type": 6,
+            "color_type_name": "RGBA",
+            "interlace": 0,
+            "channels_in_file": 4,
+            "pixel_count": 65536,
+            "decoded_rgba16_sha256": "4d281ea5ebe2d41979770110d92041b8f050c8b31f15a2fb6ce9adce1c609b0f",
+            "png_sha256": "9c7f64904b510da938a0d40d5d988ffc178f3e1ea1979f2fe4a86e1ba7dfe1f5",
+            "png_bytes": 575,
+            "chunks": [
+              "IHDR",
+              "IDAT",
+              "IEND"
+            ],
+            "filters_used": [
+              0
+            ],
+            "channel_min_rgba16": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "channel_max_rgba16": [
+              16962,
+              257,
+              771,
+              65535
+            ],
+            "unique_pixel_colors": 3,
+            "color_histogram_sample_rgba16": [
+              {
+                "rgba": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "pixels": 46080
+              },
+              {
+                "rgba": [
+                  0,
+                  0,
+                  0,
+                  65535
+                ],
+                "pixels": 18432
+              },
+              {
+                "rgba": [
+                  16962,
+                  257,
+                  771,
+                  65535
+                ],
+                "pixels": 1024
+              }
+            ],
+            "sample_is_complete": true,
+            "image": 0,
+            "name": "Roadster_Palette_Emission",
+            "bufferView": 5,
+            "mimeType": "image/png"
+          },
+          {
+            "format": "PNG",
+            "width": 256,
+            "height": 256,
+            "bit_depth": 8,
+            "color_type": 6,
+            "color_type_name": "RGBA",
+            "interlace": 0,
+            "channels_in_file": 4,
+            "pixel_count": 65536,
+            "decoded_rgba16_sha256": "c574cac7a77c8cd634ac7624e3e50f08050e3f80adbd5d4d89c84239ac533095",
+            "png_sha256": "f377a8fc0e64a600b672ac15f95dda01d5203b053c4e1e76cb41a9887db20b43",
+            "png_bytes": 682,
+            "chunks": [
+              "IHDR",
+              "IDAT",
+              "IEND"
+            ],
+            "filters_used": [
+              0
+            ],
+            "channel_min_rgba16": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "channel_max_rgba16": [
+              42662,
+              0,
+              0,
+              65535
+            ],
+            "unique_pixel_colors": 6,
+            "color_histogram_sample_rgba16": [
+              {
+                "rgba": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "pixels": 46080
+              },
+              {
+                "rgba": [
+                  0,
+                  0,
+                  0,
+                  65535
+                ],
+                "pixels": 15360
+              },
+              {
+                "rgba": [
+                  42662,
+                  0,
+                  0,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  5140,
+                  0,
+                  0,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  24929,
+                  0,
+                  0,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  29555,
+                  0,
+                  0,
+                  65535
+                ],
+                "pixels": 1024
+              }
+            ],
+            "sample_is_complete": true,
+            "image": 1,
+            "name": "Roadster_Palette_Coat",
+            "bufferView": 6,
+            "mimeType": "image/png"
+          },
+          {
+            "format": "PNG",
+            "width": 256,
+            "height": 256,
+            "bit_depth": 8,
+            "color_type": 6,
+            "color_type_name": "RGBA",
+            "interlace": 0,
+            "channels_in_file": 4,
+            "pixel_count": 65536,
+            "decoded_rgba16_sha256": "897df165ab8dff6ba7bee81f3bd722165bb0a9663672e053f63681d68642ba5a",
+            "png_sha256": "698637041f17307ba2b66365d9c0a67f2016f595be7815d3b41ec952571aa765",
+            "png_bytes": 861,
+            "chunks": [
+              "IHDR",
+              "IDAT",
+              "IEND"
+            ],
+            "filters_used": [
+              0
+            ],
+            "channel_min_rgba16": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "channel_max_rgba16": [
+              59367,
+              60909,
+              62194,
+              65535
+            ],
+            "unique_pixel_colors": 20,
+            "color_histogram_sample_rgba16": [
+              {
+                "rgba": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "pixels": 46080
+              },
+              {
+                "rgba": [
+                  6425,
+                  8738,
+                  10023,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  22873,
+                  22873,
+                  23901,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  9252,
+                  10537,
+                  11565,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  46003,
+                  2570,
+                  5140,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  9766,
+                  10280,
+                  11308,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  12593,
+                  13364,
+                  14135,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  41634,
+                  44975,
+                  47288,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  57311,
+                  59624,
+                  60909,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  57054,
+                  57568,
+                  57825,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  54227,
+                  7967,
+                  6425,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  7453,
+                  7967,
+                  8995,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  51143,
+                  52171,
+                  53713,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  3341,
+                  4626,
+                  6168,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  59367,
+                  60909,
+                  62194,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  11308,
+                  12336,
+                  13621,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  56026,
+                  57311,
+                  57054,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  38293,
+                  39321,
+                  41120,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  7967,
+                  8738,
+                  10023,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  56026,
+                  28527,
+                  5654,
+                  65535
+                ],
+                "pixels": 1024
+              }
+            ],
+            "sample_is_complete": true,
+            "image": 2,
+            "name": "Roadster_Palette_BaseColor",
+            "bufferView": 7,
+            "mimeType": "image/png"
+          },
+          {
+            "format": "PNG",
+            "width": 256,
+            "height": 256,
+            "bit_depth": 8,
+            "color_type": 6,
+            "color_type_name": "RGBA",
+            "interlace": 0,
+            "channels_in_file": 4,
+            "pixel_count": 65536,
+            "decoded_rgba16_sha256": "f1896f020981ec2fd2e34a75fb81392da8aa9c4272411a28ee7fecf2f13590c4",
+            "png_sha256": "061f9042652eeabb2ba596e6261f88122ab15c500dbb123cb0f5cc5507ae67f1",
+            "png_bytes": 831,
+            "chunks": [
+              "IHDR",
+              "IDAT",
+              "IEND"
+            ],
+            "filters_used": [
+              0
+            ],
+            "channel_min_rgba16": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "channel_max_rgba16": [
+              65535,
+              62194,
+              64250,
+              65535
+            ],
+            "unique_pixel_colors": 19,
+            "color_histogram_sample_rgba16": [
+              {
+                "rgba": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "pixels": 46080
+              },
+              {
+                "rgba": [
+                  65535,
+                  42662,
+                  0,
+                  65535
+                ],
+                "pixels": 2048
+              },
+              {
+                "rgba": [
+                  65535,
+                  11822,
+                  3341,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  28270,
+                  5140,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  13107,
+                  13107,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  34695,
+                  0,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  7967,
+                  8481,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  2570,
+                  64250,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  17990,
+                  5140,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  32896,
+                  6682,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  49087,
+                  0,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  14392,
+                  57568,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  54998,
+                  0,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  6939,
+                  64250,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  17733,
+                  49087,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  39321,
+                  6682,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  27499,
+                  57568,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  62194,
+                  0,
+                  65535
+                ],
+                "pixels": 1024
+              },
+              {
+                "rgba": [
+                  65535,
+                  15677,
+                  16448,
+                  65535
+                ],
+                "pixels": 1024
+              }
+            ],
+            "sample_is_complete": true,
+            "image": 3,
+            "name": "Roadster_Palette_ORM",
+            "bufferView": 8,
+            "mimeType": "image/png"
+          }
+        ],
+        "textures": [
+          {
+            "texture": 0,
+            "source_image": 0,
+            "sampler": 0,
+            "name": null
+          },
+          {
+            "texture": 1,
+            "source_image": 1,
+            "sampler": 0,
+            "name": null
+          },
+          {
+            "texture": 2,
+            "source_image": 2,
+            "sampler": 0,
+            "name": null
+          },
+          {
+            "texture": 3,
+            "source_image": 3,
+            "sampler": 0,
+            "name": null
+          }
+        ],
+        "samplers": [
+          {
+            "sampler": 0,
+            "magFilter": 9728,
+            "minFilter": 9728,
+            "wrapS": 33071,
+            "wrapT": 33071
+          }
+        ],
+        "materials": [
+          {
+            "material": 0,
+            "name": "Roadster_Opaque_Palette",
+            "alphaMode": "OPAQUE",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "metallicFactor": 1,
+            "roughnessFactor": 1,
+            "texture_references": [
+              {
+                "slot": "emissiveTexture",
+                "texture": 0,
+                "source_image": 0,
+                "texCoord": 0
+              },
+              {
+                "slot": "extensions.KHR_materials_clearcoat.clearcoatTexture",
+                "texture": 1,
+                "source_image": 1,
+                "texCoord": 0
+              },
+              {
+                "slot": "pbrMetallicRoughness.baseColorTexture",
+                "texture": 2,
+                "source_image": 2,
+                "texCoord": 0
+              },
+              {
+                "slot": "pbrMetallicRoughness.metallicRoughnessTexture",
+                "texture": 3,
+                "source_image": 3,
+                "texCoord": 0
+              }
+            ],
+            "image_alpha_min_rgba16": 0,
+            "image_alpha_ignored_by_core_opaque_mode": true
+          },
+          {
+            "material": 1,
+            "name": "lamp_cover",
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              0.1899999976158142,
+              0.23000000417232513,
+              0.27000001072883606,
+              0.12999999523162842
+            ],
+            "metallicFactor": 0.07999999821186066,
+            "roughnessFactor": 0.10000000149011612,
+            "texture_references": []
+          },
+          {
+            "material": 2,
+            "name": "glass",
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              0.30000001192092896,
+              0.4099999964237213,
+              0.46000000834465027,
+              0.23000000417232513
+            ],
+            "metallicFactor": 0.07999999821186066,
+            "roughnessFactor": 0.0949999988079071,
+            "texture_references": []
+          }
+        ]
+      },
+      "accessors_checked": 20,
+      "buffer_views_checked": 24,
+      "uv0_overlap_checks": [
+        {
+          "channel": "TEXCOORD_0",
+          "method": "128x128 spatial grid and Sutherland-Hodgman triangle clipping across all material primitives of each unique mesh; distinct mesh tiles are not compared",
+          "triangles": 610,
+          "degenerate_triangles_skipped": 0,
+          "candidate_pairs_clipped": 745,
+          "positive_area_epsilon": 1e-12,
+          "overlapping_pairs_above_epsilon": 0,
+          "maximum_intersection_area": 0.0,
+          "sum_of_pair_intersection_areas_not_union": 0.0,
+          "examples": [],
+          "mesh": 0,
+          "mesh_name": "SM_Wheel_FL_LOD0_Mesh.006",
+          "applies_to_uv_channels": [
+            "TEXCOORD_0"
+          ]
+        },
+        {
+          "channel": "TEXCOORD_0",
+          "method": "128x128 spatial grid and Sutherland-Hodgman triangle clipping across all material primitives of each unique mesh; distinct mesh tiles are not compared",
+          "triangles": 11503,
+          "degenerate_triangles_skipped": 0,
+          "candidate_pairs_clipped": 16659,
+          "positive_area_epsilon": 1e-12,
+          "overlapping_pairs_above_epsilon": 0,
+          "maximum_intersection_area": 0.0,
+          "sum_of_pair_intersection_areas_not_union": 0.0,
+          "examples": [],
+          "mesh": 1,
+          "mesh_name": "SM_Roadster_Chassis_LOD0_Mesh.002",
+          "applies_to_uv_channels": [
+            "TEXCOORD_0"
+          ]
+        },
+        {
+          "channel": "TEXCOORD_0",
+          "method": "128x128 spatial grid and Sutherland-Hodgman triangle clipping across all material primitives of each unique mesh; distinct mesh tiles are not compared",
+          "triangles": 1434,
+          "degenerate_triangles_skipped": 0,
+          "candidate_pairs_clipped": 3890,
+          "positive_area_epsilon": 1e-12,
+          "overlapping_pairs_above_epsilon": 0,
+          "maximum_intersection_area": 0.0,
+          "sum_of_pair_intersection_areas_not_union": 0.0,
+          "examples": [],
+          "mesh": 2,
+          "mesh_name": "SM_Roadster_Glass_LOD0_Mesh.002",
+          "applies_to_uv_channels": [
+            "TEXCOORD_0",
+            "TEXCOORD_1"
+          ]
+        }
+      ],
+      "uv1_overlap_checks": [
+        {
+          "channel": "TEXCOORD_1",
+          "method": "128x128 spatial grid and Sutherland-Hodgman triangle clipping across all material primitives of each unique mesh; distinct mesh tiles are not compared",
+          "triangles": 610,
+          "degenerate_triangles_skipped": 0,
+          "candidate_pairs_clipped": 1393,
+          "positive_area_epsilon": 1e-12,
+          "overlapping_pairs_above_epsilon": 0,
+          "maximum_intersection_area": 0.0,
+          "sum_of_pair_intersection_areas_not_union": 0.0,
+          "examples": [],
+          "mesh": 0,
+          "mesh_name": "SM_Wheel_FL_LOD0_Mesh.006",
+          "applies_to_uv_channels": [
+            "TEXCOORD_1"
+          ]
+        },
+        {
+          "channel": "TEXCOORD_1",
+          "method": "128x128 spatial grid and Sutherland-Hodgman triangle clipping across all material primitives of each unique mesh; distinct mesh tiles are not compared",
+          "triangles": 11503,
+          "degenerate_triangles_skipped": 0,
+          "candidate_pairs_clipped": 16720,
+          "positive_area_epsilon": 1e-12,
+          "overlapping_pairs_above_epsilon": 0,
+          "maximum_intersection_area": 0.0,
+          "sum_of_pair_intersection_areas_not_union": 0.0,
+          "examples": [],
+          "mesh": 1,
+          "mesh_name": "SM_Roadster_Chassis_LOD0_Mesh.002",
+          "applies_to_uv_channels": [
+            "TEXCOORD_1"
+          ]
+        },
+        {
+          "channel": "TEXCOORD_1",
+          "method": "Exact UV1=UV0 component equality; reuses independently tested UV0 triangle results",
+          "triangles": 1434,
+          "degenerate_triangles_skipped": 0,
+          "candidate_pairs_clipped": 3890,
+          "positive_area_epsilon": 1e-12,
+          "overlapping_pairs_above_epsilon": 0,
+          "maximum_intersection_area": 0.0,
+          "sum_of_pair_intersection_areas_not_union": 0.0,
+          "examples": [],
+          "mesh": 2,
+          "mesh_name": "SM_Roadster_Glass_LOD0_Mesh.002",
+          "applies_to_uv_channels": [
+            "TEXCOORD_0",
+            "TEXCOORD_1"
+          ]
+        }
+      ],
+      "triangles_instanced": 15377,
+      "mesh_objects": 6,
+      "material_sections_instanced": 7,
+      "mesh_definitions": 3,
+      "node_count": 11,
+      "default_scene_reachable_nodes": 11,
+      "material_definitions": 3,
+      "unique_materials_used": 3,
+      "material_names_used": [
+        "Roadster_Opaque_Palette",
+        "glass",
+        "lamp_cover"
+      ],
+      "bounds_min_gltf_m": [
+        -1.9574049711227417,
+        -8.565187454223633e-05,
+        -0.9930537939071655
+      ],
+      "bounds_max_gltf_m": [
+        1.9584935903549194,
+        1.2353672981262207,
+        0.9930537939071655
+      ],
+      "expected_bounds_min_gltf_m": [
+        -1.9574049711227417,
+        -8.565187454223633e-05,
+        -0.9930537939071655
+      ],
+      "expected_bounds_max_gltf_m": [
+        1.9584935903549194,
+        1.2353672981262207,
+        0.9930537939071655
+      ],
+      "bounds_max_abs_error_m": 0.0,
+      "objects": [
+        {
+          "node": 0,
+          "name": "SM_Roadster_Wheel_FL_LOD2",
+          "mesh": 0,
+          "triangles": 610,
+          "sections": 1,
+          "world_origin_m": [
+            1.1699999570846558,
+            0.3081499934196472,
+            -0.7475000023841858
+          ],
+          "local_origin_m": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "node": 2,
+          "name": "SM_Roadster_Wheel_FR_LOD2",
+          "mesh": 0,
+          "triangles": 610,
+          "sections": 1,
+          "world_origin_m": [
+            1.1699999570846558,
+            0.3081499934196472,
+            0.7475000023841858
+          ],
+          "local_origin_m": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "node": 4,
+          "name": "SM_Roadster_Wheel_RL_LOD2",
+          "mesh": 0,
+          "triangles": 610,
+          "sections": 1,
+          "world_origin_m": [
+            -1.1399999856948853,
+            0.3081499934196472,
+            -0.7524999976158142
+          ],
+          "local_origin_m": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "node": 6,
+          "name": "SM_Roadster_Wheel_RR_LOD2",
+          "mesh": 0,
+          "triangles": 610,
+          "sections": 1,
+          "world_origin_m": [
+            -1.1399999856948853,
+            0.3081499934196472,
+            0.7524999976158142
+          ],
+          "local_origin_m": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "node": 8,
+          "name": "SM_Roadster_Chassis_LOD2",
+          "mesh": 1,
+          "triangles": 11503,
+          "sections": 1,
+          "world_origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "local_origin_m": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "node": 9,
+          "name": "SM_Roadster_Glass_LOD2",
+          "mesh": 2,
+          "triangles": 1434,
+          "sections": 2,
+          "world_origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "local_origin_m": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "transparent_materials": [
+        {
+          "name": "glass",
+          "alphaMode": "BLEND",
+          "base_color_alpha": 0.23000000417232513
+        },
+        {
+          "name": "lamp_cover",
+          "alphaMode": "BLEND",
+          "base_color_alpha": 0.12999999523162842
+        }
+      ],
+      "opaque_atlas_material": {
+        "material": 0,
+        "name": "Roadster_Opaque_Palette",
+        "alphaMode": "OPAQUE",
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "metallicFactor": 1,
+        "roughnessFactor": 1,
+        "texture_references": [
+          {
+            "slot": "emissiveTexture",
+            "texture": 0,
+            "source_image": 0,
+            "texCoord": 0
+          },
+          {
+            "slot": "extensions.KHR_materials_clearcoat.clearcoatTexture",
+            "texture": 1,
+            "source_image": 1,
+            "texCoord": 0
+          },
+          {
+            "slot": "pbrMetallicRoughness.baseColorTexture",
+            "texture": 2,
+            "source_image": 2,
+            "texCoord": 0
+          },
+          {
+            "slot": "pbrMetallicRoughness.metallicRoughnessTexture",
+            "texture": 3,
+            "source_image": 3,
+            "texCoord": 0
+          }
+        ],
+        "image_alpha_min_rgba16": 0,
+        "image_alpha_ignored_by_core_opaque_mode": true
+      },
+      "palette_pixel_validation": {
+        "atlas_material": "Roadster_Opaque_Palette",
+        "maps": [
+          {
+            "kind": "BaseColor",
+            "texture": 2,
+            "image": 2,
+            "populated_cells_checked": 19,
+            "populated_pixels_checked": 19456,
+            "pixels_match_manifest": true,
+            "encoding": "sRGB RGB",
+            "channels": "RGB base color, A ignored by OPAQUE mode"
+          },
+          {
+            "kind": "ORM",
+            "texture": 3,
+            "image": 3,
+            "populated_cells_checked": 19,
+            "populated_pixels_checked": 19456,
+            "pixels_match_manifest": true,
+            "encoding": "linear non-color data",
+            "channels": "R=occlusion (not bound here), G=roughness, B=metallic"
+          },
+          {
+            "kind": "Emission",
+            "texture": 0,
+            "image": 0,
+            "populated_cells_checked": 19,
+            "populated_pixels_checked": 19456,
+            "pixels_match_manifest": true,
+            "encoding": "sRGB RGB",
+            "channels": "RGB emissive radiance factor"
+          },
+          {
+            "kind": "Coat",
+            "texture": 1,
+            "image": 1,
+            "populated_cells_checked": 19,
+            "populated_pixels_checked": 19456,
+            "pixels_match_manifest": true,
+            "encoding": "linear non-color data",
+            "channels": "R=clearcoat weight"
+          }
+        ],
+        "unused_cells": 45,
+        "unused_cell_alpha_note": "Unused transparent-black pixels are valid: core OPAQUE ignores alpha; per-triangle cell assignment is checked separately.",
+        "clearcoat_note": "KHR_materials_clearcoat is optional; engines without support use core PBR only."
+      },
+      "wheel_hubs": [
+        {
+          "name": "Hub_FL_LOD2",
+          "world_position_gltf_m": [
+            1.1699999570846558,
+            0.3081499934196472,
+            -0.7475000023841858
+          ],
+          "expected_position_gltf_m": [
+            1.1699999570846558,
+            0.3081499934196472,
+            -0.7475000023841858
+          ],
+          "children": [
+            "SM_Roadster_Wheel_FL_LOD2"
+          ]
+        },
+        {
+          "name": "Hub_FR_LOD2",
+          "world_position_gltf_m": [
+            1.1699999570846558,
+            0.3081499934196472,
+            0.7475000023841858
+          ],
+          "expected_position_gltf_m": [
+            1.1699999570846558,
+            0.3081499934196472,
+            0.7475000023841858
+          ],
+          "children": [
+            "SM_Roadster_Wheel_FR_LOD2"
+          ]
+        },
+        {
+          "name": "Hub_RL_LOD2",
+          "world_position_gltf_m": [
+            -1.1399999856948853,
+            0.3081499934196472,
+            -0.7524999976158142
+          ],
+          "expected_position_gltf_m": [
+            -1.1399999856948853,
+            0.3081499934196472,
+            -0.7524999976158142
+          ],
+          "children": [
+            "SM_Roadster_Wheel_RL_LOD2"
+          ]
+        },
+        {
+          "name": "Hub_RR_LOD2",
+          "world_position_gltf_m": [
+            -1.1399999856948853,
+            0.3081499934196472,
+            0.7524999976158142
+          ],
+          "expected_position_gltf_m": [
+            -1.1399999856948853,
+            0.3081499934196472,
+            0.7524999976158142
+          ],
+          "children": [
+            "SM_Roadster_Wheel_RR_LOD2"
+          ]
+        }
+      ],
+      "uv1_exactly_equals_uv0_components": false,
+      "uv1_exactly_equals_uv0_float32_bytes": false,
+      "tangents_present": false,
+      "status": "PASS",
+      "material_only_invariance": {
+        "baseline_sha256": "fb2eb411652c8bdd5ee2a67d0bbab415e7c73cccf82911a6cd1db8a0e542056c",
+        "method": "Compare sorted, cyclically canonical triangle corner float32 POSITION/NORMAL/UV1 bytes; preserves winding and is independent of primitive/material/vertex ordering. Validate every opaque triangle stays inside its original material palette cell.",
+        "objects": [
+          {
+            "object": "SM_Roadster_Wheel_FL_LOD2",
+            "triangle_corners_position_normal_uv1_exactly_unchanged": true,
+            "triangle_count": 610,
+            "invariant_sha256": "edac4ac3ea2f4d48921a70b8adf8b77995322f76c2b5073654c45c1f217e75f7",
+            "atlas_triangle_counts_by_original_material": {
+              "rubber": 141,
+              "cavity": 128,
+              "dark_alloy": 288,
+              "disc": 26,
+              "trim": 27
+            },
+            "atlas_triangles_in_correct_original_material_cell": true
+          },
+          {
+            "object": "SM_Roadster_Wheel_FR_LOD2",
+            "triangle_corners_position_normal_uv1_exactly_unchanged": true,
+            "triangle_count": 610,
+            "invariant_sha256": "edac4ac3ea2f4d48921a70b8adf8b77995322f76c2b5073654c45c1f217e75f7",
+            "atlas_triangle_counts_by_original_material": {
+              "rubber": 141,
+              "cavity": 128,
+              "dark_alloy": 288,
+              "disc": 26,
+              "trim": 27
+            },
+            "atlas_triangles_in_correct_original_material_cell": true
+          },
+          {
+            "object": "SM_Roadster_Wheel_RL_LOD2",
+            "triangle_corners_position_normal_uv1_exactly_unchanged": true,
+            "triangle_count": 610,
+            "invariant_sha256": "edac4ac3ea2f4d48921a70b8adf8b77995322f76c2b5073654c45c1f217e75f7",
+            "atlas_triangle_counts_by_original_material": {
+              "rubber": 141,
+              "cavity": 128,
+              "dark_alloy": 288,
+              "disc": 26,
+              "trim": 27
+            },
+            "atlas_triangles_in_correct_original_material_cell": true
+          },
+          {
+            "object": "SM_Roadster_Wheel_RR_LOD2",
+            "triangle_corners_position_normal_uv1_exactly_unchanged": true,
+            "triangle_count": 610,
+            "invariant_sha256": "edac4ac3ea2f4d48921a70b8adf8b77995322f76c2b5073654c45c1f217e75f7",
+            "atlas_triangle_counts_by_original_material": {
+              "rubber": 141,
+              "cavity": 128,
+              "dark_alloy": 288,
+              "disc": 26,
+              "trim": 27
+            },
+            "atlas_triangles_in_correct_original_material_cell": true
+          },
+          {
+            "object": "SM_Roadster_Chassis_LOD2",
+            "triangle_corners_position_normal_uv1_exactly_unchanged": true,
+            "triangle_count": 11503,
+            "invariant_sha256": "e3037abe3700afc552af95a32512c902e78da8d601e0a62319adac64f1504025",
+            "atlas_triangle_counts_by_original_material": {
+              "paint": 3162,
+              "cavity": 1361,
+              "trim": 3023,
+              "chrome": 351,
+              "rubber": 253,
+              "mirror": 34,
+              "fabric": 184,
+              "leather": 1519,
+              "dark_alloy": 337,
+              "alloy": 235,
+              "lens": 203,
+              "lamp_amber": 69,
+              "lamp_red": 514,
+              "leather_insert": 181,
+              "stitch": 32,
+              "red_needle": 15,
+              "screen": 30
+            },
+            "atlas_triangles_in_correct_original_material_cell": true
+          },
+          {
+            "object": "SM_Roadster_Glass_LOD2",
+            "triangle_corners_position_normal_uv1_exactly_unchanged": true,
+            "triangle_count": 1434,
+            "invariant_sha256": "e5ad527e91589d04fc32ee512e92591ae0d2852e9f758b1f27f44f550d80b27a",
+            "atlas_triangle_counts_by_original_material": {},
+            "atlas_triangles_in_correct_original_material_cell": true
+          }
+        ]
+      }
+    },
+    {
+      "file": "Roadster_SoftTop_2019_Collision_Setup.glb",
+      "bytes": 20196,
+      "sha256": "1c03a2690f0064d006e28f6d74d508e1bf49bd0b7c41a4f76cef549edb3e2510",
+      "mtime_utc": "2026-10-13T19:27:28.503029+00:00",
+      "kind": "collision_setup",
+      "errors": [],
+      "warnings": [],
+      "checks_passed": [
+        "GLB 2.0 header, total length, JSON/BIN chunk order, 4-byte chunk alignment and embedded buffer",
+        "All bufferView references, byte ranges, targets and explicit strides",
+        "All embedded PNG images decoded; PNG structure/CRC/zlib/pixel filters and texture/sampler/material references validated",
+        "Every accessor decoded; storage ranges/alignment, counts, types, finiteness and declared min/max checked",
+        "Every primitive index and attribute reference, count, semantic type, vertex alignment and index bound",
+        "All scenes and node references; acyclic single-parent hierarchy; finite nonsingular affine/TRS transforms",
+        "Finite unit normals; UV0/UV1 present, finite, in tile and nonzero area for render meshes",
+        "No exact coincident duplicate or zero-area triangles within any mesh",
+        "Instantiated counts, object names, object origins and axis-mapped world bounds match authoring manifest"
+      ],
+      "primitive_details": [
+        {
+          "mesh": 0,
+          "primitive": 0,
+          "material": null,
+          "vertices": 24,
+          "triangles": 12,
+          "normal_length_min": 1.0,
+          "normal_length_max": 1.0000001030747379,
+          "tangents": {
+            "present": false
+          },
+          "uv": {},
+          "uv1_equals_uv0_components": false,
+          "uv1_equals_uv0_float32_bytes": null,
+          "exact_coincident_duplicate_triangles": 0,
+          "zero_or_near_zero_geometric_area_triangles": 0
+        },
+        {
+          "mesh": 1,
+          "primitive": 0,
+          "material": null,
+          "vertices": 24,
+          "triangles": 12,
+          "normal_length_min": 1.0,
+          "normal_length_max": 1.0,
+          "tangents": {
+            "present": false
+          },
+          "uv": {},
+          "uv1_equals_uv0_components": false,
+          "uv1_equals_uv0_float32_bytes": null,
+          "exact_coincident_duplicate_triangles": 0,
+          "zero_or_near_zero_geometric_area_triangles": 0
+        },
+        {
+          "mesh": 2,
+          "primitive": 0,
+          "material": null,
+          "vertices": 24,
+          "triangles": 12,
+          "normal_length_min": 1.0,
+          "normal_length_max": 1.0000000326114904,
+          "tangents": {
+            "present": false
+          },
+          "uv": {},
+          "uv1_equals_uv0_components": false,
+          "uv1_equals_uv0_float32_bytes": null,
+          "exact_coincident_duplicate_triangles": 0,
+          "zero_or_near_zero_geometric_area_triangles": 0
+        },
+        {
+          "mesh": 3,
+          "primitive": 0,
+          "material": null,
+          "vertices": 24,
+          "triangles": 12,
+          "normal_length_min": 1.0,
+          "normal_length_max": 1.0,
+          "tangents": {
+            "present": false
+          },
+          "uv": {},
+          "uv1_equals_uv0_components": false,
+          "uv1_equals_uv0_float32_bytes": null,
+          "exact_coincident_duplicate_triangles": 0,
+          "zero_or_near_zero_geometric_area_triangles": 0
+        },
+        {
+          "mesh": 4,
+          "primitive": 0,
+          "material": null,
+          "vertices": 24,
+          "triangles": 12,
+          "normal_length_min": 1.0,
+          "normal_length_max": 1.0,
+          "tangents": {
+            "present": false
+          },
+          "uv": {},
+          "uv1_equals_uv0_components": false,
+          "uv1_equals_uv0_float32_bytes": null,
+          "exact_coincident_duplicate_triangles": 0,
+          "zero_or_near_zero_geometric_area_triangles": 0
+        },
+        {
+          "mesh": 5,
+          "primitive": 0,
+          "material": null,
+          "vertices": 30,
+          "triangles": 12,
+          "normal_length_min": 0.999999984913078,
+          "normal_length_max": 1.0000001040853288,
+          "tangents": {
+            "present": false
+          },
+          "uv": {},
+          "uv1_equals_uv0_components": false,
+          "uv1_equals_uv0_float32_bytes": null,
+          "exact_coincident_duplicate_triangles": 0,
+          "zero_or_near_zero_geometric_area_triangles": 0
+        },
+        {
+          "mesh": 6,
+          "primitive": 0,
+          "material": null,
+          "vertices": 96,
+          "triangles": 60,
+          "normal_length_min": 0.9999999496503571,
+          "normal_length_max": 1.0000000668643731,
+          "tangents": {
+            "present": false
+          },
+          "uv": {},
+          "uv1_equals_uv0_components": false,
+          "uv1_equals_uv0_float32_bytes": null,
+          "exact_coincident_duplicate_triangles": 0,
+          "zero_or_near_zero_geometric_area_triangles": 0
+        },
+        {
+          "mesh": 7,
+          "primitive": 0,
+          "material": null,
+          "vertices": 96,
+          "triangles": 60,
+          "normal_length_min": 0.9999999496503571,
+          "normal_length_max": 1.0000000668643731,
+          "tangents": {
+            "present": false
+          },
+          "uv": {},
+          "uv1_equals_uv0_components": false,
+          "uv1_equals_uv0_float32_bytes": null,
+          "exact_coincident_duplicate_triangles": 0,
+          "zero_or_near_zero_geometric_area_triangles": 0
+        },
+        {
+          "mesh": 8,
+          "primitive": 0,
+          "material": null,
+          "vertices": 96,
+          "triangles": 60,
+          "normal_length_min": 0.9999999496503571,
+          "normal_length_max": 1.0000000668643731,
+          "tangents": {
+            "present": false
+          },
+          "uv": {},
+          "uv1_equals_uv0_components": false,
+          "uv1_equals_uv0_float32_bytes": null,
+          "exact_coincident_duplicate_triangles": 0,
+          "zero_or_near_zero_geometric_area_triangles": 0
+        },
+        {
+          "mesh": 9,
+          "primitive": 0,
+          "material": null,
+          "vertices": 96,
+          "triangles": 60,
+          "normal_length_min": 0.9999999496503571,
+          "normal_length_max": 1.0000000668643731,
+          "tangents": {
+            "present": false
+          },
+          "uv": {},
+          "uv1_equals_uv0_components": false,
+          "uv1_equals_uv0_float32_bytes": null,
+          "exact_coincident_duplicate_triangles": 0,
+          "zero_or_near_zero_geometric_area_triangles": 0
+        }
+      ],
+      "extensions_used": [],
+      "texture_data": {
+        "images": [],
+        "textures": [],
+        "samplers": [],
+        "materials": []
+      },
+      "accessors_checked": 25,
+      "buffer_views_checked": 25,
+      "triangles_instanced": 312,
+      "mesh_objects": 10,
+      "material_sections_instanced": 10,
+      "mesh_definitions": 10,
+      "node_count": 10,
+      "default_scene_reachable_nodes": 10,
+      "material_definitions": 0,
+      "unique_materials_used": 0,
+      "material_names_used": [],
+      "bounds_min_gltf_m": [
+        -1.8799999952316284,
+        0.0031499862670898438,
+        -0.8524999991059303
+      ],
+      "bounds_max_gltf_m": [
+        1.8899999856948853,
+        1.2139999866485596,
+        0.8524999991059303
+      ],
+      "expected_bounds_min_gltf_m": [
+        -1.8799999952316284,
+        0.0031499862670898438,
+        -0.8525000214576721
+      ],
+      "expected_bounds_max_gltf_m": [
+        1.8899999856948853,
+        1.2139999866485596,
+        0.8525000214576721
+      ],
+      "bounds_max_abs_error_m": 2.2351741790771484e-08,
+      "objects": [
+        {
+          "node": 0,
+          "name": "UCX_SM_Roadster_Chassis_LOD0_00",
+          "mesh": 0,
+          "triangles": 12,
+          "sections": 1,
+          "world_origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "local_origin_m": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "node": 1,
+          "name": "UCX_SM_Roadster_Chassis_LOD0_01",
+          "mesh": 1,
+          "triangles": 12,
+          "sections": 1,
+          "world_origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "local_origin_m": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "node": 2,
+          "name": "UCX_SM_Roadster_Chassis_LOD0_02",
+          "mesh": 2,
+          "triangles": 12,
+          "sections": 1,
+          "world_origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "local_origin_m": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "node": 3,
+          "name": "UCX_SM_Roadster_Chassis_LOD0_03",
+          "mesh": 3,
+          "triangles": 12,
+          "sections": 1,
+          "world_origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "local_origin_m": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "node": 4,
+          "name": "UCX_SM_Roadster_Chassis_LOD0_04",
+          "mesh": 4,
+          "triangles": 12,
+          "sections": 1,
+          "world_origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "local_origin_m": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "node": 5,
+          "name": "UCX_SM_Roadster_Chassis_LOD0_05",
+          "mesh": 5,
+          "triangles": 12,
+          "sections": 1,
+          "world_origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "local_origin_m": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "node": 6,
+          "name": "UCX_SM_Roadster_Wheel_FL_LOD0_00",
+          "mesh": 6,
+          "triangles": 60,
+          "sections": 1,
+          "world_origin_m": [
+            1.1699999570846558,
+            0.3081499934196472,
+            -0.7475000023841858
+          ],
+          "local_origin_m": [
+            1.1699999570846558,
+            0.3081499934196472,
+            -0.7475000023841858
+          ]
+        },
+        {
+          "node": 7,
+          "name": "UCX_SM_Roadster_Wheel_FR_LOD0_00",
+          "mesh": 7,
+          "triangles": 60,
+          "sections": 1,
+          "world_origin_m": [
+            1.1699999570846558,
+            0.3081499934196472,
+            0.7475000023841858
+          ],
+          "local_origin_m": [
+            1.1699999570846558,
+            0.3081499934196472,
+            0.7475000023841858
+          ]
+        },
+        {
+          "node": 8,
+          "name": "UCX_SM_Roadster_Wheel_RL_LOD0_00",
+          "mesh": 8,
+          "triangles": 60,
+          "sections": 1,
+          "world_origin_m": [
+            -1.1399999856948853,
+            0.3081499934196472,
+            -0.7524999976158142
+          ],
+          "local_origin_m": [
+            -1.1399999856948853,
+            0.3081499934196472,
+            -0.7524999976158142
+          ]
+        },
+        {
+          "node": 9,
+          "name": "UCX_SM_Roadster_Wheel_RR_LOD0_00",
+          "mesh": 9,
+          "triangles": 60,
+          "sections": 1,
+          "world_origin_m": [
+            -1.1399999856948853,
+            0.3081499934196472,
+            0.7524999976158142
+          ],
+          "local_origin_m": [
+            -1.1399999856948853,
+            0.3081499934196472,
+            0.7524999976158142
+          ]
+        }
+      ],
+      "uv_requirement": "Not applicable to collision setup geometry",
+      "wheel_hubs": [],
+      "status": "PASS",
+      "material_only_invariance": {
+        "baseline_sha256": "6830a507908310e0ffbab820b3e0c03a46cac94a387c917a137fa1ae9e336dc7",
+        "method": "Compare sorted, cyclically canonical triangle corner float32 POSITION/NORMAL/UV1 bytes; preserves winding and is independent of primitive/material/vertex ordering. Validate every opaque triangle stays inside its original material palette cell.",
+        "objects": [
+          {
+            "object": "UCX_SM_Roadster_Chassis_LOD0_00",
+            "triangle_corners_position_normal_uv1_exactly_unchanged": true,
+            "triangle_count": 12,
+            "invariant_sha256": "b752f8a7e00df392b4ce4ff33807fd5dca228c9ae414134217871991d45139c8",
+            "atlas_triangle_counts_by_original_material": {},
+            "atlas_triangles_in_correct_original_material_cell": true
+          },
+          {
+            "object": "UCX_SM_Roadster_Chassis_LOD0_01",
+            "triangle_corners_position_normal_uv1_exactly_unchanged": true,
+            "triangle_count": 12,
+            "invariant_sha256": "372c8f9e610ec974c79daabd49b1d4fd5287b5afd2667116b76fdef3a6765d0a",
+            "atlas_triangle_counts_by_original_material": {},
+            "atlas_triangles_in_correct_original_material_cell": true
+          },
+          {
+            "object": "UCX_SM_Roadster_Chassis_LOD0_02",
+            "triangle_corners_position_normal_uv1_exactly_unchanged": true,
+            "triangle_count": 12,
+            "invariant_sha256": "eae8c9dcd1f98862e1c349d48207261c022ea83e1657e4ac5e63699ecfbabf5f",
+            "atlas_triangle_counts_by_original_material": {},
+            "atlas_triangles_in_correct_original_material_cell": true
+          },
+          {
+            "object": "UCX_SM_Roadster_Chassis_LOD0_03",
+            "triangle_corners_position_normal_uv1_exactly_unchanged": true,
+            "triangle_count": 12,
+            "invariant_sha256": "71774fa2e1aad1ff910b68ddc1d9286c052424ea2e6b74d0a0a8adefddb76967",
+            "atlas_triangle_counts_by_original_material": {},
+            "atlas_triangles_in_correct_original_material_cell": true
+          },
+          {
+            "object": "UCX_SM_Roadster_Chassis_LOD0_04",
+            "triangle_corners_position_normal_uv1_exactly_unchanged": true,
+            "triangle_count": 12,
+            "invariant_sha256": "73e3b7697f8daf6c0c49680b1cbc5acf13347057489fbcdb9f9cba18e2311cd4",
+            "atlas_triangle_counts_by_original_material": {},
+            "atlas_triangles_in_correct_original_material_cell": true
+          },
+          {
+            "object": "UCX_SM_Roadster_Chassis_LOD0_05",
+            "triangle_corners_position_normal_uv1_exactly_unchanged": true,
+            "triangle_count": 12,
+            "invariant_sha256": "d095e956e08978cceb1db7deac26cca5ad0288eb3a4e6420f9e948dbe0208de2",
+            "atlas_triangle_counts_by_original_material": {},
+            "atlas_triangles_in_correct_original_material_cell": true
+          },
+          {
+            "object": "UCX_SM_Roadster_Wheel_FL_LOD0_00",
+            "triangle_corners_position_normal_uv1_exactly_unchanged": true,
+            "triangle_count": 60,
+            "invariant_sha256": "4de51cc0ec4eac3cf16ecc551cecb65b7728db64d38b9c76add90fb6da51b3c5",
+            "atlas_triangle_counts_by_original_material": {},
+            "atlas_triangles_in_correct_original_material_cell": true
+          },
+          {
+            "object": "UCX_SM_Roadster_Wheel_FR_LOD0_00",
+            "triangle_corners_position_normal_uv1_exactly_unchanged": true,
+            "triangle_count": 60,
+            "invariant_sha256": "4de51cc0ec4eac3cf16ecc551cecb65b7728db64d38b9c76add90fb6da51b3c5",
+            "atlas_triangle_counts_by_original_material": {},
+            "atlas_triangles_in_correct_original_material_cell": true
+          },
+          {
+            "object": "UCX_SM_Roadster_Wheel_RL_LOD0_00",
+            "triangle_corners_position_normal_uv1_exactly_unchanged": true,
+            "triangle_count": 60,
+            "invariant_sha256": "4de51cc0ec4eac3cf16ecc551cecb65b7728db64d38b9c76add90fb6da51b3c5",
+            "atlas_triangle_counts_by_original_material": {},
+            "atlas_triangles_in_correct_original_material_cell": true
+          },
+          {
+            "object": "UCX_SM_Roadster_Wheel_RR_LOD0_00",
+            "triangle_corners_position_normal_uv1_exactly_unchanged": true,
+            "triangle_count": 60,
+            "invariant_sha256": "4de51cc0ec4eac3cf16ecc551cecb65b7728db64d38b9c76add90fb6da51b3c5",
+            "atlas_triangle_counts_by_original_material": {},
+            "atlas_triangles_in_correct_original_material_cell": true
+          }
+        ]
+      }
+    }
+  ]
+}

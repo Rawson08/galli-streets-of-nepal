@@ -1,0 +1,205 @@
+{
+  "producer_validation_blender": "4.3.2",
+  "parts": [
+    {
+      "part_id": "rolling_shutter_w2p70_h2p70",
+      "glb_bytes": 38816,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "material_primitives": 4,
+      "role_materials": [
+        "Frame",
+        "ShutterHood",
+        "Metal",
+        "ShutterSlat"
+      ],
+      "triangles": 540,
+      "budget": 800,
+      "budget_pass": true,
+      "glb_transform_identity": true,
+      "roundtrip_objects": 1,
+      "roundtrip_bounds_max_error_m": 0.0,
+      "normals_present": true,
+      "uv0_present": true,
+      "finite_vertices": true,
+      "pass": true
+    },
+    {
+      "part_id": "rolling_shutter_w3p00_h2p70",
+      "glb_bytes": 38784,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "material_primitives": 4,
+      "role_materials": [
+        "Frame",
+        "ShutterHood",
+        "Metal",
+        "ShutterSlat"
+      ],
+      "triangles": 540,
+      "budget": 800,
+      "budget_pass": true,
+      "glb_transform_identity": true,
+      "roundtrip_objects": 1,
+      "roundtrip_bounds_max_error_m": 0.0,
+      "normals_present": true,
+      "uv0_present": true,
+      "finite_vertices": true,
+      "pass": true
+    },
+    {
+      "part_id": "window_grill_w1p20_h1p40",
+      "glb_bytes": 16684,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "material_primitives": 4,
+      "role_materials": [
+        "Glass",
+        "Frame",
+        "Bars",
+        "Trim"
+      ],
+      "triangles": 180,
+      "budget": 400,
+      "budget_pass": true,
+      "glb_transform_identity": true,
+      "roundtrip_objects": 1,
+      "roundtrip_bounds_max_error_m": 0.0,
+      "normals_present": true,
+      "uv0_present": true,
+      "finite_vertices": true,
+      "pass": true
+    },
+    {
+      "part_id": "window_grill_w1p60_h1p40",
+      "glb_bytes": 18368,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "material_primitives": 4,
+      "role_materials": [
+        "Glass",
+        "Frame",
+        "Bars",
+        "Trim"
+      ],
+      "triangles": 204,
+      "budget": 400,
+      "budget_pass": true,
+      "glb_transform_identity": true,
+      "roundtrip_objects": 1,
+      "roundtrip_bounds_max_error_m": 0.0,
+      "normals_present": true,
+      "uv0_present": true,
+      "finite_vertices": true,
+      "pass": true
+    },
+    {
+      "part_id": "metal_gate_w2p65_h2p70",
+      "glb_bytes": 28620,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "material_primitives": 3,
+      "role_materials": [
+        "Bars",
+        "Frame",
+        "Metal"
+      ],
+      "triangles": 360,
+      "budget": 600,
+      "budget_pass": true,
+      "glb_transform_identity": true,
+      "roundtrip_objects": 1,
+      "roundtrip_bounds_max_error_m": 0.0,
+      "normals_present": true,
+      "uv0_present": true,
+      "finite_vertices": true,
+      "pass": true
+    },
+    {
+      "part_id": "balcony_rail_w2p50_h1p00_d0p90",
+      "glb_bytes": 29312,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "material_primitives": 2,
+      "role_materials": [
+        "Bars",
+        "Frame"
+      ],
+      "triangles": 384,
+      "budget": 500,
+      "budget_pass": true,
+      "glb_transform_identity": true,
+      "roundtrip_objects": 1,
+      "roundtrip_bounds_max_error_m": 0.0,
+      "normals_present": true,
+      "uv0_present": true,
+      "finite_vertices": true,
+      "pass": true
+    },
+    {
+      "part_id": "parapet_w2p40_h0p80_d0p20",
+      "glb_bytes": 3852,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "material_primitives": 2,
+      "role_materials": [
+        "Concrete",
+        "Plaster"
+      ],
+      "triangles": 24,
+      "budget": 100,
+      "budget_pass": true,
+      "glb_transform_identity": true,
+      "roundtrip_objects": 1,
+      "roundtrip_bounds_max_error_m": 0.0,
+      "normals_present": true,
+      "uv0_present": true,
+      "finite_vertices": true,
+      "pass": true
+    },
+    {
+      "part_id": "wall_pillar_w0p30_h3p00_d0p25",
+      "glb_bytes": 4784,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "material_primitives": 1,
+      "role_materials": [
+        "Concrete"
+      ],
+      "triangles": 44,
+      "budget": 100,
+      "budget_pass": true,
+      "glb_transform_identity": true,
+      "roundtrip_objects": 1,
+      "roundtrip_bounds_max_error_m": 0.0,
+      "normals_present": true,
+      "uv0_present": true,
+      "finite_vertices": true,
+      "pass": true
+    },
+    {
+      "part_id": "floor_beam_w3p00_h0p25_d0p25",
+      "glb_bytes": 4764,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "material_primitives": 1,
+      "role_materials": [
+        "Concrete"
+      ],
+      "triangles": 44,
+      "budget": 100,
+      "budget_pass": true,
+      "glb_transform_identity": true,
+      "roundtrip_objects": 1,
+      "roundtrip_bounds_max_error_m": 0.0,
+      "normals_present": true,
+      "uv0_present": true,
+      "finite_vertices": true,
+      "pass": true
+    }
+  ],
+  "single_mesh_budgeted_parts": 9,
+  "saved_blend_reopened": true,
+  "unreal_tested": false,
+  "pass": true
+}

@@ -1,0 +1,23 @@
+{
+  "signs": [
+    {
+      "no_font_required": true,
+      "id": "sample_grocer",
+      "outlined_path_vs_png_alpha_different_pixels": 0,
+      "svg_xml": "PASS"
+    },
+    {
+      "no_font_required": true,
+      "id": "sample_clothing",
+      "outlined_path_vs_png_alpha_different_pixels": 0,
+      "svg_xml": "PASS"
+    },
+    {
+      "no_font_required": true,
+      "id": "sample_eatery",
+      "outlined_path_vs_png_alpha_different_pixels": 0,
+      "svg_xml": "PASS"
+    }
+  ],
+  "status": "PASS"
+}

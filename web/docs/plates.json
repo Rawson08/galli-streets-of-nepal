@@ -1,0 +1,24 @@
+{
+ "about": "Rules for number plates of vehicles in Butwal. The browser game reads this file; the PC version can read the same one. All numbers are made up by chance.",
+ "sources": ["https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Nepal", "https://kathmandupost.com/money/2018/11/03/registrations-resume-under-new-numbering-scheme", "https://kathmandupost.com/national/2025/08/26/government-pushes-ahead-with-decision-to-enforce-embossed-number-plates-amid-confusion", "https://www.nepaldrives.com/why-nepal-needs-green-number-plates-for-electric-vehicles", "https://attariyaonline.com/144423/", "https://www.setopati.com/social/383761"],
+ "notes": {"auto": "Letter for hire three-wheelers read from police reports in the news (six districts).", "provincial": "Form as quoted in news reports: name of the province, office, three-digit lot, letter, four digits.", "micro": "A Butwal microbus in the news has the heavy letter; the general table gives the light one. Both are used.", "shares": "Estimates, not counted.", "electric": "No colour of their own: only tourist vehicles are green."},
+ "colour": {"private": ["red", "white"], "hire": ["black", "white"], "government": ["white", "red"], "tourist": ["green", "white"], "corporation": ["yellow", "black"], "diplomatic": ["blue", "white"], "indianPrivate": ["white", "black"], "indianHire": ["yellow", "black"]},
+ "letter": {
+  "moto": {"private": "प", "hire": "फ", "government": "ब", "corporation": "प", "tourist": "य"},
+  "car": {"private": "च", "hire": "ज", "government": "झ", "corporation": "ञ", "tourist": "य", "diplomatic": "सी.डी."},
+  "micro": {"private": "च", "hire": ["ख", "ज"], "government": "झ", "corporation": "ञ", "tourist": "य"},
+  "auto": {"hire": "ह"},
+  "bus": {"hire": "ख", "government": "ग", "corporation": "घ", "tourist": "य"},
+  "truck": {"private": "क", "hire": "ख", "government": "ग", "corporation": "घ"}
+ },
+ "use": {
+  "moto": {"private": 975, "government": 18, "corporation": 7}, "car": {"private": 930, "hire": 40, "government": 20, "corporation": 7, "diplomatic": 3}, "hirecar": {"hire": 1}, "micro": {"hire": 90, "tourist": 6, "government": 4}, "auto": {"hire": 1}, "bus": {"hire": 95, "tourist": 5}, "coach": {"hire": 85, "tourist": 15}, "truck": {"hire": 90, "private": 7, "government": 3}, "police": {"government": 1}, "ambulance": {"private": 1}
+ },
+ "share": {"लु": 55, "provincial": 18, "बा": 9, "ग": 4, "ना": 3, "रा": 1.5, "भे": 1.5, "को": 0.5, "से": 0.4, "ध": 0.4, "ज": 0.3, "मे": 0.2, "स": 0.1, "म": 0.1, "embossed": 3, "indian": 3},
+ "guests": {"about": "how many times as often plates from elsewhere are seen: highway, main street, side street, lane", "road": [1.9, 1.1, 0.6, 0.25], "coach": 2.2},
+ "lot": {"moto": 99, "scooter": 99, "car": 30, "micro": 6, "auto": 6, "bus": 6, "truck": 9},
+ "province": {"लुम्बिनी": [86, "LUMBINI"], "गण्डकी": [6, "GANDAKI"], "बागमती": [5, "BAGMATI"], "कर्णाली": [1, "KARNALI"], "मधेस": [1, "MADHES"], "सुदूरपश्चिम": [0.6, "SUDURPASHCHIM"], "कोशी": [0.4, "KOSHI"]},
+ "embossed": {"moto": "A", "scooter": "K", "car": "B", "micro": "B", "auto": "C", "erickshaw": "C1", "tractor": "E", "bus": "G", "truck": "G", "newest": 0.3},
+ "indian": {"UP 56": 9, "UP 55": 7, "UP 53": 9, "UP 57": 4, "UP 52": 3, "UP 51": 3, "UP 32": 3, "UP 65": 2, "BR 01": 2, "BR 05": 1.5, "BR 22": 2, "BR 06": 1, "BR 28": 1.5, "DL 03": 0.7},
+ "notUsed": [8990, 3002, 3336, 8440, 8291, 7795, 4041, 8684, 315, 7998, 1148, 119, 6423]
+}

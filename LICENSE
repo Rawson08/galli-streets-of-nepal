@@ -1,0 +1,42 @@
+MIT License
+
+Copyright (c) 2026 Rawson08 and the Galli: Streets of Nepal contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+Scope of this licence
+
+This MIT licence covers the project's own source code (Source/, Tools/,
+pipeline/, scripts/, galli_paths.py, web/src/, web/tools/) and the project's own original art
+(Art/, the hand-authored files in Data/, and what web/public/CREDITS.html
+lists as made for Galli).
+
+It does NOT relicense third-party material that is included or referenced:
+  * OpenStreetMap-derived data (map_data/, generated Data/): ODbL 1.0,
+    (c) OpenStreetMap contributors.
+  * Terrain: ALOS AW3D30 (c) JAXA; FABDEM V1-2 under CC BY-NC-SA 4.0
+    (map_data/terrain_fabdem and anything built from it is non-commercial).
+  * The browser game in web/public/data uses the FABDEM terrain above, so the
+    game with its data is free and may not be sold.
+  * Models, textures and sounds listed in CREDITS.md keep their own licences
+    (CC0 1.0 / CC BY 4.0 / CC BY 3.0 / MIT / OFL 1.1 / the Fab and Unreal Engine EULAs).
+  * Unreal Engine is licensed separately by Epic Games under the Unreal
+    Engine EULA (https://www.unrealengine.com/eula).
+-------------------------------------------------------------------------------

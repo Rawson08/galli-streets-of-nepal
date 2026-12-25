@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "file": "exports/timber_window_w1p60_h1p40__LOD0.glb",
+      "triangles": 7020,
+      "closed_outward_shells": 65,
+      "identity_single_mesh": true,
+      "finite_normals_uv0_winding": "PASS",
+      "bytes": 494752,
+      "sha256": "9b71c2cf9e1f10c010808d7a2d5cc0771536067711a37f34a5cdd6c9363b87a7"
+    },
+    {
+      "file": "exports/timber_window_w1p60_h1p40__LOD1.glb",
+      "triangles": 348,
+      "closed_outward_shells": 29,
+      "identity_single_mesh": true,
+      "finite_normals_uv0_winding": "PASS",
+      "bytes": 27660,
+      "sha256": "8a452a0dd9f4de07b2e3e167ebd68ddddfef0142c2a81f0f6879160c2253b4a3"
+    }
+  ],
+  "saved_blend_reopened": true,
+  "limits": "No collision, lightmap UV or Unreal import/runtime check. Overlapping closed component solids, not CSG union."
+}

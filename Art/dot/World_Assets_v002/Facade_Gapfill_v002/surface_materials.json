@@ -1,0 +1,79 @@
+{
+  "resolution_px": [
+    512,
+    512
+  ],
+  "channels": {
+    "BaseColor": "sRGB RGB; A=255",
+    "ORM": "linear R=occlusion, G=roughness, B=metallic; A=255",
+    "NormalDX": "linear DirectX tangent normal; +green relative to image V-down; UE normal import, no extra green flip"
+  },
+  "surfaces": [
+    {
+      "id": "ceramic_tiled_band",
+      "repeat_m": [
+        0.8,
+        0.8
+      ],
+      "tile_m": [
+        0.2,
+        0.2
+      ],
+      "grout_m": 0.003,
+      "depth_m": 0.0015,
+      "roughness": 0.32,
+      "metallic": 0,
+      "files": {
+        "base_color": "surfaces/ceramic_tiled_band__BaseColor.png",
+        "orm": "surfaces/ceramic_tiled_band__ORM.png",
+        "normal_dx": "surfaces/ceramic_tiled_band__NormalDX.png"
+      },
+      "mapping": "Repeat in physical metres with planar X/Z projection on vertical fronts; use triplanar elsewhere. Not baked to existing UV0.",
+      "provenance": "Original numeric periodic pattern; no scan or local style claim"
+    },
+    {
+      "id": "painted_acp_panels",
+      "repeat_m": [
+        2,
+        2
+      ],
+      "tile_m": [
+        1,
+        1
+      ],
+      "grout_m": 0.008,
+      "depth_m": 0.002,
+      "roughness": 0.35,
+      "metallic": 0,
+      "files": {
+        "base_color": "surfaces/painted_acp_panels__BaseColor.png",
+        "orm": "surfaces/painted_acp_panels__ORM.png",
+        "normal_dx": "surfaces/painted_acp_panels__NormalDX.png"
+      },
+      "mapping": "Repeat in physical metres with planar X/Z projection on vertical fronts; use triplanar elsewhere. Not baked to existing UV0.",
+      "provenance": "Original numeric periodic pattern; no scan or local style claim"
+    },
+    {
+      "id": "running_bond_brick",
+      "repeat_m": [
+        1,
+        1
+      ],
+      "tile_m": [
+        0.25,
+        0.08333333333333333
+      ],
+      "grout_m": 0.009,
+      "depth_m": 0.004,
+      "roughness": 0.82,
+      "metallic": 0,
+      "files": {
+        "base_color": "surfaces/running_bond_brick__BaseColor.png",
+        "orm": "surfaces/running_bond_brick__ORM.png",
+        "normal_dx": "surfaces/running_bond_brick__NormalDX.png"
+      },
+      "mapping": "Repeat in physical metres with planar X/Z projection on vertical fronts; use triplanar elsewhere. Not baked to existing UV0.",
+      "provenance": "Original numeric periodic pattern; no scan or local style claim"
+    }
+  ]
+}

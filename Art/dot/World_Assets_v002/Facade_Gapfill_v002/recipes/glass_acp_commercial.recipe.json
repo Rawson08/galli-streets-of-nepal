@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0.0",
+  "units": "m",
+  "coordinate_frame": "BLENDER_X_RIGHT_Y_INWARD_Z_UP",
+  "rotation_order": "XYZ",
+  "placements": [
+    {
+      "placement_id": "glass_front",
+      "asset_ref": {
+        "package_id": "galli_v005",
+        "asset_id": "shop_glass_front",
+        "variant_id": "w3p00_h2p70",
+        "lod": "LOD0",
+        "material_preset": null
+      },
+      "position_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "source_binding": null,
+      "notes": "Illustrative local assembly coordinates, not a site placement.",
+      "lod_pair": [
+        {
+          "package_id": "galli_v005",
+          "asset_id": "shop_glass_front",
+          "variant_id": "w3p00_h2p70",
+          "lod": "LOD0",
+          "material_preset": null
+        },
+        {
+          "package_id": "galli_v005",
+          "asset_id": "shop_glass_front",
+          "variant_id": "w3p00_h2p70",
+          "lod": "LOD1",
+          "material_preset": null
+        }
+      ]
+    },
+    {
+      "placement_id": "acp_band",
+      "asset_ref": {
+        "package_id": "galli_v003",
+        "asset_id": "floor_beam",
+        "variant_id": "w3p00_h0p25_d0p25",
+        "lod": "BASE",
+        "material_preset": null
+      },
+      "position_m": [
+        0,
+        0,
+        2.7
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "source_binding": null,
+      "notes": "Illustrative local assembly coordinates, not a site placement."
+    },
+    {
+      "placement_id": "fictional_sign",
+      "asset_ref": {
+        "package_id": "galli_v005",
+        "asset_id": "signboard_frame",
+        "variant_id": "w3p00_h0p55",
+        "lod": "LOD0",
+        "material_preset": null
+      },
+      "position_m": [
+        0,
+        -0.04,
+        2.97
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "source_binding": null,
+      "notes": "Illustrative local assembly coordinates, not a site placement.",
+      "lod_pair": [
+        {
+          "package_id": "galli_v005",
+          "asset_id": "signboard_frame",
+          "variant_id": "w3p00_h0p55",
+          "lod": "LOD0",
+          "material_preset": null
+        },
+        {
+          "package_id": "galli_v005",
+          "asset_id": "signboard_frame",
+          "variant_id": "w3p00_h0p55",
+          "lod": "LOD1",
+          "material_preset": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+ "info": {
+  "type": 1,
+  "name": "Road Damaged 2",
+  "categories": [
+   "road",
+   "asphalt",
+   "man made"
+  ],
+  "tags": [
+   "uneven",
+   "rough",
+   "asphalt",
+   "asphalt road",
+   "damaged",
+   "weathered",
+   "damaged",
+   "pothole",
+   "potholes",
+   "deteriorating",
+   "tar",
+   "battered",
+   "cracked",
+   "deteriorated",
+   "cracks",
+   "pitted",
+   "dusty",
+   "gravelly"
+  ],
+  "description": "Free 8K road texture featuring a heavily worn surface with cracks, pothole scars and gritty granules, dark brown tones, and natural rough variation.",
+  "authors": {
+   "Dimitrios Savva": "All"
+  },
+  "max_resolution": [
+   8192,
+   8192
+  ],
+  "dimensions": [
+   2200.000047683716,
+   2200.000047683716
+  ],
+  "files_hash": "1f18d40e74a8d85953a71b5b7267f13a909460e0",
+  "staging": null,
+  "date_published": 1783036800,
+  "category_id": "7325cb43-c347-55cd-8df0-ff415e0d454d",
+  "category": "Asphalt & Bitumen/Roads/Damaged Roads",
+  "attributes": {
+   "surface_use": "floor",
+   "condition": [
+    "damaged",
+    "cracked",
+    "worn",
+    "weathered"
+   ],
+   "origin": "man_made",
+   "setting": "outdoor"
+  },
+  "img_version": "58421871",
+  "download_count": 1836,
+  "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/road_damaged_2.png?width=256&height=256&format=webp&v=58421871"
+ },
+ "licence": "CC0 1.0",
+ "source": "https://polyhaven.com/a/road_damaged_2"
+}

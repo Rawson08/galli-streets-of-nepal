@@ -1,0 +1,10 @@
+// Phones close a page that uses too much memory. What the graphics card has got is not kept a second time in the page: a lost context loads the page again anyway.
+// gives the memory back now, not at the next clean-up: while riding fast these pile up to hundreds of megabytes
+const empty=a=>{const o=a.array;if(!o.length)return;a.array=new o.constructor(0);try{if(o.byteOffset===0&&o.byteLength===o.buffer.byteLength)o.buffer.transfer?.(0)}catch{}};
+export const freeGeo=g=>{for(const k in g.attributes){const a=g.attributes[k].data||g.attributes[k];if(a.lent)empty(a)}if(g.index?.lent)empty(g.index);g.dispose()};
+// arrays of a mesh that nobody reads or changes later
+export const lendGeo=g=>{const go=a=>a&&!a.lent&&(a.lent=true,a.onUpload(function(){empty(this)}));for(const k in g.attributes)go(g.attributes[k].data||g.attributes[k]);go(g.index);return g};
+// a picture that is only ever drawn by the graphics card
+export const lend=t=>{if(!t)return t;t.onUpdate=()=>{const d=t.source.data;if(!d||d.lent)return;t.onUpdate=null;t.source.data={width:d.width,height:d.height,depth:d.depth,data:null,lent:true};setTimeout(()=>d.close?.(),0)};return t};
+// a picture straight as pixels: an <img> is decoded and kept once more by the browser
+export const bits=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);const b=await r.blob();try{return await createImageBitmap(b,{premultiplyAlpha:'none',colorSpaceConversion:'none'})}catch{const i=new Image;i.src=URL.createObjectURL(b);await i.decode();URL.revokeObjectURL(i.src);return i}};

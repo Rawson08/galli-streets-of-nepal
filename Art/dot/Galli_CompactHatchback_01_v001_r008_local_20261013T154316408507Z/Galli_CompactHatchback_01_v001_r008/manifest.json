@@ -1,0 +1,220 @@
+{
+  "asset_id": "Galli_CompactHatchback_01",
+  "asset_version": "v001",
+  "mesh_revision": "r008",
+  "authored_date_utc": "2026-10-13",
+  "source": "Original procedural geometry, PBR materials and preview renders",
+  "reference_family": "2022-generation Alto K10; unbadged original interpretation, not licensed replica",
+  "units": "metres",
+  "blender_axes": {
+    "front": "+X",
+    "left": "+Y",
+    "up": "+Z"
+  },
+  "gltf_axes": {
+    "front": "+X",
+    "up": "+Y",
+    "left": "-Z"
+  },
+  "lod_triangle_counts": {
+    "LOD0": 77958,
+    "LOD1": 35642,
+    "LOD2": 7727
+  },
+  "visual_envelope_m": {
+    "min": [
+      -1.7870744466781616,
+      -0.8960000276565552,
+      -0.0008869171142578125
+    ],
+    "max": [
+      1.8040000200271606,
+      0.8960000276565552,
+      1.7116261720657349
+    ]
+  },
+  "collision_proxy_triangles": 24,
+  "mesh_instances_per_lod": 8,
+  "paint_variants": [
+    "lake_blue",
+    "warm_white",
+    "silver",
+    "brick_red",
+    "graphite"
+  ],
+  "external_asset_dependencies": [],
+  "build_tools": [
+    "Blender 5.2.1 LTS",
+    "Python 3 + Pillow for optional render-sheet packaging"
+  ],
+  "engine_tested": false,
+  "rigged_drivable": false,
+  "rights_note": "Original work; manufacturer design / trade-dress clearance is not implied by logo removal. See README.",
+  "files": [
+    {
+      "path": "Galli_CompactHatchback_01_v001_r008.blend",
+      "bytes": 2163961,
+      "sha256": "263f80fcf010eac5d560bf92bf902a941c64741aa2103f6f8d003fc59d08d490"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7118,
+      "sha256": "2f8740400324af37ee29aab367d8884135d800e641b8d4e0376f57daaea3df95"
+    },
+    {
+      "path": "docs/IMPORT_GUIDE.md",
+      "bytes": 3683,
+      "sha256": "07a7a6bc4eee0e30fd13e15b4b43c3befdea5a6865b55913816c6ad6331f0bb4"
+    },
+    {
+      "path": "docs/QA_AND_LIMITATIONS.md",
+      "bytes": 4801,
+      "sha256": "1e986e5dcaad975e685751d030787f1e3c1339e8e86bda1ca49ce6ff8bfa3cf5"
+    },
+    {
+      "path": "docs/reference_research.md",
+      "bytes": 5962,
+      "sha256": "7cb32a63f27a0a5d5d3272b3632ef4ed64c397ef72ae64a932f38f6a7afa3ac9"
+    },
+    {
+      "path": "exports/Galli_CompactHatchback_01_Collision.glb",
+      "bytes": 3408,
+      "sha256": "23f1d7adbce02b1cf3f2c9d95bcb735291d10b2eba2edac216c86a9b78e2b48f"
+    },
+    {
+      "path": "exports/Galli_CompactHatchback_01_LOD0.glb",
+      "bytes": 2815744,
+      "sha256": "c175575d0472889ea87641933d35e47ce86bd4548675bbd86fe496721f21a939"
+    },
+    {
+      "path": "exports/Galli_CompactHatchback_01_LOD1.glb",
+      "bytes": 1446804,
+      "sha256": "328ea7d0b6ffc7824ac1277e28b26b84634c423e8cc1af241e2e6469ef5dc5b6"
+    },
+    {
+      "path": "exports/Galli_CompactHatchback_01_LOD2.glb",
+      "bytes": 351104,
+      "sha256": "6ed211c9c53e8492cbd9d33408d835844d057842251d34c2d4aee83266922f16"
+    },
+    {
+      "path": "previews/cabin_detail.png",
+      "bytes": 1267936,
+      "sha256": "1a6a4703e60499c1fae0ca3aad5f79ecc0de2feada4096fc4532c1069f4b2e16"
+    },
+    {
+      "path": "previews/contact_sheet.jpg",
+      "bytes": 603332,
+      "sha256": "432eccc5a5b251eb3a4dec7fbd95db35f7e5b19d811c9746b0ffd8622c0e1df5"
+    },
+    {
+      "path": "previews/front_detail.png",
+      "bytes": 1327469,
+      "sha256": "0240451fb77b6dbf2e9109d79d11d63eb7e51a80646996a57c9c24fdbe3ac10b"
+    },
+    {
+      "path": "previews/front_threequarter.png",
+      "bytes": 1154075,
+      "sha256": "1ec49414254a20ce2f68d0e5644144ac00875728735bcc6812768a053e3216e7"
+    },
+    {
+      "path": "previews/interior_component_study.png",
+      "bytes": 1111960,
+      "sha256": "dfdad8878b708419139c539f8920d796824fbf84b257f1848dddad87e6b34eb0"
+    },
+    {
+      "path": "previews/lod1.png",
+      "bytes": 939807,
+      "sha256": "f91870884a0c518dd2d32ec9091b9ea80adc6c8a8b1b705b3a8d0efed90c50f5"
+    },
+    {
+      "path": "previews/lod2.png",
+      "bytes": 938443,
+      "sha256": "25d9d16132527da6c0dc6c563c140d0d54396234bcb7e45911ee9b32b4b07f49"
+    },
+    {
+      "path": "previews/lod_and_paint_sheet.jpg",
+      "bytes": 561623,
+      "sha256": "549e7eefe1735b693228324412b1784d0840766d3c509a0f746d4b84cae82f97"
+    },
+    {
+      "path": "previews/paint_brick_red.png",
+      "bytes": 620677,
+      "sha256": "a54a600b6bd70ec38121b78ae3ab6f80213965a1dc94d0f385dd6028c34156f9"
+    },
+    {
+      "path": "previews/paint_silver.png",
+      "bytes": 579033,
+      "sha256": "a5c2c8fe2b66bd70322fa9faf8849055448c50716c3f50801d435062a3870cd3"
+    },
+    {
+      "path": "previews/paint_warm_white.png",
+      "bytes": 578554,
+      "sha256": "e7ee45de71f56caace2d2ee27c14d8dbaababe330ca04e6d862440494254a53f"
+    },
+    {
+      "path": "previews/rear_threequarter.png",
+      "bytes": 1115482,
+      "sha256": "46fe5fb3ceba63ca24ee217e43c3223700ddb42f9da68afe59e8d6237f341360"
+    },
+    {
+      "path": "previews/side_profile_r3.png",
+      "bytes": 1024933,
+      "sha256": "2cc10d8f93deb5de6413cc1ae8865c6ae66717825681d1346ea5e5bce79c270d"
+    },
+    {
+      "path": "qa/build_stats.json",
+      "bytes": 5525,
+      "sha256": "6a6a8397d3bedba0bca4c537508e5d593c4fb0ede7a7c6538021d5af2e959de9"
+    },
+    {
+      "path": "qa/roundtrip_report.json",
+      "bytes": 5589,
+      "sha256": "e503ba65a2350c3a345151f2b0be1ba094e083603ce5d9fdbb4463d6a8ee8d47"
+    },
+    {
+      "path": "qa/visual_review.json",
+      "bytes": 1788,
+      "sha256": "8d47b2d5fe1e1d4789295ee2e34b6e72d727fbef66aba1bd39732b3d549660b8"
+    },
+    {
+      "path": "source/apply_paint.py",
+      "bytes": 1456,
+      "sha256": "dc64740f201b4c952032cde289c3bf53308596eeeabce1e5d340771159e6792c"
+    },
+    {
+      "path": "source/build_car.py",
+      "bytes": 43148,
+      "sha256": "12e0f1d698937b008acceb24c1ab67fc23d597822f7ced1bda0d63b8eb3f384a"
+    },
+    {
+      "path": "source/build_delivery.py",
+      "bytes": 6561,
+      "sha256": "4e554c55b906ea9c630c4b33d3cbb7ea8bb4ab9861bdbf5acb29717777eb4245"
+    },
+    {
+      "path": "source/car_config.json",
+      "bytes": 1193,
+      "sha256": "11f5626b8c50fb3ee48842d94f262531966e59c4d716bc6067443da2038c9e58"
+    },
+    {
+      "path": "source/render_all.sh",
+      "bytes": 516,
+      "sha256": "20e456aef7ff15443e2e6c80e09419d36805a05f812f6dd92d8063208e1f3fbc"
+    },
+    {
+      "path": "source/render_previews.py",
+      "bytes": 1840,
+      "sha256": "33bdec04dca33cea6031abf0245f3044f2b2a3b2df83dd62ae5c55b5b57d4b79"
+    },
+    {
+      "path": "source/render_variants_and_lods.py",
+      "bytes": 1781,
+      "sha256": "406cdf71dea61155e56c98d98df2b94945ac7ad042ee1f79adc2cb943ff0d0db"
+    },
+    {
+      "path": "source/verify_asset.py",
+      "bytes": 3403,
+      "sha256": "d41ad2f11cd08270e9e595d63e4f3b32c9267ece1bb62a3b2f8f4a41253213d8"
+    }
+  ]
+}

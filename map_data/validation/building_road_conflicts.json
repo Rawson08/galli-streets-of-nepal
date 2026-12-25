@@ -1,0 +1,550 @@
+{
+  "metadata": {
+    "frame": {
+      "horizontal_crs": "EPSG:32644",
+      "units": "metres",
+      "local_origin": {
+        "name": "Traffic Chowk",
+        "latitude": 27.7019,
+        "longitude": 83.4662,
+        "utm_easting_m": 743189.9630886554,
+        "utm_northing_m": 3066615.0644775545,
+        "elevation_offset_m": 0
+      },
+      "local_axes": {
+        "x": "east",
+        "y": "north",
+        "z": "up"
+      },
+      "horizontal_scale": 1.0,
+      "vertical_scale": 1.0,
+      "vertical_datum": "ALOS AW3D30 EGM96 approximate orthometric elevation; no geoid conversion",
+      "geojson_coordinates": "RFC 7946 longitude, latitude, orthometric z where 3D; local metre geometry supplied in properties"
+    },
+    "target_era": 2024,
+    "schema_version": "1.0",
+    "build_utc": "2026-10-12T13:49:17.661850+00:00",
+    "evidence_policy": "Only physical Street View or photo observations are confirmed. OSM geometry and model estimates are labelled separately."
+  },
+  "centreline_conflicts": [
+    {
+      "building_id": "w346392159",
+      "road_part_ids": [
+        "1464099547_0"
+      ]
+    },
+    {
+      "building_id": "w350654219",
+      "road_part_ids": [
+        "1500168489_0"
+      ]
+    },
+    {
+      "building_id": "w350654821",
+      "road_part_ids": [
+        "350658793_0"
+      ]
+    },
+    {
+      "building_id": "w350661777",
+      "road_part_ids": [
+        "1500168485_0"
+      ]
+    },
+    {
+      "building_id": "w350993973",
+      "road_part_ids": [
+        "346665500_0"
+      ]
+    },
+    {
+      "building_id": "w350994391",
+      "road_part_ids": [
+        "346665500_0"
+      ]
+    },
+    {
+      "building_id": "w350995291",
+      "road_part_ids": [
+        "694833238_0"
+      ]
+    },
+    {
+      "building_id": "w970301859",
+      "road_part_ids": [
+        "327815657_0"
+      ]
+    },
+    {
+      "building_id": "w980167137",
+      "road_part_ids": [
+        "1210449260_0"
+      ]
+    },
+    {
+      "building_id": "w980808225",
+      "road_part_ids": [
+        "1141880973_0"
+      ]
+    },
+    {
+      "building_id": "w980820907",
+      "road_part_ids": [
+        "1456861225_0"
+      ]
+    },
+    {
+      "building_id": "w981929862",
+      "road_part_ids": [
+        "346666607_0"
+      ]
+    },
+    {
+      "building_id": "w981930061",
+      "road_part_ids": [
+        "1458964378_0"
+      ]
+    },
+    {
+      "building_id": "w981935029",
+      "road_part_ids": [
+        "346665502_0"
+      ]
+    },
+    {
+      "building_id": "w982166568",
+      "road_part_ids": [
+        "327815657_0"
+      ]
+    },
+    {
+      "building_id": "w982166569",
+      "road_part_ids": [
+        "327815657_0"
+      ]
+    },
+    {
+      "building_id": "w982166570",
+      "road_part_ids": [
+        "327815657_0"
+      ]
+    },
+    {
+      "building_id": "w982166638",
+      "road_part_ids": [
+        "327815657_0"
+      ]
+    },
+    {
+      "building_id": "w983505614",
+      "road_part_ids": [
+        "351396688_0"
+      ]
+    },
+    {
+      "building_id": "w983506094",
+      "road_part_ids": [
+        "327811654_0"
+      ]
+    },
+    {
+      "building_id": "w984050932",
+      "road_part_ids": [
+        "346665500_0"
+      ]
+    },
+    {
+      "building_id": "w984050940",
+      "road_part_ids": [
+        "694833238_0"
+      ]
+    },
+    {
+      "building_id": "w984050941",
+      "road_part_ids": [
+        "694833238_0"
+      ]
+    },
+    {
+      "building_id": "w984050942",
+      "road_part_ids": [
+        "694833238_0"
+      ]
+    },
+    {
+      "building_id": "w984050943",
+      "road_part_ids": [
+        "694833238_0"
+      ]
+    },
+    {
+      "building_id": "w984056726",
+      "road_part_ids": [
+        "1500168492_0"
+      ]
+    },
+    {
+      "building_id": "w984056770",
+      "road_part_ids": [
+        "1427082034_0"
+      ]
+    },
+    {
+      "building_id": "w984056817",
+      "road_part_ids": [
+        "1500168493_0"
+      ]
+    },
+    {
+      "building_id": "w984056828",
+      "road_part_ids": [
+        "1500168493_0"
+      ]
+    },
+    {
+      "building_id": "w984056829",
+      "road_part_ids": [
+        "1500168493_0"
+      ]
+    },
+    {
+      "building_id": "w984056838",
+      "road_part_ids": [
+        "1500168493_0"
+      ]
+    },
+    {
+      "building_id": "w984056840",
+      "road_part_ids": [
+        "1500168493_0"
+      ]
+    },
+    {
+      "building_id": "w984056841",
+      "road_part_ids": [
+        "1500168493_0"
+      ]
+    },
+    {
+      "building_id": "w984056843",
+      "road_part_ids": [
+        "1500168493_0"
+      ]
+    },
+    {
+      "building_id": "w984056845",
+      "road_part_ids": [
+        "1500168493_0"
+      ]
+    },
+    {
+      "building_id": "w984056847",
+      "road_part_ids": [
+        "1500168493_0"
+      ]
+    },
+    {
+      "building_id": "w984056856",
+      "road_part_ids": [
+        "756560669_0",
+        "1500168489_0"
+      ]
+    },
+    {
+      "building_id": "w984056857",
+      "road_part_ids": [
+        "1500168489_0"
+      ]
+    },
+    {
+      "building_id": "w984056858",
+      "road_part_ids": [
+        "1500168489_0"
+      ]
+    },
+    {
+      "building_id": "w984056860",
+      "road_part_ids": [
+        "1500168489_0"
+      ]
+    },
+    {
+      "building_id": "w984056899",
+      "road_part_ids": [
+        "1500168489_0"
+      ]
+    },
+    {
+      "building_id": "w984056902",
+      "road_part_ids": [
+        "1500168489_0"
+      ]
+    },
+    {
+      "building_id": "w984056965",
+      "road_part_ids": [
+        "1500168491_0"
+      ]
+    },
+    {
+      "building_id": "w984056979",
+      "road_part_ids": [
+        "756560670_0"
+      ]
+    },
+    {
+      "building_id": "w984056980",
+      "road_part_ids": [
+        "756560670_0"
+      ]
+    },
+    {
+      "building_id": "w984056984",
+      "road_part_ids": [
+        "1500168490_0"
+      ]
+    },
+    {
+      "building_id": "w984056985",
+      "road_part_ids": [
+        "1500168490_0"
+      ]
+    },
+    {
+      "building_id": "w984056992",
+      "road_part_ids": [
+        "1500168491_0"
+      ]
+    },
+    {
+      "building_id": "w984056993",
+      "road_part_ids": [
+        "1500168490_0"
+      ]
+    },
+    {
+      "building_id": "w984056994",
+      "road_part_ids": [
+        "1500168491_0",
+        "1500168490_0"
+      ]
+    },
+    {
+      "building_id": "w984056995",
+      "road_part_ids": [
+        "1500168490_0"
+      ]
+    },
+    {
+      "building_id": "w984056996",
+      "road_part_ids": [
+        "1500168490_0"
+      ]
+    },
+    {
+      "building_id": "w984158948",
+      "road_part_ids": [
+        "1427082034_0"
+      ]
+    },
+    {
+      "building_id": "w984164814",
+      "road_part_ids": [
+        "1427082037_0"
+      ]
+    },
+    {
+      "building_id": "w984164815",
+      "road_part_ids": [
+        "1427082037_0"
+      ]
+    },
+    {
+      "building_id": "w984164818",
+      "road_part_ids": [
+        "1427082037_0"
+      ]
+    },
+    {
+      "building_id": "w984164862",
+      "road_part_ids": [
+        "1427082037_0"
+      ]
+    },
+    {
+      "building_id": "w984164863",
+      "road_part_ids": [
+        "1427082034_0"
+      ]
+    },
+    {
+      "building_id": "w984191915",
+      "road_part_ids": [
+        "1500168487_0"
+      ]
+    },
+    {
+      "building_id": "w984191990",
+      "road_part_ids": [
+        "1500168489_0"
+      ]
+    },
+    {
+      "building_id": "w984191991",
+      "road_part_ids": [
+        "1500168489_0"
+      ]
+    },
+    {
+      "building_id": "w984192004",
+      "road_part_ids": [
+        "756560666_0"
+      ]
+    },
+    {
+      "building_id": "w984226079",
+      "road_part_ids": [
+        "1500168483_0"
+      ]
+    },
+    {
+      "building_id": "w984226080",
+      "road_part_ids": [
+        "1500168483_0"
+      ]
+    },
+    {
+      "building_id": "w984226163",
+      "road_part_ids": [
+        "1500168484_0"
+      ]
+    },
+    {
+      "building_id": "w984226183",
+      "road_part_ids": [
+        "695395514_0"
+      ]
+    },
+    {
+      "building_id": "w984226184",
+      "road_part_ids": [
+        "695395514_0"
+      ]
+    },
+    {
+      "building_id": "w984226185",
+      "road_part_ids": [
+        "695395514_0"
+      ]
+    },
+    {
+      "building_id": "w984226207",
+      "road_part_ids": [
+        "695395515_0"
+      ]
+    },
+    {
+      "building_id": "w984226208",
+      "road_part_ids": [
+        "695395515_0"
+      ]
+    },
+    {
+      "building_id": "w984226210",
+      "road_part_ids": [
+        "695395515_0"
+      ]
+    },
+    {
+      "building_id": "w984226384",
+      "road_part_ids": [
+        "249522526_0"
+      ]
+    },
+    {
+      "building_id": "w984360993",
+      "road_part_ids": [
+        "1449393566_0"
+      ]
+    },
+    {
+      "building_id": "w984360996",
+      "road_part_ids": [
+        "1449393566_0"
+      ]
+    },
+    {
+      "building_id": "w984361000",
+      "road_part_ids": [
+        "1449393566_0"
+      ]
+    },
+    {
+      "building_id": "w984361001",
+      "road_part_ids": [
+        "1449393566_0"
+      ]
+    },
+    {
+      "building_id": "w984361002",
+      "road_part_ids": [
+        "1449393566_0"
+      ]
+    },
+    {
+      "building_id": "w984361003",
+      "road_part_ids": [
+        "1449393566_0"
+      ]
+    },
+    {
+      "building_id": "w984426730",
+      "road_part_ids": [
+        "350946399_0"
+      ]
+    },
+    {
+      "building_id": "w984426742",
+      "road_part_ids": [
+        "1088785749_0"
+      ]
+    },
+    {
+      "building_id": "w984432213",
+      "road_part_ids": [
+        "695395514_0"
+      ]
+    },
+    {
+      "building_id": "w984446802",
+      "road_part_ids": [
+        "694833238_0"
+      ]
+    },
+    {
+      "building_id": "w1009204014",
+      "road_part_ids": [
+        "329046964_0"
+      ]
+    },
+    {
+      "building_id": "w1284163825",
+      "road_part_ids": [
+        "612837361_0"
+      ]
+    },
+    {
+      "building_id": "w1385487477",
+      "road_part_ids": [
+        "612835790_0"
+      ]
+    },
+    {
+      "building_id": "w1456623260",
+      "road_part_ids": [
+        "1456623266_0"
+      ]
+    }
+  ],
+  "road_corridor_overlap_count": 7077
+}

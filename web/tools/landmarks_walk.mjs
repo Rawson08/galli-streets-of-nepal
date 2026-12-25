@@ -1,0 +1,28 @@
+// Walks with real keys against and over the landmarks, climbing switched off: solid walls, steps, bridge rails; then times the code on a slow phone.
+// Short pushes: after about 3 s against a wall the game puts the player back on the nearest road.
+// With the word 'climb': the same places with climbing on and jumps, only told, to see where a player can get.
+import {chromium} from 'playwright-core';const U=`http://127.0.0.1:${process.env.PORT||8420}/`;let bad=0;const ok=(n,c,x)=>{if(!c)bad++;console.log(c?'PASS':'FAIL',n,x)};
+const CL=process.argv.includes('climb');const b=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=d3d11','--enable-gpu']}),p=await b.newPage({viewport:{width:960,height:540}});p.on('pageerror',e=>{bad++;console.log('ERR',e.message)});
+try{await p.goto(U+'?q=low&film=0');await p.waitForFunction(()=>window.__people,null,{timeout:90000});await p.click('#go');await p.waitForFunction(()=>window.__galli.G.moves?.climb,null,{timeout:60000});await p.waitForTimeout(1500);if(!CL)await p.evaluate(()=>{__galli.G.moves.climb.begin=()=>false});
+ const go=async(x,z,h,ms,keys=['w'])=>{await p.evaluate(async([x,z,h])=>{const P=__galli.player,W=__galli.G.world;if(P.mode!=='walk')P.setMode('walk');for(let k=0;k<3;k++){P.place(x,z,h);__galli.G.camera.reset?.();await new Promise(r=>setTimeout(r,k?300:2200));for(let i=0;i<200&&W.pending.size;i++)await new Promise(r=>setTimeout(r,30))}P.place(x,z,h)},[x,z,h]);for(const k of keys)await p.keyboard.down(k);await p.evaluate(()=>{const P=__galli.player.pos;window.__d=99;clearInterval(window.__i);window.__i=setInterval(()=>__d=Math.min(__d,Math.hypot(P.x-243.3,P.z+36.7)),30)});await p.waitForTimeout(ms);for(const k of keys)await p.keyboard.up(k);await p.waitForTimeout(300);return p.evaluate(()=>{const P=__galli.player.pos;return{x:+P.x.toFixed(1),y:+P.y.toFixed(1),z:+P.z.toFixed(1),d:+__d.toFixed(1)}})};let r;
+ if(CL){const S=await p.evaluate(()=>{let own=0,shut=0,pipe=0;const H=__galli.G.moves.climb.H;for(const t of __galli.G.world.tiles.values())for(const b of t.polys)if(b.own){own++;if(b.shut)shut++;if(b.h>4&&b.h<17&&H.pipeOf(b))pipe++}return{own,shut,pipe}});ok('landmarks have no drainpipes',S.own>0&&!S.pipe,JSON.stringify(S));for(const[n,x,z,h]of[['bridge rail',-290,-246,0],['bastion',-425,-168,Math.PI],['chowk island',236,-37,1.57],['obelisk',146,362,1.2],['masjid lane wall',-358,-296,-1.57],['temple front',206,104,-1.57],['garden wall',97,90,1.57],['mandir front',149,-177.8,1.75],['amar shops',70,-90,-1.57]]){await go(x,z,h,0,[]);await p.keyboard.down('w');let hi=-99;for(let i=0;i<14;i++){await p.keyboard.press(' ',{delay:90});await p.waitForTimeout(600);hi=Math.max(hi,await p.evaluate(()=>__galli.player.pos.y))}await p.keyboard.up('w');console.log(n,await p.evaluate(()=>{const P=__galli.player,q=P.pos;return JSON.stringify([q.x,q.y,q.z].map(v=>+v.toFixed(1)))+' state '+__galli.G.moves.state+' roof '+!!P.roof+' ground '+__galli.G.world.height(q.x,q.z)?.toFixed(1)}),'highest',hi.toFixed(1))}throw 0}
+ r=await go(-439.3,-175.6,Math.PI,3600);ok('fort: steps lead up to the lawn',r.y>13&&r.z<-184,JSON.stringify(r));await p.screenshot({path:'build/w_fort.png'});
+ r=await go(-425,-168,Math.PI,5000);ok('fort: the bastion is solid',r.y<12&&r.z>-174,JSON.stringify(r));
+ r=await go(-462,-160,Math.PI,5000);ok('fort: the open gate lets you in',r.z<-168,JSON.stringify(r));
+ r=await go(-290,-246,0,2400);ok('bridge: rails hold',r.y>18&&r.z<-239,JSON.stringify(r));
+ r=await go(-290,-248.8,Math.PI,2400);ok('bridge: north side holds',r.y>18&&r.z>-253,JSON.stringify(r));
+ r=await go(-358,-296,-1.57,2500);ok('masjid: lane wall is solid',r.x>-364.6||r.z>-262/* stopped so long that the game put him back on the road */,JSON.stringify(r));
+ r=await go(149,-177.8,1.75,4500);ok('mandir: front is solid',r.x<158,JSON.stringify(r));
+ r=await go(70,-90,-1.57,3500);ok('amarpath: shops are solid',r.x>63.5,JSON.stringify(r));
+ r=await go(236,-37,1.57,3500);ok('chowk: island and booth are solid',r.d>.8,JSON.stringify(r));await p.screenshot({path:'build/w_chowk.png'});
+ r=await go(146,362,1.2,3500);ok('obelisk: basin is solid',r.x<153,JSON.stringify(r));
+ r=await go(206,104,-1.57,3500);ok('temple: front is solid',r.x>200.9,JSON.stringify(r));
+ r=await go(105.9,83,Math.PI,1600);ok('garden: steps lead up to the peepal',r.y>15.2&&r.z<81.5,JSON.stringify(r));
+ r=await go(97,90,1.57,3500);ok('garden: wall is solid',r.x<105.5,JSON.stringify(r));
+ r=await go(132,470,-1.57,3000);ok('hospital: blue fence is solid',r.x>126,JSON.stringify(r));
+ r=await go(135,770,-1.57,4500);ok('bus park: blue glass house is solid',r.x>119.2&&r.x<124,JSON.stringify(r));
+ r=await go(91,801.5,1.57,3000);ok('bus park: red and white wall is solid',r.x<100||r.z<798.7-(r.x-100.6)*.2/* slid along its north side */,JSON.stringify(r));
+ for(const[x,z,h]of JSON.parse(process.env.STAIR||'[]')){r=await go(x,z,h,9000);console.log('stair',x,z,h,JSON.stringify(r))}
+ const d=await p.context().newCDPSession(p);await d.send('Emulation.setCPUThrottlingRate',{rate:6});
+ await p.waitForTimeout(500);for(const[n,x,z]of[['chowk',236,-15],['amar',70,-85],['fort',-440,-172]]){await go(x,z,0,10,[]);const m=await p.evaluate(async()=>{const L=__galli.G.landmarks;await new Promise(r=>setTimeout(r,3000));let t=0,mx=0;for(let i=0;i<600;i++){const a=performance.now();L.tick(1/60);L.frame(1/60);const q=performance.now()-a;t+=q;mx=Math.max(mx,q)}const D=Object.values(L.places).flatMap(p=>p.m||[]).filter(m=>m.visible);return{avg:+(t/600).toFixed(3),max:+mx.toFixed(2),layers:D.length}});ok(n+' code per frame, 6x slower',m.avg<.5,JSON.stringify(m))}
+}catch(e){if(e){bad++;console.log(e)}}finally{await b.close()}console.log(bad?bad+' FAILED':'ALL PASSED');

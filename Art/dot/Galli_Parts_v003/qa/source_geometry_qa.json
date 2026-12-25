@@ -1,0 +1,354 @@
+{
+  "parts": {
+    "rolling_shutter_w2p70_h2p70": {
+      "triangles": 540,
+      "vertices": 328,
+      "closed_shells": 29,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "loose_vertices": 0,
+      "all_shells_outward": true,
+      "uv0_finite_0_1": true,
+      "single_mesh_object": true,
+      "single_mesh_datablock": true,
+      "identity_transform": true,
+      "budget": 800,
+      "budget_pass": true,
+      "material_roles": [
+        "Frame",
+        "ShutterHood",
+        "Metal",
+        "ShutterSlat"
+      ],
+      "bounds_min_m": [
+        0.0,
+        -0.15000000596046448,
+        0.0
+      ],
+      "bounds_max_m": [
+        2.700000047683716,
+        0.05999999865889549,
+        2.700000047683716
+      ],
+      "envelope_m": [
+        2.700000047683716,
+        0.21000000461935997,
+        2.700000047683716
+      ],
+      "collision": "not_authored_in_this_export; engine-side assignment pending",
+      "lightmap_uv": "not_authored",
+      "LOD1": "not_in_first_priority_pack",
+      "normals": "outward closed solid shells; source face normals checked"
+    },
+    "rolling_shutter_w3p00_h2p70": {
+      "triangles": 540,
+      "vertices": 328,
+      "closed_shells": 29,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "loose_vertices": 0,
+      "all_shells_outward": true,
+      "uv0_finite_0_1": true,
+      "single_mesh_object": true,
+      "single_mesh_datablock": true,
+      "identity_transform": true,
+      "budget": 800,
+      "budget_pass": true,
+      "material_roles": [
+        "Frame",
+        "ShutterHood",
+        "Metal",
+        "ShutterSlat"
+      ],
+      "bounds_min_m": [
+        0.0,
+        -0.15000000596046448,
+        0.0
+      ],
+      "bounds_max_m": [
+        3.0,
+        0.05999999865889549,
+        2.700000047683716
+      ],
+      "envelope_m": [
+        3.0,
+        0.21000000461935997,
+        2.700000047683716
+      ],
+      "collision": "not_authored_in_this_export; engine-side assignment pending",
+      "lightmap_uv": "not_authored",
+      "LOD1": "not_in_first_priority_pack",
+      "normals": "outward closed solid shells; source face normals checked"
+    },
+    "window_grill_w1p20_h1p40": {
+      "triangles": 180,
+      "vertices": 120,
+      "closed_shells": 15,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "loose_vertices": 0,
+      "all_shells_outward": true,
+      "uv0_finite_0_1": true,
+      "single_mesh_object": true,
+      "single_mesh_datablock": true,
+      "identity_transform": true,
+      "budget": 400,
+      "budget_pass": true,
+      "material_roles": [
+        "Glass",
+        "Frame",
+        "Bars",
+        "Trim"
+      ],
+      "bounds_min_m": [
+        -0.03999999910593033,
+        -0.08299999684095383,
+        -0.03999999910593033
+      ],
+      "bounds_max_m": [
+        1.2400000095367432,
+        0.09000000357627869,
+        1.399999976158142
+      ],
+      "envelope_m": [
+        1.2800000086426735,
+        0.1730000004172325,
+        1.4399999752640724
+      ],
+      "collision": "not_authored_in_this_export; engine-side assignment pending",
+      "lightmap_uv": "not_authored",
+      "LOD1": "not_in_first_priority_pack",
+      "normals": "outward closed solid shells; source face normals checked"
+    },
+    "window_grill_w1p60_h1p40": {
+      "triangles": 204,
+      "vertices": 136,
+      "closed_shells": 17,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "loose_vertices": 0,
+      "all_shells_outward": true,
+      "uv0_finite_0_1": true,
+      "single_mesh_object": true,
+      "single_mesh_datablock": true,
+      "identity_transform": true,
+      "budget": 400,
+      "budget_pass": true,
+      "material_roles": [
+        "Glass",
+        "Frame",
+        "Bars",
+        "Trim"
+      ],
+      "bounds_min_m": [
+        -0.03999999910593033,
+        -0.08299999684095383,
+        -0.03999999910593033
+      ],
+      "bounds_max_m": [
+        1.6399999856948853,
+        0.09000000357627869,
+        1.399999976158142
+      ],
+      "envelope_m": [
+        1.6799999848008156,
+        0.1730000004172325,
+        1.4399999752640724
+      ],
+      "collision": "not_authored_in_this_export; engine-side assignment pending",
+      "lightmap_uv": "not_authored",
+      "LOD1": "not_in_first_priority_pack",
+      "normals": "outward closed solid shells; source face normals checked"
+    },
+    "metal_gate_w2p65_h2p70": {
+      "triangles": 360,
+      "vertices": 240,
+      "closed_shells": 30,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "loose_vertices": 0,
+      "all_shells_outward": true,
+      "uv0_finite_0_1": true,
+      "single_mesh_object": true,
+      "single_mesh_datablock": true,
+      "identity_transform": true,
+      "budget": 600,
+      "budget_pass": true,
+      "material_roles": [
+        "Bars",
+        "Frame",
+        "Metal"
+      ],
+      "bounds_min_m": [
+        0.006000000052154064,
+        -0.0949999988079071,
+        0.0
+      ],
+      "bounds_max_m": [
+        2.6440000534057617,
+        0.03500000387430191,
+        2.700000047683716
+      ],
+      "envelope_m": [
+        2.6380000533536077,
+        0.13000000268220901,
+        2.700000047683716
+      ],
+      "collision": "not_authored_in_this_export; engine-side assignment pending",
+      "lightmap_uv": "not_authored",
+      "LOD1": "not_in_first_priority_pack",
+      "normals": "outward closed solid shells; source face normals checked"
+    },
+    "balcony_rail_w2p50_h1p00_d0p90": {
+      "triangles": 384,
+      "vertices": 256,
+      "closed_shells": 32,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "loose_vertices": 0,
+      "all_shells_outward": true,
+      "uv0_finite_0_1": true,
+      "single_mesh_object": true,
+      "single_mesh_datablock": true,
+      "identity_transform": true,
+      "budget": 500,
+      "budget_pass": true,
+      "material_roles": [
+        "Bars",
+        "Frame"
+      ],
+      "bounds_min_m": [
+        0.0,
+        -0.8999999761581421,
+        0.0
+      ],
+      "bounds_max_m": [
+        2.5,
+        0.0,
+        1.0
+      ],
+      "envelope_m": [
+        2.5,
+        0.8999999761581421,
+        1.0
+      ],
+      "collision": "not_authored_in_this_export; engine-side assignment pending",
+      "lightmap_uv": "not_authored",
+      "LOD1": "not_in_first_priority_pack",
+      "normals": "outward closed solid shells; source face normals checked"
+    },
+    "parapet_w2p40_h0p80_d0p20": {
+      "triangles": 24,
+      "vertices": 16,
+      "closed_shells": 2,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "loose_vertices": 0,
+      "all_shells_outward": true,
+      "uv0_finite_0_1": true,
+      "single_mesh_object": true,
+      "single_mesh_datablock": true,
+      "identity_transform": true,
+      "budget": 100,
+      "budget_pass": true,
+      "material_roles": [
+        "Concrete",
+        "Plaster"
+      ],
+      "bounds_min_m": [
+        -0.019999999552965164,
+        -0.03500000014901161,
+        0.0
+      ],
+      "bounds_max_m": [
+        2.4200000762939453,
+        0.23500001430511475,
+        0.8550000190734863
+      ],
+      "envelope_m": [
+        2.4400000758469105,
+        0.27000001445412636,
+        0.8550000190734863
+      ],
+      "collision": "not_authored_in_this_export; engine-side assignment pending",
+      "lightmap_uv": "not_authored",
+      "LOD1": "not_in_first_priority_pack",
+      "normals": "outward closed solid shells; source face normals checked"
+    },
+    "wall_pillar_w0p30_h3p00_d0p25": {
+      "triangles": 44,
+      "vertices": 24,
+      "closed_shells": 1,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "loose_vertices": 0,
+      "all_shells_outward": true,
+      "uv0_finite_0_1": true,
+      "single_mesh_object": true,
+      "single_mesh_datablock": true,
+      "identity_transform": true,
+      "budget": 100,
+      "budget_pass": true,
+      "material_roles": [
+        "Concrete"
+      ],
+      "bounds_min_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_max_m": [
+        0.30000001192092896,
+        0.25,
+        3.0
+      ],
+      "envelope_m": [
+        0.30000001192092896,
+        0.25,
+        3.0
+      ],
+      "collision": "not_authored_in_this_export; engine-side assignment pending",
+      "lightmap_uv": "not_authored",
+      "LOD1": "not_in_first_priority_pack",
+      "normals": "outward closed solid shells; source face normals checked"
+    },
+    "floor_beam_w3p00_h0p25_d0p25": {
+      "triangles": 44,
+      "vertices": 24,
+      "closed_shells": 1,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "loose_vertices": 0,
+      "all_shells_outward": true,
+      "uv0_finite_0_1": true,
+      "single_mesh_object": true,
+      "single_mesh_datablock": true,
+      "identity_transform": true,
+      "budget": 100,
+      "budget_pass": true,
+      "material_roles": [
+        "Concrete"
+      ],
+      "bounds_min_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_max_m": [
+        3.0,
+        0.25,
+        0.25
+      ],
+      "envelope_m": [
+        3.0,
+        0.25,
+        0.25
+      ],
+      "collision": "not_authored_in_this_export; engine-side assignment pending",
+      "lightmap_uv": "not_authored",
+      "LOD1": "not_in_first_priority_pack",
+      "normals": "outward closed solid shells; source face normals checked"
+    }
+  },
+  "pass": true
+}

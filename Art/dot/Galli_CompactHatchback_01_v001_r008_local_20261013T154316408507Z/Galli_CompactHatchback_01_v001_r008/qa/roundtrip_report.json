@@ -1,0 +1,219 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "verified": {
+    "LOD0": {
+      "file": "Galli_CompactHatchback_01_LOD0.glb",
+      "mesh_instances": 8,
+      "unique_gltf_meshes": 5,
+      "rendered_triangles_including_wheel_instances": 77958,
+      "uv_meshes": 8,
+      "invalid_meshes_repaired_on_import": 0,
+      "zero_area_triangles": 0,
+      "bounds_blender_m": {
+        "min": [
+          -1.7870744466781616,
+          -0.8960000276565552,
+          -0.0008869171142578125
+        ],
+        "max": [
+          1.8040000200271606,
+          0.8960000276565552,
+          1.7116261720657349
+        ]
+      },
+      "wheel_meshes": [
+        "Wheel_FL_LOD0",
+        "Wheel_FR_LOD0",
+        "Wheel_RL_LOD0",
+        "Wheel_RR_LOD0"
+      ],
+      "wheel_hubs_m": {
+        "Hub_FL_LOD0": [
+          1.1399999856948853,
+          0.6575000286102295,
+          0.28110000491142273
+        ],
+        "Hub_FR_LOD0": [
+          1.1399999856948853,
+          -0.6575000286102295,
+          0.28110000491142273
+        ],
+        "Hub_RL_LOD0": [
+          -1.2400000095367432,
+          0.6600000262260437,
+          0.28110000491142273
+        ],
+        "Hub_RR_LOD0": [
+          -1.2400000095367432,
+          -0.6600000262260437,
+          0.28110000491142273
+        ]
+      },
+      "material_count": 16,
+      "texture_count": 0,
+      "gltf_extensions": [
+        "KHR_materials_clearcoat",
+        "KHR_materials_transmission",
+        "KHR_materials_ior"
+      ],
+      "self_contained": true
+    },
+    "LOD1": {
+      "file": "Galli_CompactHatchback_01_LOD1.glb",
+      "mesh_instances": 8,
+      "unique_gltf_meshes": 5,
+      "rendered_triangles_including_wheel_instances": 35642,
+      "uv_meshes": 8,
+      "invalid_meshes_repaired_on_import": 0,
+      "zero_area_triangles": 0,
+      "bounds_blender_m": {
+        "min": [
+          -1.7870744466781616,
+          -0.8960000276565552,
+          0.0
+        ],
+        "max": [
+          1.8040000200271606,
+          0.8960000276565552,
+          1.7116261720657349
+        ]
+      },
+      "wheel_meshes": [
+        "Wheel_FL_LOD1",
+        "Wheel_FR_LOD1",
+        "Wheel_RL_LOD1",
+        "Wheel_RR_LOD1"
+      ],
+      "wheel_hubs_m": {
+        "Hub_FL_LOD1": [
+          1.1399999856948853,
+          0.6575000286102295,
+          0.28110000491142273
+        ],
+        "Hub_FR_LOD1": [
+          1.1399999856948853,
+          -0.6575000286102295,
+          0.28110000491142273
+        ],
+        "Hub_RL_LOD1": [
+          -1.2400000095367432,
+          0.6600000262260437,
+          0.28110000491142273
+        ],
+        "Hub_RR_LOD1": [
+          -1.2400000095367432,
+          -0.6600000262260437,
+          0.28110000491142273
+        ]
+      },
+      "material_count": 16,
+      "texture_count": 0,
+      "gltf_extensions": [
+        "KHR_materials_clearcoat",
+        "KHR_materials_transmission",
+        "KHR_materials_ior"
+      ],
+      "self_contained": true,
+      "max_envelope_delta_vs_LOD0_m": 0.0008869171142578125
+    },
+    "LOD2": {
+      "file": "Galli_CompactHatchback_01_LOD2.glb",
+      "mesh_instances": 8,
+      "unique_gltf_meshes": 5,
+      "rendered_triangles_including_wheel_instances": 7727,
+      "uv_meshes": 8,
+      "invalid_meshes_repaired_on_import": 0,
+      "zero_area_triangles": 0,
+      "bounds_blender_m": {
+        "min": [
+          -1.7864999771118164,
+          -0.8960000276565552,
+          0.0
+        ],
+        "max": [
+          1.8009999990463257,
+          0.8960000276565552,
+          1.7116261720657349
+        ]
+      },
+      "wheel_meshes": [
+        "Wheel_FL_LOD2",
+        "Wheel_FR_LOD2",
+        "Wheel_RL_LOD2",
+        "Wheel_RR_LOD2"
+      ],
+      "wheel_hubs_m": {
+        "Hub_FL_LOD2": [
+          1.1399999856948853,
+          0.6575000286102295,
+          0.28110000491142273
+        ],
+        "Hub_FR_LOD2": [
+          1.1399999856948853,
+          -0.6575000286102295,
+          0.28110000491142273
+        ],
+        "Hub_RL_LOD2": [
+          -1.2400000095367432,
+          0.6600000262260437,
+          0.28110000491142273
+        ],
+        "Hub_RR_LOD2": [
+          -1.2400000095367432,
+          -0.6600000262260437,
+          0.28110000491142273
+        ]
+      },
+      "material_count": 15,
+      "texture_count": 0,
+      "gltf_extensions": [
+        "KHR_materials_clearcoat",
+        "KHR_materials_transmission",
+        "KHR_materials_ior"
+      ],
+      "self_contained": true,
+      "max_envelope_delta_vs_LOD0_m": 0.003000020980834961
+    },
+    "Collision": {
+      "file": "Galli_CompactHatchback_01_Collision.glb",
+      "mesh_instances": 2,
+      "unique_gltf_meshes": 2,
+      "rendered_triangles_including_wheel_instances": 24,
+      "uv_meshes": 0,
+      "invalid_meshes_repaired_on_import": 0,
+      "zero_area_triangles": 0,
+      "bounds_blender_m": {
+        "min": [
+          -1.6549999713897705,
+          -0.6899999976158142,
+          0.2589999735355377
+        ],
+        "max": [
+          1.5950000286102295,
+          0.6899999976158142,
+          1.4600000381469727
+        ]
+      },
+      "wheel_meshes": [],
+      "wheel_hubs_m": {},
+      "material_count": 1,
+      "texture_count": 0,
+      "gltf_extensions": [
+        "KHR_materials_clearcoat"
+      ],
+      "self_contained": true,
+      "position_welded_manifold_meshes": true
+    }
+  },
+  "not_tested": [
+    "Unreal Engine import/render",
+    "drivability or skeletal rig",
+    "vehicle physics",
+    "collision response in engine",
+    "automatic engine LOD transitions",
+    "navmesh",
+    "Nanite",
+    "custom lightmap UV1"
+  ]
+}

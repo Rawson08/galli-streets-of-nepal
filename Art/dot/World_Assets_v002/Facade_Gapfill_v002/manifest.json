@@ -1,0 +1,413 @@
+{
+  "release": "Facade_Gapfill_v002",
+  "package_id": "galli_world_v002",
+  "release_date": "2026-10-16",
+  "scope": "Reusable asset preparation only. No authorization or execution of an expanded world build.",
+  "units": "metres",
+  "axes": "Blender +X right/front along wall, +Y inward, +Z up; street front -Y; glTF standard Y-up",
+  "design_status": "Original fictional/illustrative templates; dimensions are modelling estimates, not survey measurements or source-bound placements.",
+  "new_geometry_family_count": 1,
+  "new_geometry_export_count": 2,
+  "copied_existing_geometry": false,
+  "dependencies": "Recipes require the exact existing project packs in existing_refs.json; those meshes are not bundled/rebuilt. Frozen r4 index remains unchanged.",
+  "existing_verification": {
+    "packs": [
+      {
+        "package_id": "galli_v003",
+        "folder": "Galli_Parts_v003",
+        "checksum_entries": 34,
+        "registry_sha256": "9a764558d958fd245f7004f4c677ac43d53c0c94f07744cd754f7699b8e64c25"
+      },
+      {
+        "package_id": "galli_v004",
+        "folder": "Galli_QualityPairs_v004",
+        "checksum_entries": 34,
+        "registry_sha256": "076f6fe4279864ef506a3a1732cd5f85067e5dd8aa039fa02cabc7e46231e82a"
+      },
+      {
+        "package_id": "galli_v005",
+        "folder": "Galli_Parts_v005",
+        "checksum_entries": 55,
+        "registry_sha256": "87061216427ca627016bde0ea1a5ccaa13c441c4113380c51e5ed627a086066d"
+      },
+      {
+        "package_id": "galli_v007",
+        "folder": "Galli_SurfaceStudy_v007",
+        "checksum_entries": 115,
+        "registry_sha256": "e8a66f419c921a1fe17843c3aa06e3f1d6b92e2c1ad35293269019fedd420e7c"
+      }
+    ],
+    "checksum_entries_total": 238,
+    "r4_index_sha256": "e70f8e4d7e7efe8dcf3d78243b9220b4c9e90269df3f05d64ad0b2e70fd1c374",
+    "selected_glbs_hash_matched": 24,
+    "no_suitable_timber_window_found": true
+  },
+  "provenance": "Original coordinate geometry, numerical periodic textures, fictional text and code-authored layouts. No photographs, tracing, real logos, third-party downloads, paid assets or installs.",
+  "font": {
+    "family": "Mangal Bold",
+    "version": 6.91,
+    "sha256": "c7a90d300a722fffc5a83704f81090e786633c4db86ffafcf9a0b0ee96246120",
+    "bundled": false,
+    "output": "Fixed composed whole-phrase graphics, not a font/atlas; see LICENSE_NOTES.md"
+  },
+  "surfaces": [
+    {
+      "id": "ceramic_tiled_band",
+      "repeat_m": [
+        0.8,
+        0.8
+      ],
+      "tile_m": [
+        0.2,
+        0.2
+      ],
+      "grout_m": 0.003,
+      "depth_m": 0.0015,
+      "roughness": 0.32,
+      "metallic": 0,
+      "files": {
+        "base_color": "surfaces/ceramic_tiled_band__BaseColor.png",
+        "orm": "surfaces/ceramic_tiled_band__ORM.png",
+        "normal_dx": "surfaces/ceramic_tiled_band__NormalDX.png"
+      },
+      "mapping": "Repeat in physical metres with planar X/Z projection on vertical fronts; use triplanar elsewhere. Not baked to existing UV0.",
+      "provenance": "Original numeric periodic pattern; no scan or local style claim",
+      "resources": [
+        {
+          "file": "surfaces/ceramic_tiled_band__BaseColor.png",
+          "bytes": 29012,
+          "sha256": "312744d3a5e8938ea9b3a5cc5d8be47c5c6cb79f7fd77f100ca0635c51af4589"
+        },
+        {
+          "file": "surfaces/ceramic_tiled_band__ORM.png",
+          "bytes": 4143,
+          "sha256": "66894e715825baecec177f7b238de827cf2937144bde7f5e3c384aa7f78b7b34"
+        },
+        {
+          "file": "surfaces/ceramic_tiled_band__NormalDX.png",
+          "bytes": 22774,
+          "sha256": "b00166044a53bfbfe87de912dd1745daf6eee87a7ec78cfb7986a2333ba53bce"
+        }
+      ]
+    },
+    {
+      "id": "painted_acp_panels",
+      "repeat_m": [
+        2,
+        2
+      ],
+      "tile_m": [
+        1,
+        1
+      ],
+      "grout_m": 0.008,
+      "depth_m": 0.002,
+      "roughness": 0.35,
+      "metallic": 0,
+      "files": {
+        "base_color": "surfaces/painted_acp_panels__BaseColor.png",
+        "orm": "surfaces/painted_acp_panels__ORM.png",
+        "normal_dx": "surfaces/painted_acp_panels__NormalDX.png"
+      },
+      "mapping": "Repeat in physical metres with planar X/Z projection on vertical fronts; use triplanar elsewhere. Not baked to existing UV0.",
+      "provenance": "Original numeric periodic pattern; no scan or local style claim",
+      "resources": [
+        {
+          "file": "surfaces/painted_acp_panels__BaseColor.png",
+          "bytes": 8978,
+          "sha256": "8faa846319df189c027ab32af3225c21e0cb0f2483dc0ec8fcca4a5e5fe5e81c"
+        },
+        {
+          "file": "surfaces/painted_acp_panels__ORM.png",
+          "bytes": 2655,
+          "sha256": "0a3f9f1c5498cf7a801f307dcb6d41323122fdb035ead40223a9b83d08f0255a"
+        },
+        {
+          "file": "surfaces/painted_acp_panels__NormalDX.png",
+          "bytes": 16962,
+          "sha256": "018090bb8e708e2a7002b68c05a52673f50ce3d8bd72b23f1b5188905565bd94"
+        }
+      ]
+    },
+    {
+      "id": "running_bond_brick",
+      "repeat_m": [
+        1,
+        1
+      ],
+      "tile_m": [
+        0.25,
+        0.08333333333333333
+      ],
+      "grout_m": 0.009,
+      "depth_m": 0.004,
+      "roughness": 0.82,
+      "metallic": 0,
+      "files": {
+        "base_color": "surfaces/running_bond_brick__BaseColor.png",
+        "orm": "surfaces/running_bond_brick__ORM.png",
+        "normal_dx": "surfaces/running_bond_brick__NormalDX.png"
+      },
+      "mapping": "Repeat in physical metres with planar X/Z projection on vertical fronts; use triplanar elsewhere. Not baked to existing UV0.",
+      "provenance": "Original numeric periodic pattern; no scan or local style claim",
+      "resources": [
+        {
+          "file": "surfaces/running_bond_brick__BaseColor.png",
+          "bytes": 66583,
+          "sha256": "babe962d5e28b7400ed30b42d7942dcc5c23c4ff4a2637f0017ebda747abdf5b"
+        },
+        {
+          "file": "surfaces/running_bond_brick__ORM.png",
+          "bytes": 5514,
+          "sha256": "66dc510bb621b7fd7d0fc8b5b0b2659f42da7388cc788fd27db7b1b7bfc8328e"
+        },
+        {
+          "file": "surfaces/running_bond_brick__NormalDX.png",
+          "bytes": 47572,
+          "sha256": "aee98e71cd614e1ebf961f9557b8d3587ffa1987a21267967ea6e04b2ea52bb0"
+        }
+      ]
+    }
+  ],
+  "signs": [
+    {
+      "id": "sample_grocer",
+      "text": "नमुना किराना",
+      "meaning": "Sample grocery; fictional generic text",
+      "fictional": true,
+      "source_binding": null,
+      "canvas_px": [
+        2048,
+        336
+      ],
+      "target_visible_face_m": [
+        2.93,
+        0.48
+      ],
+      "files": [
+        {
+          "file": "signs/sample_grocer__TextMask.png",
+          "bytes": 12038,
+          "sha256": "cf9e316d59d6892a5dfbf3a582b820c471286664e7c29418fe9440628a859a41"
+        },
+        {
+          "file": "signs/sample_grocer__Artwork.png",
+          "bytes": 18484,
+          "sha256": "11b75217aebfc895c9790fcc02a653790fa915b57c7057cb319074c52cac1dbd"
+        },
+        {
+          "file": "signs/sample_grocer__Outlined.svg",
+          "bytes": 20874,
+          "sha256": "18f350721e254d8db7423a6196d474a58c855379dfdd51dfd6a7337fd6e38bd3"
+        }
+      ]
+    },
+    {
+      "id": "sample_clothing",
+      "text": "नमुना कपडा पसल",
+      "meaning": "Sample clothing shop; fictional generic text",
+      "fictional": true,
+      "source_binding": null,
+      "canvas_px": [
+        2048,
+        336
+      ],
+      "target_visible_face_m": [
+        2.93,
+        0.48
+      ],
+      "files": [
+        {
+          "file": "signs/sample_clothing__TextMask.png",
+          "bytes": 16488,
+          "sha256": "933e211539508031415804d91adf28854e9420973398218a1b1b0c719757782b"
+        },
+        {
+          "file": "signs/sample_clothing__Artwork.png",
+          "bytes": 25924,
+          "sha256": "17936477d51683725e619fd926179b290561117a64d8048275e8c4b3b9abc78e"
+        },
+        {
+          "file": "signs/sample_clothing__Outlined.svg",
+          "bytes": 23928,
+          "sha256": "039256f66bf0f37eef4a2399ec541adb7fc3104cd5ee80481c425e8eaf1d6fb7"
+        }
+      ]
+    },
+    {
+      "id": "sample_eatery",
+      "text": "नमुना भोजनालय",
+      "meaning": "Sample eatery; fictional generic text",
+      "fictional": true,
+      "source_binding": null,
+      "canvas_px": [
+        2048,
+        336
+      ],
+      "target_visible_face_m": [
+        2.93,
+        0.48
+      ],
+      "files": [
+        {
+          "file": "signs/sample_eatery__TextMask.png",
+          "bytes": 13942,
+          "sha256": "1c66d583db412b9aaf49888548bc1053bd7887b308e09eb448d6055851241edf"
+        },
+        {
+          "file": "signs/sample_eatery__Artwork.png",
+          "bytes": 21810,
+          "sha256": "c8698c62ac898791d3a55f02d60d84c4d883be22b130efe67f0252c065d0b848"
+        },
+        {
+          "file": "signs/sample_eatery__Outlined.svg",
+          "bytes": 23314,
+          "sha256": "fc21b897599fb3130208718d214ee50a3e42a43033ce7e297db04ae0b67e52cc"
+        }
+      ]
+    }
+  ],
+  "timber_window": {
+    "package_id": "galli_world_v002",
+    "asset_id": "timber_window",
+    "variant_id": "w1p60_h1p40",
+    "nominal_opening_m": [
+      1.6,
+      1.4
+    ],
+    "pivot": "bottom-left nominal opening at Y=0; front -Y; sill overhangs intentional",
+    "source_binding": null,
+    "illustrative_unverified": true,
+    "lods": [
+      {
+        "level": "LOD0",
+        "file": "exports/timber_window_w1p60_h1p40__LOD0.glb",
+        "triangles": 7020,
+        "bounds_min_m": [
+          -0.05000000074505806,
+          -0.07999999821186066,
+          -0.04500000178813934
+        ],
+        "bounds_max_m": [
+          1.649999976158142,
+          0.14000000059604645,
+          1.399999976158142
+        ],
+        "envelope_m": [
+          1.6999999769032001,
+          0.2199999988079071,
+          1.4449999779462814
+        ],
+        "material_roles": [
+          "Wood",
+          "Glass",
+          "Metal"
+        ],
+        "identity_transform": true,
+        "uv0": "per-face planar; finite; overlapping; not lightmap"
+      },
+      {
+        "level": "LOD1",
+        "file": "exports/timber_window_w1p60_h1p40__LOD1.glb",
+        "triangles": 348,
+        "bounds_min_m": [
+          -0.05000000074505806,
+          -0.07999999821186066,
+          -0.04500000178813934
+        ],
+        "bounds_max_m": [
+          1.649999976158142,
+          0.14000000059604645,
+          1.399999976158142
+        ],
+        "envelope_m": [
+          1.6999999769032001,
+          0.2199999988079071,
+          1.4449999779462814
+        ],
+        "material_roles": [
+          "Wood",
+          "Glass",
+          "Metal"
+        ],
+        "identity_transform": true,
+        "uv0": "per-face planar; finite; overlapping; not lightmap"
+      }
+    ],
+    "provenance": "Original new coordinate geometry; no suitable timber window found in the four delivered model registries or r4 index; not a traditional-style reconstruction",
+    "limits": "Static eight-pane two-leaf appearance; opaque glazing; no operable rig/interior, collision or lightmap UVs; no UE test",
+    "resources": [
+      {
+        "file": "exports/timber_window_w1p60_h1p40__LOD0.glb",
+        "bytes": 494752,
+        "sha256": "9b71c2cf9e1f10c010808d7a2d5cc0771536067711a37f34a5cdd6c9363b87a7"
+      },
+      {
+        "file": "exports/timber_window_w1p60_h1p40__LOD1.glb",
+        "bytes": 27660,
+        "sha256": "8a452a0dd9f4de07b2e3e167ebd68ddddfef0142c2a81f0f6879160c2253b4a3"
+      }
+    ],
+    "editable_source": {
+      "file": "Timber_Window_v002.blend",
+      "bytes": 185640,
+      "sha256": "cfd67d05fdb5980337770adc5dfbc8f5c5cabf9b27b3691f791e24500396e666"
+    }
+  },
+  "recipes": [
+    {
+      "id": "rcc_tiled_band",
+      "summary": "Existing 3 m shutter between 0.30 m RCC posts, with a ceramic-faced beam band.",
+      "limits": "An illustrative front-bay kit recipe, not a completed facade/building or structural design. Small gaps/overlaps are declared model assembly choices, not surveyed joints.",
+      "resource": {
+        "file": "recipes/rcc_tiled_band.recipe.json",
+        "bytes": 2754,
+        "sha256": "5789c4b849a267c2b3a222465244bb522f022d4b0367bd69d4f1f732423de33c"
+      }
+    },
+    {
+      "id": "glass_acp_commercial",
+      "summary": "Reuse the framed v005 glass front with transom and door; add an ACP-look beam band and fictional sign.",
+      "limits": "ACP is a surface treatment on the existing beam, not separately modelled cladding thickness/fixings. Glass is opaque. The sign mount is a visual placement; no engineer-approved attachment or interior is inferred.",
+      "resource": {
+        "file": "recipes/glass_acp_commercial.recipe.json",
+        "bytes": 2642,
+        "sha256": "09ebe92d6913030153eb7dadc6d267dfe3f16da37f781a5ca3b0fedc7a058e5b"
+      }
+    },
+    {
+      "id": "old_brick_timber_windows",
+      "summary": "Reuse the v007 opening wall and insert the sole new timber-window pair at its matching opening pivot.",
+      "limits": "Old is a styling theme only, not an age diagnosis. Wall geometry is the existing plaster-role carrier with a new brick-look material. Opening clear size is 1.6 x 1.4 m; whole wall envelope 3.6 x 3.2 m. No local traditional identity, surveyed rear or interior is invented.",
+      "resource": {
+        "file": "recipes/old_brick_timber_windows.recipe.json",
+        "bytes": 1684,
+        "sha256": "af5ce810074bbf9a669434c6cf9009e8af4694696854c6c7a6301625513f0307"
+      }
+    },
+    {
+      "id": "pastel_residential_grille_balcony",
+      "summary": "Reuse v007 opening wall, matched v004 grille-window pair and the existing v003 balcony rail.",
+      "limits": "The projecting rail is an illustrative reusable part. Balcony slab/platform, access, drainage and structural support are not supplied by this recipe and must not be inferred. Rear/interior remain unknown.",
+      "resource": {
+        "file": "recipes/pastel_residential_grille_balcony.recipe.json",
+        "bytes": 2214,
+        "sha256": "27ee531bf8f8c0d4a7921841e2bdeed8194a9abbcae6fc0e0a8e9ff5721dc112"
+      }
+    }
+  ],
+  "schema": "Separate recipe.schema.extended.json adds only the local namespace; unmodified r4 cannot resolve the new timber identity.",
+  "qa": [
+    "qa/existing_pack_audit.json",
+    "qa/art_and_recipe_validation.json",
+    "qa/sign_shaping.json",
+    "qa/sign_path_validation.json",
+    "qa/window_validation.json",
+    "qa/VISUAL_REVIEW.md"
+  ],
+  "previews": "Three labeled contact sheets plus nine individual CPU model/material/recipe renders.",
+  "collision": "not authored",
+  "lightmap_uv": "not authored; overlapping material UV0 only",
+  "lod_policy": "Authored local/v004/v005 LOD pairs only; no invented pair for BASE references; no runtime switch distance",
+  "unreal_tested": false
+}

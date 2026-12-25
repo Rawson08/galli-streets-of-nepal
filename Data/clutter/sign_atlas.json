@@ -1,0 +1,394 @@
+{
+ "cols": 4,
+ "rows": 16,
+ "cell_px": [
+  1024,
+  256
+ ],
+ "cells": [
+  {
+   "cell": 0,
+   "np": "श्री गणेश किराना पसल",
+   "en": "Shree Ganesh Kirana Pasal",
+   "palette": "red"
+  },
+  {
+   "cell": 1,
+   "np": "लक्ष्मी किराना स्टोर्स",
+   "en": "Laxmi Kirana Stores",
+   "palette": "yellow"
+  },
+  {
+   "cell": 2,
+   "np": "बुटवल मोबाइल सेन्टर",
+   "en": "Butwal Mobile Center",
+   "palette": "blue"
+  },
+  {
+   "cell": 3,
+   "np": "मोबाइल रिपेयरिङ सेन्टर",
+   "en": "Mobile Repairing Center",
+   "palette": "black"
+  },
+  {
+   "cell": 4,
+   "np": "पूजा फेन्सी स्टोर्स",
+   "en": "Pooja Fancy Stores",
+   "palette": "magenta"
+  },
+  {
+   "cell": 5,
+   "np": "सिद्धार्थ हार्डवेयर",
+   "en": "Siddhartha Hardware",
+   "palette": "green"
+  },
+  {
+   "cell": 6,
+   "np": "तिनाउ हार्डवेयर एण्ड सेनिटरी",
+   "en": "Tinau Hardware & Sanitary",
+   "palette": "whiteb"
+  },
+  {
+   "cell": 7,
+   "np": "लुम्बिनी मेडिकल हल",
+   "en": "Lumbini Medical Hall",
+   "palette": "green"
+  },
+  {
+   "cell": 8,
+   "np": "सञ्जीवनी फार्मेसी",
+   "en": "Sanjivani Pharmacy",
+   "palette": "white"
+  },
+  {
+   "cell": 9,
+   "np": "नयाँ मिठाई पसल",
+   "en": "Naya Mithai Pasal",
+   "palette": "orange"
+  },
+  {
+   "cell": 10,
+   "np": "श्री कृष्ण मिष्ठान्न भण्डार",
+   "en": "Shree Krishna Sweets",
+   "palette": "maroon"
+  },
+  {
+   "cell": 11,
+   "np": "सुन्दर कस्मेटिक्स",
+   "en": "Sundar Cosmetics",
+   "palette": "magenta"
+  },
+  {
+   "cell": 12,
+   "np": "मनकामना टेलर्स",
+   "en": "Manakamana Tailors",
+   "palette": "teal"
+  },
+  {
+   "cell": 13,
+   "np": "फेसन टेलरिङ",
+   "en": "Fashion Tailoring",
+   "palette": "black"
+  },
+  {
+   "cell": 14,
+   "np": "पाल्पा इलेक्ट्रोनिक्स",
+   "en": "Palpa Electronics",
+   "palette": "blue"
+  },
+  {
+   "cell": 15,
+   "np": "हिमालय इलेक्ट्रिकल्स",
+   "en": "Himalaya Electricals",
+   "palette": "yellow"
+  },
+  {
+   "cell": 16,
+   "np": "हिमालयन मोमो सेन्टर",
+   "en": "Himalayan Momo Center",
+   "palette": "red"
+  },
+  {
+   "cell": 17,
+   "np": "दिदीबहिनी मोमो तथा खाजा घर",
+   "en": "Didi Bahini Momo & Khaja Ghar",
+   "palette": "orange"
+  },
+  {
+   "cell": 18,
+   "np": "होटल शान्ति एण्ड लज",
+   "en": "Hotel Shanti & Lodge",
+   "palette": "maroon"
+  },
+  {
+   "cell": 19,
+   "np": "न्यू बुटवल गेस्ट हाउस",
+   "en": "New Butwal Guest House",
+   "palette": "whiteb"
+  },
+  {
+   "cell": 20,
+   "np": "मिलन बचत तथा ऋण सहकारी संस्था लि.",
+   "en": "Milan Saving & Credit Co-operative Ltd.",
+   "palette": "bank"
+  },
+  {
+   "cell": 21,
+   "np": "नमुना बचत तथा ऋण सहकारी",
+   "en": "Namuna Saving & Credit Co-op",
+   "palette": "bank"
+  },
+  {
+   "cell": 22,
+   "np": "रिचार्ज कार्ड यहाँ पाइन्छ",
+   "en": "Recharge Card Available Here",
+   "palette": "magenta"
+  },
+  {
+   "cell": 23,
+   "np": "मोबाइल डाटा प्याक",
+   "en": "Data Pack & Top-up Here",
+   "palette": "teal"
+  },
+  {
+   "cell": 24,
+   "np": "रेमिट्यान्स सेवा",
+   "en": "Remittance Service",
+   "palette": "bank"
+  },
+  {
+   "cell": 25,
+   "np": "ज्ञान बुक्स एण्ड स्टेसनरी",
+   "en": "Gyan Books & Stationery",
+   "palette": "green"
+  },
+  {
+   "cell": 26,
+   "np": "चिया नास्ता पसल",
+   "en": "Chiya Nasta Pasal",
+   "palette": "yellow"
+  },
+  {
+   "cell": 27,
+   "np": "उपहार गिफ्ट सेन्टर",
+   "en": "Upahar Gift Center",
+   "palette": "magenta"
+  },
+  {
+   "cell": 28,
+   "np": "न्यू शू प्यालेस",
+   "en": "New Shoe Palace",
+   "palette": "black"
+  },
+  {
+   "cell": 29,
+   "np": "रेडिमेड कपडा पसल",
+   "en": "Readymade Cloth Store",
+   "palette": "red"
+  },
+  {
+   "cell": 30,
+   "np": "श्री साडी सेन्टर",
+   "en": "Shree Saree Center",
+   "palette": "maroon"
+  },
+  {
+   "cell": 31,
+   "np": "महालक्ष्मी ज्वेलर्स",
+   "en": "Mahalaxmi Jewellers",
+   "palette": "maroon"
+  },
+  {
+   "cell": 32,
+   "np": "दृष्टि अप्टिकल्स",
+   "en": "Drishti Opticals",
+   "palette": "whiteb"
+  },
+  {
+   "cell": 33,
+   "np": "मुस्कान डेन्टल क्लिनिक",
+   "en": "Muskan Dental Clinic",
+   "palette": "white"
+  },
+  {
+   "cell": 34,
+   "np": "सिटी पोलिक्लिनिक",
+   "en": "City Polyclinic",
+   "palette": "whiteb"
+  },
+  {
+   "cell": 35,
+   "np": "किसान एग्रोभेट",
+   "en": "Kisan Agrovet",
+   "palette": "green"
+  },
+  {
+   "cell": 36,
+   "np": "राज अटो पार्टस",
+   "en": "Raj Auto Parts",
+   "palette": "black"
+  },
+  {
+   "cell": 37,
+   "np": "न्यू टायर हाउस",
+   "en": "New Tyre House",
+   "palette": "yellow"
+  },
+  {
+   "cell": 38,
+   "np": "श्रेष्ठ फर्निचर उद्योग",
+   "en": "Shrestha Furniture Udhyog",
+   "palette": "orange"
+  },
+  {
+   "cell": 39,
+   "np": "भाँडाकुँडा भण्डार",
+   "en": "Utensils Bhandar",
+   "palette": "teal"
+  },
+  {
+   "cell": 40,
+   "np": "स्मृति फोटो स्टुडियो",
+   "en": "Smriti Photo Studio",
+   "palette": "blue"
+  },
+  {
+   "cell": 41,
+   "np": "नेट जोन साइबर",
+   "en": "Net Zone Cyber & Photocopy",
+   "palette": "black"
+  },
+  {
+   "cell": 42,
+   "np": "न्यू स्टाइल सैलुन",
+   "en": "New Style Salon",
+   "palette": "red"
+  },
+  {
+   "cell": 43,
+   "np": "सुनिता ब्युटी पार्लर",
+   "en": "Sunita Beauty Parlour",
+   "palette": "magenta"
+  },
+  {
+   "cell": 44,
+   "np": "साथी खाजा घर",
+   "en": "Sathi Khaja Ghar",
+   "palette": "yellow"
+  },
+  {
+   "cell": 45,
+   "np": "थकाली भान्छा घर",
+   "en": "Thakali Bhanchha Ghar",
+   "palette": "maroon"
+  },
+  {
+   "cell": 46,
+   "np": "बुटवल सेकुवा कर्नर",
+   "en": "Butwal Sekuwa Corner",
+   "palette": "black"
+  },
+  {
+   "cell": 47,
+   "np": "ताजा डेरी एण्ड बेकरी",
+   "en": "Taja Dairy & Bakery",
+   "palette": "whiteb"
+  },
+  {
+   "cell": 48,
+   "np": "ताजा फलफूल पसल",
+   "en": "Taja Fresh Fruit Shop",
+   "palette": "green"
+  },
+  {
+   "cell": 49,
+   "np": "ताजा मासु पसल",
+   "en": "Fresh Meat Shop",
+   "palette": "red"
+  },
+  {
+   "cell": 50,
+   "np": "रङ महल पेन्ट्स",
+   "en": "Rang Mahal Paints",
+   "palette": "orange"
+  },
+  {
+   "cell": 51,
+   "np": "गौतम सिमेन्ट छड सप्लायर्स",
+   "en": "Gautam Cement & Rod Suppliers",
+   "palette": "whiteb"
+  },
+  {
+   "cell": 52,
+   "np": "रोशनी ग्यास डिपो",
+   "en": "Roshani Gas Depot",
+   "palette": "red"
+  },
+  {
+   "cell": 53,
+   "np": "लुम्बिनी टुर्स एण्ड ट्राभल्स",
+   "en": "Lumbini Tours & Travels",
+   "palette": "blue"
+  },
+  {
+   "cell": 54,
+   "np": "ज्ञानोदय ट्युसन सेन्टर",
+   "en": "Gyanodaya Tuition Center",
+   "palette": "green"
+  },
+  {
+   "cell": 55,
+   "np": "स्मार्ट कम्प्युटर इन्स्टिच्युट",
+   "en": "Smart Computer Institute",
+   "palette": "bank"
+  },
+  {
+   "cell": 56,
+   "np": "प्लाष्टिक सामग्री पसल",
+   "en": "Plastic Items Store",
+   "palette": "teal"
+  },
+  {
+   "cell": 57,
+   "np": "मोबाइल एक्सेसरिज",
+   "en": "Mobile Accessories",
+   "palette": "black"
+  },
+  {
+   "cell": 58,
+   "np": "सहारा मिनी मार्ट",
+   "en": "Sahara Mini Mart",
+   "palette": "red"
+  },
+  {
+   "cell": 59,
+   "np": "आफ्नो डिपार्टमेन्टल स्टोर",
+   "en": "Aafno Departmental Store",
+   "palette": "blue"
+  },
+  {
+   "cell": 60,
+   "np": "होटल गौतम एण्ड रेस्टुरेन्ट",
+   "en": "Hotel Gautam & Restaurant",
+   "palette": "maroon"
+  },
+  {
+   "cell": 61,
+   "np": "समय वाच सेन्टर",
+   "en": "Samaya Watch Center",
+   "palette": "white"
+  },
+  {
+   "cell": 62,
+   "np": "सिप सिलाई कटाई केन्द्र",
+   "en": "Sip Silai Katai Kendra",
+   "palette": "teal"
+  },
+  {
+   "cell": 63,
+   "np": "पान पसल",
+   "en": "Paan Pasal",
+   "palette": "green"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+  "producerVersion": "5.2.1 LTS",
+  "blender_version_verified": "5.2.1 LTS",
+  "fallback_used": false,
+  "export_count": 14,
+  "pair_count": 7,
+  "source_geometry_pass": true,
+  "independent_binary_glb_and_blender_roundtrip_pass": true,
+  "saved_inspection_view_verified": true,
+  "visual_review_pass": true,
+  "scripts_syntax_parsed": true,
+  "source_component_meshes_reused": 81,
+  "near_budget_approved": false,
+  "lod_switch_distances_authored": false,
+  "unreal_tested": false,
+  "collision_authored": false,
+  "lightmap_uv_authored": false,
+  "registry_compatibility": "Existing roof_stairhead family receives a new explicit named variant; earlier defaults are preserved. Wall-facing signboard_frame is distinct from projecting signboard_mount.",
+  "preserved_versions": [
+    "v001",
+    "v002",
+    "v003",
+    "v004"
+  ],
+  "pass": true
+}

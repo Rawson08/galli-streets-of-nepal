@@ -1,0 +1,4 @@
+node_modules/
+build/
+serve.log
+__pycache__/

@@ -1,0 +1,123 @@
+{
+  "reviewed_utc": "2026-10-13",
+  "pass": true,
+  "scope": "Read-only source/config/manifest/report review, independent GLB JSON and recipe checks, and visual review of revised close-ups. No Blender or engine execution by this reviewer.",
+  "parts": [
+    {
+      "part_id": "utility_pole__connected4_h8p0",
+      "triangles": 2548,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "identity_node": true,
+      "uv0_normal_attributes": true,
+      "material_roles": [
+        "Metal",
+        "Concrete",
+        "Trim"
+      ],
+      "sha256": "c0f4b6369c4e6bbb77119952c6cf91ce9d531e559ae0a0cce9f47590e40ebd13"
+    },
+    {
+      "part_id": "cable_bundle_sag__anchorbound_4x24mm",
+      "triangles": 2992,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "identity_node": true,
+      "uv0_normal_attributes": true,
+      "material_roles": [
+        "Plastic"
+      ],
+      "sha256": "4e5752460d2120e7c61b2bdbc85e215d3cb74fdae8bf1bff85a3448b8d5bb56a"
+    },
+    {
+      "part_id": "water_tank_ribbed__r0p58_h1p45_seated_lid",
+      "triangles": 2888,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "identity_node": true,
+      "uv0_normal_attributes": true,
+      "material_roles": [
+        "Plastic",
+        "Metal"
+      ],
+      "sha256": "c7ebbbbee74ad454a92e66502398d2245f5d5697e7fb2d32d5b051cf7d32a4a6"
+    }
+  ],
+  "total_triangles": 8428,
+  "category_budgets_approved": false,
+  "single_authored_level": true,
+  "snapshot_geometry_hash_matches": true,
+  "recipe_singular_position_m": true,
+  "source_binding_all_null": true,
+  "max_recipe_anchor_centerline_error_m": 6.794929507947245e-08,
+  "plastic_glb_factors_verified": {
+    "metallic": 0,
+    "roughness": 0.52
+  },
+  "reuse": {
+    "parallel_cable_source_meshes_shared": true,
+    "pole_instances_shared": true,
+    "source_component_objects": 85,
+    "unique_component_meshes": 23
+  },
+  "parameter_test_scope": "Curve and anchor equations for varied count/radius/position/yaw; not independently built variant meshes.",
+  "resolved_findings": [
+    {
+      "item": "lid grip alignment and tapered-cap intrusion",
+      "status": "Resolved: rotated box offsets and uniform 0.247 m centres place .016 x .025 x .026 m ribs on the vertical skirt below the cap; final close-up reviewed."
+    },
+    {
+      "item": "parallel cable mesh reuse",
+      "status": "Resolved: local-space generation shares the four identical default cable mesh resources."
+    },
+    {
+      "item": "demo pole elevation",
+      "status": "Resolved: both displayed pole bases use Z=0 and meet the preview ground."
+    },
+    {
+      "item": "cable clamp extent",
+      "status": "Resolved: straight 0.11 m lead-ins carry cable through both saddle straps before sag begins."
+    }
+  ],
+  "open_blocking_findings": [],
+  "independent_blender_roundtrip": {
+    "report": "qa/glb_roundtrip_qa.json",
+    "pass": true,
+    "saved_master_reopened": true,
+    "bounds_max_error_m": 0.0,
+    "normal_max_length_error": 9.278980539484394e-08,
+    "anchor_extras_preserved": true
+  },
+  "visual_review": [
+    {
+      "path": "previews/wire_after_v006_clamp_detail.png",
+      "sha256": "68a55c805e420306cd40b511e2743cc7df579bcfc299c3494b746ff66bc3b2c0"
+    },
+    {
+      "path": "previews/wire_after_v006_full.png",
+      "sha256": "03ee5e33c74be5713c115b31e8079cb11b585113246ba1ef9c1e39fc4cdf8304"
+    },
+    {
+      "path": "previews/tank_after_v006_lid_detail.png",
+      "sha256": "a341b89c319c097cae8e010f1b2ad9223a1c4ccf6a14f6a1d575c405a38db23b"
+    }
+  ],
+  "limits": [
+    "No Unreal or runtime validation",
+    "No collision or dedicated lightmap UVs authored",
+    "No engineering certification",
+    "Shared material UV islands may overlap",
+    "No arbitrary variant coverage or category budget pass claimed"
+  ],
+  "unreal_tested": false,
+  "evidence_hashes": {
+    "manifest.json": "d2ee995637e7dc6dc80fc192c7471900dd50921f20854c980e8a76bacd88fe1e",
+    "assembly_recipe.json": "5dade95108fc0e80b8d1b35cc4ddabfde39272ebef6cb55320f86f876b0a551c",
+    "source/generate_corrections.py": "43324228f98fdff01d770c61a6c334afad188f3f131880bd9c3716f0ea41dbb6",
+    "source/corrections_config.json": "1fa836a12239def688d91a5476c248a73b99fd0402d0331bf1bc780b9de95cab",
+    "source/original_tank_body.json": "35e68e2e4740ce4b85879e27dc4b19744cf1af6ca4f37556b60372b920837de7",
+    "qa/source_geometry_qa.json": "4efa5226c8a5176937a98a9d3b5835e02e71f8fe3f99c5be579db2980d9bebf8",
+    "qa/glb_roundtrip_qa.json": "f04f6b00d9495bad3d9ce637871c9ecefd6750e75242123b5814637a30087206"
+  },
+  "final_evidence_refresh_utc": "2026-10-13T04:02:43.996934+00:00"
+}

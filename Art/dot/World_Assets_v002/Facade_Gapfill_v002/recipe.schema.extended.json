@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:galli:world-v002:recipe:extension:1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "units": {
+      "const": "m"
+    },
+    "coordinate_frame": {
+      "const": "BLENDER_X_RIGHT_Y_INWARD_Z_UP"
+    },
+    "rotation_order": {
+      "const": "XYZ"
+    },
+    "placements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "placement_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "asset_ref": {
+            "$ref": "#/$defs/assetRef"
+          },
+          "position_m": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "rotation_deg": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "scale": {
+            "const": [
+              1,
+              1,
+              1
+            ]
+          },
+          "lod_pair": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "$ref": "#/$defs/assetRef"
+            }
+          },
+          "source_binding": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Copy source IDs and capture/survey dates/precision exactly. This wrapper must not infer or normalize them."
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "placement_id",
+          "asset_ref",
+          "position_m",
+          "rotation_deg",
+          "scale"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "units",
+    "coordinate_frame",
+    "rotation_order",
+    "placements"
+  ],
+  "$defs": {
+    "assetRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "package_id": {
+          "type": "string",
+          "pattern": "^(galli_v00[2-8]|galli_world_v002)$"
+        },
+        "library_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "asset_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "variant_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "lod": {
+          "enum": [
+            "BASE",
+            "LOD0",
+            "LOD1",
+            "COLLISION"
+          ]
+        },
+        "material_preset": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      },
+      "required": [
+        "package_id",
+        "asset_id",
+        "variant_id",
+        "lod",
+        "material_preset"
+      ]
+    }
+  }
+}

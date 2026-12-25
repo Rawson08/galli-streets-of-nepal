@@ -1,0 +1,15 @@
+// Crowd, step 4: three weights of every person's mesh, packed. usage: node tools/crowd_4_pack.mjs <cast folder> <out folder>
+import {createRequire} from 'module';import fs from 'fs';import {gzipSync} from 'zlib';import {MeshoptSimplifier as S,MeshoptEncoder as E} from 'meshoptimizer';await S.ready;await E.ready;
+const[D,O]=process.argv.slice(2),cast=JSON.parse(fs.readFileSync(D+'/cast.json')).cast;
+// budgets in triangles: [clothes and hands, head, hair cards, added cloth]
+const LOD={h:[[3600,1700,900,900]],l:[[1240,560,200,420],[340,150,40,120]]};
+for(const{name}of cast){const m=JSON.parse(fs.readFileSync(`${D}/${name}.json`)),n=m.P.length,P=new Float32Array(m.P.flat()),A=new Float32Array(n*5);for(let i=0;i<n;i++){A.set(m.N[i],i*5);A[i*5+3]=m.U[i][0]*2;A[i*5+4]=m.U[i][1]*2}
+  const W=m.W.map(w=>{let k=w.map((v,b)=>[v,b]).sort((a,b)=>b[0]-a[0]).slice(0,4),s=k.reduce((a,b)=>a+b[0],0),q=k.map(a=>Math.round(a[0]/s*255));q[0]+=255-q.reduce((a,b)=>a+b,0);return[k.map(a=>a[1]),q]});
+  for(const[f,L]of Object.entries(LOD)){const out=[],head=[L.length];const st=[];for(const bud of L){let ix=[];for(let part=0;part<4;part++){const T=m.T.filter(t=>m.M[t[0]]===part);if(!T.length)continue;let I=new Uint32Array(T.flat());const goal=bud[part]*3;if(I.length>goal){let r=S.simplifyWithAttributes(I,P,3,A,5,[.25,.25,.25,.5,.5],null,goal,1,part===1?['Permissive']:['Permissive'].filter(()=>bud[0]<500))[0];if(r.length>goal*1.25)r=S.simplifyWithAttributes(I,P,3,A,5,[.12,.12,.12,.2,.2],null,goal,1,['Permissive'])[0];if(r.length>goal*1.4)r=S.simplifySloppy(I,P,3,null,goal,1)[0];I=r}ix.push(...I)}
+      ix=new Uint32Array(ix);const[map,nv]=E.reorderMesh(ix,true,true);const p=new Int16Array(nv*3),nr=new Int8Array(nv*3),uv=new Uint16Array(nv*2),bi=new Uint8Array(nv*4),bw=new Uint8Array(nv*4);for(let i=0;i<n;i++){const j=map[i];if(j===0xffffffff)continue;for(let c=0;c<3;c++){p[j*3+c]=Math.round(P[i*3+c]*16000/1);nr[j*3+c]=Math.round(m.N[i][c]*127)}uv[j*2]=m.U[i][0]*65535;uv[j*2+1]=m.U[i][1]*65535;bi.set(W[i][0],j*4);bw.set(W[i][1],j*4)}
+      head.push(nv,ix.length);st.push(ix.length/3);for(const a of[p,uv,Uint16Array.from(ix),nr,bi,bw]){const b=Buffer.from(a.buffer,a.byteOffset,a.byteLength);out.push(b);if(b.length%4)out.push(Buffer.alloc(4-b.length%4))}}
+    const z=gzipSync(Buffer.concat([Buffer.from(Uint32Array.from(head).buffer),...out]),{level:9});fs.writeFileSync(`${O}/${name}_${f}.bin`,z);console.log(name,f,'tris',st.join(' '),'verts',head.filter((_,i)=>i%2).join(' '),'KB',z.length>>10)}
+  for(const[a,b]of[['_1024','_1024'],['_512','_512'],['_n','_n']])fs.copyFileSync(`${D}/${name}${a}.webp`,`${O}/${name}${b}.webp`)}
+for(const s of[1024,512])if(fs.existsSync(`${D}/faces_${s}.webp`))fs.copyFileSync(`${D}/faces_${s}.webp`,`${O}/faces_${s}.webp`);
+// the list of people with their skin colours, when step 3 (movements) was not run again
+{const f=O+'/people.json';if(fs.existsSync(f)){const j=JSON.parse(fs.readFileSync(f));j.cast=cast;fs.writeFileSync(f,JSON.stringify(j))}}

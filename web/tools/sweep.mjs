@@ -1,0 +1,9 @@
+// Rides every road on paper: samples the ground every 25 cm along five lines per road and reports sudden steps and holes.
+// usage: node tools/sweep.mjs [limit m]
+import {chromium} from 'playwright-core';import {addNear} from './near.mjs';
+const b=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist']}),p=await b.newPage({viewport:{width:640,height:360}});p.on('pageerror',e=>console.log('ERR',e.message));
+await p.goto(`http://127.0.0.1:${process.env.PORT||8420}/?q=low`);await p.waitForFunction(()=>window.__ready,null,{timeout:40000});
+await p.evaluate(()=>__galli.stop());await addNear(p);
+const r=await p.evaluate(async L=>{const w=__galli.world,out=[];let n=0,none=0;const R=[...w.roads].sort((a,b)=>Math.floor(a.p[0]/128)-Math.floor(b.p[0]/128)||a.p[1]-b.p[1]);for(const r of R){const last=[null,null,null,null,null];for(let i=0;i+3<r.p.length;i+=2){const ax=r.p[i],az=r.p[i+1],dx=r.p[i+2]-ax,dz=r.p[i+3]-az,l=Math.hypot(dx,dz);if(l<.01)continue;for(let t=0;t<l;t+=.25){const mx=ax+dx*t/l,mz=az+dz*t/l;if(!w.within(mx,mz,3)){last.fill(null);continue}await near(mx,mz,70);[-.42,-.2,0,.2,.42].forEach((o,k)=>{const x=mx-dz/l*o*r.w,z=mz+dx/l*o*r.w;if(!w.within(x,z,3)){last[k]=null;return}const y=w.height(x,z);n++;if(y===null){none++;last[k]=null;return}if(last[k]!==null&&Math.abs(y-last[k])>L)out.push([+(y-last[k]).toFixed(2),x|0,z|0,r.c,r.w,o]);last[k]=y})}}}
+  out.sort((a,b)=>Math.abs(b[0])-Math.abs(a[0]));const cl={};for(const q of out){const k=Math.round(q[1]/25)+','+Math.round(q[2]/25);(cl[k]=cl[k]||{n:0,q}).n++}return{samples:n,noGround:none,steps:out.length,places:Object.values(cl).length,worst:Object.values(cl).slice(0,30).map(c=>[c.n,...c.q].join(' '))}},+(process.argv[2]||.3));
+console.log(JSON.stringify(r,null,1));await b.close();

@@ -1,0 +1,38 @@
+{
+  "asset_revision": "v001_r008",
+  "review_date": "2026-10-13",
+  "status": "PASS_WITH_DOCUMENTED_ARTISTIC_AND_ENGINE_LIMITS",
+  "inspected_original_renders": [
+    "front_threequarter.png",
+    "rear_threequarter.png",
+    "side_profile_r3.png",
+    "front_detail.png",
+    "cabin_detail.png",
+    "interior_component_study.png",
+    "lod1.png",
+    "lod2.png",
+    "paint_brick_red.png"
+  ],
+  "verified_visible_features": [
+    "Full vehicle silhouette and coherent four-wheel placement",
+    "No visible manufacturer emblems, model badges, tyre brands or real registration lettering",
+    "Rear C-pillar/hatch corner surfaces and windshield-to-A-pillar return present",
+    "B-pillar coverage and continuous door shutlines",
+    "Headlight faces intact, with no prior blue face intersections",
+    "Inner wheelhouse backing prevents bright see-through gaps",
+    "Side presentation includes the complete vehicle",
+    "Rounded simplified RHD interior components visible in separate study",
+    "LOD1 retains authored body, LOD2 preserves placement and gross envelope"
+  ],
+  "qualifications": [
+    "Original inspired interpretation, not a factory-exact model",
+    "Raised simplified lamp housings and artist-authored body panel transitions",
+    "Basic cabin for viewing through glazing; not a finished first-person cockpit",
+    "LOD2 has visible faceting/dented-looking curved highlights when viewed close",
+    "Grainy modest-resolution CPU inspection renders; denoising disabled for RAM limits",
+    "Game-engine shader translation, collision, physics, rigging, animation and actual LOD transitions remain untested"
+  ],
+  "technical_qa_file": "qa/roundtrip_report.json",
+  "source_reference_file": "docs/reference_research.md",
+  "mesh_export_tests_omitted_due_to_ram": []
+}

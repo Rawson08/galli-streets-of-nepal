@@ -1,0 +1,7 @@
+{
+  "marker": "# cx-sketchfab",
+  "uid": "aaa58674609e40feafe816909de65ff9",
+  "status": "rejected_quarantined",
+  "reason": "Provenance unresolved: internal t5_veh and bo2_mtl/bo2_gfx names suggest a third-party game export. This is an inference; no origin permission supplied.",
+  "quarantine_path": ".trash/sketchfab/aaa58674609e40feafe816909de65ff9-game-rip-1791664122829168000"
+}

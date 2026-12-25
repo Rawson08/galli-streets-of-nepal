@@ -1,0 +1,15 @@
+{
+ "_source": "Hand-maintained; from survey guides RAJMARG_QUICK_CORRECTIONS_v006 + RAJMARG_TRANSITION_CHECK_v007 (SV 2024-05) and TRAFFIC-CHOWK-20261013-001 (SV 2024-07). Colours are visual approximations; null storeys = unresolved (keep previous). TC-* bindings by the project from camera 27.7020005,83.4662685 and western-mouth geometry (medium confidence).",
+ "w984464135": {"storeys": 2, "colour": "#d9826a", "trim": "#3fb3a8", "commercial": true, "note": "Rajmarg B1 tailor, salmon/terracotta, turquoise piers"},
+ "w984464136": {"storeys": 4, "colour": "#e6dcc4", "trim": "#8a4a3a", "commercial": true, "note": "Rajmarg B1 cream/grey, red-brown trim; billboard frames not floors"},
+ "w984446785": {"storeys": 3, "colour": "#d4d0c2", "trim": "#3a6fb0", "commercial": true, "note": "Rajmarg B3 grey/cream, blue posts"},
+ "w984446746": {"storeys": 1, "colour": "#f2f0ea", "trim": "#c0392b", "commercial": true, "note": "Rajmarg B4 white/red showroom"},
+ "w984464143": {"storeys": 2, "colour": "#f0ece0", "trim": "#c0392b", "commercial": true, "note": "Rajmarg B5 off-white/red"},
+ "w984464148": {"storeys": 2, "colour": "#c9d36a", "trim": "#f0ece0", "commercial": true, "note": "Rajmarg B6 yellow-green upper band"},
+ "w984464134": {"storeys": null, "colour": "#cfd1d0", "trim": "#5c7080", "shutter_colour": "#9ad8c0", "commercial": true, "note": "Rajmarg B2 pale grey gabled, mint shutter; storeys unresolved"},
+ "w984464127": {"storeys": null, "colour": "#d8c39a", "note": "Rajmarg B7 buff plaster; storeys unresolved"},
+ "w346319116": {"canopy": true, "canopy_h": 4.5, "roof_colour": "#5a3a2a", "note": "Rajmarg B8 high open-sided canopy, corrugated rust roof; 4.5 m height is NOT measured"},
+ "w984178195": {"storeys": 4, "colour": "#d8dcdc", "trim": "#c79a7a", "commercial": true, "glass": true, "note": "TC-B1 Saad Overseas corner, grey/white glazed panels (was 7 storeys)"},
+ "w984179705": {"storeys": 2, "colour": "#d8dcdc", "trim": "#7a7e80", "commercial": true, "glass": true, "open_top": true, "note": "TC-B2 low glazed block + open railed band under sheet roof (was 5)"},
+ "w984179704": {"storeys": 3, "colour": "#ece2c6", "trim": "#f4f2ea", "commercial": true, "note": "TC-B3 Black Forest cream frontage"}
+}

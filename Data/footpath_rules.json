@@ -1,0 +1,52 @@
+{
+ "_source": "Hand-maintained footpath rules read by Tools/footpaths.py. Playtest 2026-10-15: build the footpaths. Class widths are ESTIMATES (typical Butwal town footways 1.5-2.5 m, survey roads.csv footpath_left_m/right_m where given override them). Survey conventions 2026-10-15 (Data/survey_derived/conventions.md): Mahendra Hwy has no continuous footpath except near Hospital Line / Mahendra Chowk (-91,-539); Siddhartha has raised slab footways on the frontage side; town main roads have formal footways (slab/pavers); minor lanes have shop aprons, not footways (not built here).",
+ "classes": {
+  "trunk": {
+   "width_m": 2.0,
+   "kerb_height_m": 0.15
+  },
+  "trunk_link": {
+   "width_m": 1.5,
+   "kerb_height_m": 0.15
+  },
+  "secondary": {
+   "width_m": 1.8,
+   "kerb_height_m": 0.15
+  },
+  "tertiary": {
+   "width_m": 1.5,
+   "kerb_height_m": 0.15
+  }
+ },
+ "skip_surfaces": [
+  "unpaved",
+  "gravel",
+  "dirt",
+  "ground",
+  "earth",
+  "sand",
+  "compacted"
+ ],
+ "urban_probe_m": 12.0,
+ "urban_fraction": 0.35,
+ "setback_percentile": 10,
+ "clearance_m": 0.2,
+ "min_width_m": 0.9,
+ "min_part_length_m": 15.0,
+ "sample_m": 2.0,
+ "survey_snap_m": 12.0,
+ "exclude_names": [
+  "Mahendra"
+ ],
+ "keep_near_local_m": [
+  [
+   -91.0,
+   -539.0
+  ]
+ ],
+ "keep_near_radius_m": 40.0,
+ "exclude_parts": [
+  "609341381_0"
+ ],
+ "exclude_parts_basis": "609341381_0 = Mainabagar road from the highway island mouth: survey corridor-003 MB04/MB09 show rough yards/aprons and raised strips, no formal continuous sidewalk; its mouth has its own footways along the kerb returns (level_overrides islands). The auto sidewalk crossed the flared mouth (playtest 2026-10-15: \"the mainabagar entrance island is also all fucked up\")."
+}

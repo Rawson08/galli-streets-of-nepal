@@ -1,0 +1,60 @@
+{
+  "producer": "5.2.1 LTS",
+  "glb_files": [
+    {
+      "part_id": "utility_pole__connected4_h8p0",
+      "file": "exports/utility_pole__connected4_h8p0.glb",
+      "triangles": 2548,
+      "single_mesh_single_node": true,
+      "identity_transform": true,
+      "roundtrip_bound_error_m": 0.0,
+      "normal_max_length_error": 6.968025556552959e-08,
+      "finite_positions_normals_uv0": true,
+      "roles": [
+        "Metal",
+        "Concrete",
+        "Trim"
+      ],
+      "anchors_extras_roundtrip": true,
+      "pass": true
+    },
+    {
+      "part_id": "cable_bundle_sag__anchorbound_4x24mm",
+      "file": "exports/cable_bundle_sag__anchorbound_4x24mm.glb",
+      "triangles": 2992,
+      "single_mesh_single_node": true,
+      "identity_transform": true,
+      "roundtrip_bound_error_m": 0.0,
+      "normal_max_length_error": 9.278980539484394e-08,
+      "finite_positions_normals_uv0": true,
+      "roles": [
+        "Plastic"
+      ],
+      "anchors_extras_roundtrip": true,
+      "pass": true
+    },
+    {
+      "part_id": "water_tank_ribbed__r0p58_h1p45_seated_lid",
+      "file": "exports/water_tank_ribbed__r0p58_h1p45_seated_lid.glb",
+      "triangles": 2888,
+      "single_mesh_single_node": true,
+      "identity_transform": true,
+      "roundtrip_bound_error_m": 0.0,
+      "normal_max_length_error": 7.742234342522636e-08,
+      "finite_positions_normals_uv0": true,
+      "roles": [
+        "Plastic",
+        "Metal"
+      ],
+      "anchors_extras_roundtrip": true,
+      "pass": true
+    }
+  ],
+  "saved_blend_reopened": true,
+  "repeated_poles_share_mesh": true,
+  "four_parallel_cables_share_mesh": true,
+  "tank_body_geometry_sha256": "92a22329bb0f1ae830cddbe1fd4e09e48984215f326a982587f17cc1a27a5b0a",
+  "tank_body_matches_prior_snapshot": true,
+  "unreal_tested": false,
+  "pass": true
+}

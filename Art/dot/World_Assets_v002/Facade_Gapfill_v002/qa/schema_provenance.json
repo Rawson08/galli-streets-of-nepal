@@ -1,0 +1,6 @@
+{
+  "source": "Art\\dot\\Galli_Reference_Index_v009_r4\\recipe.schema.json",
+  "sha256": "0a1dca3479c36281f5c423549d10f7e23651724ca2143e1b3bec7ae78ec8911e",
+  "extension": "recipe.schema.extended.json",
+  "change": "Adds only galli_world_v002 to allowed package_id pattern and a new schema ID; frozen original unchanged"
+}

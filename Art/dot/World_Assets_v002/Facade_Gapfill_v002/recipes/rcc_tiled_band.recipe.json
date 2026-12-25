@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0.0",
+  "units": "m",
+  "coordinate_frame": "BLENDER_X_RIGHT_Y_INWARD_Z_UP",
+  "rotation_order": "XYZ",
+  "placements": [
+    {
+      "placement_id": "post_left",
+      "asset_ref": {
+        "package_id": "galli_v003",
+        "asset_id": "wall_pillar",
+        "variant_id": "w0p30_h3p00_d0p25",
+        "lod": "BASE",
+        "material_preset": null
+      },
+      "position_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "source_binding": null,
+      "notes": "Illustrative local assembly coordinates, not a site placement."
+    },
+    {
+      "placement_id": "post_right",
+      "asset_ref": {
+        "package_id": "galli_v003",
+        "asset_id": "wall_pillar",
+        "variant_id": "w0p30_h3p00_d0p25",
+        "lod": "BASE",
+        "material_preset": null
+      },
+      "position_m": [
+        3.3,
+        0,
+        0
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "source_binding": null,
+      "notes": "Illustrative local assembly coordinates, not a site placement."
+    },
+    {
+      "placement_id": "tiled_band",
+      "asset_ref": {
+        "package_id": "galli_v003",
+        "asset_id": "floor_beam",
+        "variant_id": "w3p00_h0p25_d0p25",
+        "lod": "BASE",
+        "material_preset": null
+      },
+      "position_m": [
+        0.3,
+        0,
+        2.75
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "source_binding": null,
+      "notes": "Illustrative local assembly coordinates, not a site placement."
+    },
+    {
+      "placement_id": "shutter",
+      "asset_ref": {
+        "package_id": "galli_v004",
+        "asset_id": "rolling_shutter",
+        "variant_id": "w3p00_h2p70",
+        "lod": "LOD0",
+        "material_preset": null
+      },
+      "position_m": [
+        0.3,
+        0,
+        0
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "source_binding": null,
+      "notes": "Illustrative local assembly coordinates, not a site placement.",
+      "lod_pair": [
+        {
+          "package_id": "galli_v004",
+          "asset_id": "rolling_shutter",
+          "variant_id": "w3p00_h2p70",
+          "lod": "LOD0",
+          "material_preset": null
+        },
+        {
+          "package_id": "galli_v004",
+          "asset_id": "rolling_shutter",
+          "variant_id": "w3p00_h2p70",
+          "lod": "LOD1",
+          "material_preset": null
+        }
+      ]
+    }
+  ]
+}

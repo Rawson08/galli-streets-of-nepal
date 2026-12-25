@@ -1,0 +1,176 @@
+{
+  "assembly_id": "illustrative_connected_span_v006",
+  "units": "metres",
+  "source_binding": {
+    "osm_id": null,
+    "source_id": null,
+    "source_revision": null,
+    "survey_date": null,
+    "survey_date_precision": null
+  },
+  "instances": [
+    {
+      "instance_id": "pole_a",
+      "asset_id": "utility_pole",
+      "variant_id": "connected4_h8p0",
+      "position_m": [
+        -0.8,
+        -0.13,
+        0.0
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "instance_id": "pole_b",
+      "asset_id": "utility_pole",
+      "variant_id": "connected4_h8p0",
+      "position_m": [
+        -0.8,
+        6.87,
+        0.0
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "instance_id": "span_ab",
+      "asset_id": "cable_bundle_sag",
+      "variant_id": "anchorbound_4x24mm",
+      "position_m": [
+        -0.6399999856948853,
+        -0.03999999165534973,
+        7.697000026702881
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "cable": 1,
+      "start": {
+        "instance": "pole_a",
+        "anchor": "span_pos_y_01",
+        "world_position_m": [
+          -0.6399999856948853,
+          -0.03999999165534973,
+          7.697000026702881
+        ]
+      },
+      "end": {
+        "instance": "pole_b",
+        "anchor": "span_neg_y_01",
+        "world_position_m": [
+          -0.6399999856948853,
+          7.039999961853027,
+          7.697000026702881
+        ]
+      },
+      "endpoint_error_m": 0.0,
+      "analytic_tangent_dot_start": 1.0,
+      "analytic_tangent_dot_end": 1.0,
+      "radius_m": 0.012
+    },
+    {
+      "cable": 2,
+      "start": {
+        "instance": "pole_a",
+        "anchor": "span_pos_y_02",
+        "world_position_m": [
+          -0.2133333683013916,
+          -0.03999999165534973,
+          7.697000026702881
+        ]
+      },
+      "end": {
+        "instance": "pole_b",
+        "anchor": "span_neg_y_02",
+        "world_position_m": [
+          -0.2133333683013916,
+          7.039999961853027,
+          7.697000026702881
+        ]
+      },
+      "endpoint_error_m": 0.0,
+      "analytic_tangent_dot_start": 1.0,
+      "analytic_tangent_dot_end": 1.0,
+      "radius_m": 0.012
+    },
+    {
+      "cable": 3,
+      "start": {
+        "instance": "pole_a",
+        "anchor": "span_pos_y_03",
+        "world_position_m": [
+          0.21333330869674683,
+          -0.03999999165534973,
+          7.697000026702881
+        ]
+      },
+      "end": {
+        "instance": "pole_b",
+        "anchor": "span_neg_y_03",
+        "world_position_m": [
+          0.21333330869674683,
+          7.039999961853027,
+          7.697000026702881
+        ]
+      },
+      "endpoint_error_m": 0.0,
+      "analytic_tangent_dot_start": 1.0,
+      "analytic_tangent_dot_end": 1.0,
+      "radius_m": 0.012
+    },
+    {
+      "cable": 4,
+      "start": {
+        "instance": "pole_a",
+        "anchor": "span_pos_y_04",
+        "world_position_m": [
+          0.64000004529953,
+          -0.03999999165534973,
+          7.697000026702881
+        ]
+      },
+      "end": {
+        "instance": "pole_b",
+        "anchor": "span_neg_y_04",
+        "world_position_m": [
+          0.64000004529953,
+          7.039999961853027,
+          7.697000026702881
+        ]
+      },
+      "endpoint_error_m": 0.0,
+      "analytic_tangent_dot_start": 1.0,
+      "analytic_tangent_dot_end": 1.0,
+      "radius_m": 0.012
+    }
+  ],
+  "regeneration_note": "Changing pole transforms/radius/count requires regenerating cable shape from named anchors. Do not stretch the exported span to force a fit."
+}

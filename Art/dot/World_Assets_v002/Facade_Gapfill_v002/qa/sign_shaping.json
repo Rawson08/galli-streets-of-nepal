@@ -1,0 +1,262 @@
+{
+  "font_not_bundled": true,
+  "status": "PASS",
+  "engine": "WPF FormattedText ne-NP; software raster; visual review PASS in qa/VISUAL_REVIEW.md",
+  "signs": [
+    {
+      "font_version": 6.91,
+      "meaning": "Sample grocery; fictional generic text",
+      "layout": "Single whole phrase, left-to-right, proper system Indic shaping; no per-character placement, phone/address, real logo or asserted shop identity",
+      "source_binding": null,
+      "glyph_runs": [
+        {
+          "cluster_map": [
+            0,
+            1,
+            1,
+            3,
+            3,
+            5,
+            6,
+            6,
+            8,
+            8,
+            10,
+            10
+          ],
+          "characters": "नमुना किराना",
+          "glyph_indices": [
+            147,
+            152,
+            469,
+            147,
+            545,
+            3,
+            873,
+            128,
+            154,
+            545,
+            147,
+            545
+          ],
+          "font_uri": "file:///C:/WINDOWS/FONTS/MANGALB.TTF"
+        }
+      ],
+      "background": "#124B43",
+      "font_sha256": "c7a90d300a722fffc5a83704f81090e786633c4db86ffafcf9a0b0ee96246120",
+      "fictional": true,
+      "accent": "#E7AA52",
+      "canvas_px": [
+        2048,
+        336
+      ],
+      "text": "नमुना किराना",
+      "model_face_m": [
+        2.93,
+        0.48
+      ],
+      "id": "sample_grocer",
+      "font_not_bundled": true,
+      "foreground": "#F8EFD8",
+      "font_family": "Mangal Bold",
+      "text_bounds_px": [
+        578.6380004882812,
+        64.0,
+        890.7239379882812,
+        208.0
+      ],
+      "files": {
+        "mask": "signs/sample_grocer__TextMask.png",
+        "artwork": "signs/sample_grocer__Artwork.png",
+        "outlined_svg": "signs/sample_grocer__Outlined.svg"
+      },
+      "codepoints": [
+        "U+0928",
+        "U+092E",
+        "U+0941",
+        "U+0928",
+        "U+093E",
+        "U+0020",
+        "U+0915",
+        "U+093F",
+        "U+0930",
+        "U+093E",
+        "U+0928",
+        "U+093E"
+      ]
+    },
+    {
+      "font_version": 6.91,
+      "meaning": "Sample clothing shop; fictional generic text",
+      "layout": "Single whole phrase, left-to-right, proper system Indic shaping; no per-character placement, phone/address, real logo or asserted shop identity",
+      "source_binding": null,
+      "glyph_runs": [
+        {
+          "cluster_map": [
+            0,
+            1,
+            1,
+            3,
+            3,
+            5,
+            6,
+            7,
+            8,
+            8,
+            10,
+            11,
+            12,
+            13
+          ],
+          "characters": "नमुना कपडा पसल",
+          "glyph_indices": [
+            147,
+            152,
+            469,
+            147,
+            545,
+            3,
+            128,
+            148,
+            140,
+            545,
+            3,
+            148,
+            160,
+            155
+          ],
+          "font_uri": "file:///C:/WINDOWS/FONTS/MANGALB.TTF"
+        }
+      ],
+      "background": "#23324D",
+      "font_sha256": "c7a90d300a722fffc5a83704f81090e786633c4db86ffafcf9a0b0ee96246120",
+      "fictional": true,
+      "accent": "#B9CABC",
+      "canvas_px": [
+        2048,
+        336
+      ],
+      "text": "नमुना कपडा पसल",
+      "model_face_m": [
+        2.93,
+        0.48
+      ],
+      "id": "sample_clothing",
+      "font_not_bundled": true,
+      "foreground": "#FAF1DC",
+      "font_family": "Mangal Bold",
+      "text_bounds_px": [
+        271.7926940917969,
+        64.0,
+        1504.4145812988281,
+        208.0
+      ],
+      "files": {
+        "mask": "signs/sample_clothing__TextMask.png",
+        "artwork": "signs/sample_clothing__Artwork.png",
+        "outlined_svg": "signs/sample_clothing__Outlined.svg"
+      },
+      "codepoints": [
+        "U+0928",
+        "U+092E",
+        "U+0941",
+        "U+0928",
+        "U+093E",
+        "U+0020",
+        "U+0915",
+        "U+092A",
+        "U+0921",
+        "U+093E",
+        "U+0020",
+        "U+092A",
+        "U+0938",
+        "U+0932"
+      ]
+    },
+    {
+      "font_version": 6.91,
+      "meaning": "Sample eatery; fictional generic text",
+      "layout": "Single whole phrase, left-to-right, proper system Indic shaping; no per-character placement, phone/address, real logo or asserted shop identity",
+      "source_binding": null,
+      "glyph_runs": [
+        {
+          "cluster_map": [
+            0,
+            1,
+            1,
+            3,
+            3,
+            5,
+            6,
+            6,
+            8,
+            9,
+            9,
+            11,
+            12
+          ],
+          "characters": "नमुना भोजनालय",
+          "glyph_indices": [
+            147,
+            152,
+            469,
+            147,
+            545,
+            3,
+            151,
+            554,
+            135,
+            147,
+            545,
+            155,
+            153
+          ],
+          "font_uri": "file:///C:/WINDOWS/FONTS/MANGALB.TTF"
+        }
+      ],
+      "background": "#F3E5C9",
+      "font_sha256": "c7a90d300a722fffc5a83704f81090e786633c4db86ffafcf9a0b0ee96246120",
+      "fictional": true,
+      "accent": "#A85E3F",
+      "canvas_px": [
+        2048,
+        336
+      ],
+      "text": "नमुना भोजनालय",
+      "model_face_m": [
+        2.93,
+        0.48
+      ],
+      "id": "sample_eatery",
+      "font_not_bundled": true,
+      "foreground": "#613C2D",
+      "font_family": "Mangal Bold",
+      "text_bounds_px": [
+        470.2859191894531,
+        64.00000762939453,
+        1107.4281921386719,
+        207.99999237060547
+      ],
+      "files": {
+        "mask": "signs/sample_eatery__TextMask.png",
+        "artwork": "signs/sample_eatery__Artwork.png",
+        "outlined_svg": "signs/sample_eatery__Outlined.svg"
+      },
+      "codepoints": [
+        "U+0928",
+        "U+092E",
+        "U+0941",
+        "U+0928",
+        "U+093E",
+        "U+0020",
+        "U+092D",
+        "U+094B",
+        "U+091C",
+        "U+0928",
+        "U+093E",
+        "U+0932",
+        "U+092F"
+      ]
+    }
+  ]
+}

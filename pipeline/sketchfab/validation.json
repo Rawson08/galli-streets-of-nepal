@@ -1,0 +1,16 @@
+{
+  "marker": "# cx-sketchfab",
+  "passed": true,
+  "errors": [],
+  "accepted_models": 39,
+  "licences": {
+    "CC Attribution": 39
+  },
+  "archive_bytes": 447744952,
+  "extracted_bytes": 492000328,
+  "total_staging_bytes": 939938259,
+  "quarantined_models": 2,
+  "fetched_unique_model_archives": 41,
+  "credential_output_check_passed": true,
+  "game_files_modified": false
+}

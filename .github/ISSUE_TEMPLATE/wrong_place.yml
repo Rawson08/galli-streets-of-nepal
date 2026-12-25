@@ -1,0 +1,29 @@
+name: Wrong or missing place
+description: A street, building, bridge, landmark or shop that doesn't match reality (2024 or later)
+labels: ["map accuracy"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Real places only, backed by evidence: a Street View link or a photo you took.
+        Please don't post faces, number plates or anyone's private address.
+  - type: input
+    id: where
+    attributes:
+      label: Where in the game?
+      description: The teleport name (T key), or describe the spot. A screenshot helps.
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong or missing?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: A Google Street View link (with its capture date), an OSM link, or your own photo with the month and year.
+    validations:
+      required: true

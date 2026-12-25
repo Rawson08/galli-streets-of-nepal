@@ -1,0 +1,1820 @@
+[
+  {
+    "ref": {
+      "package_id": "galli_v003",
+      "asset_id": "balcony_rail",
+      "variant_id": "w2p50_h1p00_d0p90",
+      "lod": "BASE",
+      "material_preset": null
+    },
+    "file": "Art\\dot\\Galli_Parts_v003\\exports\\balcony_rail_w2p50_h1p00_d0p90.glb",
+    "relative_path": "exports/balcony_rail_w2p50_h1p00_d0p90.glb",
+    "bytes": 29312,
+    "sha256": "a0c1f0a40da2acc60d4664891a0b4d493ec1498da141793b052c5448bf231de5",
+    "metrics": {
+      "triangles": 384,
+      "envelope_xyz_m": [
+        2.5,
+        0.8999999761581421,
+        1
+      ],
+      "bounds_min_xyz_m": [
+        0,
+        -0.8999999761581421,
+        0
+      ],
+      "bounds_max_xyz_m": [
+        2.5,
+        0,
+        1
+      ],
+      "dimensions_basis": "reported_envelope",
+      "material_roles": [
+        "Bars",
+        "Frame"
+      ],
+      "material_roles_basis": "authored_roles",
+      "mesh_objects": 1,
+      "qa_reported": {
+        "triangles": 384,
+        "vertices": 256,
+        "closed_shells": 32,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0,
+        "all_shells_outward": true,
+        "uv0_finite_0_1": true,
+        "single_mesh_object": true,
+        "single_mesh_datablock": true,
+        "identity_transform": true,
+        "budget": 500,
+        "budget_pass": true,
+        "material_roles": [
+          "Bars",
+          "Frame"
+        ],
+        "bounds_min_m": [
+          0,
+          -0.8999999761581421,
+          0
+        ],
+        "bounds_max_m": [
+          2.5,
+          0,
+          1
+        ],
+        "envelope_m": [
+          2.5,
+          0.8999999761581421,
+          1
+        ],
+        "collision": "not_authored_in_this_export; engine-side assignment pending",
+        "lightmap_uv": "not_authored",
+        "LOD1": "not_in_first_priority_pack",
+        "normals": "outward closed solid shells; source face normals checked"
+      }
+    },
+    "pivot": "bottom-left nominal opening/part on wall plane Y=0; documented sill/cap overhangs can extend below/left/front of pivot"
+  },
+  {
+    "ref": {
+      "package_id": "galli_v003",
+      "asset_id": "parapet",
+      "variant_id": "w2p40_h0p80_d0p20",
+      "lod": "BASE",
+      "material_preset": null
+    },
+    "file": "Art\\dot\\Galli_Parts_v003\\exports\\parapet_w2p40_h0p80_d0p20.glb",
+    "relative_path": "exports/parapet_w2p40_h0p80_d0p20.glb",
+    "bytes": 3852,
+    "sha256": "c6524e5570123d02c3f78a6afb67b1e7db616ca8fa212338a04981a42a885c34",
+    "metrics": {
+      "triangles": 24,
+      "envelope_xyz_m": [
+        2.4400000758469105,
+        0.27000001445412636,
+        0.8550000190734863
+      ],
+      "bounds_min_xyz_m": [
+        -0.019999999552965164,
+        -0.03500000014901161,
+        0
+      ],
+      "bounds_max_xyz_m": [
+        2.4200000762939453,
+        0.23500001430511475,
+        0.8550000190734863
+      ],
+      "dimensions_basis": "reported_envelope",
+      "material_roles": [
+        "Concrete",
+        "Plaster"
+      ],
+      "material_roles_basis": "authored_roles",
+      "mesh_objects": 1,
+      "qa_reported": {
+        "triangles": 24,
+        "vertices": 16,
+        "closed_shells": 2,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0,
+        "all_shells_outward": true,
+        "uv0_finite_0_1": true,
+        "single_mesh_object": true,
+        "single_mesh_datablock": true,
+        "identity_transform": true,
+        "budget": 100,
+        "budget_pass": true,
+        "material_roles": [
+          "Concrete",
+          "Plaster"
+        ],
+        "bounds_min_m": [
+          -0.019999999552965164,
+          -0.03500000014901161,
+          0
+        ],
+        "bounds_max_m": [
+          2.4200000762939453,
+          0.23500001430511475,
+          0.8550000190734863
+        ],
+        "envelope_m": [
+          2.4400000758469105,
+          0.27000001445412636,
+          0.8550000190734863
+        ],
+        "collision": "not_authored_in_this_export; engine-side assignment pending",
+        "lightmap_uv": "not_authored",
+        "LOD1": "not_in_first_priority_pack",
+        "normals": "outward closed solid shells; source face normals checked"
+      }
+    },
+    "pivot": "bottom-left nominal opening/part on wall plane Y=0; documented sill/cap overhangs can extend below/left/front of pivot"
+  },
+  {
+    "ref": {
+      "package_id": "galli_v003",
+      "asset_id": "wall_pillar",
+      "variant_id": "w0p30_h3p00_d0p25",
+      "lod": "BASE",
+      "material_preset": null
+    },
+    "file": "Art\\dot\\Galli_Parts_v003\\exports\\wall_pillar_w0p30_h3p00_d0p25.glb",
+    "relative_path": "exports/wall_pillar_w0p30_h3p00_d0p25.glb",
+    "bytes": 4784,
+    "sha256": "8d417e4ce7d84c3fba85466ac9252e212b99c3fc1a99556e1f36a619d8c44e15",
+    "metrics": {
+      "triangles": 44,
+      "envelope_xyz_m": [
+        0.30000001192092896,
+        0.25,
+        3
+      ],
+      "bounds_min_xyz_m": [
+        0,
+        0,
+        0
+      ],
+      "bounds_max_xyz_m": [
+        0.30000001192092896,
+        0.25,
+        3
+      ],
+      "dimensions_basis": "reported_envelope",
+      "material_roles": [
+        "Concrete"
+      ],
+      "material_roles_basis": "authored_roles",
+      "mesh_objects": 1,
+      "qa_reported": {
+        "triangles": 44,
+        "vertices": 24,
+        "closed_shells": 1,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0,
+        "all_shells_outward": true,
+        "uv0_finite_0_1": true,
+        "single_mesh_object": true,
+        "single_mesh_datablock": true,
+        "identity_transform": true,
+        "budget": 100,
+        "budget_pass": true,
+        "material_roles": [
+          "Concrete"
+        ],
+        "bounds_min_m": [
+          0,
+          0,
+          0
+        ],
+        "bounds_max_m": [
+          0.30000001192092896,
+          0.25,
+          3
+        ],
+        "envelope_m": [
+          0.30000001192092896,
+          0.25,
+          3
+        ],
+        "collision": "not_authored_in_this_export; engine-side assignment pending",
+        "lightmap_uv": "not_authored",
+        "LOD1": "not_in_first_priority_pack",
+        "normals": "outward closed solid shells; source face normals checked"
+      }
+    },
+    "pivot": "bottom-left nominal opening/part on wall plane Y=0; documented sill/cap overhangs can extend below/left/front of pivot"
+  },
+  {
+    "ref": {
+      "package_id": "galli_v003",
+      "asset_id": "floor_beam",
+      "variant_id": "w3p00_h0p25_d0p25",
+      "lod": "BASE",
+      "material_preset": null
+    },
+    "file": "Art\\dot\\Galli_Parts_v003\\exports\\floor_beam_w3p00_h0p25_d0p25.glb",
+    "relative_path": "exports/floor_beam_w3p00_h0p25_d0p25.glb",
+    "bytes": 4764,
+    "sha256": "5aa11a9a6252cd3c3ba26d870241e4bc5a1ff7ef300ded025f48e712826ca460",
+    "metrics": {
+      "triangles": 44,
+      "envelope_xyz_m": [
+        3,
+        0.25,
+        0.25
+      ],
+      "bounds_min_xyz_m": [
+        0,
+        0,
+        0
+      ],
+      "bounds_max_xyz_m": [
+        3,
+        0.25,
+        0.25
+      ],
+      "dimensions_basis": "reported_envelope",
+      "material_roles": [
+        "Concrete"
+      ],
+      "material_roles_basis": "authored_roles",
+      "mesh_objects": 1,
+      "qa_reported": {
+        "triangles": 44,
+        "vertices": 24,
+        "closed_shells": 1,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0,
+        "all_shells_outward": true,
+        "uv0_finite_0_1": true,
+        "single_mesh_object": true,
+        "single_mesh_datablock": true,
+        "identity_transform": true,
+        "budget": 100,
+        "budget_pass": true,
+        "material_roles": [
+          "Concrete"
+        ],
+        "bounds_min_m": [
+          0,
+          0,
+          0
+        ],
+        "bounds_max_m": [
+          3,
+          0.25,
+          0.25
+        ],
+        "envelope_m": [
+          3,
+          0.25,
+          0.25
+        ],
+        "collision": "not_authored_in_this_export; engine-side assignment pending",
+        "lightmap_uv": "not_authored",
+        "LOD1": "not_in_first_priority_pack",
+        "normals": "outward closed solid shells; source face normals checked"
+      }
+    },
+    "pivot": "bottom-left nominal opening/part on wall plane Y=0; documented sill/cap overhangs can extend below/left/front of pivot"
+  },
+  {
+    "ref": {
+      "package_id": "galli_v004",
+      "asset_id": "window_grill",
+      "variant_id": "w1p20_h1p40",
+      "lod": "LOD0",
+      "material_preset": null
+    },
+    "file": "Art\\dot\\Galli_QualityPairs_v004\\exports\\window_grill_w1p20_h1p40_LOD0.glb",
+    "relative_path": "exports/window_grill_w1p20_h1p40_LOD0.glb",
+    "bytes": 53892,
+    "sha256": "f2b918c45b288ca9e93d1da486dbbd981c67c2bdc8ae47423b6622baa25f1f2e",
+    "metrics": {
+      "triangles": 660,
+      "envelope_xyz_m": [
+        1.300000000745058,
+        0.2199999988079071,
+        1.4449999779462814
+      ],
+      "bounds_min_xyz_m": [
+        -0.05000000074505806,
+        -0.06499999761581421,
+        -0.04500000178813934
+      ],
+      "bounds_max_xyz_m": [
+        1.25,
+        0.1550000011920929,
+        1.399999976158142
+      ],
+      "dimensions_basis": "reported_envelope",
+      "material_roles": [
+        "Frame",
+        "Glass",
+        "Bars",
+        "Trim"
+      ],
+      "material_roles_basis": "authored_roles",
+      "mesh_objects": 1,
+      "qa_reported": {
+        "triangles": 660,
+        "source_closed_shells": 15,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0,
+        "outward_shells": true,
+        "uv0_finite_0_1": true,
+        "material_roles": [
+          "Frame",
+          "Glass",
+          "Bars",
+          "Trim"
+        ],
+        "bounds_min_m": [
+          -0.05000000074505806,
+          -0.06499999761581421,
+          -0.04500000178813934
+        ],
+        "bounds_max_m": [
+          1.25,
+          0.1550000011920929,
+          1.399999976158142
+        ],
+        "envelope_m": [
+          1.300000000745058,
+          0.2199999988079071,
+          1.4449999779462814
+        ],
+        "one_mesh_object": true,
+        "identity_transform": true
+      }
+    },
+    "pivot": "bottom-left nominal opening on wall plane Y=0"
+  },
+  {
+    "ref": {
+      "package_id": "galli_v004",
+      "asset_id": "window_grill",
+      "variant_id": "w1p20_h1p40",
+      "lod": "LOD1",
+      "material_preset": null
+    },
+    "file": "Art\\dot\\Galli_QualityPairs_v004\\exports\\window_grill_w1p20_h1p40_LOD1.glb",
+    "relative_path": "exports/window_grill_w1p20_h1p40_LOD1.glb",
+    "bytes": 16628,
+    "sha256": "b348a4d553b0e345561a7ebb566f8d31ecbacc6d76e3c79da8ba5a277c21983e",
+    "metrics": {
+      "triangles": 180,
+      "envelope_xyz_m": [
+        1.300000000745058,
+        0.2199999988079071,
+        1.4449999779462814
+      ],
+      "bounds_min_xyz_m": [
+        -0.05000000074505806,
+        -0.06499999761581421,
+        -0.04500000178813934
+      ],
+      "bounds_max_xyz_m": [
+        1.25,
+        0.1550000011920929,
+        1.399999976158142
+      ],
+      "dimensions_basis": "reported_envelope",
+      "material_roles": [
+        "Frame",
+        "Glass",
+        "Bars",
+        "Trim"
+      ],
+      "material_roles_basis": "authored_roles",
+      "mesh_objects": 1,
+      "qa_reported": {
+        "triangles": 180,
+        "source_closed_shells": 15,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0,
+        "outward_shells": true,
+        "uv0_finite_0_1": true,
+        "material_roles": [
+          "Frame",
+          "Glass",
+          "Bars",
+          "Trim"
+        ],
+        "bounds_min_m": [
+          -0.05000000074505806,
+          -0.06499999761581421,
+          -0.04500000178813934
+        ],
+        "bounds_max_m": [
+          1.25,
+          0.1550000011920929,
+          1.399999976158142
+        ],
+        "envelope_m": [
+          1.300000000745058,
+          0.2199999988079071,
+          1.4449999779462814
+        ],
+        "one_mesh_object": true,
+        "identity_transform": true
+      }
+    },
+    "pivot": "bottom-left nominal opening on wall plane Y=0"
+  },
+  {
+    "ref": {
+      "package_id": "galli_v004",
+      "asset_id": "window_grill",
+      "variant_id": "w1p60_h1p40",
+      "lod": "LOD0",
+      "material_preset": null
+    },
+    "file": "Art\\dot\\Galli_QualityPairs_v004\\exports\\window_grill_w1p60_h1p40_LOD0.glb",
+    "relative_path": "exports/window_grill_w1p60_h1p40_LOD0.glb",
+    "bytes": 60976,
+    "sha256": "e1be35f14f2668799c027803504aa3b6fdd0b12021bfafd1cd3c49ced202689c",
+    "metrics": {
+      "triangles": 748,
+      "envelope_xyz_m": [
+        1.7000000961124897,
+        0.2199999988079071,
+        1.4449999779462814
+      ],
+      "bounds_min_xyz_m": [
+        -0.05000000074505806,
+        -0.06499999761581421,
+        -0.04500000178813934
+      ],
+      "bounds_max_xyz_m": [
+        1.6500000953674316,
+        0.1550000011920929,
+        1.399999976158142
+      ],
+      "dimensions_basis": "reported_envelope",
+      "material_roles": [
+        "Frame",
+        "Glass",
+        "Bars",
+        "Trim"
+      ],
+      "material_roles_basis": "authored_roles",
+      "mesh_objects": 1,
+      "qa_reported": {
+        "triangles": 748,
+        "source_closed_shells": 17,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0,
+        "outward_shells": true,
+        "uv0_finite_0_1": true,
+        "material_roles": [
+          "Frame",
+          "Glass",
+          "Bars",
+          "Trim"
+        ],
+        "bounds_min_m": [
+          -0.05000000074505806,
+          -0.06499999761581421,
+          -0.04500000178813934
+        ],
+        "bounds_max_m": [
+          1.6500000953674316,
+          0.1550000011920929,
+          1.399999976158142
+        ],
+        "envelope_m": [
+          1.7000000961124897,
+          0.2199999988079071,
+          1.4449999779462814
+        ],
+        "one_mesh_object": true,
+        "identity_transform": true
+      }
+    },
+    "pivot": "bottom-left nominal opening on wall plane Y=0"
+  },
+  {
+    "ref": {
+      "package_id": "galli_v004",
+      "asset_id": "window_grill",
+      "variant_id": "w1p60_h1p40",
+      "lod": "LOD1",
+      "material_preset": null
+    },
+    "file": "Art\\dot\\Galli_QualityPairs_v004\\exports\\window_grill_w1p60_h1p40_LOD1.glb",
+    "relative_path": "exports/window_grill_w1p60_h1p40_LOD1.glb",
+    "bytes": 18320,
+    "sha256": "8a85c200323859a9f01fb8bb5ca3074fa1871f3beda13057c1fe36b8c6722b6d",
+    "metrics": {
+      "triangles": 204,
+      "envelope_xyz_m": [
+        1.7000000961124897,
+        0.2199999988079071,
+        1.4449999779462814
+      ],
+      "bounds_min_xyz_m": [
+        -0.05000000074505806,
+        -0.06499999761581421,
+        -0.04500000178813934
+      ],
+      "bounds_max_xyz_m": [
+        1.6500000953674316,
+        0.1550000011920929,
+        1.399999976158142
+      ],
+      "dimensions_basis": "reported_envelope",
+      "material_roles": [
+        "Frame",
+        "Glass",
+        "Bars",
+        "Trim"
+      ],
+      "material_roles_basis": "authored_roles",
+      "mesh_objects": 1,
+      "qa_reported": {
+        "triangles": 204,
+        "source_closed_shells": 17,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0,
+        "outward_shells": true,
+        "uv0_finite_0_1": true,
+        "material_roles": [
+          "Frame",
+          "Glass",
+          "Bars",
+          "Trim"
+        ],
+        "bounds_min_m": [
+          -0.05000000074505806,
+          -0.06499999761581421,
+          -0.04500000178813934
+        ],
+        "bounds_max_m": [
+          1.6500000953674316,
+          0.1550000011920929,
+          1.399999976158142
+        ],
+        "envelope_m": [
+          1.7000000961124897,
+          0.2199999988079071,
+          1.4449999779462814
+        ],
+        "one_mesh_object": true,
+        "identity_transform": true
+      }
+    },
+    "pivot": "bottom-left nominal opening on wall plane Y=0"
+  },
+  {
+    "ref": {
+      "package_id": "galli_v004",
+      "asset_id": "rolling_shutter",
+      "variant_id": "w2p70_h2p70",
+      "lod": "LOD0",
+      "material_preset": null
+    },
+    "file": "Art\\dot\\Galli_QualityPairs_v004\\exports\\rolling_shutter_w2p70_h2p70_LOD0.glb",
+    "relative_path": "exports/rolling_shutter_w2p70_h2p70_LOD0.glb",
+    "bytes": 194660,
+    "sha256": "1535fc9ad431025cddc708b051ed8ea1114e5015e2a3578d4d5dbb7c0970f695",
+    "metrics": {
+      "triangles": 2612,
+      "envelope_xyz_m": [
+        2.700000047683716,
+        0.23000000789761543,
+        2.700000047683716
+      ],
+      "bounds_min_xyz_m": [
+        0,
+        -0.019999999552965164,
+        0
+      ],
+      "bounds_max_xyz_m": [
+        2.700000047683716,
+        0.21000000834465027,
+        2.700000047683716
+      ],
+      "dimensions_basis": "reported_envelope",
+      "material_roles": [
+        "Frame",
+        "ShutterSlat",
+        "ShutterHood",
+        "Metal"
+      ],
+      "material_roles_basis": "authored_roles",
+      "mesh_objects": 1,
+      "qa_reported": {
+        "triangles": 2612,
+        "source_closed_shells": 31,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0,
+        "outward_shells": true,
+        "uv0_finite_0_1": true,
+        "material_roles": [
+          "Frame",
+          "ShutterSlat",
+          "ShutterHood",
+          "Metal"
+        ],
+        "bounds_min_m": [
+          0,
+          -0.019999999552965164,
+          0
+        ],
+        "bounds_max_m": [
+          2.700000047683716,
+          0.21000000834465027,
+          2.700000047683716
+        ],
+        "envelope_m": [
+          2.700000047683716,
+          0.23000000789761543,
+          2.700000047683716
+        ],
+        "one_mesh_object": true,
+        "identity_transform": true
+      }
+    },
+    "pivot": "bottom-left nominal opening on wall plane Y=0"
+  },
+  {
+    "ref": {
+      "package_id": "galli_v004",
+      "asset_id": "rolling_shutter",
+      "variant_id": "w2p70_h2p70",
+      "lod": "LOD1",
+      "material_preset": null
+    },
+    "file": "Art\\dot\\Galli_QualityPairs_v004\\exports\\rolling_shutter_w2p70_h2p70_LOD1.glb",
+    "relative_path": "exports/rolling_shutter_w2p70_h2p70_LOD1.glb",
+    "bytes": 52552,
+    "sha256": "62ad93ae76f3cb50d94640b5bff40b4597b8b749652532b949ed6fe6c8c8d29a",
+    "metrics": {
+      "triangles": 788,
+      "envelope_xyz_m": [
+        2.700000047683716,
+        0.23000000789761543,
+        2.700000047683716
+      ],
+      "bounds_min_xyz_m": [
+        0,
+        -0.019999999552965164,
+        0
+      ],
+      "bounds_max_xyz_m": [
+        2.700000047683716,
+        0.21000000834465027,
+        2.700000047683716
+      ],
+      "dimensions_basis": "reported_envelope",
+      "material_roles": [
+        "Frame",
+        "ShutterSlat",
+        "ShutterHood",
+        "Metal"
+      ],
+      "material_roles_basis": "authored_roles",
+      "mesh_objects": 1,
+      "qa_reported": {
+        "triangles": 788,
+        "source_closed_shells": 31,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0,
+        "outward_shells": true,
+        "uv0_finite_0_1": true,
+        "material_roles": [
+          "Frame",
+          "ShutterSlat",
+          "ShutterHood",
+          "Metal"
+        ],
+        "bounds_min_m": [
+          0,
+          -0.019999999552965164,
+          0
+        ],
+        "bounds_max_m": [
+          2.700000047683716,
+          0.21000000834465027,
+          2.700000047683716
+        ],
+        "envelope_m": [
+          2.700000047683716,
+          0.23000000789761543,
+          2.700000047683716
+        ],
+        "one_mesh_object": true,
+        "identity_transform": true
+      }
+    },
+    "pivot": "bottom-left nominal opening on wall plane Y=0"
+  },
+  {
+    "ref": {
+      "package_id": "galli_v004",
+      "asset_id": "rolling_shutter",
+      "variant_id": "w3p00_h2p70",
+      "lod": "LOD0",
+      "material_preset": null
+    },
+    "file": "Art\\dot\\Galli_QualityPairs_v004\\exports\\rolling_shutter_w3p00_h2p70_LOD0.glb",
+    "relative_path": "exports/rolling_shutter_w3p00_h2p70_LOD0.glb",
+    "bytes": 194628,
+    "sha256": "b369e9110281bbac6048d1b93ce250d77fe5389db384c20683e47298665765c3",
+    "metrics": {
+      "triangles": 2612,
+      "envelope_xyz_m": [
+        3,
+        0.23000000789761543,
+        2.700000047683716
+      ],
+      "bounds_min_xyz_m": [
+        0,
+        -0.019999999552965164,
+        0
+      ],
+      "bounds_max_xyz_m": [
+        3,
+        0.21000000834465027,
+        2.700000047683716
+      ],
+      "dimensions_basis": "reported_envelope",
+      "material_roles": [
+        "Frame",
+        "ShutterSlat",
+        "ShutterHood",
+        "Metal"
+      ],
+      "material_roles_basis": "authored_roles",
+      "mesh_objects": 1,
+      "qa_reported": {
+        "triangles": 2612,
+        "source_closed_shells": 31,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0,
+        "outward_shells": true,
+        "uv0_finite_0_1": true,
+        "material_roles": [
+          "Frame",
+          "ShutterSlat",
+          "ShutterHood",
+          "Metal"
+        ],
+        "bounds_min_m": [
+          0,
+          -0.019999999552965164,
+          0
+        ],
+        "bounds_max_m": [
+          3,
+          0.21000000834465027,
+          2.700000047683716
+        ],
+        "envelope_m": [
+          3,
+          0.23000000789761543,
+          2.700000047683716
+        ],
+        "one_mesh_object": true,
+        "identity_transform": true
+      }
+    },
+    "pivot": "bottom-left nominal opening on wall plane Y=0"
+  },
+  {
+    "ref": {
+      "package_id": "galli_v004",
+      "asset_id": "rolling_shutter",
+      "variant_id": "w3p00_h2p70",
+      "lod": "LOD1",
+      "material_preset": null
+    },
+    "file": "Art\\dot\\Galli_QualityPairs_v004\\exports\\rolling_shutter_w3p00_h2p70_LOD1.glb",
+    "relative_path": "exports/rolling_shutter_w3p00_h2p70_LOD1.glb",
+    "bytes": 52520,
+    "sha256": "7b96f58f6cc7ce2cc4395472661aa417c3a99e8b34c1274f1f6cc79adc34ab10",
+    "metrics": {
+      "triangles": 788,
+      "envelope_xyz_m": [
+        3,
+        0.23000000789761543,
+        2.700000047683716
+      ],
+      "bounds_min_xyz_m": [
+        0,
+        -0.019999999552965164,
+        0
+      ],
+      "bounds_max_xyz_m": [
+        3,
+        0.21000000834465027,
+        2.700000047683716
+      ],
+      "dimensions_basis": "reported_envelope",
+      "material_roles": [
+        "Frame",
+        "ShutterSlat",
+        "ShutterHood",
+        "Metal"
+      ],
+      "material_roles_basis": "authored_roles",
+      "mesh_objects": 1,
+      "qa_reported": {
+        "triangles": 788,
+        "source_closed_shells": 31,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0,
+        "outward_shells": true,
+        "uv0_finite_0_1": true,
+        "material_roles": [
+          "Frame",
+          "ShutterSlat",
+          "ShutterHood",
+          "Metal"
+        ],
+        "bounds_min_m": [
+          0,
+          -0.019999999552965164,
+          0
+        ],
+        "bounds_max_m": [
+          3,
+          0.21000000834465027,
+          2.700000047683716
+        ],
+        "envelope_m": [
+          3,
+          0.23000000789761543,
+          2.700000047683716
+        ],
+        "one_mesh_object": true,
+        "identity_transform": true
+      }
+    },
+    "pivot": "bottom-left nominal opening on wall plane Y=0"
+  },
+  {
+    "ref": {
+      "package_id": "galli_v005",
+      "asset_id": "wood_house_door",
+      "variant_id": "w1p00_h2p20",
+      "lod": "LOD0",
+      "material_preset": null
+    },
+    "file": "Art\\dot\\Galli_Parts_v005\\exports\\wood_house_door_w1p00_h2p20__LOD0.glb",
+    "relative_path": "exports/wood_house_door_w1p00_h2p20__LOD0.glb",
+    "bytes": 129288,
+    "sha256": "809c877de351a4d9054bfb53470a8976915f45759e45957aba31d71d64689ac0",
+    "metrics": {
+      "triangles": 1788,
+      "envelope_xyz_m": [
+        1,
+        0.21700000762939453,
+        2.200000047683716
+      ],
+      "bounds_min_xyz_m": [
+        0,
+        -0.13199999928474426,
+        0
+      ],
+      "bounds_max_xyz_m": [
+        1,
+        0.08500000834465027,
+        2.200000047683716
+      ],
+      "dimensions_basis": "reported_envelope",
+      "material_roles": [
+        "Wood",
+        "Metal"
+      ],
+      "material_roles_basis": "authored_roles",
+      "mesh_objects": 1,
+      "qa_reported": {
+        "triangles": 1788,
+        "vertices": 976,
+        "closed_shells": 41,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0,
+        "all_shells_outward": true,
+        "uv0_finite_0_1": true,
+        "minimum_shell_volume_m3": 5.090706480010755e-8,
+        "single_mesh_object": true,
+        "single_mesh_datablock": true,
+        "identity_transform": true,
+        "budget": 2500,
+        "budget_pass": true,
+        "budget_provisional": true,
+        "material_roles": [
+          "Wood",
+          "Metal"
+        ],
+        "bounds_min_m": [
+          0,
+          -0.13199999928474426,
+          0
+        ],
+        "bounds_max_m": [
+          1,
+          0.08500000834465027,
+          2.200000047683716
+        ],
+        "envelope_m": [
+          1,
+          0.21700000762939453,
+          2.200000047683716
+        ],
+        "collision": "not_authored",
+        "lightmap_uv": "not_authored",
+        "normals": "outward closed solid component shells; touching/intersecting assembly shells intentional",
+        "lod_pair_bounds_error_m": 0
+      }
+    },
+    "pivot": "bottom-left nominal opening/part at wall plane Y=0; overhangs documented in bounds"
+  },
+  {
+    "ref": {
+      "package_id": "galli_v005",
+      "asset_id": "wood_house_door",
+      "variant_id": "w1p00_h2p20",
+      "lod": "LOD1",
+      "material_preset": null
+    },
+    "file": "Art\\dot\\Galli_Parts_v005\\exports\\wood_house_door_w1p00_h2p20__LOD1.glb",
+    "relative_path": "exports/wood_house_door_w1p00_h2p20__LOD1.glb",
+    "bytes": 27028,
+    "sha256": "0df434a8093333d3084825360a599e461e4f10032b03b9a07d634af94c252eb0",
+    "metrics": {
+      "triangles": 364,
+      "envelope_xyz_m": [
+        1,
+        0.21700000762939453,
+        2.200000047683716
+      ],
+      "bounds_min_xyz_m": [
+        0,
+        -0.13199999928474426,
+        0
+      ],
+      "bounds_max_xyz_m": [
+        1,
+        0.08500000834465027,
+        2.200000047683716
+      ],
+      "dimensions_basis": "reported_envelope",
+      "material_roles": [
+        "Wood",
+        "Metal"
+      ],
+      "material_roles_basis": "authored_roles",
+      "mesh_objects": 1,
+      "qa_reported": {
+        "triangles": 364,
+        "vertices": 232,
+        "closed_shells": 25,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0,
+        "all_shells_outward": true,
+        "uv0_finite_0_1": true,
+        "minimum_shell_volume_m3": 0.000009189425186933428,
+        "single_mesh_object": true,
+        "single_mesh_datablock": true,
+        "identity_transform": true,
+        "budget": 600,
+        "budget_pass": true,
+        "budget_provisional": true,
+        "material_roles": [
+          "Wood",
+          "Metal"
+        ],
+        "bounds_min_m": [
+          0,
+          -0.13199999928474426,
+          0
+        ],
+        "bounds_max_m": [
+          1,
+          0.08500000834465027,
+          2.200000047683716
+        ],
+        "envelope_m": [
+          1,
+          0.21700000762939453,
+          2.200000047683716
+        ],
+        "collision": "not_authored",
+        "lightmap_uv": "not_authored",
+        "normals": "outward closed solid component shells; touching/intersecting assembly shells intentional",
+        "lod_pair_bounds_error_m": 0
+      }
+    },
+    "pivot": "bottom-left nominal opening/part at wall plane Y=0; overhangs documented in bounds"
+  },
+  {
+    "ref": {
+      "package_id": "galli_v005",
+      "asset_id": "shop_glass_front",
+      "variant_id": "w3p00_h2p70",
+      "lod": "LOD0",
+      "material_preset": null
+    },
+    "file": "Art\\dot\\Galli_Parts_v005\\exports\\shop_glass_front_w3p00_h2p70__LOD0.glb",
+    "relative_path": "exports/shop_glass_front_w3p00_h2p70__LOD0.glb",
+    "bytes": 117068,
+    "sha256": "a251b74d3adefa491d95d7273ba2e870b547803c8de1abb4827f12fddf016199",
+    "metrics": {
+      "triangles": 1500,
+      "envelope_xyz_m": [
+        3,
+        0.19200000166893005,
+        2.700000047683716
+      ],
+      "bounds_min_xyz_m": [
+        0,
+        -0.12700000405311584,
+        0
+      ],
+      "bounds_max_xyz_m": [
+        3,
+        0.06499999761581421,
+        2.700000047683716
+      ],
+      "dimensions_basis": "reported_envelope",
+      "material_roles": [
+        "Glass",
+        "Frame",
+        "Metal"
+      ],
+      "material_roles_basis": "authored_roles",
+      "mesh_objects": 1,
+      "qa_reported": {
+        "triangles": 1500,
+        "vertices": 824,
+        "closed_shells": 37,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0,
+        "all_shells_outward": true,
+        "uv0_finite_0_1": true,
+        "minimum_shell_volume_m3": 0.000036205877433955825,
+        "single_mesh_object": true,
+        "single_mesh_datablock": true,
+        "identity_transform": true,
+        "budget": 2200,
+        "budget_pass": true,
+        "budget_provisional": true,
+        "material_roles": [
+          "Glass",
+          "Frame",
+          "Metal"
+        ],
+        "bounds_min_m": [
+          0,
+          -0.12700000405311584,
+          0
+        ],
+        "bounds_max_m": [
+          3,
+          0.06499999761581421,
+          2.700000047683716
+        ],
+        "envelope_m": [
+          3,
+          0.19200000166893005,
+          2.700000047683716
+        ],
+        "collision": "not_authored",
+        "lightmap_uv": "not_authored",
+        "normals": "outward closed solid component shells; touching/intersecting assembly shells intentional",
+        "lod_pair_bounds_error_m": 0
+      }
+    },
+    "pivot": "bottom-left nominal opening/part at wall plane Y=0; overhangs documented in bounds"
+  },
+  {
+    "ref": {
+      "package_id": "galli_v005",
+      "asset_id": "shop_glass_front",
+      "variant_id": "w3p00_h2p70",
+      "lod": "LOD1",
+      "material_preset": null
+    },
+    "file": "Art\\dot\\Galli_Parts_v005\\exports\\shop_glass_front_w3p00_h2p70__LOD1.glb",
+    "relative_path": "exports/shop_glass_front_w3p00_h2p70__LOD1.glb",
+    "bytes": 18716,
+    "sha256": "d9c5f628a22e7d72f925455015095fd4d7a6a4f11cae8255ed7f5b039eadbd61",
+    "metrics": {
+      "triangles": 216,
+      "envelope_xyz_m": [
+        3,
+        0.19200000166893005,
+        2.700000047683716
+      ],
+      "bounds_min_xyz_m": [
+        0,
+        -0.12700000405311584,
+        0
+      ],
+      "bounds_max_xyz_m": [
+        3,
+        0.06499999761581421,
+        2.700000047683716
+      ],
+      "dimensions_basis": "reported_envelope",
+      "material_roles": [
+        "Glass",
+        "Frame",
+        "Metal"
+      ],
+      "material_roles_basis": "authored_roles",
+      "mesh_objects": 1,
+      "qa_reported": {
+        "triangles": 216,
+        "vertices": 144,
+        "closed_shells": 18,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0,
+        "all_shells_outward": true,
+        "uv0_finite_0_1": true,
+        "minimum_shell_volume_m3": 0.000037499840192856126,
+        "single_mesh_object": true,
+        "single_mesh_datablock": true,
+        "identity_transform": true,
+        "budget": 400,
+        "budget_pass": true,
+        "budget_provisional": true,
+        "material_roles": [
+          "Glass",
+          "Frame",
+          "Metal"
+        ],
+        "bounds_min_m": [
+          0,
+          -0.12700000405311584,
+          0
+        ],
+        "bounds_max_m": [
+          3,
+          0.06499999761581421,
+          2.700000047683716
+        ],
+        "envelope_m": [
+          3,
+          0.19200000166893005,
+          2.700000047683716
+        ],
+        "collision": "not_authored",
+        "lightmap_uv": "not_authored",
+        "normals": "outward closed solid component shells; touching/intersecting assembly shells intentional",
+        "lod_pair_bounds_error_m": 0
+      }
+    },
+    "pivot": "bottom-left nominal opening/part at wall plane Y=0; overhangs documented in bounds"
+  },
+  {
+    "ref": {
+      "package_id": "galli_v005",
+      "asset_id": "signboard_frame",
+      "variant_id": "w1p00_h0p55",
+      "lod": "LOD0",
+      "material_preset": null
+    },
+    "file": "Art\\dot\\Galli_Parts_v005\\exports\\signboard_frame_w1p00_h0p55__LOD0.glb",
+    "relative_path": "exports/signboard_frame_w1p00_h0p55__LOD0.glb",
+    "bytes": 44736,
+    "sha256": "246da3dc82ee588c34330b2de3b37bdaca124fd23178af0b1c6c09fbf7f619c7",
+    "metrics": {
+      "triangles": 584,
+      "envelope_xyz_m": [
+        1,
+        0.12000000104308128,
+        0.550000011920929
+      ],
+      "bounds_min_xyz_m": [
+        0,
+        -0.10000000149011612,
+        0
+      ],
+      "bounds_max_xyz_m": [
+        1,
+        0.019999999552965164,
+        0.550000011920929
+      ],
+      "dimensions_basis": "reported_envelope",
+      "material_roles": [
+        "Metal",
+        "SignFace",
+        "Frame"
+      ],
+      "material_roles_basis": "authored_roles",
+      "mesh_objects": 1,
+      "qa_reported": {
+        "triangles": 584,
+        "vertices": 320,
+        "closed_shells": 14,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0,
+        "all_shells_outward": true,
+        "uv0_finite_0_1": true,
+        "minimum_shell_volume_m3": 1.4398731674789535e-7,
+        "single_mesh_object": true,
+        "single_mesh_datablock": true,
+        "identity_transform": true,
+        "budget": 1300,
+        "budget_pass": true,
+        "budget_provisional": true,
+        "material_roles": [
+          "Metal",
+          "SignFace",
+          "Frame"
+        ],
+        "bounds_min_m": [
+          0,
+          -0.10000000149011612,
+          0
+        ],
+        "bounds_max_m": [
+          1,
+          0.019999999552965164,
+          0.550000011920929
+        ],
+        "envelope_m": [
+          1,
+          0.12000000104308128,
+          0.550000011920929
+        ],
+        "collision": "not_authored",
+        "lightmap_uv": "not_authored",
+        "normals": "outward closed solid component shells; touching/intersecting assembly shells intentional",
+        "lod_pair_bounds_error_m": 0
+      }
+    },
+    "pivot": "bottom-left nominal opening/part at wall plane Y=0; overhangs documented in bounds"
+  },
+  {
+    "ref": {
+      "package_id": "galli_v005",
+      "asset_id": "signboard_frame",
+      "variant_id": "w1p00_h0p55",
+      "lod": "LOD1",
+      "material_preset": null
+    },
+    "file": "Art\\dot\\Galli_Parts_v005\\exports\\signboard_frame_w1p00_h0p55__LOD1.glb",
+    "relative_path": "exports/signboard_frame_w1p00_h0p55__LOD1.glb",
+    "bytes": 8612,
+    "sha256": "f3980a8859846130d6d465db2513210271c6a733a94b11fda19bd2b8f0175718",
+    "metrics": {
+      "triangles": 72,
+      "envelope_xyz_m": [
+        1,
+        0.12000000104308128,
+        0.550000011920929
+      ],
+      "bounds_min_xyz_m": [
+        0,
+        -0.10000000149011612,
+        0
+      ],
+      "bounds_max_xyz_m": [
+        1,
+        0.019999999552965164,
+        0.550000011920929
+      ],
+      "dimensions_basis": "reported_envelope",
+      "material_roles": [
+        "Metal",
+        "SignFace",
+        "Frame"
+      ],
+      "material_roles_basis": "authored_roles",
+      "mesh_objects": 1,
+      "qa_reported": {
+        "triangles": 72,
+        "vertices": 48,
+        "closed_shells": 6,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0,
+        "all_shells_outward": true,
+        "uv0_finite_0_1": true,
+        "minimum_shell_volume_m3": 0.00029999963222073395,
+        "single_mesh_object": true,
+        "single_mesh_datablock": true,
+        "identity_transform": true,
+        "budget": 300,
+        "budget_pass": true,
+        "budget_provisional": true,
+        "material_roles": [
+          "Metal",
+          "SignFace",
+          "Frame"
+        ],
+        "bounds_min_m": [
+          0,
+          -0.10000000149011612,
+          0
+        ],
+        "bounds_max_m": [
+          1,
+          0.019999999552965164,
+          0.550000011920929
+        ],
+        "envelope_m": [
+          1,
+          0.12000000104308128,
+          0.550000011920929
+        ],
+        "collision": "not_authored",
+        "lightmap_uv": "not_authored",
+        "normals": "outward closed solid component shells; touching/intersecting assembly shells intentional",
+        "lod_pair_bounds_error_m": 0
+      }
+    },
+    "pivot": "bottom-left nominal opening/part at wall plane Y=0; overhangs documented in bounds"
+  },
+  {
+    "ref": {
+      "package_id": "galli_v005",
+      "asset_id": "signboard_frame",
+      "variant_id": "w2p00_h0p55",
+      "lod": "LOD0",
+      "material_preset": null
+    },
+    "file": "Art\\dot\\Galli_Parts_v005\\exports\\signboard_frame_w2p00_h0p55__LOD0.glb",
+    "relative_path": "exports/signboard_frame_w2p00_h0p55__LOD0.glb",
+    "bytes": 48072,
+    "sha256": "72cb55dd000c1b070c2f64d0eb8eeb6ab3345ef5e303b8ff6d6db8b0d26b5367",
+    "metrics": {
+      "triangles": 628,
+      "envelope_xyz_m": [
+        2,
+        0.12000000104308128,
+        0.550000011920929
+      ],
+      "bounds_min_xyz_m": [
+        0,
+        -0.10000000149011612,
+        0
+      ],
+      "bounds_max_xyz_m": [
+        2,
+        0.019999999552965164,
+        0.550000011920929
+      ],
+      "dimensions_basis": "reported_envelope",
+      "material_roles": [
+        "Metal",
+        "SignFace",
+        "Frame"
+      ],
+      "material_roles_basis": "authored_roles",
+      "mesh_objects": 1,
+      "qa_reported": {
+        "triangles": 628,
+        "vertices": 344,
+        "closed_shells": 15,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0,
+        "all_shells_outward": true,
+        "uv0_finite_0_1": true,
+        "minimum_shell_volume_m3": 1.4398731674789535e-7,
+        "single_mesh_object": true,
+        "single_mesh_datablock": true,
+        "identity_transform": true,
+        "budget": 1300,
+        "budget_pass": true,
+        "budget_provisional": true,
+        "material_roles": [
+          "Metal",
+          "SignFace",
+          "Frame"
+        ],
+        "bounds_min_m": [
+          0,
+          -0.10000000149011612,
+          0
+        ],
+        "bounds_max_m": [
+          2,
+          0.019999999552965164,
+          0.550000011920929
+        ],
+        "envelope_m": [
+          2,
+          0.12000000104308128,
+          0.550000011920929
+        ],
+        "collision": "not_authored",
+        "lightmap_uv": "not_authored",
+        "normals": "outward closed solid component shells; touching/intersecting assembly shells intentional",
+        "lod_pair_bounds_error_m": 0
+      }
+    },
+    "pivot": "bottom-left nominal opening/part at wall plane Y=0; overhangs documented in bounds"
+  },
+  {
+    "ref": {
+      "package_id": "galli_v005",
+      "asset_id": "signboard_frame",
+      "variant_id": "w2p00_h0p55",
+      "lod": "LOD1",
+      "material_preset": null
+    },
+    "file": "Art\\dot\\Galli_Parts_v005\\exports\\signboard_frame_w2p00_h0p55__LOD1.glb",
+    "relative_path": "exports/signboard_frame_w2p00_h0p55__LOD1.glb",
+    "bytes": 9456,
+    "sha256": "82fbec9ff981f408668d35bb952360aa8dd17b8dcb3dcba1d55892b6fa1810be",
+    "metrics": {
+      "triangles": 84,
+      "envelope_xyz_m": [
+        2,
+        0.12000000104308128,
+        0.550000011920929
+      ],
+      "bounds_min_xyz_m": [
+        0,
+        -0.10000000149011612,
+        0
+      ],
+      "bounds_max_xyz_m": [
+        2,
+        0.019999999552965164,
+        0.550000011920929
+      ],
+      "dimensions_basis": "reported_envelope",
+      "material_roles": [
+        "Metal",
+        "SignFace",
+        "Frame"
+      ],
+      "material_roles_basis": "authored_roles",
+      "mesh_objects": 1,
+      "qa_reported": {
+        "triangles": 84,
+        "vertices": 56,
+        "closed_shells": 7,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0,
+        "all_shells_outward": true,
+        "uv0_finite_0_1": true,
+        "minimum_shell_volume_m3": 0.0002999995030773343,
+        "single_mesh_object": true,
+        "single_mesh_datablock": true,
+        "identity_transform": true,
+        "budget": 300,
+        "budget_pass": true,
+        "budget_provisional": true,
+        "material_roles": [
+          "Metal",
+          "SignFace",
+          "Frame"
+        ],
+        "bounds_min_m": [
+          0,
+          -0.10000000149011612,
+          0
+        ],
+        "bounds_max_m": [
+          2,
+          0.019999999552965164,
+          0.550000011920929
+        ],
+        "envelope_m": [
+          2,
+          0.12000000104308128,
+          0.550000011920929
+        ],
+        "collision": "not_authored",
+        "lightmap_uv": "not_authored",
+        "normals": "outward closed solid component shells; touching/intersecting assembly shells intentional",
+        "lod_pair_bounds_error_m": 0
+      }
+    },
+    "pivot": "bottom-left nominal opening/part at wall plane Y=0; overhangs documented in bounds"
+  },
+  {
+    "ref": {
+      "package_id": "galli_v005",
+      "asset_id": "signboard_frame",
+      "variant_id": "w3p00_h0p55",
+      "lod": "LOD0",
+      "material_preset": null
+    },
+    "file": "Art\\dot\\Galli_Parts_v005\\exports\\signboard_frame_w3p00_h0p55__LOD0.glb",
+    "relative_path": "exports/signboard_frame_w3p00_h0p55__LOD0.glb",
+    "bytes": 51408,
+    "sha256": "a698d2b67cc7e80cb8acd60720f4630177908ed1303175bac15196347a82c501",
+    "metrics": {
+      "triangles": 672,
+      "envelope_xyz_m": [
+        3,
+        0.12000000104308128,
+        0.550000011920929
+      ],
+      "bounds_min_xyz_m": [
+        0,
+        -0.10000000149011612,
+        0
+      ],
+      "bounds_max_xyz_m": [
+        3,
+        0.019999999552965164,
+        0.550000011920929
+      ],
+      "dimensions_basis": "reported_envelope",
+      "material_roles": [
+        "Metal",
+        "SignFace",
+        "Frame"
+      ],
+      "material_roles_basis": "authored_roles",
+      "mesh_objects": 1,
+      "qa_reported": {
+        "triangles": 672,
+        "vertices": 368,
+        "closed_shells": 16,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0,
+        "all_shells_outward": true,
+        "uv0_finite_0_1": true,
+        "minimum_shell_volume_m3": 1.4396782302176544e-7,
+        "single_mesh_object": true,
+        "single_mesh_datablock": true,
+        "identity_transform": true,
+        "budget": 1300,
+        "budget_pass": true,
+        "budget_provisional": true,
+        "material_roles": [
+          "Metal",
+          "SignFace",
+          "Frame"
+        ],
+        "bounds_min_m": [
+          0,
+          -0.10000000149011612,
+          0
+        ],
+        "bounds_max_m": [
+          3,
+          0.019999999552965164,
+          0.550000011920929
+        ],
+        "envelope_m": [
+          3,
+          0.12000000104308128,
+          0.550000011920929
+        ],
+        "collision": "not_authored",
+        "lightmap_uv": "not_authored",
+        "normals": "outward closed solid component shells; touching/intersecting assembly shells intentional",
+        "lod_pair_bounds_error_m": 0
+      }
+    },
+    "pivot": "bottom-left nominal opening/part at wall plane Y=0; overhangs documented in bounds"
+  },
+  {
+    "ref": {
+      "package_id": "galli_v005",
+      "asset_id": "signboard_frame",
+      "variant_id": "w3p00_h0p55",
+      "lod": "LOD1",
+      "material_preset": null
+    },
+    "file": "Art\\dot\\Galli_Parts_v005\\exports\\signboard_frame_w3p00_h0p55__LOD1.glb",
+    "relative_path": "exports/signboard_frame_w3p00_h0p55__LOD1.glb",
+    "bytes": 10296,
+    "sha256": "82601fdd60d4043e885c02a2d5a83c52f5c873e4b8b6f43b10f4e61897d5f206",
+    "metrics": {
+      "triangles": 96,
+      "envelope_xyz_m": [
+        3,
+        0.12000000104308128,
+        0.550000011920929
+      ],
+      "bounds_min_xyz_m": [
+        0,
+        -0.10000000149011612,
+        0
+      ],
+      "bounds_max_xyz_m": [
+        3,
+        0.019999999552965164,
+        0.550000011920929
+      ],
+      "dimensions_basis": "reported_envelope",
+      "material_roles": [
+        "Metal",
+        "SignFace",
+        "Frame"
+      ],
+      "material_roles_basis": "authored_roles",
+      "mesh_objects": 1,
+      "qa_reported": {
+        "triangles": 96,
+        "vertices": 64,
+        "closed_shells": 8,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0,
+        "all_shells_outward": true,
+        "uv0_finite_0_1": true,
+        "minimum_shell_volume_m3": 0.0002999995030773343,
+        "single_mesh_object": true,
+        "single_mesh_datablock": true,
+        "identity_transform": true,
+        "budget": 300,
+        "budget_pass": true,
+        "budget_provisional": true,
+        "material_roles": [
+          "Metal",
+          "SignFace",
+          "Frame"
+        ],
+        "bounds_min_m": [
+          0,
+          -0.10000000149011612,
+          0
+        ],
+        "bounds_max_m": [
+          3,
+          0.019999999552965164,
+          0.550000011920929
+        ],
+        "envelope_m": [
+          3,
+          0.12000000104308128,
+          0.550000011920929
+        ],
+        "collision": "not_authored",
+        "lightmap_uv": "not_authored",
+        "normals": "outward closed solid component shells; touching/intersecting assembly shells intentional",
+        "lod_pair_bounds_error_m": 0
+      }
+    },
+    "pivot": "bottom-left nominal opening/part at wall plane Y=0; overhangs documented in bounds"
+  },
+  {
+    "ref": {
+      "package_id": "galli_v007",
+      "asset_id": "wall_plain",
+      "variant_id": "w3p60_h3p20",
+      "lod": "BASE",
+      "material_preset": "new"
+    },
+    "file": "Art\\dot\\Galli_SurfaceStudy_v007\\exports\\wall_plain_w3p60_h3p20__new.glb",
+    "relative_path": "exports/wall_plain_w3p60_h3p20__new.glb",
+    "bytes": 3208536,
+    "sha256": "3d6f0577899f281e6673a458da970098ba8b924c7a428602812411790673658e",
+    "metrics": {
+      "triangles": 12,
+      "envelope_xyz_m": [
+        3.5999999046325684,
+        0.20000000298023224,
+        3.200000047683716
+      ],
+      "bounds_min_xyz_m": [
+        0,
+        0,
+        0
+      ],
+      "bounds_max_xyz_m": [
+        3.5999999046325684,
+        0.20000000298023224,
+        3.200000047683716
+      ],
+      "dimensions_basis": "derived_from_reported_bounds",
+      "material_roles": [
+        "Plaster"
+      ],
+      "material_roles_basis": "authored_roles",
+      "mesh_objects": null,
+      "qa_reported": {
+        "vertices": 8,
+        "polygons": 6,
+        "triangles": 12,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0,
+        "geometry_sha256": "3a01943ef37f2f732021ed2f31e30f47920b494cd4353ef720798b98178ec70a",
+        "UV0_sha256": "196c0b59e6b96319b9cbf2eea51f1d980f3cd409eb2607611f929b036b5a281f",
+        "legacy_UV0_sha256": "c41fd691e5faf46a3609ef7d336d3d71e6fe3f3560232361a3dd33c0768ec4b5",
+        "material_roles": [
+          "Plaster"
+        ],
+        "bounds_min_m": [
+          0,
+          0,
+          0
+        ],
+        "bounds_max_m": [
+          3.5999999046325684,
+          0.20000000298023224,
+          3.200000047683716
+        ]
+      }
+    },
+    "pivot": "bottom-left nominal opening at Y=0; plain wall bottom-left panel at Y=0"
+  },
+  {
+    "ref": {
+      "package_id": "galli_v007",
+      "asset_id": "wall_window_opening",
+      "variant_id": "w1p60_h1p40",
+      "lod": "BASE",
+      "material_preset": "new"
+    },
+    "file": "Art\\dot\\Galli_SurfaceStudy_v007\\exports\\wall_window_opening_w1p60_h1p40__new.glb",
+    "relative_path": "exports/wall_window_opening_w1p60_h1p40__new.glb",
+    "bytes": 2969352,
+    "sha256": "8304fc3924676bab069c365880b840d83ab9d43e03f49860c4427678b29e4215",
+    "metrics": {
+      "triangles": 64,
+      "envelope_xyz_m": [
+        3.5999999046325684,
+        0.20000000298023224,
+        3.1999999284744263
+      ],
+      "bounds_min_xyz_m": [
+        -1,
+        0,
+        -0.8999999761581421
+      ],
+      "bounds_max_xyz_m": [
+        2.5999999046325684,
+        0.20000000298023224,
+        2.299999952316284
+      ],
+      "dimensions_basis": "derived_from_reported_bounds",
+      "material_roles": [
+        "Plaster"
+      ],
+      "material_roles_basis": "authored_roles",
+      "mesh_objects": null,
+      "qa_reported": {
+        "vertices": 32,
+        "polygons": 32,
+        "triangles": 64,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0,
+        "geometry_sha256": "04768ec03860462cfe046e7e6c3475dda6879fc384270d1e4fa8935a58938aec",
+        "UV0_sha256": "51d2f3135a422ddd37cc2066ac4b95c332649e6bc777fb9e3f2833c0f1861d00",
+        "legacy_UV0_sha256": "df06d7c1feea2f2a1353746bf7a50edd16dbc7d4363bf71ac90271066ac8da8a",
+        "material_roles": [
+          "Plaster"
+        ],
+        "bounds_min_m": [
+          -1,
+          0,
+          -0.8999999761581421
+        ],
+        "bounds_max_m": [
+          2.5999999046325684,
+          0.20000000298023224,
+          2.299999952316284
+        ]
+      }
+    },
+    "pivot": "bottom-left nominal opening at Y=0; plain wall bottom-left panel at Y=0"
+  }
+]

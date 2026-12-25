@@ -1,0 +1,98 @@
+{
+ "_source": "Hand-maintained open-air market areas, read by Tools/make_market.py (via make_clutter.py). Local metres (east, north). density = share of stall cells occupied (0..1). Remove an entry to remove the market.",
+ "_template": {
+  "id": "danav_bridge_east_bazaar",
+  "name": "Open-air bazaar at the east end of the Danav River Bridge",
+  "polygon_local_m": [
+   [
+    0,
+    0
+   ],
+   [
+    40,
+    0
+   ],
+   [
+    40,
+    25
+   ],
+   [
+    0,
+    25
+   ]
+  ],
+  "density": 0.8,
+  "basis": "reference photos Jun 2024; polygon from the road agent (pending)"
+ },
+ "markets": [
+  {
+   "id": "danav_east_bazaar",
+   "name": "Danav River bazaar",
+   "polygon_local_m": [
+    [
+     -606.36,
+     -117.35
+    ],
+    [
+     -615.98,
+     -162.6
+    ],
+    [
+     -610.88,
+     -183.62
+    ],
+    [
+     -619.31,
+     -205.03
+    ],
+    [
+     -636.41,
+     -198.29
+    ],
+    [
+     -628.51,
+     -199.92
+    ],
+    [
+     -626.4,
+     -192.57
+    ],
+    [
+     -627.04,
+     -191.47
+    ],
+    [
+     -638.77,
+     -188.67
+    ],
+    [
+     -641.15,
+     -196.42
+    ],
+    [
+     -649.73,
+     -193.04
+    ],
+    [
+     -622.99,
+     -119.55
+    ],
+    [
+     -620.63,
+     -119.82
+    ],
+    [
+     -618.31,
+     -113.95
+    ],
+    [
+     -606.36,
+     -117.35
+    ]
+   ],
+   "density": 0.8,
+   "ground_patch": "danav_east_market_gravel",
+   "basis": "Street View photos Jun 2024; extent = road-agent ground patch danav_east_market_gravel (Data/ground_patches.json, roads and footprints already removed; make_market also skips carriageways / no-go / buildings), ESTIMATE"
+  }
+ ]
+}

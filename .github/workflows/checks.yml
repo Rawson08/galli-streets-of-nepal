@@ -1,0 +1,46 @@
+name: checks
+on:
+  push:
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Compile every Python file
+        run: python -m compileall -q Tools pipeline scripts galli_paths.py
+      - name: Install requirements
+        run: pip install -r requirements.txt
+      - name: Market generator self-test (needs no data)
+        run: python -I Tools/test_market.py
+      - name: No hard-coded workstation paths
+        run: |
+          if grep -rnE '[A-Za-z]:[\\/]+(Testt|Users)[\\/]' --include=*.py --include=*.sh --include=*.ps1 --include=*.bat --include=*.cpp --include=*.h --include=*.js --include=*.mjs Tools pipeline scripts Source web/src web/tools Play_Butwal.bat | grep -v '_portabilize.py\|_sanitize_provenance_json.py\|galli_paths.py\|relocate_paths.py'; then
+            echo "Use galli_paths.gp() instead of absolute paths"; exit 1; fi
+
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the browser game from the lock file
+        working-directory: web
+        run: |
+          npm ci
+          node build.mjs
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

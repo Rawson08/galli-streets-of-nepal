@@ -1,0 +1,12 @@
+// Full-detail copies for the PC game: plain GLB, one node per moving part, one named material per surface, no compression.
+// usage: node tools/ownveh/pc.mjs <out folder> <name>..   (from build/own/<name>.own, so build the vehicle first)
+import {Document,NodeIO} from '@gltf-transform/core';import {weld} from '@gltf-transform/functions';import sharp from 'sharp';import fs from 'fs';
+const[,,OUT,...names]=process.argv,NM={wf0:'wheel_fr',wf1:'wheel_fl',wr2:'wheel_rr',wr3:'wheel_rl',helm:'steering_wheel',body:'body'};
+for(const name of names){const raw=fs.readFileSync(`build/own/${name}.own`),hl=raw.readUInt32LE(0),H=JSON.parse(raw.subarray(4,4+hl)),base=4+hl,I=H.info,D=new Document,b=D.createBuffer(),s=D.createScene(name),mats={},root=D.createNode(name);s.addChild(root);let tris=0;
+ let tex=null;if(I.tex)tex=D.createTexture('livery').setMimeType('image/png').setImage(await sharp(I.tex).png().toBuffer());
+ const M=(i,t)=>{const[n,c,r,m]=H.mats[i],k=t?'livery':n;return mats[k]??=(()=>{const q=D.createMaterial(k).setBaseColorFactor(t?[1,1,1,1]:[...(n==='paint'?I.paint:c),n==='glass'?.45:n==='clear'?.25:1]).setRoughnessFactor(r).setMetallicFactor(m).setDoubleSided(true);if(t)q.setBaseColorTexture(tex);if(n==='glass'||n==='clear')q.setAlphaMode('BLEND');return q})()};
+ const parts={};for(const[p,m,n,o,t]of H.levels.near)((parts[p]??={})[t?'t'+m:m]??=[]).push([n,o]);
+ for(const p in parts){const c=p==='body'?[0,0,0]:p==='helm'?I.helm.c:I.wheels[p],nd=D.createNode(NM[p]||p).setTranslation(c),me=D.createMesh(NM[p]||p);if(p==='helm')nd.setExtras({axis:I.helm.axis});root.addChild(nd.setMesh(me));
+  for(const k in parts[p]){const t=k[0]==='t',L=parts[p][k],n=L.reduce((a,l)=>a+l[0]*3,0),P=new Float32Array(n*3),N=new Float32Array(n*3),U=new Float32Array(n*2);let i=0;tris+=n/3;for(const[cnt,o]of L){const d=new Float32Array(raw.buffer.slice(raw.byteOffset+base+o,raw.byteOffset+base+o+cnt*108));for(let v=0;v<cnt*3;v++,i++){for(let q=0;q<3;q++){P[i*3+q]=d[v*9+q]-c[q];N[i*3+q]=d[v*9+3+q]}U[i*2]=d[v*9+6];U[i*2+1]=d[v*9+7]}}
+   const A=(ty,a)=>D.createAccessor().setType(ty).setArray(a).setBuffer(b),pr=D.createPrimitive().setMaterial(M(+k.replace('t',''),t)).setAttribute('POSITION',A('VEC3',P)).setAttribute('NORMAL',A('VEC3',N));if(t)pr.setAttribute('TEXCOORD_0',A('VEC2',U));me.addPrimitive(pr)}}
+ await D.transform(weld());const o=await new NodeIO().writeBinary(D);fs.writeFileSync(`${OUT}/${name}.glb`,o);console.log(name,o.length>>10,'KB',tris,'triangles',Object.keys(mats).join(' '))}

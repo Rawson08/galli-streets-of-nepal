@@ -1,0 +1,18 @@
+// Does street life behave? Stalls block, cows block and step aside, pigeons fly up and come back, puffs work, nothing stands on a road.
+import {chromium} from 'playwright-core';
+const b=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist']});try{const p=await b.newPage({viewport:{width:844,height:390}});p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,600)));p.on('console',m=>['error','warning'].includes(m.type())&&console.log('PAGE',m.text().slice(0,300)));
+await p.goto(`http://127.0.0.1:${process.env.PORT||8420}/?q=low&touch`);await p.waitForFunction(()=>window.__people,null,{timeout:90000});
+console.log(JSON.stringify(await p.evaluate(async()=>{const g=__galli,G=g.G,L=G.life,W=g.world,R={};g.begin();g.stop();const go=async(x,z)=>{for(let i=0;i<200;i++){W.update(x,z);if(Object.keys(W.w.tiles).filter(k=>W.tileDist(...k.split('_').map(Number),x,z)<230).every(k=>W.tiles.has(k)))break;await new Promise(r=>setTimeout(r,40))}g.player.place(x,z,0);g.render();L.settle()};
+ for(const[x,z]of[[185,-20],[60,200],[-120,-60]])await go(x,z);
+ R.stalls=L.stalls.length;R.stallsOnRoad=L.stalls.filter(s=>L.road(s.x,s.z)<.3).length;R.stallsInWall=L.stalls.filter(s=>L.ins(s.x,s.y+.6,s.z)).length;
+ R.stallsBlock=L.stalls.filter(s=>{const q={x:s.x+.2,z:s.z+.1};W.collide(q,.3,s.y+.1);return Math.hypot(q.x-s.x-.2,q.z-s.z-.1)>.2}).length;
+ {const T=W.w.tile,bad=[];let loaded=0;for(const s of L.stalls){if(!W.tiles.has(Math.floor(s.x/T)+'_'+Math.floor(s.z/T)))continue;loaded++;const q={x:s.x+.2,z:s.z+.1};W.collide(q,.3,s.y+.1);if(Math.hypot(q.x-s.x-.2,q.z-s.z-.1)<=.2)bad.push([s.kind,+s.x.toFixed(1),+s.z.toFixed(1)])}R.inLoadedTiles=loaded;R.loadedButOpen=bad.slice(0,8);R.loadedButOpenCount=bad.length}
+ R.labels={};for(const l of L.list)R.labels[l.label]=(R.labels[l.label]||0)+1;
+ const homes={};for(const h of L.animals.homes)homes[h.kind]=(homes[h.kind]||0)+1;R.homes=homes;
+ // a cow with somebody riding at it
+ const near=k=>L.animals.homes.find(h=>h.kind===k&&W.height(h.x,h.z)!==null);for(const k of['cow','dog','goat']){const h=near(k);if(!h)continue;await go(h.x+14,h.z);L.animals.wake();const a=L.animals.live.filter(a=>a.kind===k).sort((a,b)=>Math.hypot(a.x-h.x,a.z-h.z)-Math.hypot(b.x-h.x,b.z-h.z))[0];if(!a){R[k]='asleep';continue}
+  const s=[a.x,a.z],q={x:a.x,z:a.z};W.collide(q,.3,a.y+.1);const blocks=Math.hypot(q.x-a.x,q.z-a.z)>.05,P=G.player,m=P.mode,v=P.v;P.mode='bike';P.v=6;P.h=-Math.PI/2;let moved=0;for(let i=0;i<150;i++){P.pos.x=s[0]+13-i*.1;P.pos.z=s[1];L.animals.tick(1/60);moved=Math.max(moved,Math.hypot(a.x-s[0],a.z-s[1]))}P.mode=m;P.v=v;R[k]={blocks,steppedAside:+moved.toFixed(2)}}
+ const s=L.birds.spots[0];if(s){await go(s.x+12,s.z);L.birds.wake();const B=L.birds,n=B.b.filter(b=>b.spot===s).length;G.player.pos.set(s.x+3,W.height(s.x,s.z)??0,s.z);let top=0;for(let i=0;i<180;i++){B.tick(1/60);for(const b of B.b)if(b.spot===s)top=Math.max(top,b.y-b.hy)}G.player.pos.x+=40;for(let i=0;i<2400;i++)B.tick(1/60);R.pigeons={n,top:+top.toFixed(1),backDown:B.b.filter(b=>b.spot===s&&b.st==='peck').length}}
+ for(const k of['steam','smoke','dust','skid','land','leaf','confetti','spark'])L.puff(0,1,0,k);L.puffs.frame();R.puffs=L.puffs.mesh.geometry.instanceCount;for(let i=0;i<600;i++)L.puffs.tick(1/60);L.puffs.frame();R.puffsAfter10s=L.puffs.mesh.geometry.instanceCount;
+ // leave and come back: the same shops, no doubled solids
+ const c0=[...W.tiles.values()].reduce((a,t)=>a+t.polys.filter(p=>p.life).length,0);R.solids=c0;R.mem=G.R?.info?.memory||g.R.info.memory;return R}),null,1))}finally{await b.close()}

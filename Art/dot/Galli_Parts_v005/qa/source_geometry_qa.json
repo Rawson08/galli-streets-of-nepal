@@ -1,0 +1,578 @@
+{
+  "producerVersion": "5.2.1 LTS",
+  "parts": {
+    "steel_house_door_w1p00_h2p20__LOD0": {
+      "triangles": 1724,
+      "vertices": 944,
+      "closed_shells": 41,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "loose_vertices": 0,
+      "all_shells_outward": true,
+      "uv0_finite_0_1": true,
+      "minimum_shell_volume_m3": 5.090706480010755e-08,
+      "single_mesh_object": true,
+      "single_mesh_datablock": true,
+      "identity_transform": true,
+      "budget": 2500,
+      "budget_pass": true,
+      "budget_provisional": true,
+      "material_roles": [
+        "Frame",
+        "Metal"
+      ],
+      "bounds_min_m": [
+        0.0,
+        -0.13199999928474426,
+        0.0
+      ],
+      "bounds_max_m": [
+        1.0,
+        0.08500000834465027,
+        2.200000047683716
+      ],
+      "envelope_m": [
+        1.0,
+        0.21700000762939453,
+        2.200000047683716
+      ],
+      "collision": "not_authored",
+      "lightmap_uv": "not_authored",
+      "normals": "outward closed solid component shells; touching/intersecting assembly shells intentional",
+      "lod_pair_bounds_error_m": 0.0
+    },
+    "steel_house_door_w1p00_h2p20__LOD1": {
+      "triangles": 304,
+      "vertices": 192,
+      "closed_shells": 20,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "loose_vertices": 0,
+      "all_shells_outward": true,
+      "uv0_finite_0_1": true,
+      "minimum_shell_volume_m3": 9.189425186933428e-06,
+      "single_mesh_object": true,
+      "single_mesh_datablock": true,
+      "identity_transform": true,
+      "budget": 600,
+      "budget_pass": true,
+      "budget_provisional": true,
+      "material_roles": [
+        "Frame",
+        "Metal"
+      ],
+      "bounds_min_m": [
+        0.0,
+        -0.13199999928474426,
+        0.0
+      ],
+      "bounds_max_m": [
+        1.0,
+        0.08500000834465027,
+        2.200000047683716
+      ],
+      "envelope_m": [
+        1.0,
+        0.21700000762939453,
+        2.200000047683716
+      ],
+      "collision": "not_authored",
+      "lightmap_uv": "not_authored",
+      "normals": "outward closed solid component shells; touching/intersecting assembly shells intentional",
+      "lod_pair_bounds_error_m": 0.0
+    },
+    "wood_house_door_w1p00_h2p20__LOD0": {
+      "triangles": 1788,
+      "vertices": 976,
+      "closed_shells": 41,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "loose_vertices": 0,
+      "all_shells_outward": true,
+      "uv0_finite_0_1": true,
+      "minimum_shell_volume_m3": 5.090706480010755e-08,
+      "single_mesh_object": true,
+      "single_mesh_datablock": true,
+      "identity_transform": true,
+      "budget": 2500,
+      "budget_pass": true,
+      "budget_provisional": true,
+      "material_roles": [
+        "Wood",
+        "Metal"
+      ],
+      "bounds_min_m": [
+        0.0,
+        -0.13199999928474426,
+        0.0
+      ],
+      "bounds_max_m": [
+        1.0,
+        0.08500000834465027,
+        2.200000047683716
+      ],
+      "envelope_m": [
+        1.0,
+        0.21700000762939453,
+        2.200000047683716
+      ],
+      "collision": "not_authored",
+      "lightmap_uv": "not_authored",
+      "normals": "outward closed solid component shells; touching/intersecting assembly shells intentional",
+      "lod_pair_bounds_error_m": 0.0
+    },
+    "wood_house_door_w1p00_h2p20__LOD1": {
+      "triangles": 364,
+      "vertices": 232,
+      "closed_shells": 25,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "loose_vertices": 0,
+      "all_shells_outward": true,
+      "uv0_finite_0_1": true,
+      "minimum_shell_volume_m3": 9.189425186933428e-06,
+      "single_mesh_object": true,
+      "single_mesh_datablock": true,
+      "identity_transform": true,
+      "budget": 600,
+      "budget_pass": true,
+      "budget_provisional": true,
+      "material_roles": [
+        "Wood",
+        "Metal"
+      ],
+      "bounds_min_m": [
+        0.0,
+        -0.13199999928474426,
+        0.0
+      ],
+      "bounds_max_m": [
+        1.0,
+        0.08500000834465027,
+        2.200000047683716
+      ],
+      "envelope_m": [
+        1.0,
+        0.21700000762939453,
+        2.200000047683716
+      ],
+      "collision": "not_authored",
+      "lightmap_uv": "not_authored",
+      "normals": "outward closed solid component shells; touching/intersecting assembly shells intentional",
+      "lod_pair_bounds_error_m": 0.0
+    },
+    "shop_glass_front_w3p00_h2p70__LOD0": {
+      "triangles": 1500,
+      "vertices": 824,
+      "closed_shells": 37,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "loose_vertices": 0,
+      "all_shells_outward": true,
+      "uv0_finite_0_1": true,
+      "minimum_shell_volume_m3": 3.6205877433955825e-05,
+      "single_mesh_object": true,
+      "single_mesh_datablock": true,
+      "identity_transform": true,
+      "budget": 2200,
+      "budget_pass": true,
+      "budget_provisional": true,
+      "material_roles": [
+        "Glass",
+        "Frame",
+        "Metal"
+      ],
+      "bounds_min_m": [
+        0.0,
+        -0.12700000405311584,
+        0.0
+      ],
+      "bounds_max_m": [
+        3.0,
+        0.06499999761581421,
+        2.700000047683716
+      ],
+      "envelope_m": [
+        3.0,
+        0.19200000166893005,
+        2.700000047683716
+      ],
+      "collision": "not_authored",
+      "lightmap_uv": "not_authored",
+      "normals": "outward closed solid component shells; touching/intersecting assembly shells intentional",
+      "lod_pair_bounds_error_m": 0.0
+    },
+    "shop_glass_front_w3p00_h2p70__LOD1": {
+      "triangles": 216,
+      "vertices": 144,
+      "closed_shells": 18,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "loose_vertices": 0,
+      "all_shells_outward": true,
+      "uv0_finite_0_1": true,
+      "minimum_shell_volume_m3": 3.7499840192856126e-05,
+      "single_mesh_object": true,
+      "single_mesh_datablock": true,
+      "identity_transform": true,
+      "budget": 400,
+      "budget_pass": true,
+      "budget_provisional": true,
+      "material_roles": [
+        "Glass",
+        "Frame",
+        "Metal"
+      ],
+      "bounds_min_m": [
+        0.0,
+        -0.12700000405311584,
+        0.0
+      ],
+      "bounds_max_m": [
+        3.0,
+        0.06499999761581421,
+        2.700000047683716
+      ],
+      "envelope_m": [
+        3.0,
+        0.19200000166893005,
+        2.700000047683716
+      ],
+      "collision": "not_authored",
+      "lightmap_uv": "not_authored",
+      "normals": "outward closed solid component shells; touching/intersecting assembly shells intentional",
+      "lod_pair_bounds_error_m": 0.0
+    },
+    "signboard_frame_w1p00_h0p55__LOD0": {
+      "triangles": 584,
+      "vertices": 320,
+      "closed_shells": 14,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "loose_vertices": 0,
+      "all_shells_outward": true,
+      "uv0_finite_0_1": true,
+      "minimum_shell_volume_m3": 1.4398731674789535e-07,
+      "single_mesh_object": true,
+      "single_mesh_datablock": true,
+      "identity_transform": true,
+      "budget": 1300,
+      "budget_pass": true,
+      "budget_provisional": true,
+      "material_roles": [
+        "Metal",
+        "SignFace",
+        "Frame"
+      ],
+      "bounds_min_m": [
+        0.0,
+        -0.10000000149011612,
+        0.0
+      ],
+      "bounds_max_m": [
+        1.0,
+        0.019999999552965164,
+        0.550000011920929
+      ],
+      "envelope_m": [
+        1.0,
+        0.12000000104308128,
+        0.550000011920929
+      ],
+      "collision": "not_authored",
+      "lightmap_uv": "not_authored",
+      "normals": "outward closed solid component shells; touching/intersecting assembly shells intentional",
+      "lod_pair_bounds_error_m": 0.0
+    },
+    "signboard_frame_w1p00_h0p55__LOD1": {
+      "triangles": 72,
+      "vertices": 48,
+      "closed_shells": 6,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "loose_vertices": 0,
+      "all_shells_outward": true,
+      "uv0_finite_0_1": true,
+      "minimum_shell_volume_m3": 0.00029999963222073395,
+      "single_mesh_object": true,
+      "single_mesh_datablock": true,
+      "identity_transform": true,
+      "budget": 300,
+      "budget_pass": true,
+      "budget_provisional": true,
+      "material_roles": [
+        "Metal",
+        "SignFace",
+        "Frame"
+      ],
+      "bounds_min_m": [
+        0.0,
+        -0.10000000149011612,
+        0.0
+      ],
+      "bounds_max_m": [
+        1.0,
+        0.019999999552965164,
+        0.550000011920929
+      ],
+      "envelope_m": [
+        1.0,
+        0.12000000104308128,
+        0.550000011920929
+      ],
+      "collision": "not_authored",
+      "lightmap_uv": "not_authored",
+      "normals": "outward closed solid component shells; touching/intersecting assembly shells intentional",
+      "lod_pair_bounds_error_m": 0.0
+    },
+    "signboard_frame_w2p00_h0p55__LOD0": {
+      "triangles": 628,
+      "vertices": 344,
+      "closed_shells": 15,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "loose_vertices": 0,
+      "all_shells_outward": true,
+      "uv0_finite_0_1": true,
+      "minimum_shell_volume_m3": 1.4398731674789535e-07,
+      "single_mesh_object": true,
+      "single_mesh_datablock": true,
+      "identity_transform": true,
+      "budget": 1300,
+      "budget_pass": true,
+      "budget_provisional": true,
+      "material_roles": [
+        "Metal",
+        "SignFace",
+        "Frame"
+      ],
+      "bounds_min_m": [
+        0.0,
+        -0.10000000149011612,
+        0.0
+      ],
+      "bounds_max_m": [
+        2.0,
+        0.019999999552965164,
+        0.550000011920929
+      ],
+      "envelope_m": [
+        2.0,
+        0.12000000104308128,
+        0.550000011920929
+      ],
+      "collision": "not_authored",
+      "lightmap_uv": "not_authored",
+      "normals": "outward closed solid component shells; touching/intersecting assembly shells intentional",
+      "lod_pair_bounds_error_m": 0.0
+    },
+    "signboard_frame_w2p00_h0p55__LOD1": {
+      "triangles": 84,
+      "vertices": 56,
+      "closed_shells": 7,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "loose_vertices": 0,
+      "all_shells_outward": true,
+      "uv0_finite_0_1": true,
+      "minimum_shell_volume_m3": 0.0002999995030773343,
+      "single_mesh_object": true,
+      "single_mesh_datablock": true,
+      "identity_transform": true,
+      "budget": 300,
+      "budget_pass": true,
+      "budget_provisional": true,
+      "material_roles": [
+        "Metal",
+        "SignFace",
+        "Frame"
+      ],
+      "bounds_min_m": [
+        0.0,
+        -0.10000000149011612,
+        0.0
+      ],
+      "bounds_max_m": [
+        2.0,
+        0.019999999552965164,
+        0.550000011920929
+      ],
+      "envelope_m": [
+        2.0,
+        0.12000000104308128,
+        0.550000011920929
+      ],
+      "collision": "not_authored",
+      "lightmap_uv": "not_authored",
+      "normals": "outward closed solid component shells; touching/intersecting assembly shells intentional",
+      "lod_pair_bounds_error_m": 0.0
+    },
+    "signboard_frame_w3p00_h0p55__LOD0": {
+      "triangles": 672,
+      "vertices": 368,
+      "closed_shells": 16,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "loose_vertices": 0,
+      "all_shells_outward": true,
+      "uv0_finite_0_1": true,
+      "minimum_shell_volume_m3": 1.4396782302176544e-07,
+      "single_mesh_object": true,
+      "single_mesh_datablock": true,
+      "identity_transform": true,
+      "budget": 1300,
+      "budget_pass": true,
+      "budget_provisional": true,
+      "material_roles": [
+        "Metal",
+        "SignFace",
+        "Frame"
+      ],
+      "bounds_min_m": [
+        0.0,
+        -0.10000000149011612,
+        0.0
+      ],
+      "bounds_max_m": [
+        3.0,
+        0.019999999552965164,
+        0.550000011920929
+      ],
+      "envelope_m": [
+        3.0,
+        0.12000000104308128,
+        0.550000011920929
+      ],
+      "collision": "not_authored",
+      "lightmap_uv": "not_authored",
+      "normals": "outward closed solid component shells; touching/intersecting assembly shells intentional",
+      "lod_pair_bounds_error_m": 0.0
+    },
+    "signboard_frame_w3p00_h0p55__LOD1": {
+      "triangles": 96,
+      "vertices": 64,
+      "closed_shells": 8,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "loose_vertices": 0,
+      "all_shells_outward": true,
+      "uv0_finite_0_1": true,
+      "minimum_shell_volume_m3": 0.0002999995030773343,
+      "single_mesh_object": true,
+      "single_mesh_datablock": true,
+      "identity_transform": true,
+      "budget": 300,
+      "budget_pass": true,
+      "budget_provisional": true,
+      "material_roles": [
+        "Metal",
+        "SignFace",
+        "Frame"
+      ],
+      "bounds_min_m": [
+        0.0,
+        -0.10000000149011612,
+        0.0
+      ],
+      "bounds_max_m": [
+        3.0,
+        0.019999999552965164,
+        0.550000011920929
+      ],
+      "envelope_m": [
+        3.0,
+        0.12000000104308128,
+        0.550000011920929
+      ],
+      "collision": "not_authored",
+      "lightmap_uv": "not_authored",
+      "normals": "outward closed solid component shells; touching/intersecting assembly shells intentional",
+      "lod_pair_bounds_error_m": 0.0
+    },
+    "roof_stairhead_w2p40_h2p70_d2p80__LOD0": {
+      "triangles": 968,
+      "vertices": 528,
+      "closed_shells": 22,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "loose_vertices": 0,
+      "all_shells_outward": true,
+      "uv0_finite_0_1": true,
+      "minimum_shell_volume_m3": 0.00016010323870700724,
+      "single_mesh_object": true,
+      "single_mesh_datablock": true,
+      "identity_transform": true,
+      "budget": 2200,
+      "budget_pass": true,
+      "budget_provisional": true,
+      "material_roles": [
+        "Trim",
+        "Plaster",
+        "Concrete",
+        "Metal"
+      ],
+      "bounds_min_m": [
+        -0.07999999821186066,
+        -0.10000000149011612,
+        0.0
+      ],
+      "bounds_max_m": [
+        2.4800000190734863,
+        2.9000000953674316,
+        2.6999998092651367
+      ],
+      "envelope_m": [
+        2.560000017285347,
+        3.0000000968575478,
+        2.6999998092651367
+      ],
+      "collision": "not_authored",
+      "lightmap_uv": "not_authored",
+      "normals": "outward closed solid component shells; touching/intersecting assembly shells intentional",
+      "lod_pair_bounds_error_m": 0.0
+    },
+    "roof_stairhead_w2p40_h2p70_d2p80__LOD1": {
+      "triangles": 144,
+      "vertices": 96,
+      "closed_shells": 12,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "loose_vertices": 0,
+      "all_shells_outward": true,
+      "uv0_finite_0_1": true,
+      "minimum_shell_volume_m3": 0.0017712001154303416,
+      "single_mesh_object": true,
+      "single_mesh_datablock": true,
+      "identity_transform": true,
+      "budget": 500,
+      "budget_pass": true,
+      "budget_provisional": true,
+      "material_roles": [
+        "Trim",
+        "Plaster",
+        "Concrete",
+        "Metal"
+      ],
+      "bounds_min_m": [
+        -0.07999999821186066,
+        -0.10000000149011612,
+        0.0
+      ],
+      "bounds_max_m": [
+        2.4800000190734863,
+        2.9000000953674316,
+        2.6999998092651367
+      ],
+      "envelope_m": [
+        2.560000017285347,
+        3.0000000968575478,
+        2.6999998092651367
+      ],
+      "collision": "not_authored",
+      "lightmap_uv": "not_authored",
+      "normals": "outward closed solid component shells; touching/intersecting assembly shells intentional",
+      "lod_pair_bounds_error_m": 0.0
+    }
+  },
+  "pass": true
+}

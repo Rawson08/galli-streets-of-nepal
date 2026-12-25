@@ -1,0 +1,26 @@
+// What hands and feet do: doors of every kind of vehicle, gate, shutter, coins, gas cylinder, water jar, rope, a tin roof under the feet, glass.
+// Others only have to send an event with a place: door {kind,open}, gate, shutter, cylinder, jar, rope, tin   -   G.emit('cylinder',{x,z,force})
+import {TIN_ROOFS} from './town_sound.js';
+const rnd=(a,b)=>a+Math.random()*(b-a);
+export class Acts{
+  constructor(S){this.S=S;const G=this.G=S.G;this.taut=0;this.tow=null;this.spec=undefined;this.wait=0;
+    const at=o=>o&&o.x!==undefined?o:G.player.pos,E={door:o=>this.door(o.kind,o.open,o,0),gate:o=>this.gate(at(o),o||{}),shutter:o=>{const p=at(o),r=rnd(.95,1.05);this.play('shutter',p,.7,o?.up?1.08*r:r);if(!o?.up)this.play('slam',p,.5,.75,1.35);else this.play('latch',p,.35,.8,1.3)},tip:up=>{this.bed=up?1:-1;this.play('latch',G.player.pos,.45,.7);S.bang('clunk',.35)},
+      cylinder:o=>{const p=at(o),f=o?.force??.5;S.hit('cylinder',p,f,.8);this.play('clang',p,.18+.3*f,rnd(1.05,1.25))},jar:o=>{const p=at(o),a=S.at(p.x,p.z,8,40);S.hit('pot',p,.3,.6);if(a.g>.03)S.drops.push([.35,-.3,a.p,.55*a.g],[.25,.2,a.p,.4*a.g])},rope:o=>S.hit('rope',at(o),o?.force??.4,.6),tin:o=>this.tin(at(o),o?.force??.4),
+      tow:o=>{this.tow=o;this.taut=1.2;const p=G.player.pos;S.hit('rope',p,.5,.5)},pickup:k=>this.load(k,.45),dropoff:k=>this.load(k,.6),glass:o=>{if(o&&(o.force||0)>.3){const a=S.at(o.x,o.z,14,90);this.play('glass',o,.22+.33*o.force,rnd(.9,1.12))}},land:i=>{if(i?.roof)this.tin(G.player.pos,Math.min(1,.3+(i.speed||4)*.07))},money:(t,d)=>{if(d>0)this.play('coins',G.player.pos,.75,rnd(.94,1.06),.12)}};for(const k in E)G.on(k,E[k])}
+  play(k,p,g,rate=1,late=0){const S=this.S;if(!S.live)return;const own=(p.x-this.G.player.pos.x)**2+(p.z-this.G.player.pos.z)**2<20,o=S.at(p.x,p.z,own?40:8,80);if(o.g<.03)return;const f=S.buf.acts?'acts':'fx';if(f==='fx'){if(k!=='slam'&&k!=='close')return;k='door'}return S.shot(k,g*o.g*1.15,rate,own?o.p*.4:o.p,S.sfx,late,0,f)}
+  // the leaf of a gate: latch, hinge for as long as it turns, then it meets its stop - harder and brighter the faster it came. style 0 sheet iron, 1 bars, 2 both
+  gate(p,o){const S=this.S,T=o.time||.67,v=(o.w||1.4)*1.6/T,f=Math.max(.1,Math.min(1,o.force??v*.12)),big=Math.max(.75,Math.min(1.5,(o.w||1.4)/1.4)),k=o.wood?'plank':o.style===0?'sheet':o.style===1?'bars':'gate',key=Math.round(p.x*7+p.z*13)&7,dry=.35+key*.09;   /* every gate has its own hinge */
+    this.play(o.wood?'latch':'rattle',p,o.wood?.4:.28,(o.wood?.62:1.25)/big);S.hit(k,p,.1,.35,big);S.hit('hinge',p,dry,.8,T,o.wood);(this.ends||=[]).push([T*.97,k,p,f*(o.open===false?1.25:.8),big,o.open===false])}
+  // the hoist of a tipper: pump up, oil down, a bump at each end and the tailgate that falls to
+  hoist(){const S=this.S,A=S.a,v=this.G.player.veh,b=v?.bed,on=v&&b!==undefined&&(v.bedTo?b<1:b>0);if(on){const up=v.bedTo,i=S.ai;A[i.pump]=up?.16+.06*b:0;A[i.pumpF]=S.dt.rpm/60*13*(1-.05*b);A[i.oil]=up?0:.5;this.was=1}else if(this.was){this.was=0;const i=S.ai,p=this.G.player.pos;A[i.pump]=A[i.oil]=0;if(v?.bed!==undefined){S.bang('clunk',.6);S.shot('hiss',.3,1.1);if(!v.bed){S.hit('sheet',p,.5,.8,1.5);S.hit('gate',p,.35,.6,1.3)}}}}
+  // is there corrugated iron under him?
+  onTin(p){for(const a of TIN_ROOFS)if((p.x-a[0])**2+(p.z-a[1])**2<a[2]*a[2])return true;return false}
+  tin(p,f){const S=this.S;if(this.onTin(p)||!this.G.player.roof){S.hit('tin',p,f,.75);if(f>.5)this.play('clang',p,.25*f,rnd(.7,.85),.03)}}
+  load(k,f){const p=this.G.player.pos;if(k==='gas'||k==='cylinder')this.G.emit('cylinder',{x:p.x,z:p.z,force:f});else if(k==='water'||k==='jar')this.G.emit('jar',{x:p.x,z:p.z});else if(k==='parcel')this.S.hit('wood',p,f*.4,.45);else if(k==='momo')this.S.hit('pot',p,.15,.45);else if(k==='goat')this.S.town.one('voice','goat',p.x,p.z,.7,20,60,rnd(.95,1.08))}
+  // a door: 'open' unlatches it, otherwise it falls shut. A bus lets air out, a van slides, a truck's cab is heavy, an auto has none
+  door(kind,open,p,late=0){const r=rnd(.95,1.05);if(kind==='bus'){if(open)this.S.shot('hiss',.34,1.15*r,0,this.S.sfx,late);this.play('rattle',p,.6,.85*r,late+(open?.18:0));if(!open)this.play('slam',p,.4,.9*r,late+.3)}else if(kind==='van'){this.play(open?'latch':'slam',p,open?.6:.62,.9*r,late);if(open)this.play('rattle',p,.35,1.1*r,late+.1)}else if(kind==='truck')this.play(open?'latch':'slam',p,open?.7:.8,(open?.72:.78)*r,late);else if(kind==='car'||kind==='heli')this.play(open?'latch':'close',p,open?.55:.7,r,late)}
+  // getting in and out: the hand is at the latch, then the door closes behind him
+  change(s){const was=this.spec;if(was===undefined){this.spec=s;return}if(s===was)return;this.spec=s;const p=this.G.player.pos,far=this.G.time<2;if(far)return;if(was&&!was.two)this.pair(was,p,0,.6);else if(s&&!s.two)this.pair(s,p,.1,.5)}
+  pair(s,p,a,b){this.door(s.kind,true,p,a);this.door(s.kind,false,p,b)}
+  frame(dt){this.hoist();const E=this.ends;if(E)for(let i=E.length;i--;){const e=E[i];if((e[0]-=dt)<0){E.splice(i,1);this.S.hit(e[1],e[2],e[3],.75,e[4]);if(e[5])this.play('latch',e[2],.4,.75/e[4])}}const p=this.G.player,v=Math.abs(p.v||0);this.change(p.spec||null);if(this.tow&&(this.taut-=dt)<0){this.taut=rnd(1.6,4.5);if(v>.4)this.S.hit('rope',p.pos,rnd(.15,.4),.4)}}
+}

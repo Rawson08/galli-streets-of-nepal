@@ -1,0 +1,69 @@
+{
+  "version": "0.6.0",
+  "producer_requested": "Blender 5.2.1 LTS",
+  "pole": {
+    "height_m": 8.0,
+    "crossarm_width_m": 1.6,
+    "cable_count": 4,
+    "cable_radius_m": 0.012,
+    "base_radius_m": 0.13,
+    "top_radius_m": 0.085
+  },
+  "assembly": {
+    "pole_a_position_m": [
+      -0.8,
+      -0.13,
+      0.0
+    ],
+    "pole_b_position_m": [
+      -0.8,
+      6.87,
+      0.0
+    ],
+    "pole_a_rotation_deg": 0,
+    "pole_b_rotation_deg": 0,
+    "sag_m": 0.65,
+    "path_segments": 40
+  },
+  "tank": {
+    "radius_m": 0.58,
+    "height_m": 1.45,
+    "ribs": 5,
+    "radial_segments": 32
+  },
+  "material_roles": {
+    "Concrete": [
+      0.42,
+      0.43,
+      0.41,
+      1
+    ],
+    "Metal": [
+      0.055,
+      0.067,
+      0.071,
+      1
+    ],
+    "Trim": [
+      0.73,
+      0.75,
+      0.67,
+      1
+    ],
+    "Plastic": [
+      0.016,
+      0.019,
+      0.023,
+      1
+    ]
+  },
+  "illustrative_unverified": true,
+  "source_binding": {
+    "osm_id": null,
+    "source_id": null,
+    "source_revision": null,
+    "survey_date": null,
+    "survey_date_precision": null
+  },
+  "render_samples": 48
+}

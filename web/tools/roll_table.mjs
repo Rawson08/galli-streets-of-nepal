@@ -1,0 +1,8 @@
+// Who rolls over when hit: the real game, one crash at a time on an open piece of road. Used by crash.mjs; alone: PORT=8420 node tools/roll_table.mjs [speeds]
+// Needs the page set up as in crash.mjs: g G P W C T X clean left put
+export const run=(p,A,B,V,S)=>p.evaluate(async([A,B,V,S])=>{const out=[];for(const a of A){P.setMode('walk');P.place(...X);P.enter(a);for(let i=0;i<200&&!P.veh?.ready;i++)await wait(40);for(const b of B)for(const[sn,turn]of S)for(const v of V){clean();const[x,z,h]=X,f=Math.sin(h),e=Math.cos(h),la=P.specs[a].len/2,lb=(sn==='rear'?P.specs[b].len:P.specs[b].wid)/2;
+  G.damage.renew?.();C.roll.set(P.specs[a]);P.place(x-f*(la+lb+3),z-e*(la+lb+3),h);P.old.copy(P.pos);left(b,x,z,h+turn);P.type=a;const o=W.extra.at(-1);P.v=v/3.6;let m=0,mine=0,vl=0,q=o;const T0=C.roll.constructor.prototype.trip,no=C.roll;C.roll.constructor.prototype.trip=function(k,...r){if(this!==no)vl=Math.max(vl,Math.abs(k));return T0.call(this,k,...r)};let hit=false;
+  for(let i=0;i<150;i++){if(!hit)P.v=v/3.6;g.tick(1/60);q=W.extra.find(q=>q===o||q.id==='p'+o.id)||q;if(q.body){hit=true;m=Math.max(m,Math.abs(q.body.roll.a))}mine=Math.max(mine,Math.abs(C.roll.a))}C.roll.constructor.prototype.trip=T0;
+  out.push({a,b,sn,v,m:+m.toFixed(2),mine:+mine.toFixed(2),vl:+vl.toFixed(1),hit});await wait(1)}}return out},[A,B,V,S]);
+export const word=r=>!r.hit?'missed':r.m<1.2?'stands':r.m<2.4?'SIDE':'ROOF';
+export const show=(R,x=()=>'')=>{const g={};for(const r of R)(g[`${r.a} -> ${r.b}, ${r.sn}`]??=[]).push(r);for(const k in g)console.log('  ',k.padEnd(32),g[k].map(r=>r.v+' '+word(r)+x(r)).join('  '))};

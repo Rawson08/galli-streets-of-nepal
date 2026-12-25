@@ -1,0 +1,11 @@
+{
+  "source": "https://overpass-api.de/api/interpreter",
+  "query_file": "public_fort_query.overpassql",
+  "retrieved_utc": "2026-10-13T17:58:29.241868+00:00",
+  "osm_base_timestamp": "2026-10-13T17:56:57Z",
+  "raw_response_sha256": "4fffdeacd62df6491f8fe710f75ba5775e70ebc79e6008a4ef321a0ea2a7e22b",
+  "raw_response_retained": false,
+  "sanitization": "Retain public geometry, feature IDs/version/timestamp and an explicit non-contact/non-address tag allowlist. Raw response never printed or saved.",
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+  "elements": []
+}

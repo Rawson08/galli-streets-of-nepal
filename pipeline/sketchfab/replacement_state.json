@@ -1,0 +1,228 @@
+{
+  "marker": "# cx-sketchfab",
+  "models": [
+    {
+      "uid": "ab981d28f7124a489cd1b1992b2e467b",
+      "name": null,
+      "status": "downloaded",
+      "meta": {
+        "marker": "# cx-sketchfab",
+        "uid": "ab981d28f7124a489cd1b1992b2e467b",
+        "name": "Russian Transport Heli",
+        "author": "SpatialNeglect",
+        "author_username": "jeandiz",
+        "author_url": "https://sketchfab.com/jeandiz",
+        "licence": "CC Attribution",
+        "licence_url": "http://creativecommons.org/licenses/by/4.0/",
+        "licence_api_uid": "322a749bcfa841b29dff1e8a1bb74b0b",
+        "source_url": "https://sketchfab.com/3d-models/russian-transport-heli-ab981d28f7124a489cd1b1992b2e467b",
+        "triangle_count": 41392,
+        "vertex_count": 39320,
+        "api_face_count": 41392,
+        "api_vertex_count": 22367,
+        "file_size": 118443799,
+        "archive_size_bytes": 118443799,
+        "extracted_size_bytes": 119963386,
+        "archive_sha256": "089574168449bdc2113e54b7cb30e80b03f99ada00cc6673a4d31ffbe9b981e2",
+        "archive_format": "gltf",
+        "textures": [
+          {
+            "index": 0,
+            "name": null,
+            "uri": "textures/texture1_baseColor.png",
+            "embedded": false,
+            "mime_type": null
+          },
+          {
+            "index": 1,
+            "name": null,
+            "uri": "textures/texture1_metallicRoughness.png",
+            "embedded": false,
+            "mime_type": null
+          },
+          {
+            "index": 2,
+            "name": null,
+            "uri": "textures/texture1_normal.png",
+            "embedded": false,
+            "mime_type": null
+          },
+          {
+            "index": 3,
+            "name": null,
+            "uri": "textures/texture2_baseColor.png",
+            "embedded": false,
+            "mime_type": null
+          },
+          {
+            "index": 4,
+            "name": null,
+            "uri": "textures/texture2_metallicRoughness.png",
+            "embedded": false,
+            "mime_type": null
+          },
+          {
+            "index": 5,
+            "name": null,
+            "uri": "textures/texture2_emissive.png",
+            "embedded": false,
+            "mime_type": null
+          },
+          {
+            "index": 6,
+            "name": null,
+            "uri": "textures/texture2_normal.png",
+            "embedded": false,
+            "mime_type": null
+          },
+          {
+            "index": 7,
+            "name": null,
+            "uri": "textures/Glass_baseColor.jpeg",
+            "embedded": false,
+            "mime_type": null
+          },
+          {
+            "index": 8,
+            "name": null,
+            "uri": "textures/Glass_metallicRoughness.png",
+            "embedded": false,
+            "mime_type": null
+          },
+          {
+            "index": 9,
+            "name": null,
+            "uri": "textures/rotor_baseColor.jpeg",
+            "embedded": false,
+            "mime_type": null
+          },
+          {
+            "index": 10,
+            "name": null,
+            "uri": "textures/rotor_metallicRoughness.png",
+            "embedded": false,
+            "mime_type": null
+          },
+          {
+            "index": 11,
+            "name": null,
+            "uri": "textures/rotor_normal.png",
+            "embedded": false,
+            "mime_type": null
+          }
+        ],
+        "texture_files": [
+          {
+            "path": "extracted\\textures\\Glass_baseColor.jpeg",
+            "size_bytes": 2879463
+          },
+          {
+            "path": "extracted\\textures\\Glass_metallicRoughness.png",
+            "size_bytes": 7004577
+          },
+          {
+            "path": "extracted\\textures\\rotor_baseColor.jpeg",
+            "size_bytes": 2948720
+          },
+          {
+            "path": "extracted\\textures\\rotor_metallicRoughness.png",
+            "size_bytes": 7572383
+          },
+          {
+            "path": "extracted\\textures\\rotor_normal.png",
+            "size_bytes": 7579234
+          },
+          {
+            "path": "extracted\\textures\\texture1_baseColor.png",
+            "size_bytes": 12792877
+          },
+          {
+            "path": "extracted\\textures\\texture1_metallicRoughness.png",
+            "size_bytes": 16655135
+          },
+          {
+            "path": "extracted\\textures\\texture1_normal.png",
+            "size_bytes": 11157309
+          },
+          {
+            "path": "extracted\\textures\\texture2_baseColor.png",
+            "size_bytes": 16210882
+          },
+          {
+            "path": "extracted\\textures\\texture2_emissive.png",
+            "size_bytes": 14398
+          },
+          {
+            "path": "extracted\\textures\\texture2_metallicRoughness.png",
+            "size_bytes": 13318942
+          },
+          {
+            "path": "extracted\\textures\\texture2_normal.png",
+            "size_bytes": 19385126
+          }
+        ],
+        "use": "aircraft swap",
+        "use_note": "Mi-8-family army transport alternative; not an exact Mi-17 variant. Repaint military markings, split main/tail rotors, validate pivots, scale and rotor animation.",
+        "slot": "heli_army",
+        "quality_note": "Preview shows realistic worn exterior and PBR detail; texture payload is large. Author presents it as their created asset; no declared game-rip description.",
+        "scenes": [
+          {
+            "path": "scene.gltf",
+            "triangles": 41392,
+            "vertices": 39320,
+            "node_names": [
+              "Sketchfab_model",
+              "9d32b96e739c4519ab50e911889b9221.fbx",
+              "RootNode",
+              "body",
+              "body_texture1_0",
+              "pitot",
+              "pitot_texture2_0",
+              "prt",
+              "prt_texture2_0",
+              "light",
+              "light_texture2_0",
+              "landing gear",
+              "landing gear_texture2_0",
+              "cockpit.003",
+              "cockpit.003_cockpit_0",
+              "glass.001",
+              "glass.001_Glass_0",
+              "prt.001",
+              "prt.001_texture2_0",
+              "exhaust.001",
+              "exhaust.001_texture2_0",
+              "exhaust",
+              "exhaust_texture2_0",
+              "landing gear.002",
+              "landing gear.002_texture2_0",
+              "Rotor_Hub",
+              "Rotor_Hub_rotor_0",
+              "rotor_q",
+              "rotor_q_rotor_0",
+              "antena.001",
+              "antena.001_texture2_0",
+              "antena",
+              "antena_texture2_0",
+              "landing gear.001",
+              "landing gear.001_texture2_0",
+              "glass.002",
+              "glass.002_Glass_0",
+              "glass.004",
+              "glass.004_Glass_0"
+            ],
+            "mesh_count": 18,
+            "animation_count": 0,
+            "extensions": [
+              "KHR_materials_emissive_strength",
+              "KHR_materials_specular"
+            ]
+          }
+        ],
+        "retrieved_at_utc": "2026-10-10T20:29:55Z",
+        "validation": "Safe paths; ZIP CRC read; glTF 2.0; local buffer/image references exist; asset content never executed."
+      }
+    }
+  ],
+  "total_staging_bytes": 939937697
+}

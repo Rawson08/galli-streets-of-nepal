@@ -1,0 +1,12 @@
+{
+ "_source": "Hand-maintained per-building facade-part placement overrides read by Tools/make_parts.py. Footprints are never changed here.",
+ "buildings": {
+  "w983910287": {
+   "recess_parts": ["shutter30", "shutter27", "shopglass"],
+   "near_road_part": "117484949_0",
+   "edge_within_m": 1.5,
+   "recess_out_m": -0.21,
+   "basis": "Project decision 2026-10-15 12:09Z: 'fixing the shutter placement first to preserve the buildings'. Drive test stop 43 (Saved/Tour/20261015_035956) grazed a rolling shutter of w983910287 at (-674.2,316.5): the facade is ~0.1 m from the edge of 3.5 m lane 117484949_0 and the shutter part (~0.21 m deep) stood 0.02 m proud of it. On this building's walls facing that lane (edge midpoint within 1.5 m of the lane edge) the shop-front parts are recessed so their face is flush with the wall (out offset -0.21 m instead of +0.02 m). Footprint unchanged. Remove this entry to revert."
+  }
+ }
+}

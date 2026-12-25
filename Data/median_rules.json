@@ -1,0 +1,41 @@
+{
+ "_source": "Hand-maintained rules for auto-detected divided-road medians, read by Tools/make_medians.py. Playtest 2026-10-15 (Street View, Siddhartha Hwy at Rajmarg Chauraha): narrow raised median, black/yellow painted kerb faces, grass on top, low green metal mesh fence on it. Set \"auto\": false to fall back to the listed medians only.",
+ "auto": true,
+ "classes": ["trunk", "primary", "secondary"],
+ "pair_max_centre_dist_m": 25.0,
+ "pair_min_overlap_m": 30.0,
+ "opposite_dot_max": -0.8,
+ "sample_m": 2.0,
+ "width_max_m": 1.4,
+ "width_min_m": 0.6,
+ "width_basis": "Reference photo: about 1.0-1.5 m; NOT measured. width = min(width_max_m, gap between the inner carriageway edges (carriageway_width_m)).",
+ "max_free_gap_m": 7.0,
+ "max_free_gap_basis": "Skip where the carriageways (carriageway_width_m) are more than this far apart: the pair is splitting (island/loop), not a kerbed median. 7 m: the mapped Rajmarg/Traffic Chowk pairs sit 11.5-14 m apart (gap 4.5-5.5 m) and reference photo shows a median there.",
+ "height_m": 0.2,
+ "junction_clear_m": 12.0,
+ "listed_clear_m": 12.0,
+ "min_run_m": 15.0,
+ "paint_period_m": 0.5,
+ "paint_slots": ["KerbYellow", "MetalDark"],
+ "top_slot": "IslandGrass",
+ "fence": {
+  "slot": "GateGreen",
+  "height_m": 1.0,
+  "post_spacing_m": 2.5,
+  "post_size_m": 0.05,
+  "rail_heights_m": [0.15, 0.55, 0.95],
+  "rail_size_m": 0.035,
+  "basis": "Reference photo: low green metal mesh fence ~1 m, posts ~2.5 m; mesh shown as rails only (see-through look)."
+ },
+ "manual_gaps": [],
+ "plants": {
+  "enabled": true,
+  "spacing_m": [3.0, 6.0],
+  "gap_chance": 0.15,
+  "end_clear_m": 2.5,
+  "overhang_m": 0.15,
+  "seed": 16,
+  "cull_cm": 25000.0,
+  "basis": "Playtest 2026-10-15: \"We need to later have plants as well in those divider\". Built 2026-10-16: seeded shrubs/small plants (0.6-1.4 m, CC0 Quaternius bush / big plant / fern) on the median centre between the two fences, 3-6 m apart with gaps, end_clear_m back from median ends and gaps -> Data/median_plants.ginst. Set \"enabled\": false to remove."
+ }
+}

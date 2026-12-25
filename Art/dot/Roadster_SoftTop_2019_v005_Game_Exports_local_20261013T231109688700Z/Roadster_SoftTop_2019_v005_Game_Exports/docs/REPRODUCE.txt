@@ -1,0 +1,43 @@
+REPRODUCING v005 | Blender 5.2.1, Python 3
+
+The geometry/game-prep scripts require only Blender's installed exporters.
+The independent color audit/contact-sheet script uses already-installed
+Pillow. Do not install anything automatically. Start in a fresh working copy
+of the source kit to preserve delivered files. Scripts write generated files.
+
+BLENDER=/path/to/blender
+ROOT=/absolute/path/to/unpacked/v005_source
+BASELINE=/absolute/path/to/unpacked/v004_Game_Exports
+
+1. Build unchanged high-detail source:
+"$BLENDER" -b --threads 2 --python "$ROOT/source/build_roadster.py" -- --output "$ROOT" --skip-render --no-export
+
+2. Generate baseline game geometry, materials, UVs and intermediate exports:
+"$BLENDER" -b "$ROOT/editable.blend" --threads 2 --python "$ROOT/source/prepare_game.py" -- "$ROOT" > "$ROOT/qa/prepare_game_rebuild.log" 2>&1
+
+3. Optimize the baseline game scene with the palette. Run once after step 2;
+do not apply twice to the already optimized scene:
+"$BLENDER" -b "$ROOT/game_scene.blend" --threads 2 --python "$ROOT/source/optimize_palette.py" -- "$ROOT" > "$ROOT/qa/prepare_game_palette_rebuild.log" 2>&1
+
+4. Validate final scene and exports, with original v004 GLBs as regression data:
+"$BLENDER" -b "$ROOT/game_scene.blend" --threads 2 --python "$ROOT/source/check_game_scene.py" -- "$ROOT"
+python3 "$ROOT/source/validate_game_glb.py" "$ROOT" --baseline-root "$BASELINE"
+python3 "$ROOT/source/check_palette_fidelity.py" --source "$BASELINE" --target "$ROOT" --output "$ROOT/qa/palette_fidelity.json" --self-test
+"$BLENDER" -b --threads 2 --python "$ROOT/source/check_export_roundtrip.py" -- "$ROOT"
+
+The full regression validators require the preserved v004 Game_Exports kit,
+previously delivered separately. They do not silently skip that comparison.
+Opening/importing the v005 asset itself does not require v004. The validator
+also requires the newest prepare_game_*.log to contain GAME_SCENE_SAVED.
+Run checks only after export finishes, with no concurrent asset writers.
+
+5. Sequential actual game-mesh renders:
+"$BLENDER" -b "$ROOT/game_scene.blend" --threads 2 --python "$ROOT/source/render_game.py" -- "$ROOT" front_threequarter LOD0
+Other shots: rear_threequarter, side_profile, cockpit, stowed_softtop.
+Use front_threequarter LOD2 for the distance-LOD diagnostic. Rendering does
+not resave the scene. Final previews use reduced resolution and no light-tree
+acceleration to fit shared cloud memory. Do not parallelize constrained jobs.
+
+Model parameters and surface functions are editable; this is not a CAD
+constraint solver. Geometry changes require fresh visual and mechanical QA.
+Palette changes require rerunning image/sampler/material/UV checks.

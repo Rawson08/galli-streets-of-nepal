@@ -1,0 +1,2 @@
+- Cow, goat, dog and hen models and textures (Cow_Brown_01, Cow_Black_01, Goat_Brown_01, Goat_White_01, Dog_GermanShepard_01, Bird_Rooster_Brown_01) from Microsoft Rocketbox, by Microsoft, https://github.com/microsoft/Microsoft-Rocketbox, MIT licence, Copyright (c) 2020 Microsoft. Changes: posed, simplified, recoloured, packed into one file and one picture.
+- Everything else in street life (shop interiors, goods, printed boards, plants, stalls, birds) was made for this game by the scripts tools/bake_life_*.

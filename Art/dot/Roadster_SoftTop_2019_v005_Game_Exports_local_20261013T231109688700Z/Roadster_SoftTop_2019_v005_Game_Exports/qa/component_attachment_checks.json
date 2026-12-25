@@ -1,0 +1,213 @@
+{
+  "scope": "Required visible attachment graph and individual source-component topology before semantic joins. Contact does not imply welded Boolean union. 1.5 mm is a digital contact diagnostic, not an accuracy tolerance.",
+  "checks": [
+    {
+      "parts": [
+        "structural_frame",
+        "body"
+      ],
+      "surface_intersection_pairs": 1036,
+      "nearest_sample_vertex_to_surface_m": 1.1356210052326787e-06,
+      "connected_or_contacting": true
+    },
+    {
+      "parts": [
+        "structural_frame",
+        "cowl"
+      ],
+      "surface_intersection_pairs": 1043,
+      "nearest_sample_vertex_to_surface_m": 1.7985399608733132e-05,
+      "connected_or_contacting": true
+    },
+    {
+      "parts": [
+        "interior_mirror_stem",
+        "structural_frame"
+      ],
+      "surface_intersection_pairs": 72,
+      "nearest_sample_vertex_to_surface_m": 0.00014986512542236596,
+      "connected_or_contacting": true
+    },
+    {
+      "parts": [
+        "interior_mirror_stem",
+        "interior_mirror_housing"
+      ],
+      "surface_intersection_pairs": 28,
+      "nearest_sample_vertex_to_surface_m": 0.00011905979772564024,
+      "connected_or_contacting": true
+    },
+    {
+      "parts": [
+        "mirror_foot_-1",
+        "body"
+      ],
+      "surface_intersection_pairs": 81,
+      "nearest_sample_vertex_to_surface_m": 6.658693018835038e-05,
+      "connected_or_contacting": true
+    },
+    {
+      "parts": [
+        "mirror_foot_-1",
+        "mirror_stem_-1"
+      ],
+      "surface_intersection_pairs": 48,
+      "nearest_sample_vertex_to_surface_m": 0.005202265456318855,
+      "connected_or_contacting": true
+    },
+    {
+      "parts": [
+        "mirror_stem_-1",
+        "mirror_housing_-1"
+      ],
+      "surface_intersection_pairs": 58,
+      "nearest_sample_vertex_to_surface_m": 0.0020569495391100645,
+      "connected_or_contacting": true
+    },
+    {
+      "parts": [
+        "door_cap_-1",
+        "body"
+      ],
+      "surface_intersection_pairs": 540,
+      "nearest_sample_vertex_to_surface_m": 2.123297917933087e-06,
+      "connected_or_contacting": true
+    },
+    {
+      "parts": [
+        "mirror_foot_1",
+        "body"
+      ],
+      "surface_intersection_pairs": 76,
+      "nearest_sample_vertex_to_surface_m": 6.658693018835038e-05,
+      "connected_or_contacting": true
+    },
+    {
+      "parts": [
+        "mirror_foot_1",
+        "mirror_stem_1"
+      ],
+      "surface_intersection_pairs": 50,
+      "nearest_sample_vertex_to_surface_m": 0.005202265456318855,
+      "connected_or_contacting": true
+    },
+    {
+      "parts": [
+        "mirror_stem_1",
+        "mirror_housing_1"
+      ],
+      "surface_intersection_pairs": 58,
+      "nearest_sample_vertex_to_surface_m": 0.002056984230875969,
+      "connected_or_contacting": true
+    },
+    {
+      "parts": [
+        "door_cap_1",
+        "body"
+      ],
+      "surface_intersection_pairs": 540,
+      "nearest_sample_vertex_to_surface_m": 2.123297917933087e-06,
+      "connected_or_contacting": true
+    }
+  ],
+  "source_component_topology": [
+    {
+      "part": "windshield_glass",
+      "source_object": "Compound_curved_windshield",
+      "connected_components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "part": "structural_frame",
+      "source_object": "Continuous_structural_A_pillars_header_and_cowl_frame",
+      "connected_components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "part": "cowl",
+      "source_object": "Cowl_seated_under_structural_frame",
+      "connected_components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "part": "interior_mirror_stem",
+      "source_object": "Attached_interior_mirror_stem",
+      "connected_components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "part": "interior_mirror_housing",
+      "source_object": "Closed_hollow_interior_mirror_housing",
+      "connected_components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "part": "mirror_foot_-1",
+      "source_object": "Mirror_seated_mount_-1",
+      "connected_components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "part": "mirror_stem_-1",
+      "source_object": "Swept_solid_mirror_pedestal_-1",
+      "connected_components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "part": "mirror_housing_-1",
+      "source_object": "Hollow_reference_shaped_mirror_housing_-1",
+      "connected_components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "part": "mirror_foot_1",
+      "source_object": "Mirror_seated_mount_1",
+      "connected_components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "part": "mirror_stem_1",
+      "source_object": "Swept_solid_mirror_pedestal_1",
+      "connected_components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "part": "mirror_housing_1",
+      "source_object": "Hollow_reference_shaped_mirror_housing_1",
+      "connected_components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "part": "door_cap_-1",
+      "source_object": "Integrated_flat_door_top_cap_-1",
+      "connected_components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "part": "door_cap_1",
+      "source_object": "Integrated_flat_door_top_cap_1",
+      "connected_components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "part": "softtop_pack",
+      "source_object": "Softtop_compact_stowed_upper_panel",
+      "connected_components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    }
+  ]
+}

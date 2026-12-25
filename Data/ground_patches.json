@@ -1,0 +1,169 @@
+{
+ "_source": "Hand-maintained draped ground patches, read by Tools/ground_patches.py (make_meshes surface, make_vegetation tree mask). Draped lift_m over the landscape, cut away under road/footpath surfaces. Remove a patch to revert it. Extents are bounded by existing OSM roads/footprints or are nominal; none is a measured outline.",
+ "patches": [
+  {
+   "id": "buspark_yard_paved_visible",
+   "slot": "Road",
+   "polygon_local_m": [
+    [
+     -143.0,
+     -719.0
+    ],
+    [
+     -104.0,
+     -719.0
+    ],
+    [
+     -104.0,
+     -772.0
+    ],
+    [
+     -143.0,
+     -772.0
+    ]
+   ],
+   "src": "survey BusPark_corrections_v001 BP-E/BP-N (May 2024 SV pano Ar5R9Pd3sCQ6s029-iE3hA at local (-95,-736), headings 270/320) + BusPark_blue_block_MCNE_clarification_v001 (pano bDne09grGsMf2fHzUsBagA at (-95,-766), heading 300): broad paved bus-parking/manoeuvring space behind the low fence, grey paving with tan dust; not an earth field.",
+   "extent_basis": "Only the highway-visible east part of the yard: fence line x~-104 (nominal), north entrance service road 1458971428_0 (n~-717), west internal service road 631533510_0 (x~-144), north edge of the bank block w982043960 (n~-774). The yard west of x=-143 was not seen and is NOT claimed paved. Yard-wide paving percentage, bays and entrance dimensions unknown."
+  },
+  {
+   "id": "tc_south_c3_east_mouth_granular",
+   "slot": "Track",
+   "polygon_local_m": [
+    [
+     6.9,
+     -118.0
+    ],
+    [
+     2.9,
+     -137.6
+    ],
+    [
+     5.9,
+     -138.2
+    ],
+    [
+     9.8,
+     -118.6
+    ]
+   ],
+   "src": "SURVEY-20261013-009 roads.csv TC-C3 (Jul 2024): east frontage/side-mouth edge pale granular/dusty, not evidence that the central road is earth.",
+   "extent_basis": "NOT measured: nominal 3 m strip outside the modelled east carriageway+footpath edge, 20 m along the road centred on the checkpoint."
+  },
+  {
+   "id": "tc_south_c4_west_setback_granular",
+   "slot": "Track",
+   "polygon_local_m": [
+    [
+     -38.5,
+     -149.7
+    ],
+    [
+     -34.5,
+     -130.1
+    ],
+    [
+     -37.4,
+     -129.5
+    ],
+    [
+     -41.4,
+     -149.1
+    ]
+   ],
+   "src": "SURVEY-20261013-009 roads.csv TC-C4 (Jul 2024): west setback frontage has rough rubble, grass and bare/granular patches behind the raised kerb/footway.",
+   "extent_basis": "NOT measured: nominal 3 m strip outside the modelled west carriageway+footpath edge, 20 m along the road centred on the checkpoint."
+  },
+  {
+   "id": "tc_south_c5_west_apron_granular",
+   "slot": "Track",
+   "polygon_local_m": [
+    [
+     -54.3,
+     -226.9
+    ],
+    [
+     -50.3,
+     -207.3
+    ],
+    [
+     -53.2,
+     -206.7
+    ],
+    [
+     -57.2,
+     -226.3
+    ]
+   ],
+   "src": "SURVEY-20261013-009 roads.csv TC-C5 (Jul 2024): rough/pale shop-parking apron behind the raised-kerb footway, tan dust at edges.",
+   "extent_basis": "NOT measured: nominal 3 m strip outside the modelled west carriageway+footpath edge, 20 m along the road centred on the checkpoint."
+  },
+  {
+   "id": "danav_east_market_gravel",
+   "slot": "Track",
+   "polygon_local_m": [
+    [
+     -606.36,
+     -117.35
+    ],
+    [
+     -615.98,
+     -162.6
+    ],
+    [
+     -610.88,
+     -183.62
+    ],
+    [
+     -619.31,
+     -205.03
+    ],
+    [
+     -636.41,
+     -198.29
+    ],
+    [
+     -628.51,
+     -199.92
+    ],
+    [
+     -626.4,
+     -192.57
+    ],
+    [
+     -627.04,
+     -191.47
+    ],
+    [
+     -638.77,
+     -188.67
+    ],
+    [
+     -641.15,
+     -196.42
+    ],
+    [
+     -649.73,
+     -193.04
+    ],
+    [
+     -622.99,
+     -119.55
+    ],
+    [
+     -620.63,
+     -119.82
+    ],
+    [
+     -618.31,
+     -113.95
+    ],
+    [
+     -606.36,
+     -117.35
+    ]
+   ],
+   "src": "Street View photos Jun 2024: open-air market on gravel/dusty ground with trees beside the riverbed, east of the Danav River Bridge east end; one-storey shop row with shutters on one side.",
+   "extent_basis": "ESTIMATE: ground between OSM 346402212 (first 120 m from the deck end) and the riverbed extent, up to 60 m from the road, minus roads and footprints (+1 m). Centroid (-625.3, -163.7); NOT a measured outline."
+  }
+ ]
+}

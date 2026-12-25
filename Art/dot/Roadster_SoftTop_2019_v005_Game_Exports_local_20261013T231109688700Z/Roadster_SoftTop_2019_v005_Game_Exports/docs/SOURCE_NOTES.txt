@@ -1,0 +1,56 @@
+REFERENCE AND MEASUREMENT NOTES | v005 | 13 October 2026
+
+Target
+The latest direction is a non-RF soft-top game vehicle. The latest year,
+2019, is retained. White paint, black wheels/mirrors/windshield surround and
+roof-down configuration follow the original reference picture. Exact trim,
+wheel option and every reference's model year are not established.
+
+Primary Mazda dimensional source
+https://www.mazdausa.com/static/manuals/2019/mx5/contents/10020105.html
+https://www.mazda.ca/en/digital-owners-manual/2019/mx-5/contents/10020105.html
+Published length: 3,915 mm; body width: 1,735 mm; wheelbase: 2,310 mm;
+front/rear track: 1,495 / 1,505 mm. Soft-top vehicle height is 1,235 mm with
+16-inch wheels and 1,240 mm with 17-inch wheels. RF height is 1,245 mm and
+is not used as the soft-top height target. Dimension matching establishes
+only these global reference quantities, not the complete shape or an open-
+roof-height measurement. Nominal model tyres are 205/45 R17, with calculated
+unloaded radius 308.15 mm; real loaded tyre deformation is not simulated.
+
+Soft-top topology: actual official illustration pixels inspected
+https://www.mazdausa.com/static/manuals/2019/mx5/contents/04110100.html
+The roof-lowering illustration shows a broad low stowed top panel behind the
+two roll hoops, two handles and a central latch. This informed the separate
+stowed panel, fittings and lower central wind blocker. It is a schematic,
+not a technical surface blueprint or photographic material reference.
+The attempted newer photo viewer was not successfully inspected. No claim
+is made that a photo gallery was viewed merely because its text was loaded.
+
+Supplied reference pixels inspected during development
+- White roof-down ND front three-quarter, black wheels/trim (13 October 2026)
+- Higher front three-quarter and a 2018 roof-up listing screenshot
+- Grey RF side and detailed white RF rear three-quarter screenshots
+- Dimensional soft-top diagram and photographed decorative RF four-view poster
+The RF photographs informed shared body, lamp and mirror details only in
+this version. RF buttresses, rear arch and RF roof topology were removed.
+The decorative poster is perspective-skewed, not a guaranteed blueprint.
+Reference screenshots were inspected locally, not redistributed in this kit.
+No people, plates, photo textures, logos or brand text were reconstructed.
+
+Requested additional reference page
+https://www.edmunds.com/mazda/mx-5-miata/2018/review/
+This page was used to check front/side likeness differences.
+No gallery download, tracing or included source image is part of this kit.
+Only references whose actual pixels were inspected informed visual changes.
+
+Evidence limits
+No OEM CAD, scan, caliper measurement, orthographic calibrated photo set or
+manufacturer-supplied mesh was available. Hood/fender curvature, concave door
+waist, nose roll, lamp wells, mirror shapes, interior and styling seams are
+original approximate interpretations. Wheel design is an original split-Y
+interpretation with four lug positions, not a certified trim-specific wheel.
+The model is not a licensed replica and is not claimed to be exact 1:1.
+
+Revision v005 changes material organization and game UV0 only. Body geometry
+and reference interpretation are inherited unchanged from v004. Four palette
+PNGs are generated solely from original shader constants, with no photo input.

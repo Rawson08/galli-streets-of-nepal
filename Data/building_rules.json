@@ -1,0 +1,533 @@
+{
+  "_doc": "Probability rules for procedural building appearance (Tools/make_facade_specs.py writes per-building choices into Data/facades/*.json; Tools/make_parts.py places roof parts from them; Tools/blender_facades.py draws walls). Every roll is seeded by md5(osm_id:rule) so output is deterministic. Survey rows (Data/survey_overrides.json) and correction rows (Data/manual_corrections*.json) always win over these rules. 'basis' says where a number comes from: 'survey' = survey survey batches under <workspace>/dot_work/survey/out (qualitative, no measured shares), 'estimate' = the project's illustrative number, to be replaced when the survey measures a share.",
+  "version": "2026-10-15b",
+  "kinds": {
+    "_doc": "Building kind decides which rooftop items are plausible. Order of tests: canopy > temple > institution > industrial > shop_1st > mixed > residential.",
+    "temple_uses": [
+      "place_of_worship"
+    ],
+    "institution_uses": [
+      "school",
+      "hospital",
+      "college",
+      "police",
+      "library",
+      "bank",
+      "conference_centre",
+      "cinema",
+      "grandstand",
+      "toilets"
+    ],
+    "industrial_uses": [
+      "shed",
+      "cowshed",
+      "hut",
+      "static_caravan",
+      "petrol/gas_station"
+    ],
+    "industrial_single_storey_min_area_m2": 300,
+    "basis": "estimate: OSM use tags from butwal_data; large single-storey footprints read as godowns/workshops (survey A2-east 'works/larger rear forms', CHARACTER-20261013-005)",
+    "label": "ESTIMATE",
+    "sources": [
+      "CHARACTER-20261013-005"
+    ]
+  },
+  "water_tank": {
+    "_doc": "share of buildings with at least one rooftop tank, by kind and storeys ('1' = single storey, '2+' = two or more).",
+    "share": {
+      "residential": {
+        "1": 0.22,
+        "2+": 0.58
+      },
+      "mixed": {
+        "1": 0.1,
+        "2+": 0.5
+      },
+      "shop_1st": {
+        "1": 0.0,
+        "2+": 0.0
+      },
+      "institution": {
+        "1": 0.0,
+        "2+": 0.0
+      },
+      "temple": {
+        "1": 0.0,
+        "2+": 0.0
+      },
+      "industrial": {
+        "1": 0.0,
+        "2+": 0.0
+      },
+      "canopy": {
+        "1": 0.0,
+        "2+": 0.0
+      }
+    },
+    "second_tank_share": 0.14,
+    "second_tank_min_roof_area_m2": 70,
+    "stand_share": 0.3,
+    "on_stairhead_share": 0.3,
+    "scale_range": [
+      0.82,
+      1.12
+    ],
+    "basis": "survey (qualitative): black/blue/metallic tanks seen at Namuna sample and junction slabs, 'open-supported tank structures' near hospital/perimeter, 'top-room/tank distributions remain unresolved' (BUILDING-TYPES-20261014-001/004, STAGE2-REVIEW-20261014-001). Shares are estimates; playtest 2026-10-15: not every building has a tank, none on sheds/shops/institutions/temples. ZONE-FEATURE-INVENTORY-20261015-002: tanks not systematically assessed (0 documented = unknown); NE12-OBS-015 shows several black cylindrical tank-like roof objects.",
+    "label": "ESTIMATE",
+    "sources": [
+      "BUILDING-TYPES-20261014-004",
+      "STAGE2-REVIEW-20261014-001",
+      "ZONE-FEATURE-INVENTORY-20261015-002:NE12-OBS-015"
+    ]
+  },
+  "stair_head": {
+    "share": {
+      "residential": {
+        "2": 0.5,
+        "3+": 0.68
+      },
+      "mixed": {
+        "2": 0.45,
+        "3+": 0.62
+      }
+    },
+    "basis": "survey: R05 STAIR_HEAD_CONFIRMED_FUNCTION is an evidence gap, partial top rooms (R04) are common on flat terraces (BUILDING-TYPES-20261014-004 roof_component_vocabulary.csv). Only flat-roof residential/mixed RCC of 2+ storeys; shares are estimates. ZONE-FEATURE-INVENTORY-20261015-002: stairheads not systematically assessed (unknown).",
+    "label": "ESTIMATE",
+    "sources": [
+      "BUILDING-TYPES-20261014-004:R04/R05",
+      "ZONE-FEATURE-INVENTORY-20261015-002"
+    ]
+  },
+  "open_top_canopy": {
+    "_doc": "open posts + corrugated sheet roof over the terrace (blender_facades open_top band); not a storey (project rule 2026-10-14). Disables the stair head.",
+    "share": {
+      "default": 0.06,
+      "B2": 0.12,
+      "A3_OLDWEST": 0.1,
+      "A3": 0.08,
+      "B3": 0.08
+    },
+    "kinds": [
+      "residential",
+      "mixed"
+    ],
+    "min_storeys": 2,
+    "basis": "survey: R02 PITCHED_OR_LEAN_TO_SHEET 'light sloped covers over upper spaces' in A3/A4/B2 (BUILDING-TYPES-20261014-004), ROOFTOP-CANOPY-RULE-20261014-001; shares are estimates",
+    "label": "ESTIMATE",
+    "sources": [
+      "BUILDING-TYPES-20261014-004:R02",
+      "ROOFTOP-CANOPY-RULE-20261014-001",
+      "ZONE-FEATURE-INVENTORY-20261015-002:w984164889"
+    ]
+  },
+  "unfinished_top": {
+    "_doc": "top storey left as bare brick infill (R06 open upper work), no parapet. Rebar stubs need an asset (requested).",
+    "share": {
+      "default": 0.07,
+      "A3": 0.0,
+      "B3": 0.1,
+      "A2_WEST": 0.1
+    },
+    "kinds": [
+      "residential",
+      "mixed"
+    ],
+    "min_storeys": 2,
+    "basis": "survey: R06 OPEN_UPPER_FRAME_OR_PARTIAL_ENCLOSURE seen A3-04 July 2024, R07 projecting reinforcement B2-01/A2-west (BUILDING-TYPES-20261014-004); 'no type-wide half-built percentage', so the share is an estimate ZONE-FEATURE-INVENTORY-20261015-002: MB09 FV4 (Mainabagar, June 2024) exposed brick/unfinished upper slab/rebar, qualitative.",
+    "label": "ESTIMATE",
+    "sources": [
+      "BUILDING-TYPES-20261014-004:R06/R07",
+      "ZONE-FEATURE-INVENTORY-20261015-002:MB09-FV4"
+    ]
+  },
+  "parapet": {
+    "_doc": "full = parapet on every roof edge, front = street edges only, none = bare slab edge. Unfinished tops always none; open_top canopies keep full.",
+    "share": {
+      "full": 0.72,
+      "front": 0.16,
+      "none": 0.12
+    },
+    "basis": "survey: R01 FLAT_TERRACE_PARAPET 'parapet or rail silhouette ... to varying partial extent' across all families; split is an estimate ZONE-FEATURE-INVENTORY-20261015-002: 3 documented positives of 30 frontage units (lower bound, denominator unknown).",
+    "label": "ESTIMATE",
+    "sources": [
+      "BUILDING-TYPES-20261014-004:R01",
+      "ZONE-FEATURE-INVENTORY-20261015-002:w984183641|w984179696|w984179678"
+    ]
+  },
+  "balconies": {
+    "_doc": "only on 2+ storey buildings that are not institution/temple/industrial/canopy; old brick style gets more.",
+    "share": {
+      "old_RCC_brick_with_balconies": 0.65,
+      "residential": 0.34,
+      "mixed": 0.28,
+      "shop_1st": 0.0,
+      "institution": 0.0,
+      "temple": 0.0,
+      "industrial": 0.0
+    },
+    "basis": "survey sample: Market/Amarpath (A3 ref) 8 yes of 14 assessed, Rajmarg (A1 ref) 1 of 7 (ZONE-FEATURE-INVENTORY-20261015-002 cohort_counts.csv) - purpose-selected frontage sample, so shares are ESTIMATES leaning on it; other zones estimate",
+    "label": "ESTIMATE",
+    "sources": [
+      "ZONE-FEATURE-INVENTORY-20261015-002:cohort_counts MARKET_AMARPATH 8/14, RAJMARG 1/7"
+    ],
+    "by_zone": {
+      "A3": 0.5,
+      "A1": 0.18
+    }
+  },
+  "shops": {
+    "_doc": "Ground-floor shutters for buildings that are commercial only by an OSM estimate (no survey/correction row): kept when a frontage edge faces a busy road class or the zone is a market zone; elsewhere only a few corner shops stay.",
+    "busy_road_classes": [
+      "trunk",
+      "trunk_link",
+      "primary",
+      "primary_link",
+      "secondary",
+      "secondary_link",
+      "tertiary"
+    ],
+    "market_zones": [
+      "A1",
+      "A3",
+      "A3_OLDWEST",
+      "A2_EAST"
+    ],
+    "lane_corner_shop_share": 0.2,
+    "basis": "survey: shutters on highway bazaar/market frontages (CHARACTER-20261013-001 A1/A3), sparse on residential lanes (B1/B3); lane share is an estimate",
+    "label": "ESTIMATE",
+    "sources": [
+      "CHARACTER-20261013-001"
+    ]
+  },
+  "finish": {
+    "_doc": "Wall finish for buildings without a surveyed/corrected colour, after the zone palette pick. zone = keep the zone/use palette colour; pastel / bright / raw_concrete replace the colour; brick = exposed brick (only where the zone sets no brick share). Locked zones/flags keep the zone palette only (tested in Tools/test_character_zones.py).",
+    "locked_types": [
+      "A3"
+    ],
+    "locked_flags": [
+      "in_exception",
+      "institution"
+    ],
+    "weights": {
+      "default": {
+        "zone": 0.5,
+        "pastel": 0.22,
+        "bright": 0.12,
+        "raw_concrete": 0.06,
+        "brick": 0.1
+      },
+      "commercial": {
+        "zone": 0.62,
+        "pastel": 0.14,
+        "bright": 0.12,
+        "raw_concrete": 0.07,
+        "brick": 0.05
+      },
+      "A3_OLDWEST": {
+        "zone": 0.78,
+        "pastel": 0.08,
+        "bright": 0.04,
+        "raw_concrete": 0.1,
+        "brick": 0.0
+      },
+      "B2": {
+        "zone": 0.55,
+        "pastel": 0.2,
+        "bright": 0.15,
+        "raw_concrete": 0.1,
+        "brick": 0.0
+      },
+      "A1": {
+        "zone": 0.6,
+        "pastel": 0.15,
+        "bright": 0.1,
+        "raw_concrete": 0.08,
+        "brick": 0.07
+      }
+    },
+    "basis": "survey: facade_colour words in buildings.csv (red/pink/cream/grey/blue/green/yellow/white/peach/salmon/mint/ochre), CHARACTER-20261013-001/004 palettes, B2 'exposed brick'; weights are estimates (playtest 2026-10-15: buildings look copy-pasted)",
+    "label": "ESTIMATE",
+    "sources": [
+      "CHARACTER-20261013-001",
+      "CHARACTER-20261013-004",
+      "ZONE-FEATURE-INVENTORY-20261015-002:cohort_counts plaster 13/13, 8/8"
+    ]
+  },
+  "palettes": {
+    "pastel": [
+      "#f6d7a7",
+      "#f9c6c9",
+      "#c9e4f2",
+      "#cdeccf",
+      "#f3e3b3",
+      "#e5d4f0",
+      "#fbe0c8",
+      "#d6efe6",
+      "#f2d0b4",
+      "#e9f0c0",
+      "#f7c8a8",
+      "#c8d8f0",
+      "#f0dce8",
+      "#e0eecd",
+      "#b8ceb8"
+    ],
+    "bright": [
+      "#f2a900",
+      "#e8505b",
+      "#2f9fd8",
+      "#3cb371",
+      "#f47c3c",
+      "#c2185b",
+      "#7b4fc9",
+      "#00a6a6",
+      "#ffd23f",
+      "#d84315",
+      "#5c8f2f",
+      "#1e6fb8",
+      "#e85d9c",
+      "#ff9f1c"
+    ],
+    "raw_concrete": [
+      "#a8a49c",
+      "#9b978f",
+      "#b4b0a6",
+      "#8f8c86"
+    ],
+    "trims": [
+      "#f4f2ea",
+      "#f4f2ea",
+      "#e8e4d8",
+      "#b0463c",
+      "#7a2e2e",
+      "#3d6a4a",
+      "#8a8a86",
+      "#d8a040",
+      "#2f5f8a"
+    ],
+    "basis": "survey: colour words in buildings.csv and CHARACTER notes (saturated yellow, pink, sky blue, mint, peach, maroon/green shutters, red trims); exact hexes are estimates",
+    "label": "ESTIMATE",
+    "sources": [
+      "CHARACTER-20261013-001",
+      "survey buildings.csv facade_colour"
+    ],
+    "acp": [
+      "#c8ccd0",
+      "#e4e6e8",
+      "#9fb5c5",
+      "#6f8fb8",
+      "#d9cdb4",
+      "#b8484a",
+      "#f2f2f0",
+      "#6a7076",
+      "#2f5f8a",
+      "#c9a24a"
+    ]
+  },
+  "tank_colour": {
+    "_doc": "colour of each rooftop tank (rolled per tank): black = existing Galli_Connections_v006 seated-lid tank, blue/white = kit Rooftop_Assets_v001 colour variants of that same v006 mesh (same origin/envelope, own LOD0/LOD1 pair).",
+    "weights": {
+      "black": 0.6,
+      "blue": 0.25,
+      "white": 0.15
+    },
+    "basis": "survey (qualitative): black/blue/metallic tanks at Namuna sample and junction slabs (BUILDING-TYPES-20261014-001/004); NE12-OBS-015 several black tanks. No counted colour split; weights are estimates.",
+    "label": "ESTIMATE",
+    "sources": [
+      "BUILDING-TYPES-20261014-004",
+      "ZONE-FEATURE-INVENTORY-20261015-002:NE12-OBS-015"
+    ]
+  },
+  "solar_heater": {
+    "_doc": "rooftop solar water heater (2 x 1 m collector + horizontal tank, kit Rooftop_Assets_v001). Placed on the roof edge facing most nearly south (collector front = outward). Not on open_top roofs. share by kind ('1','2+' storeys); by_zone replaces the residential/mixed '2+' share.",
+    "share": {
+      "residential": {
+        "1": 0.08,
+        "2+": 0.2
+      },
+      "mixed": {
+        "1": 0.04,
+        "2+": 0.14
+      },
+      "institution": {
+        "1": 0.0,
+        "2+": 0.06
+      }
+    },
+    "by_zone": {
+      "A1": 0.1,
+      "A3": 0.12,
+      "A3_OLDWEST": 0.12,
+      "B1": 0.24,
+      "B2": 0.22,
+      "B3": 0.24
+    },
+    "basis": "estimate: domestic solar water heaters are a common Nepal Terai rooftop item; no Butwal survey count (survey batches do not tally them)",
+    "label": "ESTIMATE",
+    "sources": []
+  },
+  "rebar_columns": {
+    "_doc": "unfinished_top buildings: column stubs (0.30 x 0.30 m, h 0.30/0.55/0.80) and/or exposed rebar cages at the slab corners and every ~3.8 m along the roof edge (future-floor columns). Per column: stub+rebar / rebar only / stub+cap. Height picked per building, jittered one step per column.",
+    "share_of_unfinished": 0.85,
+    "spacing_m": 3.8,
+    "stub_height_weights": {
+      "0.30": 0.35,
+      "0.55": 0.4,
+      "0.80": 0.25
+    },
+    "column_variant_weights": {
+      "stub_rebar": 0.55,
+      "rebar_only": 0.25,
+      "stub_cap": 0.2
+    },
+    "height_jitter_share": 0.25,
+    "basis": "survey (qualitative): R07 projecting reinforcement B2-01/A2-west (BUILDING-TYPES-20261014-004), MB09 FV4 exposed rebar (ZONE-FEATURE-INVENTORY-20261015-002); shares/heights/spacing are estimates",
+    "label": "ESTIMATE",
+    "sources": [
+      "BUILDING-TYPES-20261014-004:R07",
+      "ZONE-FEATURE-INVENTORY-20261015-002:MB09-FV4"
+    ]
+  },
+  "roof_canopy": {
+    "_doc": "partial open mono-pitch sheet canopy (kit Rooftop_Assets_v001 open_monopitch_canopy_w4_d3, 4 x 3 m, low edge along the parapet). Separate from open_top_canopy (full-roof band drawn by blender_facades), never on the same building; not on unfinished tops.",
+    "share": {
+      "default": 0.08,
+      "B2": 0.12,
+      "A3_OLDWEST": 0.1
+    },
+    "kinds": [
+      "residential",
+      "mixed"
+    ],
+    "min_storeys": 2,
+    "basis": "survey: R02 PITCHED_OR_LEAN_TO_SHEET 'light sloped covers over upper spaces' in A3/A4/B2 (BUILDING-TYPES-20261014-004); share is an estimate",
+    "label": "ESTIMATE",
+    "sources": [
+      "BUILDING-TYPES-20261014-004:R02",
+      "ROOFTOP-CANOPY-RULE-20261014-001"
+    ]
+  },
+  "dish": {
+    "_doc": "satellite TV dish (0.8 m) on the roof deck near the edge facing most nearly south (bowl faces outward).",
+    "share": {
+      "residential": 0.16,
+      "mixed": 0.12,
+      "shop_1st": 0.03
+    },
+    "basis": "estimate: DTH dishes are common on Nepali residential roofs; no Butwal survey count",
+    "label": "ESTIMATE",
+    "sources": []
+  },
+  "clothes_line": {
+    "_doc": "rooftop clothes-line frame (3 x 1.5 m, no cloth). Only 2+ storey roofs.",
+    "share": {
+      "residential": 0.26,
+      "mixed": 0.14
+    },
+    "basis": "estimate: flat terraces are routinely used for drying clothes; no Butwal survey count",
+    "label": "ESTIMATE",
+    "sources": []
+  },
+  "_schema": {
+    "rule": "top-level key = feature (kinds, water_tank, stair_head, open_top_canopy, unfinished_top, parapet, balconies, shops, finish, palettes, tank_colour, solar_heater, rebar_columns, roof_canopy, dish, clothes_line) + shop_signs_dot, brick_type, timber_windows, front_clad, beam_band (kit Facade_Gapfill_v002, 2026-10-15)",
+    "share": "probability 0..1, keyed by building kind (residential|mixed|shop_1st|institution|temple|industrial|canopy), storeys band ('1','2+','2','3+'), or zone profile (A1|A2_WEST|A2_EAST|A3|A3_OLDWEST|B1|B2|B3|default)",
+    "label": "ESTIMATE (every probability) - survey counts are purpose-selected samples, not district probabilities",
+    "basis": "free text: what the number leans on",
+    "sources": "list of survey batch / observation IDs under <workspace>/dot_work/survey/out the prior leans on (empty = pure estimate)",
+    "unknown_semantics": "a feature 'not documented' in a survey row is UNKNOWN, never absent; survey rooftop_structure=none only removes added roof enclosures (stair head, canopy), not tanks",
+    "precedence": "manual_corrections* > survey_overrides > these rules; locked zone palettes (finish.locked_types/flags) are never overridden",
+    "assets": "rooftop meshes (tank_colour/solar_heater/rebar_columns/roof_canopy/dish/clothes_line): Art/dot/World_Assets_v001/Rooftop_Assets_v001 copied to Data/parts_extra; placed by Tools/make_parts.py",
+    "assets_facade_gapfill": "Art/dot/World_Assets_v002/Facade_Gapfill_v002: surfaces -> Data/pbr (ceramic_tiled_band, painted_acp_panels, running_bond_brick), timber window + beam variants -> Data/parts_extra, signs read by Tools/render_signs.py"
+  },
+  "shop_signs_dot": {
+    "_doc": "Fictional sample-shop boards (kit Facade_Gapfill_v002 signs: sample_grocer / sample_clothing / sample_eatery, original whole-phrase artwork, no real shop or logo) recoloured per variant by Tools/render_signs.py, one board per 3.0/2.7 m shutter bay (bay layout of make_parts.py, face kept at the artwork's 6.1:1 aspect, never stretched). building_share = share of unsurveyed shop buildings that get these boards instead of the generic clutter-atlas boards (make_clutter skips any building whose spec has a 'sign'); each bay then follows the zone profile sign_bay share. Surveyed shop names (render_signs Edge boards) always win.",
+    "building_share": {
+      "default": 0.35,
+      "A1": 0.3,
+      "A3": 0.4,
+      "A3_OLDWEST": 0.3,
+      "A2_EAST": 0.35,
+      "B1": 0.3,
+      "B3": 0.3
+    },
+    "phrase_weights": {
+      "sample_grocer": 0.4,
+      "sample_clothing": 0.3,
+      "sample_eatery": 0.3
+    },
+    "variants_per_phrase": 6,
+    "basis": "estimate: the kit has three fictional sample signs for asset preparation; the split between these and the 64 generic clutter boards is an illustrative mix for variety (playtest 2026-10-15: buildings must not look copy-pasted). No survey count of shop types.",
+    "label": "ESTIMATE",
+    "sources": [
+      "World_Assets_v002/Facade_Gapfill_v002/signs/sign_definitions.json"
+    ]
+  },
+  "brick_type": {
+    "_doc": "Exposed-brick walls (material=brick): red = existing Poly Haven red_bricks_04 (slot 'Brick'), running = survey original running-bond brick 0.25 m pitch, 12 courses/m (slot 'BrickRunning', pbr running_bond_brick). Timber-window buildings always use running bond (old_brick_timber_windows recipe). Unfinished-top infill stays 'Brick'.",
+    "weights": {
+      "red": 0.5,
+      "running": 0.5
+    },
+    "basis": "estimate: two brick looks for variety; no survey split of brick bonds",
+    "label": "ESTIMATE",
+    "sources": [
+      "World_Assets_v002/Facade_Gapfill_v002/recipes/old_brick_timber_windows.recipe.json"
+    ]
+  },
+  "timber_windows": {
+    "_doc": "1.60 x 1.40 m timber window (survey galli_world_v002/timber_window/w1p60_h1p40 LOD0/LOD1, same pivot as window_grill_w1p60_h1p40) replaces the grille window on every 1.6 m window slot of the building; 1.2 m slots keep grilles. old = style old_RCC_brick_with_balconies or zone A3_OLDWEST. 'Old' is a styling theme only, not an age diagnosis (recipe). Never on temple/canopy/institution/industrial.",
+    "share": {
+      "old_brick": 0.7,
+      "old_plaster": 0.3,
+      "other_brick": 0.25
+    },
+    "wood_door": true,
+    "basis": "recipe: old_brick_timber_windows (v007 opening wall with brick-look material + timber window); shares are estimates, Butwal survey does not tally window types",
+    "label": "ESTIMATE",
+    "sources": [
+      "World_Assets_v002/Facade_Gapfill_v002/recipes/old_brick_timber_windows.recipe.json",
+      "World_Assets_v002/Facade_Gapfill_v002/timber_window_registry.json"
+    ]
+  },
+  "front_clad": {
+    "_doc": "Painted ACP panel cladding on the street-facing walls above the ground storey (slot 'ACP_<hex>', pbr painted_acp_panels = neutral-grey copy of the survey texture, tinted by palettes.acp). Shop buildings (mixed / shop_1st, 2+ storeys) without surveyed colour or brick; never A3 (locked market recipe), A3_OLDWEST, institutions/exceptions. Implies beam_band acp (glass_acp_commercial recipe).",
+    "share": {
+      "glass_ACP_bazaar_RCC": 0.35,
+      "A1": 0.15,
+      "A2_EAST": 0.12,
+      "default": 0.05
+    },
+    "basis": "recipe: glass_acp_commercial (ACP-look band over the v005 glass front); OSM style glass_ACP_bazaar_RCC names ACP bazaar fronts; CHARACTER-20261013-001 A1 'saturation in signs/trims/glazing'. Shares are estimates.",
+    "label": "ESTIMATE",
+    "sources": [
+      "World_Assets_v002/Facade_Gapfill_v002/recipes/glass_acp_commercial.recipe.json",
+      "CHARACTER-20261013-001"
+    ]
+  },
+  "beam_band": {
+    "_doc": "Finish of the floor-beam bands on street edges (make_parts beam parts): concrete = existing v003 floor_beam; tile = ceramic-faced band (rcc_tiled_band recipe, role 'CeramicTile', pbr ceramic_tiled_band, sage accent row centred on the band); acp = painted ACP band (glass_acp_commercial recipe, role 'PaintedACP'). Copies of the v003 beam with only the material name and a metre box-projected UV0 changed live in Data/parts_extra.",
+    "weights": {
+      "commercial": {
+        "concrete": 0.68,
+        "tile": 0.2,
+        "acp": 0.12
+      },
+      "default": {
+        "concrete": 0.85,
+        "tile": 0.15
+      },
+      "A3_OLDWEST": {
+        "concrete": 0.88,
+        "tile": 0.12
+      },
+      "institution": {
+        "concrete": 1.0
+      }
+    },
+    "basis": "recipes rcc_tiled_band / glass_acp_commercial (illustrative front-bay kits); shares are estimates",
+    "label": "ESTIMATE",
+    "sources": [
+      "World_Assets_v002/Facade_Gapfill_v002/recipes/rcc_tiled_band.recipe.json",
+      "World_Assets_v002/Facade_Gapfill_v002/recipes/glass_acp_commercial.recipe.json"
+    ]
+  }
+}

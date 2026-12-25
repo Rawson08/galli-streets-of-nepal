@@ -1,0 +1,6 @@
+// The rider's poses for stick up / down / brake, from the side: PORT=8420 node tools/moves_ride_shots.mjs <out.png>
+import {open} from './_mv.mjs';
+const {b,p}=await open({q:'q=mid',w:1500,h:900});try{await p.addStyleTag({content:'body>*:not(canvas){display:none!important}'});
+await p.evaluate(()=>{const o=document.createElement('canvas');o.id='strip';o.width=1500;o.height=900;document.body.append(o);o.style.cssText='display:block!important;position:fixed;inset:0;z-index:99';const x=o.getContext('2d');const T=['scooter','FZ16','bike'],N=[{},{stand:1},{back:1},{fwd:1},{tumble:1}];P.place(P.pos.x,P.pos.z,P.h);
+ T.forEach((t,j)=>{P.setMode(t);for(let i=0;i<5;i++){Object.assign(P.rider.ride,{stand:0,back:0,fwd:0,tumble:0},N[i]);P.v=5;P.still=0;P.wheel=i===2?.5:i===3?-.35:0;for(let k=0;k<60;k++){P.v=5;P.frame(1/60)}P.root.updateMatrixWorld(true);const s=Math.sin(P.visH),c=Math.cos(P.visH);g.cam.position.set(P.vis.x+c*3.1+s*.5,P.vis.y+1.25,P.vis.z-s*3.1+c*.5);g.cam.fov=42;g.cam.aspect=1;g.cam.updateProjectionMatrix();g.cam.lookAt(P.vis.x,P.vis.y+.85,P.vis.z);g.cam.updateMatrixWorld();g.size(300,300,1);g.cam.fov=42;g.cam.updateProjectionMatrix();g.draw();x.drawImage(G.canvas,i*300,j*300,300,300)}})});
+await p.screenshot({path:process.argv[2]})}finally{await b.close()}

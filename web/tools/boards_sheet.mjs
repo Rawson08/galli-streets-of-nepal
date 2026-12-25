@@ -1,0 +1,16 @@
+// A sheet of made-up boards as the game draws them. usage: PORT=8420 node tools/boards_sheet.mjs out.png [shops|ads|tall] [first] [night]
+import {chromium} from 'playwright-core';import sharp from 'sharp';import {Boards,look,PRINT,PAINT,OLD} from '../src/boards.js';
+const [out,what='shops',first='0',night]=process.argv.slice(2),b=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist']});
+const p=await b.newPage({viewport:{width:1500,height:1500}});p.on('pageerror',e=>console.log('ERR',e.message.slice(0,900)));
+await p.goto(`http://localhost:${process.env.PORT||8420}/?check${night?'&time=night':''}`);await p.waitForFunction(()=>window.__people&&window.__loaded,null,{timeout:90000});await p.addStyleTag({content:'body>*:not(canvas){display:none!important}'});
+const ids=[];{const h=q=>{const v=Math.sin(q*91.7+3)*4375.5;return v-Math.floor(v)};for(let t=0;ids.length<700&&t<60;t++){const D=new Boards(t%4,t>>2,1),H=new Boards(t%4,t>>2,0);for(let i=0;i<24;i++){const q=t*24+i,id=what==='ads'?D.ad():i%4?H.shop(h(q),i&1):D.upper(h(q));if(id)ids.push([...id,what==='ads'?(h(q+.3)<.6?PRINT:h(q+.4)<.5?PAINT:OLD)|(h(q+.1)*8&7)<<3|(h(q+.2)*4&3)<<6:look(h(q+.3),h(q+.1),h(q+.2))])}}}
+await p.evaluate(async({what,first,ids})=>{const g=__galli,W=g.world;g.begin();g.stop();for(let i=0;i<400&&!W.bd.bdOn.value;i++)await new Promise(r=>setTimeout(r,30));
+  const T=g.scene.constructor,M=W.tiles.values().next().value.g.children.find(m=>m.isMesh),Me=M.constructor,Ge=M.geometry.constructor,At=M.geometry.attributes.position.constructor,S=200,P=[],N=[],U=[],C=[],I=[];
+  const cols=what==='shops'?4:what==='tall'?16:6,rows=what==='shops'?22:what==='tall'?5:8,X=24;let n=+first;
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const w=what==='shops'?5.6:what==='tall'?.95:3.75,sh=[2,1.5,3,1.23,2,.72][c],h=what==='shops'?.78:what==='tall'?2.9:Math.min(2.7,w/sh),ww=what==='ads'?h*sh:w,x=-X/2+(c+.5)*X/cols,y=11.4-(r+.5)*22.8/rows,i=P.length/3;const id=ids[n++];
+    for(const[a,q]of[[0,0],[1,0],[1,1],[0,1]]){P.push((x+(a-.5)*ww)*S,(y+(q-.5)*h)*S,0);N.push(0,0,127,0);U.push(a*65535,(1-q)*65535);C.push(id[0],id[1],id[2],Math.max(61,Math.min(250,Math.round(60+ww/h*20))))}I.push(i,i+1,i+2,i,i+2,i+3)}
+  const G=new Ge;const A=(n,a,k,z)=>G.setAttribute(n,new At(a,k,z));A('position',new Int16Array(P),3);A('normal',new Int8Array(N),4,true);A('uv',new Uint16Array(U),2,true);A('color',new Uint8Array(C),4,true);G.setIndex(I);
+  const m=new Me(G,W.sign);m.scale.setScalar(1/S);m.frustumCulled=false;g.scene.children.forEach(o=>{if(!o.isLight)o.visible=false});m.position.set(0,300,0);g.scene.add(m);g.scene.fog=null;g.cam.position.set(0,300,40);g.cam.fov=34;g.cam.updateProjectionMatrix();g.cam.lookAt(0,300,0);g.cam.updateMatrixWorld();window.__m=m},{what,first,ids});
+await p.evaluate(()=>{const g=__galli;g.R.setRenderTarget(null);g.scene.updateMatrixWorld(true);g.R.toneMapping=4;const s=g.R.shadowMap;s&&(s.autoUpdate=false);g.R.render(g.scene,g.cam)});
+await p.waitForTimeout(300);await p.evaluate(()=>{const g=__galli;g.R.setRenderTarget(null);g.R.render(g.scene,g.cam)});
+await sharp(await p.screenshot()).toFile(out);await b.close();

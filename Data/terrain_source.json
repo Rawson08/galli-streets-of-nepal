@@ -1,0 +1,5 @@
+{
+ "dir": "map_data/terrain_fabdem",
+ "data_dir": "map_data/terrain_fabdem/package",
+ "_source": "Playtest 2026-10-15: better terrain topography. FABDEM v1-2 (Hawker et al. 2022, CC BY-NC-SA 4.0, personal-use credit) bare-earth base, ALOS fallback in the Siddhababa gorge; Delete this file to return to the ALOS terrain. Paths are relative to the repo root."
+}

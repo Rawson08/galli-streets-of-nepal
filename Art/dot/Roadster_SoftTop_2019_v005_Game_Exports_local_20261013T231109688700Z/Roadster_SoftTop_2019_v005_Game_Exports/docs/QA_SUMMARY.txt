@@ -1,0 +1,75 @@
+v005 MATERIAL-ONLY OPTIMIZATION QA | 13 October 2026
+
+Final measured result
+104,444 / 43,493 / 15,377 instantiated triangles, unchanged from v004.
+6 render objects, 7 instantiated sections and 3 materials at every LOD.
+Original wheel sharing, pivots and node hierarchy are retained.
+
+Export validation
+All four GLBs pass custom container/accessor/index/geometry/normal/material/
+image/sampler checks. UV0 and UV1 each pass independent per-mesh overlap and
+collapsed-triangle tests at the original thresholds. Transparent materials
+are unchanged. Four embedded PNGs decode, references/channels are valid,
+and occupied palette cells exactly match recorded RGBA8 values.
+This is a purpose-built validator, not Khronos conformance certification.
+
+Independent v004 regression and palette fidelity
+138,741 unique-mesh triangles compared across the three LODs, with exact
+triangle positions, winding, per-corner normals and UV1 float32 values.
+Four wheel nodes share each audited wheel mesh. 531,540 vertex/barycentre
+texture samples all use their intended original-material palette cell.
+Source/target input hashes remained stable during the read-only audit.
+The two transparent material definitions and their UV0 are unchanged.
+
+Largest absolute material differences, entirely due to 8-bit quantization:
+Base-color linear channel  0.003126792332
+Metallic                  0.001960782824
+Roughness                 0.001960784314
+Clearcoat weight          0.001568625663
+Emission linear channel   0.000480279080
+Clearcoat roughness and alpha: zero difference.
+These are channel-value errors, not perceptual scores or an engine render test.
+Source opaque IOR was already omitted by v004's glTF exporter; no new exact
+IOR preservation claim is made. Blender shader IOR remains 1.47.
+
+UV repair
+A first atlas scaling attempt caused a few very small UV0 charts to collapse
+or overlap after float32 export. Final generation isolates 12 / 5 / 4 problem
+triangles into tiny separate charts inside their SAME original color cells.
+No geometry, normals or UV1 were changed. Final strict tests pass. UV1 remains
+a lightmap candidate only; padding, density and baked results are untested.
+
+Scene and roundtrip tests
+Final game LOD0 selected rest-pose surface tests, all-LOD finite/degenerate
+mesh tests and 10 convex collision checks were rerun. The unchanged source
+master attachment/boundary reports are included as inherited v004 evidence.
+All GLB and FBX files were re-imported into Blender and checked against the
+current triangle counts, dimensions and hub positions. No UE import ran.
+
+Visual evidence
+Actual v005 front/rear, side, cockpit, stowed-top and LOD2 renders were inspected.
+Final near-view renders use Cycles CPU, 800 x 538, 8 samples and denoising;
+LOD2 uses 12 samples. Light-tree acceleration is disabled for lower memory.
+The geometry/materials rendered are those in the current prepared game scene.
+One earlier larger atlas render exceeded available memory; resolution was
+reduced while preserving geometry. There is no imagegen substitute.
+
+Remaining limits
+v005 retains v004's approximate body/style and simplified cabin/lamp detail;
+it is not new evidence of exact 1:1 accuracy. LOD2 is distance-only. No driven
+vehicle rig, suspension sweep, animation, gameplay collision test, lightmap
+bake, LOD-transition test or target performance profile exists. Correct sampler
+and shader reconstruction in UE remain to be verified. Palette texture mips
+must be disabled for this layout; production compression may alter values.
+The supplied multi-component FBX UCX groups may require per-component export
+or manual collision association under the documented engine limitation.
+
+Reports
+qa/game_glb_validation.json: strict final GLB/UV/image checks and invariance
+qa/palette_fidelity.json: independent per-triangle and effective-PBR audit
+qa/palette_manifest.json: constants, encoded colors, transforms and repairs
+qa/game_scene_checks.json: final rest-pose/mesh/collision checks
+qa/export_roundtrip_checks.json: Blender GLB/FBX re-imports
+qa/game_build_stats.json: actual counts, bounds, hubs and assignments
+qa/geometry_checks.json, component_attachment_checks.json and
+boundary_coordinate_checks.json: unchanged master geometry evidence

@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "units": "m",
+  "coordinate_frame": "BLENDER_X_RIGHT_Y_INWARD_Z_UP",
+  "rotation_order": "XYZ",
+  "placements": [
+    {
+      "placement_id": "brick_wall",
+      "asset_ref": {
+        "package_id": "galli_v007",
+        "asset_id": "wall_window_opening",
+        "variant_id": "w1p60_h1p40",
+        "lod": "BASE",
+        "material_preset": "new"
+      },
+      "position_m": [
+        1,
+        0,
+        0.9
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "source_binding": null,
+      "notes": "Illustrative local assembly coordinates, not a site placement."
+    },
+    {
+      "placement_id": "timber_window",
+      "asset_ref": {
+        "package_id": "galli_world_v002",
+        "asset_id": "timber_window",
+        "variant_id": "w1p60_h1p40",
+        "lod": "LOD0",
+        "material_preset": null
+      },
+      "position_m": [
+        1,
+        0,
+        0.9
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "source_binding": null,
+      "notes": "Illustrative local assembly coordinates, not a site placement.",
+      "lod_pair": [
+        {
+          "package_id": "galli_world_v002",
+          "asset_id": "timber_window",
+          "variant_id": "w1p60_h1p40",
+          "lod": "LOD0",
+          "material_preset": null
+        },
+        {
+          "package_id": "galli_world_v002",
+          "asset_id": "timber_window",
+          "variant_id": "w1p60_h1p40",
+          "lod": "LOD1",
+          "material_preset": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+ "info": {
+  "name": "Corrugated Iron",
+  "categories": [
+   "man made",
+   "roofing",
+   "wall",
+   "metal"
+  ],
+  "type": 1,
+  "info": null,
+  "dimensions": [
+   1120.0000047683716,
+   1120.0000047683716
+  ],
+  "date_published": 1699488000,
+  "staging": null,
+  "max_resolution": [
+   16384,
+   16384
+  ],
+  "authors": {
+   "Jenelle van Heerden": "Processing",
+   "Dimitrios Savva": "Photography"
+  },
+  "tags": [
+   "metal",
+   "corrugated",
+   "roof",
+   "roofing",
+   "steel",
+   "metallic",
+   "sheet",
+   "metal sheet",
+   "weathered",
+   "rusty",
+   "iron",
+   "galvanized",
+   "corrugation",
+   "steel sheeting",
+   "rust",
+   "corrugated iron"
+  ],
+  "files_hash": "32412884f4522418b4598d9631610b2331e8ca58",
+  "description": "Free 16K corrugated iron texture - weathered galvanized steel roofing with deep ridges, subtle rust, gritty surface, metallic sheen for roofs/walls.",
+  "category_id": "c10ee76b-cb81-546f-bba9-095bf5a18a6d",
+  "category": "Metal/Sheet & Corrugated/Corrugated Iron",
+  "attributes": {
+   "surface_use": "roof",
+   "condition": [
+    "weathered",
+    "rusted"
+   ],
+   "origin": "man_made",
+   "setting": "outdoor"
+  },
+  "img_version": "99c60d8c",
+  "download_count": 100115,
+  "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/corrugated_iron.png?width=256&height=256&format=webp&v=99c60d8c"
+ },
+ "licence": "CC0 1.0",
+ "source": "https://polyhaven.com/a/corrugated_iron"
+}

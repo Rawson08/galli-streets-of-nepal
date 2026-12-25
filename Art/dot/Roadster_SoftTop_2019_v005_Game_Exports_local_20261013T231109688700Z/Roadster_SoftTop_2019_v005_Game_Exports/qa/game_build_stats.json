@@ -1,0 +1,998 @@
+{
+  "authoring_axes": {
+    "units": "metres",
+    "forward": "+X",
+    "left": "+Y",
+    "up": "+Z"
+  },
+  "gltf_axes": {
+    "units": "metres",
+    "forward": "+X",
+    "left": "-Z",
+    "up": "+Y",
+    "mapping": "(x,y,z) authoring -> (x,z,-y) GLB"
+  },
+  "shape_fidelity": "photo-estimated original study, not a certified replica",
+  "master_triangles": 368157,
+  "lods": {
+    "LOD0": {
+      "triangles_instanced": 104444,
+      "mesh_objects": 6,
+      "material_sections_instanced": 7,
+      "bounds_min_m": [
+        -1.9575002193450928,
+        -0.9912417531013489,
+        -0.0005663037300109863
+      ],
+      "bounds_max_m": [
+        1.9573578834533691,
+        0.9912417531013489,
+        1.2354732751846313
+      ],
+      "dimensions_m": [
+        3.914858102798462,
+        1.9824835062026978,
+        1.2360395789146423
+      ],
+      "objects": [
+        {
+          "name": "SM_Roadster_Wheel_FL_LOD0",
+          "triangles": 5430,
+          "vertices": 3957,
+          "materials": [
+            "Roadster_Opaque_Palette"
+          ],
+          "local_location_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world_location_m": [
+            1.1699999570846558,
+            0.7475000023841858,
+            0.3081499934196472
+          ],
+          "uv_channels": [
+            "UV0",
+            "UV1_LightmapCandidate"
+          ]
+        },
+        {
+          "name": "SM_Roadster_Wheel_FR_LOD0",
+          "triangles": 5430,
+          "vertices": 3957,
+          "materials": [
+            "Roadster_Opaque_Palette"
+          ],
+          "local_location_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world_location_m": [
+            1.1699999570846558,
+            -0.7475000023841858,
+            0.3081499934196472
+          ],
+          "uv_channels": [
+            "UV0",
+            "UV1_LightmapCandidate"
+          ]
+        },
+        {
+          "name": "SM_Roadster_Wheel_RL_LOD0",
+          "triangles": 5430,
+          "vertices": 3957,
+          "materials": [
+            "Roadster_Opaque_Palette"
+          ],
+          "local_location_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world_location_m": [
+            -1.1399999856948853,
+            0.7524999976158142,
+            0.3081499934196472
+          ],
+          "uv_channels": [
+            "UV0",
+            "UV1_LightmapCandidate"
+          ]
+        },
+        {
+          "name": "SM_Roadster_Wheel_RR_LOD0",
+          "triangles": 5430,
+          "vertices": 3957,
+          "materials": [
+            "Roadster_Opaque_Palette"
+          ],
+          "local_location_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world_location_m": [
+            -1.1399999856948853,
+            -0.7524999976158142,
+            0.3081499934196472
+          ],
+          "uv_channels": [
+            "UV0",
+            "UV1_LightmapCandidate"
+          ]
+        },
+        {
+          "name": "SM_Roadster_Chassis_LOD0",
+          "triangles": 79736,
+          "vertices": 43559,
+          "materials": [
+            "Roadster_Opaque_Palette"
+          ],
+          "local_location_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world_location_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_channels": [
+            "UV0",
+            "UV1_LightmapCandidate"
+          ]
+        },
+        {
+          "name": "SM_Roadster_Glass_LOD0",
+          "triangles": 2988,
+          "vertices": 1534,
+          "materials": [
+            "lamp_cover",
+            "glass"
+          ],
+          "local_location_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world_location_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_channels": [
+            "UV0",
+            "UV1_LightmapCandidate"
+          ]
+        }
+      ],
+      "hubs": {
+        "Hub_FL_LOD0": [
+          1.1699999570846558,
+          0.7475000023841858,
+          0.3081499934196472
+        ],
+        "Hub_FR_LOD0": [
+          1.1699999570846558,
+          -0.7475000023841858,
+          0.3081499934196472
+        ],
+        "Hub_RL_LOD0": [
+          -1.1399999856948853,
+          0.7524999976158142,
+          0.3081499934196472
+        ],
+        "Hub_RR_LOD0": [
+          -1.1399999856948853,
+          -0.7524999976158142,
+          0.3081499934196472
+        ]
+      }
+    },
+    "LOD1": {
+      "triangles_instanced": 43493,
+      "mesh_objects": 6,
+      "material_sections_instanced": 7,
+      "bounds_min_m": [
+        -1.9574553966522217,
+        -0.9909873008728027,
+        -8.565187454223633e-05
+      ],
+      "bounds_max_m": [
+        1.9579232931137085,
+        0.9909873008728027,
+        1.2356473207473755
+      ],
+      "dimensions_m": [
+        3.91537868976593,
+        1.9819746017456055,
+        1.2357329726219177
+      ],
+      "objects": [
+        {
+          "name": "SM_Roadster_Wheel_FL_LOD1",
+          "triangles": 2151,
+          "vertices": 2020,
+          "materials": [
+            "Roadster_Opaque_Palette"
+          ],
+          "local_location_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world_location_m": [
+            1.1699999570846558,
+            0.7475000023841858,
+            0.3081499934196472
+          ],
+          "uv_channels": [
+            "UV0",
+            "UV1_LightmapCandidate"
+          ]
+        },
+        {
+          "name": "SM_Roadster_Wheel_FR_LOD1",
+          "triangles": 2151,
+          "vertices": 2020,
+          "materials": [
+            "Roadster_Opaque_Palette"
+          ],
+          "local_location_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world_location_m": [
+            1.1699999570846558,
+            -0.7475000023841858,
+            0.3081499934196472
+          ],
+          "uv_channels": [
+            "UV0",
+            "UV1_LightmapCandidate"
+          ]
+        },
+        {
+          "name": "SM_Roadster_Wheel_RL_LOD1",
+          "triangles": 2151,
+          "vertices": 2020,
+          "materials": [
+            "Roadster_Opaque_Palette"
+          ],
+          "local_location_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world_location_m": [
+            -1.1399999856948853,
+            0.7524999976158142,
+            0.3081499934196472
+          ],
+          "uv_channels": [
+            "UV0",
+            "UV1_LightmapCandidate"
+          ]
+        },
+        {
+          "name": "SM_Roadster_Wheel_RR_LOD1",
+          "triangles": 2151,
+          "vertices": 2020,
+          "materials": [
+            "Roadster_Opaque_Palette"
+          ],
+          "local_location_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world_location_m": [
+            -1.1399999856948853,
+            -0.7524999976158142,
+            0.3081499934196472
+          ],
+          "uv_channels": [
+            "UV0",
+            "UV1_LightmapCandidate"
+          ]
+        },
+        {
+          "name": "SM_Roadster_Chassis_LOD1",
+          "triangles": 33455,
+          "vertices": 19824,
+          "materials": [
+            "Roadster_Opaque_Palette"
+          ],
+          "local_location_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world_location_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_channels": [
+            "UV0",
+            "UV1_LightmapCandidate"
+          ]
+        },
+        {
+          "name": "SM_Roadster_Glass_LOD1",
+          "triangles": 1434,
+          "vertices": 757,
+          "materials": [
+            "lamp_cover",
+            "glass"
+          ],
+          "local_location_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world_location_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_channels": [
+            "UV0",
+            "UV1_LightmapCandidate"
+          ]
+        }
+      ],
+      "hubs": {
+        "Hub_FL_LOD1": [
+          1.1699999570846558,
+          0.7475000023841858,
+          0.3081499934196472
+        ],
+        "Hub_FR_LOD1": [
+          1.1699999570846558,
+          -0.7475000023841858,
+          0.3081499934196472
+        ],
+        "Hub_RL_LOD1": [
+          -1.1399999856948853,
+          0.7524999976158142,
+          0.3081499934196472
+        ],
+        "Hub_RR_LOD1": [
+          -1.1399999856948853,
+          -0.7524999976158142,
+          0.3081499934196472
+        ]
+      }
+    },
+    "LOD2": {
+      "triangles_instanced": 15377,
+      "mesh_objects": 6,
+      "material_sections_instanced": 7,
+      "bounds_min_m": [
+        -1.9574049711227417,
+        -0.9930537939071655,
+        -8.565187454223633e-05
+      ],
+      "bounds_max_m": [
+        1.9584935903549194,
+        0.9930537939071655,
+        1.2353672981262207
+      ],
+      "dimensions_m": [
+        3.915898561477661,
+        1.986107587814331,
+        1.235452950000763
+      ],
+      "objects": [
+        {
+          "name": "SM_Roadster_Wheel_FL_LOD2",
+          "triangles": 610,
+          "vertices": 1104,
+          "materials": [
+            "Roadster_Opaque_Palette"
+          ],
+          "local_location_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world_location_m": [
+            1.1699999570846558,
+            0.7475000023841858,
+            0.3081499934196472
+          ],
+          "uv_channels": [
+            "UV0",
+            "UV1_LightmapCandidate"
+          ]
+        },
+        {
+          "name": "SM_Roadster_Wheel_FR_LOD2",
+          "triangles": 610,
+          "vertices": 1104,
+          "materials": [
+            "Roadster_Opaque_Palette"
+          ],
+          "local_location_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world_location_m": [
+            1.1699999570846558,
+            -0.7475000023841858,
+            0.3081499934196472
+          ],
+          "uv_channels": [
+            "UV0",
+            "UV1_LightmapCandidate"
+          ]
+        },
+        {
+          "name": "SM_Roadster_Wheel_RL_LOD2",
+          "triangles": 610,
+          "vertices": 1104,
+          "materials": [
+            "Roadster_Opaque_Palette"
+          ],
+          "local_location_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world_location_m": [
+            -1.1399999856948853,
+            0.7524999976158142,
+            0.3081499934196472
+          ],
+          "uv_channels": [
+            "UV0",
+            "UV1_LightmapCandidate"
+          ]
+        },
+        {
+          "name": "SM_Roadster_Wheel_RR_LOD2",
+          "triangles": 610,
+          "vertices": 1104,
+          "materials": [
+            "Roadster_Opaque_Palette"
+          ],
+          "local_location_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world_location_m": [
+            -1.1399999856948853,
+            -0.7524999976158142,
+            0.3081499934196472
+          ],
+          "uv_channels": [
+            "UV0",
+            "UV1_LightmapCandidate"
+          ]
+        },
+        {
+          "name": "SM_Roadster_Chassis_LOD2",
+          "triangles": 11503,
+          "vertices": 8057,
+          "materials": [
+            "Roadster_Opaque_Palette"
+          ],
+          "local_location_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world_location_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_channels": [
+            "UV0",
+            "UV1_LightmapCandidate"
+          ]
+        },
+        {
+          "name": "SM_Roadster_Glass_LOD2",
+          "triangles": 1434,
+          "vertices": 757,
+          "materials": [
+            "lamp_cover",
+            "glass"
+          ],
+          "local_location_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world_location_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_channels": [
+            "UV0",
+            "UV1_LightmapCandidate"
+          ]
+        }
+      ],
+      "hubs": {
+        "Hub_FL_LOD2": [
+          1.1699999570846558,
+          0.7475000023841858,
+          0.3081499934196472
+        ],
+        "Hub_FR_LOD2": [
+          1.1699999570846558,
+          -0.7475000023841858,
+          0.3081499934196472
+        ],
+        "Hub_RL_LOD2": [
+          -1.1399999856948853,
+          0.7524999976158142,
+          0.3081499934196472
+        ],
+        "Hub_RR_LOD2": [
+          -1.1399999856948853,
+          -0.7524999976158142,
+          0.3081499934196472
+        ]
+      }
+    }
+  },
+  "collision": {
+    "triangles_instanced": 312,
+    "mesh_objects": 10,
+    "material_sections_instanced": 10,
+    "bounds_min_m": [
+      -1.8799999952316284,
+      -0.8525000214576721,
+      0.0031499862670898438
+    ],
+    "bounds_max_m": [
+      1.8899999856948853,
+      0.8525000214576721,
+      1.2139999866485596
+    ],
+    "dimensions_m": [
+      3.7699999809265137,
+      1.7050000429153442,
+      1.2108500003814697
+    ],
+    "objects": [
+      {
+        "name": "UCX_SM_Roadster_Chassis_LOD0_00",
+        "triangles": 12,
+        "vertices": 8,
+        "materials": [],
+        "local_location_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_location_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "uv_channels": []
+      },
+      {
+        "name": "UCX_SM_Roadster_Chassis_LOD0_01",
+        "triangles": 12,
+        "vertices": 8,
+        "materials": [],
+        "local_location_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_location_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "uv_channels": []
+      },
+      {
+        "name": "UCX_SM_Roadster_Chassis_LOD0_02",
+        "triangles": 12,
+        "vertices": 8,
+        "materials": [],
+        "local_location_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_location_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "uv_channels": []
+      },
+      {
+        "name": "UCX_SM_Roadster_Chassis_LOD0_03",
+        "triangles": 12,
+        "vertices": 8,
+        "materials": [],
+        "local_location_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_location_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "uv_channels": []
+      },
+      {
+        "name": "UCX_SM_Roadster_Chassis_LOD0_04",
+        "triangles": 12,
+        "vertices": 8,
+        "materials": [],
+        "local_location_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_location_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "uv_channels": []
+      },
+      {
+        "name": "UCX_SM_Roadster_Chassis_LOD0_05",
+        "triangles": 12,
+        "vertices": 8,
+        "materials": [],
+        "local_location_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world_location_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "uv_channels": []
+      },
+      {
+        "name": "UCX_SM_Roadster_Wheel_FL_LOD0_00",
+        "triangles": 60,
+        "vertices": 32,
+        "materials": [],
+        "local_location_m": [
+          1.1699999570846558,
+          0.7475000023841858,
+          0.3081499934196472
+        ],
+        "world_location_m": [
+          1.1699999570846558,
+          0.7475000023841858,
+          0.3081499934196472
+        ],
+        "uv_channels": []
+      },
+      {
+        "name": "UCX_SM_Roadster_Wheel_FR_LOD0_00",
+        "triangles": 60,
+        "vertices": 32,
+        "materials": [],
+        "local_location_m": [
+          1.1699999570846558,
+          -0.7475000023841858,
+          0.3081499934196472
+        ],
+        "world_location_m": [
+          1.1699999570846558,
+          -0.7475000023841858,
+          0.3081499934196472
+        ],
+        "uv_channels": []
+      },
+      {
+        "name": "UCX_SM_Roadster_Wheel_RL_LOD0_00",
+        "triangles": 60,
+        "vertices": 32,
+        "materials": [],
+        "local_location_m": [
+          -1.1399999856948853,
+          0.7524999976158142,
+          0.3081499934196472
+        ],
+        "world_location_m": [
+          -1.1399999856948853,
+          0.7524999976158142,
+          0.3081499934196472
+        ],
+        "uv_channels": []
+      },
+      {
+        "name": "UCX_SM_Roadster_Wheel_RR_LOD0_00",
+        "triangles": 60,
+        "vertices": 32,
+        "materials": [],
+        "local_location_m": [
+          -1.1399999856948853,
+          -0.7524999976158142,
+          0.3081499934196472
+        ],
+        "world_location_m": [
+          -1.1399999856948853,
+          -0.7524999976158142,
+          0.3081499934196472
+        ],
+        "uv_channels": []
+      }
+    ],
+    "hubs": {},
+    "automatic_glb_association_verified": false
+  },
+  "fbx": {
+    "LOD0": {
+      "file": "Roadster_SoftTop_2019_LOD0_with_UCX.fbx",
+      "axis_forward_setting": "-Y",
+      "axis_up_setting": "Z",
+      "UE_import_tested": false,
+      "material_note": "FBX may not reconstruct all atlas PBR channels; external textures provided for manual wiring. No UE material test."
+    },
+    "LOD1": {
+      "file": "Roadster_SoftTop_2019_LOD1.fbx",
+      "axis_forward_setting": "-Y",
+      "axis_up_setting": "Z",
+      "UE_import_tested": false,
+      "material_note": "FBX may not reconstruct all atlas PBR channels; external textures provided for manual wiring. No UE material test."
+    },
+    "LOD2": {
+      "file": "Roadster_SoftTop_2019_LOD2.fbx",
+      "axis_forward_setting": "-Y",
+      "axis_up_setting": "Z",
+      "UE_import_tested": false,
+      "material_note": "FBX may not reconstruct all atlas PBR channels; external textures provided for manual wiring. No UE material test."
+    }
+  },
+  "materials": [
+    {
+      "name": "Roadster_Opaque_Palette",
+      "alpha": 1.0,
+      "texture_maps": [
+        "Roadster_Palette_BaseColor.png",
+        "Roadster_Palette_ORM.png",
+        "Roadster_Palette_Coat.png",
+        "Roadster_Palette_Emission.png"
+      ],
+      "source_values": "qa/palette_manifest.json"
+    },
+    {
+      "name": "glass",
+      "base_color_linear": [
+        0.30000001192092896,
+        0.4099999964237213,
+        0.46000000834465027,
+        0.23000000417232513
+      ],
+      "metallic": 0.07999999821186066,
+      "roughness": 0.0949999988079071,
+      "alpha": 0.23000000417232513,
+      "transmission": 0.0,
+      "origin": "Original constant-factor PBR; no photo or baked texture"
+    },
+    {
+      "name": "lamp_cover",
+      "base_color_linear": [
+        0.1899999976158142,
+        0.23000000417232513,
+        0.27000001072883606,
+        0.12999999523162842
+      ],
+      "metallic": 0.07999999821186066,
+      "roughness": 0.10000000149011612,
+      "alpha": 0.12999999523162842,
+      "transmission": 0.0,
+      "origin": "Original constant-factor PBR; no photo or baked texture"
+    }
+  ],
+  "uv_repairs": [
+    {
+      "object": "SM_Wheel_FL_LOD0.001",
+      "rounds": [
+        {
+          "iteration": 0,
+          "problem_triangles": 0,
+          "zero_area": 0,
+          "overlap_pairs": 0
+        }
+      ],
+      "method": "Smart UV Project, selective nondegenerate charts for problem triangles, then island repacking; small repaired charts may have nonuniform texel density."
+    },
+    {
+      "object": "SM_Roadster_Chassis_LOD0",
+      "rounds": [
+        {
+          "iteration": 0,
+          "problem_triangles": 598,
+          "zero_area": 28,
+          "overlap_pairs": 422
+        },
+        {
+          "iteration": 1,
+          "problem_triangles": 12,
+          "zero_area": 4,
+          "overlap_pairs": 4
+        },
+        {
+          "iteration": 2,
+          "problem_triangles": 20,
+          "zero_area": 0,
+          "overlap_pairs": 11
+        },
+        {
+          "iteration": 3,
+          "problem_triangles": 9,
+          "zero_area": 0,
+          "overlap_pairs": 5
+        },
+        {
+          "iteration": 4,
+          "problem_triangles": 0,
+          "zero_area": 0,
+          "overlap_pairs": 0
+        }
+      ],
+      "method": "Smart UV Project, selective nondegenerate charts for problem triangles, then island repacking; small repaired charts may have nonuniform texel density."
+    },
+    {
+      "object": "SM_Roadster_Glass_LOD0",
+      "rounds": [
+        {
+          "iteration": 0,
+          "problem_triangles": 0,
+          "zero_area": 0,
+          "overlap_pairs": 0
+        }
+      ],
+      "method": "Smart UV Project, selective nondegenerate charts for problem triangles, then island repacking; small repaired charts may have nonuniform texel density."
+    },
+    {
+      "object": "SM_Roadster_Wheel_FL_LOD1",
+      "rounds": [
+        {
+          "iteration": 0,
+          "problem_triangles": 0,
+          "zero_area": 0,
+          "overlap_pairs": 0
+        }
+      ],
+      "method": "Smart UV Project, selective nondegenerate charts for problem triangles, then island repacking; small repaired charts may have nonuniform texel density."
+    },
+    {
+      "object": "SM_Roadster_Chassis_LOD1",
+      "rounds": [
+        {
+          "iteration": 0,
+          "problem_triangles": 574,
+          "zero_area": 23,
+          "overlap_pairs": 474
+        },
+        {
+          "iteration": 1,
+          "problem_triangles": 12,
+          "zero_area": 5,
+          "overlap_pairs": 4
+        },
+        {
+          "iteration": 2,
+          "problem_triangles": 2,
+          "zero_area": 0,
+          "overlap_pairs": 1
+        },
+        {
+          "iteration": 3,
+          "problem_triangles": 0,
+          "zero_area": 0,
+          "overlap_pairs": 0
+        }
+      ],
+      "method": "Smart UV Project, selective nondegenerate charts for problem triangles, then island repacking; small repaired charts may have nonuniform texel density."
+    },
+    {
+      "object": "SM_Roadster_Glass_LOD1",
+      "rounds": [
+        {
+          "iteration": 0,
+          "problem_triangles": 0,
+          "zero_area": 0,
+          "overlap_pairs": 0
+        }
+      ],
+      "method": "Smart UV Project, selective nondegenerate charts for problem triangles, then island repacking; small repaired charts may have nonuniform texel density."
+    },
+    {
+      "object": "SM_Roadster_Wheel_FL_LOD2",
+      "rounds": [
+        {
+          "iteration": 0,
+          "problem_triangles": 3,
+          "zero_area": 0,
+          "overlap_pairs": 2
+        },
+        {
+          "iteration": 1,
+          "problem_triangles": 0,
+          "zero_area": 0,
+          "overlap_pairs": 0
+        }
+      ],
+      "method": "Smart UV Project, selective nondegenerate charts for problem triangles, then island repacking; small repaired charts may have nonuniform texel density."
+    },
+    {
+      "object": "SM_Roadster_Chassis_LOD2",
+      "rounds": [
+        {
+          "iteration": 0,
+          "problem_triangles": 296,
+          "zero_area": 12,
+          "overlap_pairs": 190
+        },
+        {
+          "iteration": 1,
+          "problem_triangles": 19,
+          "zero_area": 15,
+          "overlap_pairs": 2
+        },
+        {
+          "iteration": 2,
+          "problem_triangles": 4,
+          "zero_area": 1,
+          "overlap_pairs": 2
+        },
+        {
+          "iteration": 3,
+          "problem_triangles": 0,
+          "zero_area": 0,
+          "overlap_pairs": 0
+        }
+      ],
+      "method": "Smart UV Project, selective nondegenerate charts for problem triangles, then island repacking; small repaired charts may have nonuniform texel density."
+    },
+    {
+      "object": "SM_Roadster_Glass_LOD2",
+      "rounds": [
+        {
+          "iteration": 0,
+          "problem_triangles": 0,
+          "zero_area": 0,
+          "overlap_pairs": 0
+        }
+      ],
+      "method": "Smart UV Project, selective nondegenerate charts for problem triangles, then island repacking; small repaired charts may have nonuniform texel density."
+    }
+  ],
+  "tangent_policy": "Not exported; generate tangents from exported normals and UV0 in target importer. No engine generation test.",
+  "palette_optimization": {
+    "target": "7 material sections per assembled car",
+    "geometry_unchanged": true,
+    "UV1_unchanged": true,
+    "UV0": "original charts remapped into uniform per-material palette cells",
+    "texture_pixels": [
+      256,
+      256
+    ],
+    "cell_pixels": 32,
+    "gutter_pixels": 4,
+    "sampler": "NEAREST min/mag, no mipmaps in GLB; UE setup untested"
+  }
+}

@@ -1,0 +1,144 @@
+UE5 import guide for the roof down soft top roadster
+
+Scope and verification
+
+This is a static game-prop package inspired by a 2019 MX-5 soft-top roadster.
+It is not a rigged Chaos Vehicle. Unreal Engine was not launched or tested.
+Blender checks and GLB roundtrips do not establish UE material appearance,
+collision association, LOD association, performance or driving readiness.
+The steps below are for a later authorized UE import. No UE minor version
+has been selected; available settings vary by version, format and pipeline.
+
+Files and budgets
+
+Use the generated game_scene.blend and game exports when present. Keep the
+editable high-detail master as the modelling source, rather than importing
+its full geometry as the default runtime asset. Read the package inventory
+and QA reports for actual files, measured triangle counts and test results.
+Current whole-car counts are 104,444 / 43,493 / 15,377 triangles for
+LOD0 / LOD1 / LOD2, including four wheel instances. These are asset budgets,
+not engine limits. Opaque chassis, glazing and four wheels remain separate.
+
+Initial GLB import
+
+1. Import LOD0 through the available glTF/GLB Interchange pipeline. For a
+   scene with assembled component placements, use Import Into Level where
+   supported. Content Browser asset import and scene import have different
+   placement behavior. Keep Combine Static Meshes disabled when offered,
+   so wheel-local origins and separate glazing can be retained. [1]
+2. Start with unit import offset scale. Check measured size before changing
+   scale: a 3.915 m source length should measure approximately 391.5 cm in UE.
+   Do not blindly add another factor of 100. See actual QA dimensions for
+   body-only width versus the larger mirror-to-mirror envelope.
+3. Check the car faces UE +X, vehicle left is UE -Y, and up is +Z. Authoring
+   coordinates are metres, +X forward, +Y left, +Z up. The Y-up GLB export
+   maps authoring (x, y, z) to (x, z, -y). Thus its car front remains GLB +X;
+   it is not aligned to glTF's conventional +Z front. Verify any UE import
+   rotation from landmarks rather than assuming a default conversion. [2,3]
+4. Compare all four hub centres with the manifest. Each wheel mesh should
+   rotate about its axle centre, not the chassis origin. Source wheel roll
+   is about local Y; the converted GLB axle is local Z with opposite sign.
+   Source-axis strings in custom metadata are not a UE rig or socket setup.
+5. Inspect imported normals and shading before enabling normal recomputation.
+   Keep Nanite off for the first baseline inspection; enabling it later is
+   a separate project decision. Check all six components and material slots.
+
+Materials and UVs
+
+Glazing uses a separate core glTF BLEND material so it does not rely solely
+on transmission extensions. It remains an approximation: inspect opacity,
+sorting, backfaces, reflections and shadows in UE. Replace it with an
+appropriate UE translucent material if required. Keep opaque surfaces opaque.
+Confirm named material assignments across all LODs; a material slot's numeric
+index need not be identical between independently imported files. [1,2,4]
+
+In v005, follow docs/PALETTE_AND_UE_SETUP.txt for the opaque shader and the
+four palette textures. UV0 indexes constant-color atlas cells. UV1 preserves
+the original v004 packed layout and is no longer equal to UV0. Keep UV1 as
+candidate lightmap coordinates; inspect padding at the selected resolution
+before baking. Do not generate a lightmap from palette UV0 without reviewing
+its tiny chart layout. UE's automatic generator repacks existing charts but
+does not split new seams. Lightmap baking has not been tested. [5]
+
+LOD association
+
+The separate LOD GLBs are geometry variants. Filename suffixes do not prove
+they become one UE LOD chain. Import reduced variants into separate folders
+for inspection so they cannot accidentally replace LOD0 assets.
+
+Associate each matching component separately: chassis to chassis, glazing
+to glazing, and each wheel to its counterpart. Use the Static Mesh Editor's
+custom Import LOD workflow supported by the selected UE version. If that
+workflow requires FBX, export the corresponding component/LOD individually
+from game_scene.blend as FBX and import it into that component's LOD slot.
+A whole-car multi-mesh GLB must not be assumed to be the correct custom-LOD
+input for each separate component. Alternatively, generate LODs in UE from
+the accepted LOD0 meshes. Keep origins aligned, verify material remapping,
+then inspect every LOD and tune screen-size transitions in the game. [6,7]
+
+Collision association and fallback
+
+A separate collision GLB is proxy geometry for setup and inspection. UCX
+names alone do not prove automatic association through GLB. Interchange
+lists name-based collision controls, but supported behavior depends on
+format and pipeline. Confirm the result using the UE collision overlay. [1]
+
+If an FBX alternative is included, the documented naming pattern is
+UCX_<exact render mesh name>_00, _01, etc. Closed convex proxies must be
+exported alongside that render mesh in the same FBX. Epic documents a
+limitation for multiple collision-bearing meshes in one FBX, so keep the
+chassis-plus-proxies file separate from other collision-bearing assets.
+The included whole-car LOD0 FBX is a scene/setup
+exchange file and has multiple collision-bearing meshes. Do not assume every
+UCX group will import automatically; re-export each render component with its
+own proxies or set up the proxies manually in UE.
+Blender FBX export is still subject to compatibility testing; do not assume
+the exporter writes the FBX 2020.2 version used by Epic's pipeline. [8]
+
+Fallback: use the proxy dimensions and placements to create simple box or
+convex collision in the Static Mesh Editor, then inspect the result from
+the side and above. Keep the open cabin free of an invisible roof-spanning
+hull. Remove unintended automatic collision only after identifying it.
+Test player blocking and traces; select collision behavior for the intended
+static-prop use. Use Complex As Simple does not allow simulating that mesh
+itself and is not a substitute for a vehicle physics setup. [8,9]
+
+Acceptance checks still required in UE
+
+- Correct scale, orientation, component placements and four wheel pivots
+- Matching normals, material slots, glass visibility and imported UV channels
+- Correct LOD count, per-component associations and acceptable transitions
+- Visible simple-collision overlay with no unintended roof or cabin barrier
+- Measured performance on the actual target platform and camera distances
+
+Primary sources
+
+References reviewed 13 October 2026. Epic links follow its current docs;
+select the documentation version matching the actual target UE installation.
+
+[1] Epic Games, Interchange Import Reference
+https://dev.epicgames.com/documentation/en-us/unreal-engine/interchange-import-reference-in-unreal-engine
+
+[2] Khronos Group, glTF 2.0 Specification, coordinates and materials
+https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html
+
+[3] Epic Games, Coordinate System and Spaces
+https://dev.epicgames.com/documentation/en-us/unreal-engine/coordinate-system-and-spaces-in-unreal-engine
+
+[4] Epic Games, glTF File Format Support
+https://dev.epicgames.com/documentation/unreal-engine/gltf-file-format-support-in-unreal-engine
+
+[5] Epic Games, Generating Lightmap UVs
+https://dev.epicgames.com/documentation/en-us/unreal-engine/generating-lightmap-uvs-in-unreal-engine
+
+[6] Epic Games, Importing Static Mesh LODs Using FBX
+https://dev.epicgames.com/documentation/en-us/unreal-engine/importing-static-mesh-lods-using-fbx-in-unreal-engine
+
+[7] Epic Games, Static Mesh Automatic LOD Generation
+https://dev.epicgames.com/documentation/en-us/unreal-engine/static-mesh-automatic-lod-generation-in-unreal-engine
+
+[8] Epic Games, FBX Static Mesh Pipeline
+https://dev.epicgames.com/documentation/en-us/unreal-engine/fbx-static-mesh-pipeline-in-unreal-engine
+
+[9] Epic Games, Simple versus Complex Collision
+https://dev.epicgames.com/documentation/en-us/unreal-engine/simple-versus-complex-collision-in-unreal-engine

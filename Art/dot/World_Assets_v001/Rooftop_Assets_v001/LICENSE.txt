@@ -1,0 +1,15 @@
+Galli Rooftop Assets v001
+
+New procedural meshes, generation/verification programs, materials and notes
+were authored for the Galli project. To the extent any rights exist in those new
+contributions, permission is granted to use, copy, modify and redistribute them,
+including in commercial projects, without attribution or payment requirements.
+
+The blue/white tank variants derive from the existing original Galli
+Connections v006 geometry; those underlying project asset rights remain with
+the Galli project. This notice does not relicense third-party content.
+No third-party models, textures or font files are included.
+
+Provided as-is without warranty. Modelling dimensions and material appearances
+are illustrative estimates, not survey measurements or engineering designs.
+No structural, thermal, pressure, safety, legal-compliance or placement claim.

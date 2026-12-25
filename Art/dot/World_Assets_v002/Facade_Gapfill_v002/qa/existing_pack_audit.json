@@ -1,0 +1,145 @@
+{
+  "status": "PASS",
+  "packs": [
+    {
+      "package_id": "galli_v003",
+      "folder": "Galli_Parts_v003",
+      "inventory_entries": 34,
+      "failed": [],
+      "registry_sha256": "9a764558d958fd245f7004f4c677ac43d53c0c94f07744cd754f7699b8e64c25",
+      "asset_ids": [
+        "rolling_shutter",
+        "window_grill",
+        "metal_gate",
+        "balcony_rail",
+        "parapet",
+        "wall_pillar",
+        "floor_beam"
+      ]
+    },
+    {
+      "package_id": "galli_v004",
+      "folder": "Galli_QualityPairs_v004",
+      "inventory_entries": 34,
+      "failed": [],
+      "registry_sha256": "076f6fe4279864ef506a3a1732cd5f85067e5dd8aa039fa02cabc7e46231e82a",
+      "asset_ids": [
+        "window_grill",
+        "rolling_shutter"
+      ]
+    },
+    {
+      "package_id": "galli_v005",
+      "folder": "Galli_Parts_v005",
+      "inventory_entries": 55,
+      "failed": [],
+      "registry_sha256": "87061216427ca627016bde0ea1a5ccaa13c441c4113380c51e5ed627a086066d",
+      "asset_ids": [
+        "steel_house_door",
+        "wood_house_door",
+        "shop_glass_front",
+        "signboard_frame",
+        "roof_stairhead"
+      ]
+    },
+    {
+      "package_id": "galli_v007",
+      "folder": "Galli_SurfaceStudy_v007",
+      "inventory_entries": 115,
+      "failed": [],
+      "registry_sha256": "e8a66f419c921a1fe17843c3aa06e3f1d6b92e2c1ad35293269019fedd420e7c",
+      "asset_ids": [
+        "wall_plain",
+        "wall_window_opening",
+        "wall_door_opening",
+        "window_grill",
+        "rolling_shutter"
+      ]
+    }
+  ],
+  "index_sha256": "e70f8e4d7e7efe8dcf3d78243b9220b4c9e90269df3f05d64ad0b2e70fd1c374",
+  "index_entries": 142,
+  "selected_references": 24,
+  "timber_window_matches": [],
+  "sign_face_checks": [
+    {
+      "ref": {
+        "package_id": "galli_v005",
+        "asset_id": "signboard_frame",
+        "variant_id": "w1p00_h0p55",
+        "lod": "LOD0",
+        "material_preset": null
+      },
+      "face_width_m": 0.9300000332295895,
+      "face_height_m": 0.47999998554587364,
+      "uv": "PASS full 0..1; U left-to-right; glTF V image-top-to-bottom; front Blender -Y",
+      "front_y_m": -0.07800000160932541
+    },
+    {
+      "ref": {
+        "package_id": "galli_v005",
+        "asset_id": "signboard_frame",
+        "variant_id": "w1p00_h0p55",
+        "lod": "LOD1",
+        "material_preset": null
+      },
+      "face_width_m": 0.9300000332295895,
+      "face_height_m": 0.47999998554587364,
+      "uv": "PASS full 0..1; U left-to-right; glTF V image-top-to-bottom; front Blender -Y",
+      "front_y_m": -0.07800000160932541
+    },
+    {
+      "ref": {
+        "package_id": "galli_v005",
+        "asset_id": "signboard_frame",
+        "variant_id": "w2p00_h0p55",
+        "lod": "LOD0",
+        "material_preset": null
+      },
+      "face_width_m": 1.9299999140203,
+      "face_height_m": 0.47999998554587364,
+      "uv": "PASS full 0..1; U left-to-right; glTF V image-top-to-bottom; front Blender -Y",
+      "front_y_m": -0.07800000160932541
+    },
+    {
+      "ref": {
+        "package_id": "galli_v005",
+        "asset_id": "signboard_frame",
+        "variant_id": "w2p00_h0p55",
+        "lod": "LOD1",
+        "material_preset": null
+      },
+      "face_width_m": 1.9299999140203,
+      "face_height_m": 0.47999998554587364,
+      "uv": "PASS full 0..1; U left-to-right; glTF V image-top-to-bottom; front Blender -Y",
+      "front_y_m": -0.07800000160932541
+    },
+    {
+      "ref": {
+        "package_id": "galli_v005",
+        "asset_id": "signboard_frame",
+        "variant_id": "w3p00_h0p55",
+        "lod": "LOD0",
+        "material_preset": null
+      },
+      "face_width_m": 2.930000152438879,
+      "face_height_m": 0.47999998554587364,
+      "uv": "PASS full 0..1; U left-to-right; glTF V image-top-to-bottom; front Blender -Y",
+      "front_y_m": -0.07800000160932541
+    },
+    {
+      "ref": {
+        "package_id": "galli_v005",
+        "asset_id": "signboard_frame",
+        "variant_id": "w3p00_h0p55",
+        "lod": "LOD1",
+        "material_preset": null
+      },
+      "face_width_m": 2.930000152438879,
+      "face_height_m": 0.47999998554587364,
+      "uv": "PASS full 0..1; U left-to-right; glTF V image-top-to-bottom; front Blender -Y",
+      "front_y_m": -0.07800000160932541
+    }
+  ],
+  "limits": "Fresh byte/registry and sign-UV verification only. No UE or source/placement survey verification."
+}

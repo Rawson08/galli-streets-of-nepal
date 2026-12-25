@@ -1,0 +1,6019 @@
+{
+  "audit": "Per-triangle constant-PBR palette fidelity against v004",
+  "created_utc": "2026-10-13T19:30:42.256176+00:00",
+  "read_only_assets": true,
+  "comparison": "Exact decoded float32 POSITION/winding, NORMAL and TEXCOORD_1; cyclic corner alignment by triangle positions",
+  "PNG_sampling": "glTF upper-left UV convention, floor(u*width), floor(v*height); do not flip V a second time",
+  "bounds": "sRGB half-LSB propagated through inverse transfer function; raw scalar half-LSB 0.5/255; shared coat roughness/alpha exact",
+  "tolerances": {
+    "geometry_normals_UV1": 0,
+    "UV0_expected_transform": 2e-07,
+    "quantization_computation": 2e-12
+  },
+  "limits": [
+    "Purpose-built audit, not Khronos conformance validation",
+    "No Unreal execution or shader/runtime profiling",
+    "8-bit quantization measured; exact original color equality is not claimed",
+    "Four wheel nodes share one audited wheel mesh per LOD"
+  ],
+  "source_references": [
+    "https://github.com/KhronosGroup/glTF/blob/main/specification/2.0/Specification.adoc",
+    "https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_clearcoat/README.md"
+  ],
+  "input_sha256": {
+    "/workspace/shared/galli/assets/vehicles/miata_nd_2019_softtop_game_v005/qa/palette_manifest.json": "467077ee0e55b8a7ed3f546d5115b9bd46a6f59e85d728e9908842c56d1398a9",
+    "/workspace/shared/galli/assets/vehicles/miata_nd_2019_softtop_game_v004/exports/Roadster_SoftTop_2019_LOD0.glb": "f5ce6db5dcd04d58d907f93b3580fbfdfd2ee44c9549a15caa9cbea163024dba",
+    "/workspace/shared/galli/assets/vehicles/miata_nd_2019_softtop_game_v004/exports/Roadster_SoftTop_2019_LOD1.glb": "479d5a670da04ede4fa63c2d995b1a24b39e04680e6ca82c0ea4f9b328303605",
+    "/workspace/shared/galli/assets/vehicles/miata_nd_2019_softtop_game_v004/exports/Roadster_SoftTop_2019_LOD2.glb": "fb2eb411652c8bdd5ee2a67d0bbab415e7c73cccf82911a6cd1db8a0e542056c",
+    "/workspace/shared/galli/assets/vehicles/miata_nd_2019_softtop_game_v005/exports/Roadster_SoftTop_2019_LOD0.glb": "01ffed2b4be546f9db0f586154363a94a539833784c20f7eb25e3400ecaa968b",
+    "/workspace/shared/galli/assets/vehicles/miata_nd_2019_softtop_game_v005/exports/Roadster_SoftTop_2019_LOD1.glb": "cb66c6f03910dd291b28de0307d9301a2a01c184b05e4b4f8c0bb7a1b04f615b",
+    "/workspace/shared/galli/assets/vehicles/miata_nd_2019_softtop_game_v005/exports/Roadster_SoftTop_2019_LOD2.glb": "ce6849941bc6e4ff0e7f3dd2bd78df6b849ebbda79c3912fe5d8639afa1346f7"
+  },
+  "script_sha256": "d19863c94acd6121e8d13d3c15f9568792ba79ec8b0fec33b80a6dbcba193c29",
+  "lods": {
+    "LOD0": {
+      "files": {
+        "source": "/workspace/shared/galli/assets/vehicles/miata_nd_2019_softtop_game_v004/exports/Roadster_SoftTop_2019_LOD0.glb",
+        "target": "/workspace/shared/galli/assets/vehicles/miata_nd_2019_softtop_game_v005/exports/Roadster_SoftTop_2019_LOD0.glb"
+      },
+      "node_transforms_hierarchy_and_instancing_identical": true,
+      "unique_render_meshes": 3,
+      "instanced_material_sections": 7,
+      "opaque_triangle_samples": 340664,
+      "sampling": "All 3 UV0 vertices and UV barycentre of every matched unique opaque triangle; all cell texels also checked",
+      "images": {
+        "BaseColor": {
+          "source": 2,
+          "sha256": "698637041f17307ba2b66365d9c0a67f2016f595be7815d3b41ec952571aa765",
+          "size": [
+            256,
+            256
+          ],
+          "sampler": {
+            "magFilter": 9728,
+            "minFilter": 9728,
+            "wrapS": 33071,
+            "wrapT": 33071
+          }
+        },
+        "ORM": {
+          "source": 3,
+          "sha256": "061f9042652eeabb2ba596e6261f88122ab15c500dbb123cb0f5cc5507ae67f1",
+          "size": [
+            256,
+            256
+          ],
+          "sampler": {
+            "magFilter": 9728,
+            "minFilter": 9728,
+            "wrapS": 33071,
+            "wrapT": 33071
+          }
+        },
+        "Coat": {
+          "source": 1,
+          "sha256": "f377a8fc0e64a600b672ac15f95dda01d5203b053c4e1e76cb41a9887db20b43",
+          "size": [
+            256,
+            256
+          ],
+          "sampler": {
+            "magFilter": 9728,
+            "minFilter": 9728,
+            "wrapS": 33071,
+            "wrapT": 33071
+          }
+        },
+        "Emission": {
+          "source": 0,
+          "sha256": "9c7f64904b510da938a0d40d5d988ffc178f3e1ea1979f2fe4a86e1ba7dfe1f5",
+          "size": [
+            256,
+            256
+          ],
+          "sampler": {
+            "magFilter": 9728,
+            "minFilter": 9728,
+            "wrapS": 33071,
+            "wrapT": 33071
+          }
+        }
+      },
+      "meshes": [
+        {
+          "name": "SM_Wheel_FL_LOD0_Mesh.001",
+          "source_triangles": 5430,
+          "target_triangles": 5430,
+          "matched_triangles": 5430,
+          "opaque_triangles": 5430,
+          "transparent_triangles": 0,
+          "samples": 21720,
+          "duplicate_position_triangle_keys": 0,
+          "maximum_normal_component_delta": 0.0,
+          "maximum_UV1_component_delta": 0.0,
+          "maximum_UV0_transform_delta": 4.6566128730773926e-08,
+          "UV0_zero_area_triangles": 0,
+          "UV0_non_affine_repaired_triangles": 0,
+          "minimum_UV0_area": 1.5950787357610352e-09,
+          "material_triangles": {
+            "rubber": 780,
+            "cavity": 1216,
+            "dark_alloy": 2500,
+            "disc": 166,
+            "trim": 768
+          },
+          "unmatched_target_triangles": 0
+        },
+        {
+          "name": "SM_Roadster_Chassis_LOD0_Mesh",
+          "source_triangles": 79736,
+          "target_triangles": 79736,
+          "matched_triangles": 79736,
+          "opaque_triangles": 79736,
+          "transparent_triangles": 0,
+          "samples": 318944,
+          "duplicate_position_triangle_keys": 0,
+          "maximum_normal_component_delta": 0.0,
+          "maximum_UV1_component_delta": 0.0,
+          "maximum_UV0_transform_delta": 0.07962511107325554,
+          "UV0_zero_area_triangles": 0,
+          "UV0_non_affine_repaired_triangles": 12,
+          "minimum_UV0_area": 8.526512829121202e-14,
+          "material_triangles": {
+            "paint": 37024,
+            "cavity": 4695,
+            "trim": 15895,
+            "chrome": 1678,
+            "rubber": 1176,
+            "mirror": 74,
+            "fabric": 3496,
+            "leather": 7220,
+            "dark_alloy": 2478,
+            "alloy": 548,
+            "lens": 1926,
+            "lamp_amber": 131,
+            "lamp_red": 2112,
+            "leather_insert": 828,
+            "stitch": 264,
+            "red_needle": 111,
+            "dial": 39,
+            "screen": 41
+          },
+          "unmatched_target_triangles": 0
+        },
+        {
+          "name": "SM_Roadster_Glass_LOD0_Mesh",
+          "source_triangles": 2988,
+          "target_triangles": 2988,
+          "matched_triangles": 2988,
+          "opaque_triangles": 0,
+          "transparent_triangles": 2988,
+          "samples": 0,
+          "duplicate_position_triangle_keys": 0,
+          "maximum_normal_component_delta": 0.0,
+          "maximum_UV1_component_delta": 0.0,
+          "maximum_UV0_transform_delta": 0.0,
+          "UV0_zero_area_triangles": 0,
+          "UV0_non_affine_repaired_triangles": 0,
+          "minimum_UV0_area": 1.488443761132885e-06,
+          "material_triangles": {
+            "lamp_cover": 202,
+            "glass": 2786
+          },
+          "unmatched_target_triangles": 0
+        }
+      ],
+      "materials": {
+        "rubber": {
+          "triangles": 1956,
+          "samples": 7824,
+          "source": {
+            "base_color": [
+              0.012000000104308128,
+              0.014000000432133675,
+              0.017000000923871994
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0
+            ],
+            "roughness": [
+              0.75
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.012286488356915872,
+              0.013702083047289686,
+              0.016807375752887384
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.7490196078431373
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0002864882526077434,
+              0.00029791738484398825,
+              0.00019262517098461024
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.0009803921568627416
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.00029791738484398825,
+            "metallic": 0.0,
+            "roughness": 0.0009803921568627416,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "cavity": {
+          "triangles": 5911,
+          "samples": 23644,
+          "source": {
+            "base_color": [
+              0.004000000189989805,
+              0.006000000052154064,
+              0.008999999612569809
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0
+            ],
+            "roughness": [
+              0.8399999737739563
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.004024717018496307,
+              0.006048833022857054,
+              0.009134058702220787
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.8392156862745098
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              2.47168285065014e-05,
+              4.883297070298973e-05,
+              0.00013405908965097822
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.0007842874994464788
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.00013405908965097822,
+            "metallic": 0.0,
+            "roughness": 0.0007842874994464788,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "dark_alloy": {
+          "triangles": 4978,
+          "samples": 19912,
+          "source": {
+            "base_color": [
+              0.02500000037252903,
+              0.029999999329447746,
+              0.03500000014901161
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.75
+            ],
+            "roughness": [
+              0.27000001072883606
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.02518685962736163,
+              0.0295568344378088,
+              0.03560131487502034
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.7490196078431373
+            ],
+            "roughness": [
+              0.27058823529411763
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0001868592548326005,
+              0.00044316489163894607,
+              0.0006013147260087309
+            ],
+            "metallic": [
+              0.0009803921568627416
+            ],
+            "roughness": [
+              0.0005882245652815699
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0006013147260087309,
+            "metallic": 0.0009803921568627416,
+            "roughness": 0.0005882245652815699,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "disc": {
+          "triangles": 166,
+          "samples": 664,
+          "source": {
+            "base_color": [
+              0.30000001192092896,
+              0.3199999928474426,
+              0.3499999940395355
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.8799999952316284
+            ],
+            "roughness": [
+              0.41999998688697815
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.3005437944157765,
+              0.31854677812509186,
+              0.35153259950043936
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.8784313725490196
+            ],
+            "roughness": [
+              0.4196078431372549
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0005437824948475445,
+              0.0014532147223507708,
+              0.0015326054609038353
+            ],
+            "metallic": [
+              0.0015686226826088223
+            ],
+            "roughness": [
+              0.0003921437497232394
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0015326054609038353,
+            "metallic": 0.0015686226826088223,
+            "roughness": 0.0003921437497232394,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "trim": {
+          "triangles": 16663,
+          "samples": 66652,
+          "source": {
+            "base_color": [
+              0.017999999225139618,
+              0.02199999988079071,
+              0.026000000536441803
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.07999999821186066
+            ],
+            "roughness": [
+              0.4300000071525574
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.017641954488384078,
+              0.02217388479338738,
+              0.026241221894849898
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.0784313725490196
+            ],
+            "roughness": [
+              0.43137254901960786
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0003580447367555403,
+              0.000173884912596671,
+              0.00024122135840809467
+            ],
+            "metallic": [
+              0.00156862566284105
+            ],
+            "roughness": [
+              0.0013725418670504919
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0003580447367555403,
+            "metallic": 0.00156862566284105,
+            "roughness": 0.0013725418670504919,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "paint": {
+          "triangles": 37024,
+          "samples": 148096,
+          "source": {
+            "base_color": [
+              0.7300000190734863,
+              0.7450000047683716,
+              0.75
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.07999999821186066
+            ],
+            "roughness": [
+              0.2750000059604645
+            ],
+            "coat_weight": [
+              0.3799999952316284
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.7304607400903537,
+              0.7454042095403874,
+              0.7529422167760779
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.0784313725490196
+            ],
+            "roughness": [
+              0.27450980392156865
+            ],
+            "coat_weight": [
+              0.3803921568627451
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.00046072101686733813,
+              0.00040420477201585925,
+              0.002942216776077866
+            ],
+            "metallic": [
+              0.00156862566284105
+            ],
+            "roughness": [
+              0.0004902020388958261
+            ],
+            "coat_weight": [
+              0.0003921616311166609
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.002942216776077866,
+            "metallic": 0.00156862566284105,
+            "roughness": 0.0004902020388958261,
+            "coat_weight": 0.0003921616311166609,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "chrome": {
+          "triangles": 1678,
+          "samples": 6712,
+          "source": {
+            "base_color": [
+              0.800000011920929,
+              0.8500000238418579,
+              0.8899999856948853
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.9800000190734863
+            ],
+            "roughness": [
+              0.10499999672174454
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.799102738014409,
+              0.846873231509858,
+              0.8879231178819663
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.9803921568627451
+            ],
+            "roughness": [
+              0.10588235294117647
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0008972739065199464,
+              0.0031267923319998614,
+              0.0020768678129189366
+            ],
+            "metallic": [
+              0.00039213778925872855
+            ],
+            "roughness": [
+              0.0008823562194319318
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0031267923319998614,
+            "metallic": 0.00039213778925872855,
+            "roughness": 0.0008823562194319318,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "mirror": {
+          "triangles": 74,
+          "samples": 296,
+          "source": {
+            "base_color": [
+              0.7400000095367432,
+              0.8100000023841858,
+              0.8500000238418579
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.9800000190734863
+            ],
+            "roughness": [
+              0.03999999910593033
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.7379104087727308,
+              0.8069522576692516,
+              0.846873231509858
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.9803921568627451
+            ],
+            "roughness": [
+              0.0392156862745098
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0020896007640123226,
+              0.0030477447149341863,
+              0.0031267923319998614
+            ],
+            "metallic": [
+              0.00039213778925872855
+            ],
+            "roughness": [
+              0.000784312831420525
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0031267923319998614,
+            "metallic": 0.00039213778925872855,
+            "roughness": 0.000784312831420525,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "fabric": {
+          "triangles": 3496,
+          "samples": 13984,
+          "source": {
+            "base_color": [
+              0.014000000432133675,
+              0.01600000075995922,
+              0.019999999552965164
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0
+            ],
+            "roughness": [
+              0.949999988079071
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.013702083047289686,
+              0.01599629336550963,
+              0.0202885630566524
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.9490196078431372
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.00029791738484398825,
+              3.707394449589674e-06,
+              0.0002885635036872364
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.000980380235933831
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.00029791738484398825,
+            "metallic": 0.0,
+            "roughness": 0.000980380235933831,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "leather": {
+          "triangles": 7220,
+          "samples": 28880,
+          "source": {
+            "base_color": [
+              0.01899999938905239,
+              0.020999999716877937,
+              0.02500000037252903
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0
+            ],
+            "roughness": [
+              0.5299999713897705
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.019382360956935723,
+              0.021219010376003555,
+              0.02518685962736163
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.5294117647058824
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.00038236156788333184,
+              0.00021901065912561732,
+              0.0001868592548326005
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.0005882066838881483
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.00038236156788333184,
+            "metallic": 0.0,
+            "roughness": 0.0005882066838881483,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "alloy": {
+          "triangles": 548,
+          "samples": 2192,
+          "source": {
+            "base_color": [
+              0.5699999928474426,
+              0.6000000238418579,
+              0.6399999856948853
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.8799999952316284
+            ],
+            "roughness": [
+              0.2199999988079071
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.5711248294648731,
+              0.5972017883637634,
+              0.6375968739940326
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.8784313725490196
+            ],
+            "roughness": [
+              0.2196078431372549
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.001124836617430458,
+              0.002798235478094546,
+              0.0024031117008526115
+            ],
+            "metallic": [
+              0.0015686226826088223
+            ],
+            "roughness": [
+              0.0003921556706522056
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.002798235478094546,
+            "metallic": 0.0015686226826088223,
+            "roughness": 0.0003921556706522056,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "lens": {
+          "triangles": 1926,
+          "samples": 7704,
+          "source": {
+            "base_color": [
+              0.36000001430511475,
+              0.4300000071525574,
+              0.47999998927116394
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.12999999523162842
+            ],
+            "roughness": [
+              0.11999999731779099
+            ],
+            "coat_weight": [
+              0.07999999821186066
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.3613067797835095,
+              0.4286904966139066,
+              0.4793201831008268
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.12941176470588237
+            ],
+            "roughness": [
+              0.12156862745098039
+            ],
+            "coat_weight": [
+              0.0784313725490196
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0013067654783947558,
+              0.0013095105386507488,
+              0.0006798061703371383
+            ],
+            "metallic": [
+              0.0005882305257460529
+            ],
+            "roughness": [
+              0.0015686301331894054
+            ],
+            "coat_weight": [
+              0.00156862566284105
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0013095105386507488,
+            "metallic": 0.0005882305257460529,
+            "roughness": 0.0015686301331894054,
+            "coat_weight": 0.00156862566284105,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "lamp_amber": {
+          "triangles": 131,
+          "samples": 524,
+          "source": {
+            "base_color": [
+              0.699999988079071,
+              0.1599999964237213,
+              0.00800000037997961
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.25
+            ],
+            "roughness": [
+              0.23999999463558197
+            ],
+            "coat_weight": [
+              0.44999998807907104
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.7011018919329731,
+              0.1589608350608804,
+              0.008023192985384994
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.25098039215686274
+            ],
+            "roughness": [
+              0.23921568627450981
+            ],
+            "coat_weight": [
+              0.45098039215686275
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0011019038539020753,
+              0.0010391613628409069,
+              2.3192605405383815e-05
+            ],
+            "metallic": [
+              0.0009803921568627416
+            ],
+            "roughness": [
+              0.0007843083610721557
+            ],
+            "coat_weight": [
+              0.0009804040777917078
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0011019038539020753,
+            "metallic": 0.0009803921568627416,
+            "roughness": 0.0007843083610721557,
+            "coat_weight": 0.0009804040777917078,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "lamp_red": {
+          "triangles": 2112,
+          "samples": 8448,
+          "source": {
+            "base_color": [
+              0.44999998807907104,
+              0.003000000026077032,
+              0.007000000216066837
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.20000000298023224
+            ],
+            "roughness": [
+              0.20000000298023224
+            ],
+            "coat_weight": [
+              0.6499999761581421
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0539999973624945,
+              0.00035999999508261674,
+              0.0008400000071525568
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.45078578283822346,
+              0.003035269835488375,
+              0.006995410187265387
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.2
+            ],
+            "roughness": [
+              0.2
+            ],
+            "coat_weight": [
+              0.6509803921568628
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.05448027644244237,
+              0.0003035269835488375,
+              0.0009105809506465125
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0007857947591524139,
+              3.526980941134274e-05,
+              4.590028801450437e-06
+            ],
+            "metallic": [
+              2.980232227667301e-09
+            ],
+            "roughness": [
+              2.980232227667301e-09
+            ],
+            "coat_weight": [
+              0.000980415998720674
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0004802790799478679,
+              5.647301153377922e-05,
+              7.05809434939557e-05
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0007857947591524139,
+            "metallic": 2.980232227667301e-09,
+            "roughness": 2.980232227667301e-09,
+            "coat_weight": 0.000980415998720674,
+            "coat_roughness": 0.0,
+            "emission": 0.0004802790799478679,
+            "alpha": 0.0
+          }
+        },
+        "leather_insert": {
+          "triangles": 828,
+          "samples": 3312,
+          "source": {
+            "base_color": [
+              0.03099999949336052,
+              0.03400000184774399,
+              0.03799999877810478
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0
+            ],
+            "roughness": [
+              0.6499999761581421
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.030713443732993635,
+              0.03433980680868217,
+              0.0382043715953465
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.6509803921568628
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0002865557603668849,
+              0.0003398049609381823,
+              0.00020437281724172002
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.000980415998720674
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0003398049609381823,
+            "metallic": 0.0,
+            "roughness": 0.000980415998720674,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "stitch": {
+          "triangles": 264,
+          "samples": 1056,
+          "source": {
+            "base_color": [
+              0.10000000149011612,
+              0.10000000149011612,
+              0.10999999940395355
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0
+            ],
+            "roughness": [
+              0.6499999761581421
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.09989872824711389,
+              0.09989872824711389,
+              0.10946171077829933
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.6509803921568628
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0001012732430022284,
+              0.0001012732430022284,
+              0.0005382886256542208
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.000980415998720674
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0005382886256542208,
+            "metallic": 0.0,
+            "roughness": 0.000980415998720674,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "red_needle": {
+          "triangles": 111,
+          "samples": 444,
+          "source": {
+            "base_color": [
+              0.6499999761581421,
+              0.014000000432133675,
+              0.009999999776482582
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.10000000149011612
+            ],
+            "roughness": [
+              0.5
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.6514056374198242,
+              0.013702083047289686,
+              0.00972121732023785
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.10196078431372549
+            ],
+            "roughness": [
+              0.5019607843137255
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0014056612616820674,
+              0.00029791738484398825,
+              0.00027878245624473295
+            ],
+            "metallic": [
+              0.0019607828236093694
+            ],
+            "roughness": [
+              0.0019607843137254832
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0014056612616820674,
+            "metallic": 0.0019607828236093694,
+            "roughness": 0.0019607843137254832,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "dial": {
+          "triangles": 39,
+          "samples": 156,
+          "source": {
+            "base_color": [
+              0.699999988079071,
+              0.7400000095367432,
+              0.7300000190734863
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.10000000149011612
+            ],
+            "roughness": [
+              0.6000000238418579
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.7011018919329731,
+              0.7379104087727308,
+              0.7304607400903537
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.10196078431372549
+            ],
+            "roughness": [
+              0.6
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0011019038539020753,
+              0.0020896007640123226,
+              0.00046072101686733813
+            ],
+            "metallic": [
+              0.0019607828236093694
+            ],
+            "roughness": [
+              2.384185793236071e-08
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0020896007640123226,
+            "metallic": 0.0019607828236093694,
+            "roughness": 2.384185793236071e-08,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "screen": {
+          "triangles": 41,
+          "samples": 164,
+          "source": {
+            "base_color": [
+              0.009999999776482582,
+              0.01600000075995922,
+              0.019999999552965164
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.05000000074505806
+            ],
+            "roughness": [
+              0.18000000715255737
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.00972121732023785,
+              0.01599629336550963,
+              0.0202885630566524
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.050980392156862744
+            ],
+            "roughness": [
+              0.1803921568627451
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.00027878245624473295,
+              3.707394449589674e-06,
+              0.0002885635036872364
+            ],
+            "metallic": [
+              0.0009803914118046847
+            ],
+            "roughness": [
+              0.0003921497101877225
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0002885635036872364,
+            "metallic": 0.0009803914118046847,
+            "roughness": 0.0003921497101877225,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        }
+      },
+      "worst_absolute_errors": {
+        "base_color": {
+          "absolute_error": 0.0031267923319998614,
+          "quantization_bound": 0.004062755246706629,
+          "source_material": "chrome",
+          "channel": 1,
+          "source_value": 0.8500000238418579,
+          "sampled_value": 0.846873231509858,
+          "mesh": "SM_Roadster_Chassis_LOD0_Mesh",
+          "sample": 0
+        },
+        "metallic": {
+          "absolute_error": 0.0019607828236093694,
+          "quantization_bound": 0.00196078431372549,
+          "source_material": "red_needle",
+          "channel": 0,
+          "source_value": 0.10000000149011612,
+          "sampled_value": 0.10196078431372549,
+          "mesh": "SM_Roadster_Chassis_LOD0_Mesh",
+          "sample": 0
+        },
+        "roughness": {
+          "absolute_error": 0.0019607843137254832,
+          "quantization_bound": 0.00196078431372549,
+          "source_material": "red_needle",
+          "channel": 0,
+          "source_value": 0.5,
+          "sampled_value": 0.5019607843137255,
+          "mesh": "SM_Roadster_Chassis_LOD0_Mesh",
+          "sample": 0
+        },
+        "coat_weight": {
+          "absolute_error": 0.00156862566284105,
+          "quantization_bound": 0.00196078431372549,
+          "source_material": "lens",
+          "channel": 0,
+          "source_value": 0.07999999821186066,
+          "sampled_value": 0.0784313725490196,
+          "mesh": "SM_Roadster_Chassis_LOD0_Mesh",
+          "sample": 0
+        },
+        "coat_roughness": {
+          "absolute_error": 0.0,
+          "quantization_bound": 0.0
+        },
+        "emission": {
+          "absolute_error": 0.0004802790799478679,
+          "quantization_bound": 0.0008163107188457128,
+          "source_material": "lamp_red",
+          "channel": 0,
+          "source_value": 0.0539999973624945,
+          "sampled_value": 0.05448027644244237,
+          "mesh": "SM_Roadster_Chassis_LOD0_Mesh",
+          "sample": 0
+        },
+        "alpha": {
+          "absolute_error": 0.0,
+          "quantization_bound": 0.0
+        }
+      },
+      "pass": true,
+      "failure_counts": {},
+      "failure_examples": []
+    },
+    "LOD1": {
+      "files": {
+        "source": "/workspace/shared/galli/assets/vehicles/miata_nd_2019_softtop_game_v004/exports/Roadster_SoftTop_2019_LOD1.glb",
+        "target": "/workspace/shared/galli/assets/vehicles/miata_nd_2019_softtop_game_v005/exports/Roadster_SoftTop_2019_LOD1.glb"
+      },
+      "node_transforms_hierarchy_and_instancing_identical": true,
+      "unique_render_meshes": 3,
+      "instanced_material_sections": 7,
+      "opaque_triangle_samples": 142424,
+      "sampling": "All 3 UV0 vertices and UV barycentre of every matched unique opaque triangle; all cell texels also checked",
+      "images": {
+        "BaseColor": {
+          "source": 2,
+          "sha256": "698637041f17307ba2b66365d9c0a67f2016f595be7815d3b41ec952571aa765",
+          "size": [
+            256,
+            256
+          ],
+          "sampler": {
+            "magFilter": 9728,
+            "minFilter": 9728,
+            "wrapS": 33071,
+            "wrapT": 33071
+          }
+        },
+        "ORM": {
+          "source": 3,
+          "sha256": "061f9042652eeabb2ba596e6261f88122ab15c500dbb123cb0f5cc5507ae67f1",
+          "size": [
+            256,
+            256
+          ],
+          "sampler": {
+            "magFilter": 9728,
+            "minFilter": 9728,
+            "wrapS": 33071,
+            "wrapT": 33071
+          }
+        },
+        "Coat": {
+          "source": 1,
+          "sha256": "f377a8fc0e64a600b672ac15f95dda01d5203b053c4e1e76cb41a9887db20b43",
+          "size": [
+            256,
+            256
+          ],
+          "sampler": {
+            "magFilter": 9728,
+            "minFilter": 9728,
+            "wrapS": 33071,
+            "wrapT": 33071
+          }
+        },
+        "Emission": {
+          "source": 0,
+          "sha256": "9c7f64904b510da938a0d40d5d988ffc178f3e1ea1979f2fe4a86e1ba7dfe1f5",
+          "size": [
+            256,
+            256
+          ],
+          "sampler": {
+            "magFilter": 9728,
+            "minFilter": 9728,
+            "wrapS": 33071,
+            "wrapT": 33071
+          }
+        }
+      },
+      "meshes": [
+        {
+          "name": "SM_Wheel_FL_LOD0_Mesh.002",
+          "source_triangles": 2151,
+          "target_triangles": 2151,
+          "matched_triangles": 2151,
+          "opaque_triangles": 2151,
+          "transparent_triangles": 0,
+          "samples": 8604,
+          "duplicate_position_triangle_keys": 0,
+          "maximum_normal_component_delta": 0.0,
+          "maximum_UV1_component_delta": 0.0,
+          "maximum_UV0_transform_delta": 4.6566128730773926e-08,
+          "UV0_zero_area_triangles": 0,
+          "UV0_non_affine_repaired_triangles": 0,
+          "minimum_UV0_area": 2.61761288200546e-08,
+          "material_triangles": {
+            "rubber": 335,
+            "cavity": 384,
+            "dark_alloy": 905,
+            "disc": 86,
+            "trim": 441
+          },
+          "unmatched_target_triangles": 0
+        },
+        {
+          "name": "SM_Roadster_Chassis_LOD0_Mesh.001",
+          "source_triangles": 33455,
+          "target_triangles": 33455,
+          "matched_triangles": 33455,
+          "opaque_triangles": 33455,
+          "transparent_triangles": 0,
+          "samples": 133820,
+          "duplicate_position_triangle_keys": 0,
+          "maximum_normal_component_delta": 0.0,
+          "maximum_UV1_component_delta": 0.0,
+          "maximum_UV0_transform_delta": 0.09150219522416592,
+          "UV0_zero_area_triangles": 0,
+          "UV0_non_affine_repaired_triangles": 5,
+          "minimum_UV0_area": 8.526512829121202e-14,
+          "material_triangles": {
+            "paint": 8997,
+            "cavity": 2959,
+            "trim": 8739,
+            "chrome": 1036,
+            "rubber": 856,
+            "mirror": 70,
+            "fabric": 678,
+            "leather": 5048,
+            "dark_alloy": 1146,
+            "alloy": 548,
+            "lens": 907,
+            "lamp_amber": 109,
+            "lamp_red": 1316,
+            "leather_insert": 732,
+            "stitch": 148,
+            "red_needle": 95,
+            "dial": 39,
+            "screen": 32
+          },
+          "unmatched_target_triangles": 0
+        },
+        {
+          "name": "SM_Roadster_Glass_LOD0_Mesh.001",
+          "source_triangles": 1434,
+          "target_triangles": 1434,
+          "matched_triangles": 1434,
+          "opaque_triangles": 0,
+          "transparent_triangles": 1434,
+          "samples": 0,
+          "duplicate_position_triangle_keys": 0,
+          "maximum_normal_component_delta": 0.0,
+          "maximum_UV1_component_delta": 0.0,
+          "maximum_UV0_transform_delta": 0.0,
+          "UV0_zero_area_triangles": 0,
+          "UV0_non_affine_repaired_triangles": 0,
+          "minimum_UV0_area": 1.4629538860333469e-06,
+          "material_triangles": {
+            "lamp_cover": 198,
+            "glass": 1236
+          },
+          "unmatched_target_triangles": 0
+        }
+      ],
+      "materials": {
+        "rubber": {
+          "triangles": 1191,
+          "samples": 4764,
+          "source": {
+            "base_color": [
+              0.012000000104308128,
+              0.014000000432133675,
+              0.017000000923871994
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0
+            ],
+            "roughness": [
+              0.75
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.012286488356915872,
+              0.013702083047289686,
+              0.016807375752887384
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.7490196078431373
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0002864882526077434,
+              0.00029791738484398825,
+              0.00019262517098461024
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.0009803921568627416
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.00029791738484398825,
+            "metallic": 0.0,
+            "roughness": 0.0009803921568627416,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "cavity": {
+          "triangles": 3343,
+          "samples": 13372,
+          "source": {
+            "base_color": [
+              0.004000000189989805,
+              0.006000000052154064,
+              0.008999999612569809
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0
+            ],
+            "roughness": [
+              0.8399999737739563
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.004024717018496307,
+              0.006048833022857054,
+              0.009134058702220787
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.8392156862745098
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              2.47168285065014e-05,
+              4.883297070298973e-05,
+              0.00013405908965097822
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.0007842874994464788
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.00013405908965097822,
+            "metallic": 0.0,
+            "roughness": 0.0007842874994464788,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "dark_alloy": {
+          "triangles": 2051,
+          "samples": 8204,
+          "source": {
+            "base_color": [
+              0.02500000037252903,
+              0.029999999329447746,
+              0.03500000014901161
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.75
+            ],
+            "roughness": [
+              0.27000001072883606
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.02518685962736163,
+              0.0295568344378088,
+              0.03560131487502034
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.7490196078431373
+            ],
+            "roughness": [
+              0.27058823529411763
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0001868592548326005,
+              0.00044316489163894607,
+              0.0006013147260087309
+            ],
+            "metallic": [
+              0.0009803921568627416
+            ],
+            "roughness": [
+              0.0005882245652815699
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0006013147260087309,
+            "metallic": 0.0009803921568627416,
+            "roughness": 0.0005882245652815699,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "disc": {
+          "triangles": 86,
+          "samples": 344,
+          "source": {
+            "base_color": [
+              0.30000001192092896,
+              0.3199999928474426,
+              0.3499999940395355
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.8799999952316284
+            ],
+            "roughness": [
+              0.41999998688697815
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.3005437944157765,
+              0.31854677812509186,
+              0.35153259950043936
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.8784313725490196
+            ],
+            "roughness": [
+              0.4196078431372549
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0005437824948475445,
+              0.0014532147223507708,
+              0.0015326054609038353
+            ],
+            "metallic": [
+              0.0015686226826088223
+            ],
+            "roughness": [
+              0.0003921437497232394
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0015326054609038353,
+            "metallic": 0.0015686226826088223,
+            "roughness": 0.0003921437497232394,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "trim": {
+          "triangles": 9180,
+          "samples": 36720,
+          "source": {
+            "base_color": [
+              0.017999999225139618,
+              0.02199999988079071,
+              0.026000000536441803
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.07999999821186066
+            ],
+            "roughness": [
+              0.4300000071525574
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.017641954488384078,
+              0.02217388479338738,
+              0.026241221894849898
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.0784313725490196
+            ],
+            "roughness": [
+              0.43137254901960786
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0003580447367555403,
+              0.000173884912596671,
+              0.00024122135840809467
+            ],
+            "metallic": [
+              0.00156862566284105
+            ],
+            "roughness": [
+              0.0013725418670504919
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0003580447367555403,
+            "metallic": 0.00156862566284105,
+            "roughness": 0.0013725418670504919,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "paint": {
+          "triangles": 8997,
+          "samples": 35988,
+          "source": {
+            "base_color": [
+              0.7300000190734863,
+              0.7450000047683716,
+              0.75
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.07999999821186066
+            ],
+            "roughness": [
+              0.2750000059604645
+            ],
+            "coat_weight": [
+              0.3799999952316284
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.7304607400903537,
+              0.7454042095403874,
+              0.7529422167760779
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.0784313725490196
+            ],
+            "roughness": [
+              0.27450980392156865
+            ],
+            "coat_weight": [
+              0.3803921568627451
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.00046072101686733813,
+              0.00040420477201585925,
+              0.002942216776077866
+            ],
+            "metallic": [
+              0.00156862566284105
+            ],
+            "roughness": [
+              0.0004902020388958261
+            ],
+            "coat_weight": [
+              0.0003921616311166609
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.002942216776077866,
+            "metallic": 0.00156862566284105,
+            "roughness": 0.0004902020388958261,
+            "coat_weight": 0.0003921616311166609,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "chrome": {
+          "triangles": 1036,
+          "samples": 4144,
+          "source": {
+            "base_color": [
+              0.800000011920929,
+              0.8500000238418579,
+              0.8899999856948853
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.9800000190734863
+            ],
+            "roughness": [
+              0.10499999672174454
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.799102738014409,
+              0.846873231509858,
+              0.8879231178819663
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.9803921568627451
+            ],
+            "roughness": [
+              0.10588235294117647
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0008972739065199464,
+              0.0031267923319998614,
+              0.0020768678129189366
+            ],
+            "metallic": [
+              0.00039213778925872855
+            ],
+            "roughness": [
+              0.0008823562194319318
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0031267923319998614,
+            "metallic": 0.00039213778925872855,
+            "roughness": 0.0008823562194319318,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "mirror": {
+          "triangles": 70,
+          "samples": 280,
+          "source": {
+            "base_color": [
+              0.7400000095367432,
+              0.8100000023841858,
+              0.8500000238418579
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.9800000190734863
+            ],
+            "roughness": [
+              0.03999999910593033
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.7379104087727308,
+              0.8069522576692516,
+              0.846873231509858
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.9803921568627451
+            ],
+            "roughness": [
+              0.0392156862745098
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0020896007640123226,
+              0.0030477447149341863,
+              0.0031267923319998614
+            ],
+            "metallic": [
+              0.00039213778925872855
+            ],
+            "roughness": [
+              0.000784312831420525
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0031267923319998614,
+            "metallic": 0.00039213778925872855,
+            "roughness": 0.000784312831420525,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "fabric": {
+          "triangles": 678,
+          "samples": 2712,
+          "source": {
+            "base_color": [
+              0.014000000432133675,
+              0.01600000075995922,
+              0.019999999552965164
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0
+            ],
+            "roughness": [
+              0.949999988079071
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.013702083047289686,
+              0.01599629336550963,
+              0.0202885630566524
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.9490196078431372
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.00029791738484398825,
+              3.707394449589674e-06,
+              0.0002885635036872364
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.000980380235933831
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.00029791738484398825,
+            "metallic": 0.0,
+            "roughness": 0.000980380235933831,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "leather": {
+          "triangles": 5048,
+          "samples": 20192,
+          "source": {
+            "base_color": [
+              0.01899999938905239,
+              0.020999999716877937,
+              0.02500000037252903
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0
+            ],
+            "roughness": [
+              0.5299999713897705
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.019382360956935723,
+              0.021219010376003555,
+              0.02518685962736163
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.5294117647058824
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.00038236156788333184,
+              0.00021901065912561732,
+              0.0001868592548326005
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.0005882066838881483
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.00038236156788333184,
+            "metallic": 0.0,
+            "roughness": 0.0005882066838881483,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "alloy": {
+          "triangles": 548,
+          "samples": 2192,
+          "source": {
+            "base_color": [
+              0.5699999928474426,
+              0.6000000238418579,
+              0.6399999856948853
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.8799999952316284
+            ],
+            "roughness": [
+              0.2199999988079071
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.5711248294648731,
+              0.5972017883637634,
+              0.6375968739940326
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.8784313725490196
+            ],
+            "roughness": [
+              0.2196078431372549
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.001124836617430458,
+              0.002798235478094546,
+              0.0024031117008526115
+            ],
+            "metallic": [
+              0.0015686226826088223
+            ],
+            "roughness": [
+              0.0003921556706522056
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.002798235478094546,
+            "metallic": 0.0015686226826088223,
+            "roughness": 0.0003921556706522056,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "lens": {
+          "triangles": 907,
+          "samples": 3628,
+          "source": {
+            "base_color": [
+              0.36000001430511475,
+              0.4300000071525574,
+              0.47999998927116394
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.12999999523162842
+            ],
+            "roughness": [
+              0.11999999731779099
+            ],
+            "coat_weight": [
+              0.07999999821186066
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.3613067797835095,
+              0.4286904966139066,
+              0.4793201831008268
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.12941176470588237
+            ],
+            "roughness": [
+              0.12156862745098039
+            ],
+            "coat_weight": [
+              0.0784313725490196
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0013067654783947558,
+              0.0013095105386507488,
+              0.0006798061703371383
+            ],
+            "metallic": [
+              0.0005882305257460529
+            ],
+            "roughness": [
+              0.0015686301331894054
+            ],
+            "coat_weight": [
+              0.00156862566284105
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0013095105386507488,
+            "metallic": 0.0005882305257460529,
+            "roughness": 0.0015686301331894054,
+            "coat_weight": 0.00156862566284105,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "lamp_amber": {
+          "triangles": 109,
+          "samples": 436,
+          "source": {
+            "base_color": [
+              0.699999988079071,
+              0.1599999964237213,
+              0.00800000037997961
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.25
+            ],
+            "roughness": [
+              0.23999999463558197
+            ],
+            "coat_weight": [
+              0.44999998807907104
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.7011018919329731,
+              0.1589608350608804,
+              0.008023192985384994
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.25098039215686274
+            ],
+            "roughness": [
+              0.23921568627450981
+            ],
+            "coat_weight": [
+              0.45098039215686275
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0011019038539020753,
+              0.0010391613628409069,
+              2.3192605405383815e-05
+            ],
+            "metallic": [
+              0.0009803921568627416
+            ],
+            "roughness": [
+              0.0007843083610721557
+            ],
+            "coat_weight": [
+              0.0009804040777917078
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0011019038539020753,
+            "metallic": 0.0009803921568627416,
+            "roughness": 0.0007843083610721557,
+            "coat_weight": 0.0009804040777917078,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "lamp_red": {
+          "triangles": 1316,
+          "samples": 5264,
+          "source": {
+            "base_color": [
+              0.44999998807907104,
+              0.003000000026077032,
+              0.007000000216066837
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.20000000298023224
+            ],
+            "roughness": [
+              0.20000000298023224
+            ],
+            "coat_weight": [
+              0.6499999761581421
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0539999973624945,
+              0.00035999999508261674,
+              0.0008400000071525568
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.45078578283822346,
+              0.003035269835488375,
+              0.006995410187265387
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.2
+            ],
+            "roughness": [
+              0.2
+            ],
+            "coat_weight": [
+              0.6509803921568628
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.05448027644244237,
+              0.0003035269835488375,
+              0.0009105809506465125
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0007857947591524139,
+              3.526980941134274e-05,
+              4.590028801450437e-06
+            ],
+            "metallic": [
+              2.980232227667301e-09
+            ],
+            "roughness": [
+              2.980232227667301e-09
+            ],
+            "coat_weight": [
+              0.000980415998720674
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0004802790799478679,
+              5.647301153377922e-05,
+              7.05809434939557e-05
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0007857947591524139,
+            "metallic": 2.980232227667301e-09,
+            "roughness": 2.980232227667301e-09,
+            "coat_weight": 0.000980415998720674,
+            "coat_roughness": 0.0,
+            "emission": 0.0004802790799478679,
+            "alpha": 0.0
+          }
+        },
+        "leather_insert": {
+          "triangles": 732,
+          "samples": 2928,
+          "source": {
+            "base_color": [
+              0.03099999949336052,
+              0.03400000184774399,
+              0.03799999877810478
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0
+            ],
+            "roughness": [
+              0.6499999761581421
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.030713443732993635,
+              0.03433980680868217,
+              0.0382043715953465
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.6509803921568628
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0002865557603668849,
+              0.0003398049609381823,
+              0.00020437281724172002
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.000980415998720674
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0003398049609381823,
+            "metallic": 0.0,
+            "roughness": 0.000980415998720674,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "stitch": {
+          "triangles": 148,
+          "samples": 592,
+          "source": {
+            "base_color": [
+              0.10000000149011612,
+              0.10000000149011612,
+              0.10999999940395355
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0
+            ],
+            "roughness": [
+              0.6499999761581421
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.09989872824711389,
+              0.09989872824711389,
+              0.10946171077829933
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.6509803921568628
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0001012732430022284,
+              0.0001012732430022284,
+              0.0005382886256542208
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.000980415998720674
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0005382886256542208,
+            "metallic": 0.0,
+            "roughness": 0.000980415998720674,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "red_needle": {
+          "triangles": 95,
+          "samples": 380,
+          "source": {
+            "base_color": [
+              0.6499999761581421,
+              0.014000000432133675,
+              0.009999999776482582
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.10000000149011612
+            ],
+            "roughness": [
+              0.5
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.6514056374198242,
+              0.013702083047289686,
+              0.00972121732023785
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.10196078431372549
+            ],
+            "roughness": [
+              0.5019607843137255
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0014056612616820674,
+              0.00029791738484398825,
+              0.00027878245624473295
+            ],
+            "metallic": [
+              0.0019607828236093694
+            ],
+            "roughness": [
+              0.0019607843137254832
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0014056612616820674,
+            "metallic": 0.0019607828236093694,
+            "roughness": 0.0019607843137254832,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "dial": {
+          "triangles": 39,
+          "samples": 156,
+          "source": {
+            "base_color": [
+              0.699999988079071,
+              0.7400000095367432,
+              0.7300000190734863
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.10000000149011612
+            ],
+            "roughness": [
+              0.6000000238418579
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.7011018919329731,
+              0.7379104087727308,
+              0.7304607400903537
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.10196078431372549
+            ],
+            "roughness": [
+              0.6
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0011019038539020753,
+              0.0020896007640123226,
+              0.00046072101686733813
+            ],
+            "metallic": [
+              0.0019607828236093694
+            ],
+            "roughness": [
+              2.384185793236071e-08
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0020896007640123226,
+            "metallic": 0.0019607828236093694,
+            "roughness": 2.384185793236071e-08,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "screen": {
+          "triangles": 32,
+          "samples": 128,
+          "source": {
+            "base_color": [
+              0.009999999776482582,
+              0.01600000075995922,
+              0.019999999552965164
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.05000000074505806
+            ],
+            "roughness": [
+              0.18000000715255737
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.00972121732023785,
+              0.01599629336550963,
+              0.0202885630566524
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.050980392156862744
+            ],
+            "roughness": [
+              0.1803921568627451
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.00027878245624473295,
+              3.707394449589674e-06,
+              0.0002885635036872364
+            ],
+            "metallic": [
+              0.0009803914118046847
+            ],
+            "roughness": [
+              0.0003921497101877225
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0002885635036872364,
+            "metallic": 0.0009803914118046847,
+            "roughness": 0.0003921497101877225,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        }
+      },
+      "worst_absolute_errors": {
+        "base_color": {
+          "absolute_error": 0.0031267923319998614,
+          "quantization_bound": 0.004062755246706629,
+          "source_material": "chrome",
+          "channel": 1,
+          "source_value": 0.8500000238418579,
+          "sampled_value": 0.846873231509858,
+          "mesh": "SM_Roadster_Chassis_LOD0_Mesh.001",
+          "sample": 0
+        },
+        "metallic": {
+          "absolute_error": 0.0019607828236093694,
+          "quantization_bound": 0.00196078431372549,
+          "source_material": "red_needle",
+          "channel": 0,
+          "source_value": 0.10000000149011612,
+          "sampled_value": 0.10196078431372549,
+          "mesh": "SM_Roadster_Chassis_LOD0_Mesh.001",
+          "sample": 0
+        },
+        "roughness": {
+          "absolute_error": 0.0019607843137254832,
+          "quantization_bound": 0.00196078431372549,
+          "source_material": "red_needle",
+          "channel": 0,
+          "source_value": 0.5,
+          "sampled_value": 0.5019607843137255,
+          "mesh": "SM_Roadster_Chassis_LOD0_Mesh.001",
+          "sample": 0
+        },
+        "coat_weight": {
+          "absolute_error": 0.00156862566284105,
+          "quantization_bound": 0.00196078431372549,
+          "source_material": "lens",
+          "channel": 0,
+          "source_value": 0.07999999821186066,
+          "sampled_value": 0.0784313725490196,
+          "mesh": "SM_Roadster_Chassis_LOD0_Mesh.001",
+          "sample": 0
+        },
+        "coat_roughness": {
+          "absolute_error": 0.0,
+          "quantization_bound": 0.0
+        },
+        "emission": {
+          "absolute_error": 0.0004802790799478679,
+          "quantization_bound": 0.0008163107188457128,
+          "source_material": "lamp_red",
+          "channel": 0,
+          "source_value": 0.0539999973624945,
+          "sampled_value": 0.05448027644244237,
+          "mesh": "SM_Roadster_Chassis_LOD0_Mesh.001",
+          "sample": 0
+        },
+        "alpha": {
+          "absolute_error": 0.0,
+          "quantization_bound": 0.0
+        }
+      },
+      "pass": true,
+      "failure_counts": {},
+      "failure_examples": []
+    },
+    "LOD2": {
+      "files": {
+        "source": "/workspace/shared/galli/assets/vehicles/miata_nd_2019_softtop_game_v004/exports/Roadster_SoftTop_2019_LOD2.glb",
+        "target": "/workspace/shared/galli/assets/vehicles/miata_nd_2019_softtop_game_v005/exports/Roadster_SoftTop_2019_LOD2.glb"
+      },
+      "node_transforms_hierarchy_and_instancing_identical": true,
+      "unique_render_meshes": 3,
+      "instanced_material_sections": 7,
+      "opaque_triangle_samples": 48452,
+      "sampling": "All 3 UV0 vertices and UV barycentre of every matched unique opaque triangle; all cell texels also checked",
+      "images": {
+        "BaseColor": {
+          "source": 2,
+          "sha256": "698637041f17307ba2b66365d9c0a67f2016f595be7815d3b41ec952571aa765",
+          "size": [
+            256,
+            256
+          ],
+          "sampler": {
+            "magFilter": 9728,
+            "minFilter": 9728,
+            "wrapS": 33071,
+            "wrapT": 33071
+          }
+        },
+        "ORM": {
+          "source": 3,
+          "sha256": "061f9042652eeabb2ba596e6261f88122ab15c500dbb123cb0f5cc5507ae67f1",
+          "size": [
+            256,
+            256
+          ],
+          "sampler": {
+            "magFilter": 9728,
+            "minFilter": 9728,
+            "wrapS": 33071,
+            "wrapT": 33071
+          }
+        },
+        "Coat": {
+          "source": 1,
+          "sha256": "f377a8fc0e64a600b672ac15f95dda01d5203b053c4e1e76cb41a9887db20b43",
+          "size": [
+            256,
+            256
+          ],
+          "sampler": {
+            "magFilter": 9728,
+            "minFilter": 9728,
+            "wrapS": 33071,
+            "wrapT": 33071
+          }
+        },
+        "Emission": {
+          "source": 0,
+          "sha256": "9c7f64904b510da938a0d40d5d988ffc178f3e1ea1979f2fe4a86e1ba7dfe1f5",
+          "size": [
+            256,
+            256
+          ],
+          "sampler": {
+            "magFilter": 9728,
+            "minFilter": 9728,
+            "wrapS": 33071,
+            "wrapT": 33071
+          }
+        }
+      },
+      "meshes": [
+        {
+          "name": "SM_Wheel_FL_LOD0_Mesh.006",
+          "source_triangles": 610,
+          "target_triangles": 610,
+          "matched_triangles": 610,
+          "opaque_triangles": 610,
+          "transparent_triangles": 0,
+          "samples": 2440,
+          "duplicate_position_triangle_keys": 0,
+          "maximum_normal_component_delta": 0.0,
+          "maximum_UV1_component_delta": 0.0,
+          "maximum_UV0_transform_delta": 4.6566128730773926e-08,
+          "UV0_zero_area_triangles": 0,
+          "UV0_non_affine_repaired_triangles": 0,
+          "minimum_UV0_area": 9.601402339853848e-09,
+          "material_triangles": {
+            "rubber": 141,
+            "cavity": 128,
+            "dark_alloy": 288,
+            "disc": 26,
+            "trim": 27
+          },
+          "unmatched_target_triangles": 0
+        },
+        {
+          "name": "SM_Roadster_Chassis_LOD0_Mesh.002",
+          "source_triangles": 11503,
+          "target_triangles": 11503,
+          "matched_triangles": 11503,
+          "opaque_triangles": 11503,
+          "transparent_triangles": 0,
+          "samples": 46012,
+          "duplicate_position_triangle_keys": 0,
+          "maximum_normal_component_delta": 0.0,
+          "maximum_UV1_component_delta": 0.0,
+          "maximum_UV0_transform_delta": 0.03645035810768604,
+          "UV0_zero_area_triangles": 0,
+          "UV0_non_affine_repaired_triangles": 4,
+          "minimum_UV0_area": 1.3677947663381929e-13,
+          "material_triangles": {
+            "paint": 3162,
+            "cavity": 1361,
+            "trim": 3023,
+            "chrome": 351,
+            "rubber": 253,
+            "mirror": 34,
+            "fabric": 184,
+            "leather": 1519,
+            "dark_alloy": 337,
+            "alloy": 235,
+            "lens": 203,
+            "lamp_amber": 69,
+            "lamp_red": 514,
+            "leather_insert": 181,
+            "stitch": 32,
+            "red_needle": 15,
+            "screen": 30
+          },
+          "unmatched_target_triangles": 0
+        },
+        {
+          "name": "SM_Roadster_Glass_LOD0_Mesh.002",
+          "source_triangles": 1434,
+          "target_triangles": 1434,
+          "matched_triangles": 1434,
+          "opaque_triangles": 0,
+          "transparent_triangles": 1434,
+          "samples": 0,
+          "duplicate_position_triangle_keys": 0,
+          "maximum_normal_component_delta": 0.0,
+          "maximum_UV1_component_delta": 0.0,
+          "maximum_UV0_transform_delta": 0.0,
+          "UV0_zero_area_triangles": 0,
+          "UV0_non_affine_repaired_triangles": 0,
+          "minimum_UV0_area": 1.4629538860333469e-06,
+          "material_triangles": {
+            "lamp_cover": 198,
+            "glass": 1236
+          },
+          "unmatched_target_triangles": 0
+        }
+      ],
+      "materials": {
+        "rubber": {
+          "triangles": 394,
+          "samples": 1576,
+          "source": {
+            "base_color": [
+              0.012000000104308128,
+              0.014000000432133675,
+              0.017000000923871994
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0
+            ],
+            "roughness": [
+              0.75
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.012286488356915872,
+              0.013702083047289686,
+              0.016807375752887384
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.7490196078431373
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0002864882526077434,
+              0.00029791738484398825,
+              0.00019262517098461024
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.0009803921568627416
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.00029791738484398825,
+            "metallic": 0.0,
+            "roughness": 0.0009803921568627416,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "cavity": {
+          "triangles": 1489,
+          "samples": 5956,
+          "source": {
+            "base_color": [
+              0.004000000189989805,
+              0.006000000052154064,
+              0.008999999612569809
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0
+            ],
+            "roughness": [
+              0.8399999737739563
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.004024717018496307,
+              0.006048833022857054,
+              0.009134058702220787
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.8392156862745098
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              2.47168285065014e-05,
+              4.883297070298973e-05,
+              0.00013405908965097822
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.0007842874994464788
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.00013405908965097822,
+            "metallic": 0.0,
+            "roughness": 0.0007842874994464788,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "dark_alloy": {
+          "triangles": 625,
+          "samples": 2500,
+          "source": {
+            "base_color": [
+              0.02500000037252903,
+              0.029999999329447746,
+              0.03500000014901161
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.75
+            ],
+            "roughness": [
+              0.27000001072883606
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.02518685962736163,
+              0.0295568344378088,
+              0.03560131487502034
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.7490196078431373
+            ],
+            "roughness": [
+              0.27058823529411763
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0001868592548326005,
+              0.00044316489163894607,
+              0.0006013147260087309
+            ],
+            "metallic": [
+              0.0009803921568627416
+            ],
+            "roughness": [
+              0.0005882245652815699
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0006013147260087309,
+            "metallic": 0.0009803921568627416,
+            "roughness": 0.0005882245652815699,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "disc": {
+          "triangles": 26,
+          "samples": 104,
+          "source": {
+            "base_color": [
+              0.30000001192092896,
+              0.3199999928474426,
+              0.3499999940395355
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.8799999952316284
+            ],
+            "roughness": [
+              0.41999998688697815
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.3005437944157765,
+              0.31854677812509186,
+              0.35153259950043936
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.8784313725490196
+            ],
+            "roughness": [
+              0.4196078431372549
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0005437824948475445,
+              0.0014532147223507708,
+              0.0015326054609038353
+            ],
+            "metallic": [
+              0.0015686226826088223
+            ],
+            "roughness": [
+              0.0003921437497232394
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0015326054609038353,
+            "metallic": 0.0015686226826088223,
+            "roughness": 0.0003921437497232394,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "trim": {
+          "triangles": 3050,
+          "samples": 12200,
+          "source": {
+            "base_color": [
+              0.017999999225139618,
+              0.02199999988079071,
+              0.026000000536441803
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.07999999821186066
+            ],
+            "roughness": [
+              0.4300000071525574
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.017641954488384078,
+              0.02217388479338738,
+              0.026241221894849898
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.0784313725490196
+            ],
+            "roughness": [
+              0.43137254901960786
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0003580447367555403,
+              0.000173884912596671,
+              0.00024122135840809467
+            ],
+            "metallic": [
+              0.00156862566284105
+            ],
+            "roughness": [
+              0.0013725418670504919
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0003580447367555403,
+            "metallic": 0.00156862566284105,
+            "roughness": 0.0013725418670504919,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "paint": {
+          "triangles": 3162,
+          "samples": 12648,
+          "source": {
+            "base_color": [
+              0.7300000190734863,
+              0.7450000047683716,
+              0.75
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.07999999821186066
+            ],
+            "roughness": [
+              0.2750000059604645
+            ],
+            "coat_weight": [
+              0.3799999952316284
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.7304607400903537,
+              0.7454042095403874,
+              0.7529422167760779
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.0784313725490196
+            ],
+            "roughness": [
+              0.27450980392156865
+            ],
+            "coat_weight": [
+              0.3803921568627451
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.00046072101686733813,
+              0.00040420477201585925,
+              0.002942216776077866
+            ],
+            "metallic": [
+              0.00156862566284105
+            ],
+            "roughness": [
+              0.0004902020388958261
+            ],
+            "coat_weight": [
+              0.0003921616311166609
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.002942216776077866,
+            "metallic": 0.00156862566284105,
+            "roughness": 0.0004902020388958261,
+            "coat_weight": 0.0003921616311166609,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "chrome": {
+          "triangles": 351,
+          "samples": 1404,
+          "source": {
+            "base_color": [
+              0.800000011920929,
+              0.8500000238418579,
+              0.8899999856948853
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.9800000190734863
+            ],
+            "roughness": [
+              0.10499999672174454
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.799102738014409,
+              0.846873231509858,
+              0.8879231178819663
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.9803921568627451
+            ],
+            "roughness": [
+              0.10588235294117647
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0008972739065199464,
+              0.0031267923319998614,
+              0.0020768678129189366
+            ],
+            "metallic": [
+              0.00039213778925872855
+            ],
+            "roughness": [
+              0.0008823562194319318
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0031267923319998614,
+            "metallic": 0.00039213778925872855,
+            "roughness": 0.0008823562194319318,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "mirror": {
+          "triangles": 34,
+          "samples": 136,
+          "source": {
+            "base_color": [
+              0.7400000095367432,
+              0.8100000023841858,
+              0.8500000238418579
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.9800000190734863
+            ],
+            "roughness": [
+              0.03999999910593033
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.7379104087727308,
+              0.8069522576692516,
+              0.846873231509858
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.9803921568627451
+            ],
+            "roughness": [
+              0.0392156862745098
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0020896007640123226,
+              0.0030477447149341863,
+              0.0031267923319998614
+            ],
+            "metallic": [
+              0.00039213778925872855
+            ],
+            "roughness": [
+              0.000784312831420525
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0031267923319998614,
+            "metallic": 0.00039213778925872855,
+            "roughness": 0.000784312831420525,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "fabric": {
+          "triangles": 184,
+          "samples": 736,
+          "source": {
+            "base_color": [
+              0.014000000432133675,
+              0.01600000075995922,
+              0.019999999552965164
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0
+            ],
+            "roughness": [
+              0.949999988079071
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.013702083047289686,
+              0.01599629336550963,
+              0.0202885630566524
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.9490196078431372
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.00029791738484398825,
+              3.707394449589674e-06,
+              0.0002885635036872364
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.000980380235933831
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.00029791738484398825,
+            "metallic": 0.0,
+            "roughness": 0.000980380235933831,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "leather": {
+          "triangles": 1519,
+          "samples": 6076,
+          "source": {
+            "base_color": [
+              0.01899999938905239,
+              0.020999999716877937,
+              0.02500000037252903
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0
+            ],
+            "roughness": [
+              0.5299999713897705
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.019382360956935723,
+              0.021219010376003555,
+              0.02518685962736163
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.5294117647058824
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.00038236156788333184,
+              0.00021901065912561732,
+              0.0001868592548326005
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.0005882066838881483
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.00038236156788333184,
+            "metallic": 0.0,
+            "roughness": 0.0005882066838881483,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "alloy": {
+          "triangles": 235,
+          "samples": 940,
+          "source": {
+            "base_color": [
+              0.5699999928474426,
+              0.6000000238418579,
+              0.6399999856948853
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.8799999952316284
+            ],
+            "roughness": [
+              0.2199999988079071
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.5711248294648731,
+              0.5972017883637634,
+              0.6375968739940326
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.8784313725490196
+            ],
+            "roughness": [
+              0.2196078431372549
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.001124836617430458,
+              0.002798235478094546,
+              0.0024031117008526115
+            ],
+            "metallic": [
+              0.0015686226826088223
+            ],
+            "roughness": [
+              0.0003921556706522056
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.002798235478094546,
+            "metallic": 0.0015686226826088223,
+            "roughness": 0.0003921556706522056,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "lens": {
+          "triangles": 203,
+          "samples": 812,
+          "source": {
+            "base_color": [
+              0.36000001430511475,
+              0.4300000071525574,
+              0.47999998927116394
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.12999999523162842
+            ],
+            "roughness": [
+              0.11999999731779099
+            ],
+            "coat_weight": [
+              0.07999999821186066
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.3613067797835095,
+              0.4286904966139066,
+              0.4793201831008268
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.12941176470588237
+            ],
+            "roughness": [
+              0.12156862745098039
+            ],
+            "coat_weight": [
+              0.0784313725490196
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0013067654783947558,
+              0.0013095105386507488,
+              0.0006798061703371383
+            ],
+            "metallic": [
+              0.0005882305257460529
+            ],
+            "roughness": [
+              0.0015686301331894054
+            ],
+            "coat_weight": [
+              0.00156862566284105
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0013095105386507488,
+            "metallic": 0.0005882305257460529,
+            "roughness": 0.0015686301331894054,
+            "coat_weight": 0.00156862566284105,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "lamp_amber": {
+          "triangles": 69,
+          "samples": 276,
+          "source": {
+            "base_color": [
+              0.699999988079071,
+              0.1599999964237213,
+              0.00800000037997961
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.25
+            ],
+            "roughness": [
+              0.23999999463558197
+            ],
+            "coat_weight": [
+              0.44999998807907104
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.7011018919329731,
+              0.1589608350608804,
+              0.008023192985384994
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.25098039215686274
+            ],
+            "roughness": [
+              0.23921568627450981
+            ],
+            "coat_weight": [
+              0.45098039215686275
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0011019038539020753,
+              0.0010391613628409069,
+              2.3192605405383815e-05
+            ],
+            "metallic": [
+              0.0009803921568627416
+            ],
+            "roughness": [
+              0.0007843083610721557
+            ],
+            "coat_weight": [
+              0.0009804040777917078
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0011019038539020753,
+            "metallic": 0.0009803921568627416,
+            "roughness": 0.0007843083610721557,
+            "coat_weight": 0.0009804040777917078,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "lamp_red": {
+          "triangles": 514,
+          "samples": 2056,
+          "source": {
+            "base_color": [
+              0.44999998807907104,
+              0.003000000026077032,
+              0.007000000216066837
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.20000000298023224
+            ],
+            "roughness": [
+              0.20000000298023224
+            ],
+            "coat_weight": [
+              0.6499999761581421
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0539999973624945,
+              0.00035999999508261674,
+              0.0008400000071525568
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.45078578283822346,
+              0.003035269835488375,
+              0.006995410187265387
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.2
+            ],
+            "roughness": [
+              0.2
+            ],
+            "coat_weight": [
+              0.6509803921568628
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.05448027644244237,
+              0.0003035269835488375,
+              0.0009105809506465125
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0007857947591524139,
+              3.526980941134274e-05,
+              4.590028801450437e-06
+            ],
+            "metallic": [
+              2.980232227667301e-09
+            ],
+            "roughness": [
+              2.980232227667301e-09
+            ],
+            "coat_weight": [
+              0.000980415998720674
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0004802790799478679,
+              5.647301153377922e-05,
+              7.05809434939557e-05
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0007857947591524139,
+            "metallic": 2.980232227667301e-09,
+            "roughness": 2.980232227667301e-09,
+            "coat_weight": 0.000980415998720674,
+            "coat_roughness": 0.0,
+            "emission": 0.0004802790799478679,
+            "alpha": 0.0
+          }
+        },
+        "leather_insert": {
+          "triangles": 181,
+          "samples": 724,
+          "source": {
+            "base_color": [
+              0.03099999949336052,
+              0.03400000184774399,
+              0.03799999877810478
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0
+            ],
+            "roughness": [
+              0.6499999761581421
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.030713443732993635,
+              0.03433980680868217,
+              0.0382043715953465
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.6509803921568628
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0002865557603668849,
+              0.0003398049609381823,
+              0.00020437281724172002
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.000980415998720674
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0003398049609381823,
+            "metallic": 0.0,
+            "roughness": 0.000980415998720674,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "stitch": {
+          "triangles": 32,
+          "samples": 128,
+          "source": {
+            "base_color": [
+              0.10000000149011612,
+              0.10000000149011612,
+              0.10999999940395355
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0
+            ],
+            "roughness": [
+              0.6499999761581421
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.09989872824711389,
+              0.09989872824711389,
+              0.10946171077829933
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.6509803921568628
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0001012732430022284,
+              0.0001012732430022284,
+              0.0005382886256542208
+            ],
+            "metallic": [
+              0.0
+            ],
+            "roughness": [
+              0.000980415998720674
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0005382886256542208,
+            "metallic": 0.0,
+            "roughness": 0.000980415998720674,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "red_needle": {
+          "triangles": 15,
+          "samples": 60,
+          "source": {
+            "base_color": [
+              0.6499999761581421,
+              0.014000000432133675,
+              0.009999999776482582
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.10000000149011612
+            ],
+            "roughness": [
+              0.5
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.6514056374198242,
+              0.013702083047289686,
+              0.00972121732023785
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.10196078431372549
+            ],
+            "roughness": [
+              0.5019607843137255
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.0014056612616820674,
+              0.00029791738484398825,
+              0.00027878245624473295
+            ],
+            "metallic": [
+              0.0019607828236093694
+            ],
+            "roughness": [
+              0.0019607843137254832
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0014056612616820674,
+            "metallic": 0.0019607828236093694,
+            "roughness": 0.0019607843137254832,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        },
+        "screen": {
+          "triangles": 30,
+          "samples": 120,
+          "source": {
+            "base_color": [
+              0.009999999776482582,
+              0.01600000075995922,
+              0.019999999552965164
+            ],
+            "alpha": [
+              1
+            ],
+            "metallic": [
+              0.05000000074505806
+            ],
+            "roughness": [
+              0.18000000715255737
+            ],
+            "coat_weight": [
+              0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0,
+              0,
+              0
+            ]
+          },
+          "sampled_effective": {
+            "base_color": [
+              0.00972121732023785,
+              0.01599629336550963,
+              0.0202885630566524
+            ],
+            "alpha": [
+              1.0
+            ],
+            "metallic": [
+              0.050980392156862744
+            ],
+            "roughness": [
+              0.1803921568627451
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.15000000596046448
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "predicted_absolute_quantization_error": {
+            "base_color": [
+              0.00027878245624473295,
+              3.707394449589674e-06,
+              0.0002885635036872364
+            ],
+            "metallic": [
+              0.0009803914118046847
+            ],
+            "roughness": [
+              0.0003921497101877225
+            ],
+            "coat_weight": [
+              0.0
+            ],
+            "coat_roughness": [
+              0.0
+            ],
+            "emission": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": [
+              0
+            ]
+          },
+          "maximum_measured_absolute_error": {
+            "base_color": 0.0002885635036872364,
+            "metallic": 0.0009803914118046847,
+            "roughness": 0.0003921497101877225,
+            "coat_weight": 0.0,
+            "coat_roughness": 0.0,
+            "emission": 0.0,
+            "alpha": 0.0
+          }
+        }
+      },
+      "worst_absolute_errors": {
+        "base_color": {
+          "absolute_error": 0.0031267923319998614,
+          "quantization_bound": 0.004062755246706629,
+          "source_material": "chrome",
+          "channel": 1,
+          "source_value": 0.8500000238418579,
+          "sampled_value": 0.846873231509858,
+          "mesh": "SM_Roadster_Chassis_LOD0_Mesh.002",
+          "sample": 0
+        },
+        "metallic": {
+          "absolute_error": 0.0019607828236093694,
+          "quantization_bound": 0.00196078431372549,
+          "source_material": "red_needle",
+          "channel": 0,
+          "source_value": 0.10000000149011612,
+          "sampled_value": 0.10196078431372549,
+          "mesh": "SM_Roadster_Chassis_LOD0_Mesh.002",
+          "sample": 0
+        },
+        "roughness": {
+          "absolute_error": 0.0019607843137254832,
+          "quantization_bound": 0.00196078431372549,
+          "source_material": "red_needle",
+          "channel": 0,
+          "source_value": 0.5,
+          "sampled_value": 0.5019607843137255,
+          "mesh": "SM_Roadster_Chassis_LOD0_Mesh.002",
+          "sample": 0
+        },
+        "coat_weight": {
+          "absolute_error": 0.00156862566284105,
+          "quantization_bound": 0.00196078431372549,
+          "source_material": "lens",
+          "channel": 0,
+          "source_value": 0.07999999821186066,
+          "sampled_value": 0.0784313725490196,
+          "mesh": "SM_Roadster_Chassis_LOD0_Mesh.002",
+          "sample": 0
+        },
+        "coat_roughness": {
+          "absolute_error": 0.0,
+          "quantization_bound": 0.0
+        },
+        "emission": {
+          "absolute_error": 0.0004802790799478679,
+          "quantization_bound": 0.0008163107188457128,
+          "source_material": "lamp_red",
+          "channel": 0,
+          "source_value": 0.0539999973624945,
+          "sampled_value": 0.05448027644244237,
+          "mesh": "SM_Roadster_Chassis_LOD0_Mesh.002",
+          "sample": 0
+        },
+        "alpha": {
+          "absolute_error": 0.0,
+          "quantization_bound": 0.0
+        }
+      },
+      "pass": true,
+      "failure_counts": {},
+      "failure_examples": []
+    }
+  },
+  "negative_controls": {
+    "pass": true,
+    "cases": {
+      "mip_filter": {
+        "pass": true,
+        "expected_rejection": "Sampler uses mips",
+        "observed": "Sampler uses mips or non-nearest filtering"
+      },
+      "base_factor": {
+        "pass": true,
+        "expected_rejection": "Nonunity base/MR factors",
+        "observed": "Nonunity base/MR factors"
+      },
+      "changed_position": {
+        "pass": true,
+        "expected_rejection": "missing_geometry_or_winding",
+        "observed": {
+          "missing_geometry_or_winding": 1,
+          "unmatched_target_triangles": 1
+        }
+      },
+      "changed_normal": {
+        "pass": true,
+        "expected_rejection": "normal_invariance",
+        "observed": {
+          "normal_invariance": 1
+        }
+      },
+      "changed_UV1": {
+        "pass": true,
+        "expected_rejection": "UV1_invariance",
+        "observed": {
+          "UV1_invariance": 1
+        }
+      },
+      "wrong_UV0_cell": {
+        "pass": true,
+        "expected_rejection": "wrong_palette_cell",
+        "observed": {
+          "wrong_palette_cell": 2,
+          "UV0_outside_cell_interior": 2,
+          "sample_pixel_mismatch": 6,
+          "quantization_bound_exceeded": 12,
+          "error_differs_from_quantization": 12
+        }
+      },
+      "reversed_winding": {
+        "pass": true,
+        "expected_rejection": "missing_geometry_or_winding",
+        "observed": {
+          "missing_geometry_or_winding": 1,
+          "unmatched_target_triangles": 1
+        }
+      }
+    },
+    "scope": "Only temporary LOD2 GLB copies were altered; intentional defects must be rejected by their targeted check."
+  },
+  "input_files_unchanged": {
+    "/workspace/shared/galli/assets/vehicles/miata_nd_2019_softtop_game_v005/qa/palette_manifest.json": true,
+    "/workspace/shared/galli/assets/vehicles/miata_nd_2019_softtop_game_v004/exports/Roadster_SoftTop_2019_LOD0.glb": true,
+    "/workspace/shared/galli/assets/vehicles/miata_nd_2019_softtop_game_v004/exports/Roadster_SoftTop_2019_LOD1.glb": true,
+    "/workspace/shared/galli/assets/vehicles/miata_nd_2019_softtop_game_v004/exports/Roadster_SoftTop_2019_LOD2.glb": true,
+    "/workspace/shared/galli/assets/vehicles/miata_nd_2019_softtop_game_v005/exports/Roadster_SoftTop_2019_LOD0.glb": true,
+    "/workspace/shared/galli/assets/vehicles/miata_nd_2019_softtop_game_v005/exports/Roadster_SoftTop_2019_LOD1.glb": true,
+    "/workspace/shared/galli/assets/vehicles/miata_nd_2019_softtop_game_v005/exports/Roadster_SoftTop_2019_LOD2.glb": true
+  },
+  "pass": true
+}

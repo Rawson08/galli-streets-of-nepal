@@ -1,0 +1,22 @@
+// Place cards. One true sentence each; view = a good place to stand and look (y = metres above the ground, yaw = heading as everywhere in the game, pit = radians, positive looks down like the game camera).
+export const LIST=[
+{id:'traffic_chowk',name:'Traffic Chowk',ne:'ट्राफिक चोक',x:243,z:-37,r:34,line:'In 2024 this crossing had no traffic lights, just a booth under the tall lamp mast.',view:{x:236,y:1.7,z:-18,yaw:2.83,pit:-.1}},
+{id:'tinau_bridge',name:'Tinau Bridge',ne:'तिनाउ पुल',x:-238,z:-242,r:60,line:'The highway crosses the Tinau here on six spans, about 231 metres in all.',view:{x:-330,y:2,z:-249.5,yaw:1.47,pit:0}},
+{id:'jitgadhi',name:'Jitgadhi Fort',ne:'जितगढी किल्ला',x:-432,z:-182,r:45,line:'In April 1815 Colonel Ujir Singh Thapa\'s soldiers beat back a British army here.',view:{x:-461,y:1.7,z:-150,yaw:3.1,pit:-.1}},
+{id:'mahendra_chowk',name:'Mahendra Chowk',ne:'महेन्द्र चोक',x:151,z:368,r:30,line:'A white-tiled pillar stands in the middle of this big crossing.',view:{x:146,y:1.7,z:352,yaw:.61,pit:-.12}},
+{id:'ram_mandir',name:'Ram Mandir',ne:'श्री राम मन्दिर',x:164,z:-184,r:24,line:'An orange temple on Ram Mandir Line, with cloth shops on the ground floor.',view:{x:149.5,y:1.7,z:-173.5,yaw:2.2,pit:-.2}},
+{id:'jama_masjid',name:'Jama Masjid',ne:'जामा मस्जिद',x:-380,z:-296,r:46,line:'A white mosque with three green domes in a row and four towers, just below the highway.',view:{x:-353,y:1.7,z:-306,yaw:5.15,pit:-.12}},
+{id:'amarpath',name:'Amarpath',ne:'अमरपथ',x:73,z:-90,r:45,line:'A narrow bazaar street full of gold, saree, bag and tailor shops.',view:{x:72.8,y:1.7,z:-54,yaw:3.05,pit:-.05}},
+{id:'buddha_garden',name:'Buddha Garden',ne:'नमो बुद्धाय',x:105.5,z:84,r:20,line:'A big peepal tree, prayer wheels and a small golden Buddha share this road island.',view:{x:96,y:1.7,z:93,yaw:2.33,pit:-.15}},
+{id:'red_temple',name:'The Red Temple',ne:'रातो मन्दिर',x:196,z:107,r:20,line:'A red tower with three roofs stands above flower and bus ticket shops on the highway.',view:{x:214,y:1.7,z:93,yaw:5.3,pit:-.2}},
+{id:'bus_park',name:'Butwal Bus Park',ne:'बुटवल बस पार्क',x:78,z:760,r:60,line:'Buses leave from the green sheds between the blue glass building and the long halls with round roofs.',view:{x:93,y:1.7,z:796,yaw:3.6,pit:-.12}},
+{id:'hospital',name:'Lumbini Provincial Hospital',ne:'लुम्बिनी प्रादेशिक अस्पताल',x:88,z:510,r:62,line:'A small golden Buddha sits over the gate. In 2024 a big new building was going up behind the long blue fence.',view:{x:143,y:1.7,z:491,yaw:4.23,pit:-.14}},
+{id:'fulbari',name:'Manimukunda Sen Park',ne:'मणिमुकुन्द सेन उद्यान',x:-672,z:-459,r:55,line:'Everybody says Fulbari, the flower garden. Inside are the ruins of a Sen palace.',view:{x:-662,y:1.7,z:-450.2,yaw:4.27,pit:.04}},
+{id:'hatbazar',name:'Hatbazar',ne:'हाटबजार',x:4,z:-545,r:55,line:'Clothes hang from every balcony of the long market block on Amarpath. The old hat bazaar lanes are right behind it.',view:{x:29,y:1.7,z:-520,yaw:3.55,pit:-.02}},
+{id:'kanti',name:'Kanti Secondary School',ne:'कान्ति माध्यमिक विद्यालय',x:113,z:-551,r:40,line:'A long cream school with white railings on every floor.',view:{x:113.9,y:1.7,z:-540,yaw:3.22,pit:-.1}},
+{id:'city_office',name:'Butwal City Office',ne:'बुटवल उपमहानगरपालिका',x:1,z:-693,r:32,line:'The city is run from here, behind a red gate with palms.',view:{x:2,y:1.7,z:-684,yaw:3.25,pit:-.1}},
+{id:'telecom',name:'Telecom Office and Sports Ground',ne:'टेलिकम कार्यालय र भलिबल मैदान',x:35,z:-478,r:44,line:'A long blue wall with tall royal palms; across the road the volleyball ground and the lane into Hatbazar.',view:{x:31.5,y:1.7,z:-455,yaw:2.5,pit:.05}},
+{id:'bhupi',name:'Bhupi Sherchan Gate',ne:'भूपी शेरचन स्मृति प्रवेशद्वार',x:300,z:-234,r:26,line:'This gate remembers the national poet Bhupi Sherchan; his bust looks down from the tiles.',view:{x:312,y:1.7,z:-233,yaw:-1.6,pit:.12}},
+{id:'golpark',name:'Golpark',ne:'गोलपार्क',x:308,z:-1132,r:52,line:'No round park here: a gravel square where buses stop, under the orange house with the brown balconies.',view:{x:314,y:1.7,z:-1122,yaw:2.2,pit:.02}},
+{id:'campus',name:'Butwal Multiple Campus',ne:'बुटवल बहुमुखी क्याम्पस',x:392,z:-985,r:75,line:'Through the peach gate and over the lawn to the long pink blocks with open corridors.',view:{x:372,y:1.7,z:-951,yaw:1.72,pit:.05}},
+{id:'lions_eye',name:'Lions Eye Hospital',ne:'लायन्स आँखा अस्पताल',x:-523,z:-306,r:32,line:'Four floors of yellow balconies, just below the highway.',view:{x:-520.3,y:1.7,z:-329,yaw:6.17,pit:-.1}}];

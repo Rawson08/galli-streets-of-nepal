@@ -1,0 +1,64 @@
+{
+  "purpose": "Explicit authorized surface/sign override instructions, separate from frozen index material_preset identity. Existing geometry/UV0/source files remain unchanged.",
+  "projection": "Vertical-front local/object XZ in metres; scale by surface repeat_m. Triplanar for other orientations. Do not apply these as v007 UV0 bakes.",
+  "recipes": [
+    {
+      "id": "rcc_tiled_band",
+      "summary": "Existing 3 m shutter between 0.30 m RCC posts, with a ceramic-faced beam band.",
+      "overrides": [
+        {
+          "placement_id": "tiled_band",
+          "role": "Concrete",
+          "surface": "ceramic_tiled_band"
+        }
+      ],
+      "limits": "An illustrative front-bay kit recipe, not a completed facade/building or structural design. Small gaps/overlaps are declared model assembly choices, not surveyed joints."
+    },
+    {
+      "id": "glass_acp_commercial",
+      "summary": "Reuse the framed v005 glass front with transom and door; add an ACP-look beam band and fictional sign.",
+      "overrides": [
+        {
+          "placement_id": "acp_band",
+          "role": "Concrete",
+          "surface": "painted_acp_panels"
+        },
+        {
+          "placement_id": "fictional_sign",
+          "role": "SignFace",
+          "sign": "sample_clothing"
+        }
+      ],
+      "limits": "ACP is a surface treatment on the existing beam, not separately modelled cladding thickness/fixings. Glass is opaque. The sign mount is a visual placement; no engineer-approved attachment or interior is inferred."
+    },
+    {
+      "id": "old_brick_timber_windows",
+      "summary": "Reuse the v007 opening wall and insert the sole new timber-window pair at its matching opening pivot.",
+      "overrides": [
+        {
+          "placement_id": "brick_wall",
+          "role": "Plaster",
+          "surface": "running_bond_brick"
+        }
+      ],
+      "limits": "Old is a styling theme only, not an age diagnosis. Wall geometry is the existing plaster-role carrier with a new brick-look material. Opening clear size is 1.6 x 1.4 m; whole wall envelope 3.6 x 3.2 m. No local traditional identity, surveyed rear or interior is invented."
+    },
+    {
+      "id": "pastel_residential_grille_balcony",
+      "summary": "Reuse v007 opening wall, matched v004 grille-window pair and the existing v003 balcony rail.",
+      "overrides": [
+        {
+          "placement_id": "pastel_wall",
+          "role": "Plaster",
+          "constant_base_color_srgb": [
+            0.72,
+            0.81,
+            0.72
+          ],
+          "roughness": 0.85
+        }
+      ],
+      "limits": "The projecting rail is an illustrative reusable part. Balcony slab/platform, access, drainage and structural support are not supplied by this recipe and must not be inferred. Rear/interior remain unknown."
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+ "_source": "Hand-maintained observed medians, read by Tools/make_medians.py (make_meshes). Listed medians keep their own look; every other divided-road median is auto-detected from Data/median_rules.json (skipped within listed_clear_m of these spans). Remove an entry to revert it.",
+ "medians": [
+  {
+   "id": "tc_north_siddhartha_planted",
+   "left_part": "45313664_0",
+   "right_part": "1262917228_0",
+   "from_en": [
+    12.2,
+    21.8
+   ],
+   "to_en": [
+    42.4,
+    190.0
+   ],
+   "from_basis": "22 m north of the Traffic Chowk mast (make_trafficchowk MEDIAN_START, EST), as before.",
+   "to_basis": "190 m north of the mast (make_trafficchowk MEDIAN_END, EST), as before.",
+   "gaps": [],
+   "width_m": 2.2,
+   "width_basis": "make_trafficchowk data spec 2-2.5 m (MEDIAN_W).",
+   "height_m": 0.35,
+   "height_basis": "NOT measured: same raised height as the previous kit median.",
+   "side_slot": "BandRed",
+   "top_slot": "IslandGrass",
+   "src": "Moved from make_trafficchowk (2026-10-13): its north-arm median paired centreline points of BOTH one-way carriageways sorted by north, so its 2.2 m boxes ran diagonally across the road (small grass-topped strips on the asphalt). Now on the carriageway midline like the south median.",
+   "fence": true,
+   "fence_basis": "SURVEY-20261013-009 TC-C1/C4/C5: metal fence/mesh on the median; playtest 2026-10-15 photo: low green mesh fence ~1 m, posts ~2.5 m. Modelled as GateGreen posts + rails (median_rules.json fence)."
+  },
+  {
+   "id": "tc_south_siddhartha_planted",
+   "left_part": "45313664_0",
+   "right_part": "1262917228_0",
+   "from_en": [
+    4.7,
+    -22.0
+   ],
+   "to_en": [
+    -35.3,
+    -232.0
+   ],
+   "from_basis": "22 m south of the Traffic Chowk mast, mirroring the existing north-arm median start (make_trafficchowk MEDIAN_START); TC-C1 (n=-26) shows the median. Exact start NOT observed.",
+   "to_basis": "TC-C5 (n=-222) + 10 m. Median beyond C5 not inspected; NOT extended.",
+   "gaps": [
+    {
+     "from_en": [
+      -11.9,
+      -114.0
+     ],
+     "to_en": [
+      -15.4,
+      -132.0
+     ],
+     "src": "TC-C2/TC-C3 (Jul 2024): open asphalt junction/median gap where trunk_link 1349920932_0 crosses; do not extend the raised median across it.",
+     "basis": "Gap covers both checkpoints (n=-121.5, -125.4) with ~7 m margin each side and ends 10 m short of TC-C4 (n=-142.4, median present). Opening length NOT measured."
+    }
+   ],
+   "width_m": 2.2,
+   "width_basis": "NOT measured: same nominal width as the north-arm median (data spec 2-2.5 m); TC-C1..C5 give no width.",
+   "height_m": 0.35,
+   "height_basis": "NOT measured: same nominal raised height as the north-arm median.",
+   "side_slot": "BandRed",
+   "top_slot": "IslandGrass",
+   "src": "SURVEY-20261013-009 roads.csv TC-C1, C4, C5 (Jul 2024): raised red-base planted median with metal fence/mesh; ROAD_CORRECTIONS_v001: medians at checkpoints 1/4/5, open asphalt gap at 2/3. Fence/mesh modelled from 2026-10-15 (posts + rails).",
+   "fence": true,
+   "fence_basis": "SURVEY-20261013-009 TC-C1/C4/C5: metal fence/mesh on the median; playtest 2026-10-15 photo: low green mesh fence ~1 m, posts ~2.5 m. Modelled as GateGreen posts + rails (median_rules.json fence)."
+  }
+ ]
+}

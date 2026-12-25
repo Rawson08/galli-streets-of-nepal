@@ -1,0 +1,20 @@
+{
+  "batch_id": "CHARACTER-20261013-007",
+  "state": "READY_FOR_OWNER_AUTHORIZED_PROGRESSIVE_USE",
+  "completed_utc": "2026-10-13T21:09:42.142262+00:00",
+  "manifest_sha256": "e3a7108260c7e959957a9ea9f642b188e0d0c57235168294dd8f577984af1ceb",
+  "profiles": 8,
+  "zones": 14,
+  "surface_exceptions": 124,
+  "point_only_reservations": 34,
+  "D1_complete_for_perimeter_reference_use": true,
+  "D1_primary_cameras": 3,
+  "D1_independent_institution_contexts": 3,
+  "D1_extra_detail_camera": 1,
+  "D1_profile_confidence": "low",
+  "D1_extent_confidence": "low",
+  "estimated_zones": true,
+  "physical_city_survey_complete": false,
+  "precise_and_exclusion_overrides": true,
+  "immutable_after_ready": true
+}

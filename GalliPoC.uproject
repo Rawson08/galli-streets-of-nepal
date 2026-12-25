@@ -1,0 +1,24 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.8",
+	"Category": "",
+	"Description": "Galli: Streets of Nepal - Unreal proof of concept (Butwal)",
+	"Modules": [
+		{ "Name": "GalliPoC", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "GalliEditor", "Type": "Editor", "LoadingPhase": "Default" }
+	],
+	"Plugins": [
+		{ "Name": "PythonScriptPlugin", "Enabled": true },
+		{ "Name": "EditorScriptingUtilities", "Enabled": true },
+		{ "Name": "ChaosVehiclesPlugin", "Enabled": true },
+		{ "Name": "GameplayStateTree", "Enabled": true },
+		{ "Name": "ModelingToolsEditorMode", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "GameInputWindows", "Enabled": true, "SupportedTargetPlatforms": [ "Win64" ], "TargetDenyList": [ "Server" ] },
+		{ "Name": "Water", "Enabled": true },
+		{ "Name": "SunPosition", "Enabled": true },
+		{ "Name": "PCG", "Enabled": true },
+		{ "Name": "PCGBiomeCore", "Enabled": true },
+		{ "Name": "PCGBiomeSample", "Enabled": true },
+		{ "Name": "ProceduralVegetationEditor", "Enabled": true }
+	]
+}

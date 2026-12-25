@@ -1,0 +1,1 @@
+{"name":"galli-web","private":true,"version":"0.1.0","license":"MIT","type":"module","scripts":{"build":"node build.mjs","serve":"node tools/serve.mjs"},"dependencies":{"n8ao":"^2.1.2","postprocessing":"^6.39.6","three":"0.188.0"},"devDependencies":{"@gltf-transform/cli":"^4.5.1","esbuild":"0.28.2","playwright-core":"1.66.1"}}

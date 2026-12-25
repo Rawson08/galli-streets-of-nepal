@@ -1,0 +1,740 @@
+{
+  "saved_inspection_view_verified": true,
+  "selected_editable_source": "MASTER__steel_house_door_w1p00_h2p20__LOD0",
+  "pair_contracts": [
+    {
+      "pair_id": "steel_house_door_w1p00_h2p20",
+      "bounds_error_m": 0.0,
+      "roles_match": true,
+      "identity_pivots_match": true,
+      "pass": true
+    },
+    {
+      "pair_id": "wood_house_door_w1p00_h2p20",
+      "bounds_error_m": 0.0,
+      "roles_match": true,
+      "identity_pivots_match": true,
+      "pass": true
+    },
+    {
+      "pair_id": "shop_glass_front_w3p00_h2p70",
+      "bounds_error_m": 0.0,
+      "roles_match": true,
+      "identity_pivots_match": true,
+      "pass": true
+    },
+    {
+      "pair_id": "signboard_frame_w1p00_h0p55",
+      "bounds_error_m": 0.0,
+      "roles_match": true,
+      "identity_pivots_match": true,
+      "pass": true
+    },
+    {
+      "pair_id": "signboard_frame_w2p00_h0p55",
+      "bounds_error_m": 0.0,
+      "roles_match": true,
+      "identity_pivots_match": true,
+      "pass": true
+    },
+    {
+      "pair_id": "signboard_frame_w3p00_h0p55",
+      "bounds_error_m": 0.0,
+      "roles_match": true,
+      "identity_pivots_match": true,
+      "pass": true
+    },
+    {
+      "pair_id": "roof_stairhead_w2p40_h2p70_d2p80",
+      "bounds_error_m": 0.0,
+      "roles_match": true,
+      "identity_pivots_match": true,
+      "pass": true
+    }
+  ],
+  "producer_validation_blender": "5.2.1 LTS",
+  "parts": [
+    {
+      "part_id": "steel_house_door_w1p00_h2p20__LOD0",
+      "glb_bytes": 122784,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "material_primitives": 2,
+      "role_materials": [
+        "Frame",
+        "Metal"
+      ],
+      "triangles": 1724,
+      "budget": 2500,
+      "budget_provisional": true,
+      "budget_pass": true,
+      "glb_transform_identity": true,
+      "roundtrip_objects": 1,
+      "roundtrip_bounds_min_m": [
+        0.0,
+        -0.13199999928474426,
+        0.0
+      ],
+      "roundtrip_bounds_max_m": [
+        1.0,
+        0.08500000834465027,
+        2.200000047683716
+      ],
+      "roundtrip_bounds_max_error_m": 0.0,
+      "producerVersion": "5.2.1 LTS",
+      "normals_present": true,
+      "normals_max_length_error": 5.960464655174746e-08,
+      "minimum_winding_normal_dot": 0.9999998211860657,
+      "minimum_triangle_area_m2": 8.660181877842463e-07,
+      "coordinate_welded_unpaired_edges": 0,
+      "coordinate_welded_unbalanced_edges": 0,
+      "coordinate_welded_contact_edges_multiplicity_gt2": 18,
+      "topology_note": "Source component shells are manifold. glTF seam-split vertices are expected; coordinate-welded triangle edges all paired and winding-balanced. Touching closed assembly shells can share edge coordinates. No intentionally one-sided surfaces.",
+      "uv0_present_finite_in_0_1": true,
+      "signface_validation": [],
+      "pass": true
+    },
+    {
+      "part_id": "steel_house_door_w1p00_h2p20__LOD1",
+      "glb_bytes": 22852,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "material_primitives": 2,
+      "role_materials": [
+        "Frame",
+        "Metal"
+      ],
+      "triangles": 304,
+      "budget": 600,
+      "budget_provisional": true,
+      "budget_pass": true,
+      "glb_transform_identity": true,
+      "roundtrip_objects": 1,
+      "roundtrip_bounds_min_m": [
+        0.0,
+        -0.13199999928474426,
+        0.0
+      ],
+      "roundtrip_bounds_max_m": [
+        1.0,
+        0.08500000834465027,
+        2.200000047683716
+      ],
+      "roundtrip_bounds_max_error_m": 0.0,
+      "producerVersion": "5.2.1 LTS",
+      "normals_present": true,
+      "normals_max_length_error": 3.7252903650752955e-08,
+      "minimum_winding_normal_dot": 0.9999999105930328,
+      "minimum_triangle_area_m2": 5.985381341347689e-05,
+      "coordinate_welded_unpaired_edges": 0,
+      "coordinate_welded_unbalanced_edges": 0,
+      "coordinate_welded_contact_edges_multiplicity_gt2": 10,
+      "topology_note": "Source component shells are manifold. glTF seam-split vertices are expected; coordinate-welded triangle edges all paired and winding-balanced. Touching closed assembly shells can share edge coordinates. No intentionally one-sided surfaces.",
+      "uv0_present_finite_in_0_1": true,
+      "signface_validation": [],
+      "pass": true
+    },
+    {
+      "part_id": "wood_house_door_w1p00_h2p20__LOD0",
+      "glb_bytes": 129288,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "material_primitives": 2,
+      "role_materials": [
+        "Wood",
+        "Metal"
+      ],
+      "triangles": 1788,
+      "budget": 2500,
+      "budget_provisional": true,
+      "budget_pass": true,
+      "glb_transform_identity": true,
+      "roundtrip_objects": 1,
+      "roundtrip_bounds_min_m": [
+        0.0,
+        -0.13199999928474426,
+        0.0
+      ],
+      "roundtrip_bounds_max_m": [
+        1.0,
+        0.08500000834465027,
+        2.200000047683716
+      ],
+      "roundtrip_bounds_max_error_m": 0.0,
+      "producerVersion": "5.2.1 LTS",
+      "normals_present": true,
+      "normals_max_length_error": 5.960464655174746e-08,
+      "minimum_winding_normal_dot": 0.9999998211860657,
+      "minimum_triangle_area_m2": 8.660191736858553e-07,
+      "coordinate_welded_unpaired_edges": 0,
+      "coordinate_welded_unbalanced_edges": 0,
+      "coordinate_welded_contact_edges_multiplicity_gt2": 22,
+      "topology_note": "Source component shells are manifold. glTF seam-split vertices are expected; coordinate-welded triangle edges all paired and winding-balanced. Touching closed assembly shells can share edge coordinates. No intentionally one-sided surfaces.",
+      "uv0_present_finite_in_0_1": true,
+      "signface_validation": [],
+      "pass": true
+    },
+    {
+      "part_id": "wood_house_door_w1p00_h2p20__LOD1",
+      "glb_bytes": 27028,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "material_primitives": 2,
+      "role_materials": [
+        "Wood",
+        "Metal"
+      ],
+      "triangles": 364,
+      "budget": 600,
+      "budget_provisional": true,
+      "budget_pass": true,
+      "glb_transform_identity": true,
+      "roundtrip_objects": 1,
+      "roundtrip_bounds_min_m": [
+        0.0,
+        -0.13199999928474426,
+        0.0
+      ],
+      "roundtrip_bounds_max_m": [
+        1.0,
+        0.08500000834465027,
+        2.200000047683716
+      ],
+      "roundtrip_bounds_max_error_m": 0.0,
+      "producerVersion": "5.2.1 LTS",
+      "normals_present": true,
+      "normals_max_length_error": 3.7252903650752955e-08,
+      "minimum_winding_normal_dot": 0.9999999105930328,
+      "minimum_triangle_area_m2": 5.985381341347689e-05,
+      "coordinate_welded_unpaired_edges": 0,
+      "coordinate_welded_unbalanced_edges": 0,
+      "coordinate_welded_contact_edges_multiplicity_gt2": 14,
+      "topology_note": "Source component shells are manifold. glTF seam-split vertices are expected; coordinate-welded triangle edges all paired and winding-balanced. Touching closed assembly shells can share edge coordinates. No intentionally one-sided surfaces.",
+      "uv0_present_finite_in_0_1": true,
+      "signface_validation": [],
+      "pass": true
+    },
+    {
+      "part_id": "shop_glass_front_w3p00_h2p70__LOD0",
+      "glb_bytes": 117068,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "material_primitives": 3,
+      "role_materials": [
+        "Glass",
+        "Frame",
+        "Metal"
+      ],
+      "triangles": 1500,
+      "budget": 2200,
+      "budget_provisional": true,
+      "budget_pass": true,
+      "glb_transform_identity": true,
+      "roundtrip_objects": 1,
+      "roundtrip_bounds_min_m": [
+        0.0,
+        -0.12700000405311584,
+        0.0
+      ],
+      "roundtrip_bounds_max_m": [
+        3.0,
+        0.06499999761581421,
+        2.700000047683716
+      ],
+      "roundtrip_bounds_max_error_m": 0.0,
+      "producerVersion": "5.2.1 LTS",
+      "normals_present": true,
+      "normals_max_length_error": 7.450580330470302e-08,
+      "minimum_winding_normal_dot": 0.9999998509883881,
+      "minimum_triangle_area_m2": 8.659418004710319e-07,
+      "coordinate_welded_unpaired_edges": 0,
+      "coordinate_welded_unbalanced_edges": 0,
+      "coordinate_welded_contact_edges_multiplicity_gt2": 24,
+      "topology_note": "Source component shells are manifold. glTF seam-split vertices are expected; coordinate-welded triangle edges all paired and winding-balanced. Touching closed assembly shells can share edge coordinates. No intentionally one-sided surfaces.",
+      "uv0_present_finite_in_0_1": true,
+      "signface_validation": [],
+      "pass": true
+    },
+    {
+      "part_id": "shop_glass_front_w3p00_h2p70__LOD1",
+      "glb_bytes": 18716,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "material_primitives": 3,
+      "role_materials": [
+        "Glass",
+        "Frame",
+        "Metal"
+      ],
+      "triangles": 216,
+      "budget": 400,
+      "budget_provisional": true,
+      "budget_pass": true,
+      "glb_transform_identity": true,
+      "roundtrip_objects": 1,
+      "roundtrip_bounds_min_m": [
+        0.0,
+        -0.12700000405311584,
+        0.0
+      ],
+      "roundtrip_bounds_max_m": [
+        3.0,
+        0.06499999761581421,
+        2.700000047683716
+      ],
+      "roundtrip_bounds_max_error_m": 0.0,
+      "producerVersion": "5.2.1 LTS",
+      "normals_present": true,
+      "normals_max_length_error": 0,
+      "minimum_winding_normal_dot": 0.9999999403953552,
+      "minimum_triangle_area_m2": 0.0003124994162493754,
+      "coordinate_welded_unpaired_edges": 0,
+      "coordinate_welded_unbalanced_edges": 0,
+      "coordinate_welded_contact_edges_multiplicity_gt2": 8,
+      "topology_note": "Source component shells are manifold. glTF seam-split vertices are expected; coordinate-welded triangle edges all paired and winding-balanced. Touching closed assembly shells can share edge coordinates. No intentionally one-sided surfaces.",
+      "uv0_present_finite_in_0_1": true,
+      "signface_validation": [],
+      "pass": true
+    },
+    {
+      "part_id": "signboard_frame_w1p00_h0p55__LOD0",
+      "glb_bytes": 44736,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "material_primitives": 3,
+      "role_materials": [
+        "Metal",
+        "SignFace",
+        "Frame"
+      ],
+      "triangles": 584,
+      "budget": 1300,
+      "budget_provisional": true,
+      "budget_pass": true,
+      "glb_transform_identity": true,
+      "roundtrip_objects": 1,
+      "roundtrip_bounds_min_m": [
+        0.0,
+        -0.10000000149011612,
+        0.0
+      ],
+      "roundtrip_bounds_max_m": [
+        1.0,
+        0.019999999552965164,
+        0.550000011920929
+      ],
+      "roundtrip_bounds_max_error_m": 0.0,
+      "producerVersion": "5.2.1 LTS",
+      "normals_present": true,
+      "normals_max_length_error": 5.960464655174746e-08,
+      "minimum_winding_normal_dot": 0.9999998733401299,
+      "minimum_triangle_area_m2": 8.660117559223938e-07,
+      "coordinate_welded_unpaired_edges": 0,
+      "coordinate_welded_unbalanced_edges": 0,
+      "coordinate_welded_contact_edges_multiplicity_gt2": 8,
+      "topology_note": "Source component shells are manifold. glTF seam-split vertices are expected; coordinate-welded triangle edges all paired and winding-balanced. Touching closed assembly shells can share edge coordinates. No intentionally one-sided surfaces.",
+      "uv0_present_finite_in_0_1": true,
+      "signface_validation": [
+        {
+          "front_normal_blender": [
+            0,
+            -1,
+            0
+          ],
+          "front_normal_gltf": [
+            0,
+            0,
+            1
+          ],
+          "uv0_front_corners_complete": true,
+          "u_increases_left_to_right": true,
+          "v_orientation": "Source Blender UV V increases upward; glTF TEXCOORD_0 V increases downward, as specified.",
+          "triangles": 2
+        }
+      ],
+      "pass": true
+    },
+    {
+      "part_id": "signboard_frame_w1p00_h0p55__LOD1",
+      "glb_bytes": 8612,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "material_primitives": 3,
+      "role_materials": [
+        "Metal",
+        "SignFace",
+        "Frame"
+      ],
+      "triangles": 72,
+      "budget": 300,
+      "budget_provisional": true,
+      "budget_pass": true,
+      "glb_transform_identity": true,
+      "roundtrip_objects": 1,
+      "roundtrip_bounds_min_m": [
+        0.0,
+        -0.10000000149011612,
+        0.0
+      ],
+      "roundtrip_bounds_max_m": [
+        1.0,
+        0.019999999552965164,
+        0.550000011920929
+      ],
+      "roundtrip_bounds_max_error_m": 0.0,
+      "producerVersion": "5.2.1 LTS",
+      "normals_present": true,
+      "normals_max_length_error": 0,
+      "minimum_winding_normal_dot": 0.9999999403953552,
+      "minimum_triangle_area_m2": 0.0003124996777294812,
+      "coordinate_welded_unpaired_edges": 0,
+      "coordinate_welded_unbalanced_edges": 0,
+      "coordinate_welded_contact_edges_multiplicity_gt2": 4,
+      "topology_note": "Source component shells are manifold. glTF seam-split vertices are expected; coordinate-welded triangle edges all paired and winding-balanced. Touching closed assembly shells can share edge coordinates. No intentionally one-sided surfaces.",
+      "uv0_present_finite_in_0_1": true,
+      "signface_validation": [
+        {
+          "front_normal_blender": [
+            0,
+            -1,
+            0
+          ],
+          "front_normal_gltf": [
+            0,
+            0,
+            1
+          ],
+          "uv0_front_corners_complete": true,
+          "u_increases_left_to_right": true,
+          "v_orientation": "Source Blender UV V increases upward; glTF TEXCOORD_0 V increases downward, as specified.",
+          "triangles": 2
+        }
+      ],
+      "pass": true
+    },
+    {
+      "part_id": "signboard_frame_w2p00_h0p55__LOD0",
+      "glb_bytes": 48072,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "material_primitives": 3,
+      "role_materials": [
+        "Metal",
+        "SignFace",
+        "Frame"
+      ],
+      "triangles": 628,
+      "budget": 1300,
+      "budget_provisional": true,
+      "budget_pass": true,
+      "glb_transform_identity": true,
+      "roundtrip_objects": 1,
+      "roundtrip_bounds_min_m": [
+        0.0,
+        -0.10000000149011612,
+        0.0
+      ],
+      "roundtrip_bounds_max_m": [
+        2.0,
+        0.019999999552965164,
+        0.550000011920929
+      ],
+      "roundtrip_bounds_max_error_m": 0.0,
+      "producerVersion": "5.2.1 LTS",
+      "normals_present": true,
+      "normals_max_length_error": 5.960464655174746e-08,
+      "minimum_winding_normal_dot": 0.9999998733401299,
+      "minimum_triangle_area_m2": 8.660181877842463e-07,
+      "coordinate_welded_unpaired_edges": 0,
+      "coordinate_welded_unbalanced_edges": 0,
+      "coordinate_welded_contact_edges_multiplicity_gt2": 8,
+      "topology_note": "Source component shells are manifold. glTF seam-split vertices are expected; coordinate-welded triangle edges all paired and winding-balanced. Touching closed assembly shells can share edge coordinates. No intentionally one-sided surfaces.",
+      "uv0_present_finite_in_0_1": true,
+      "signface_validation": [
+        {
+          "front_normal_blender": [
+            0,
+            -1,
+            0
+          ],
+          "front_normal_gltf": [
+            0,
+            0,
+            1
+          ],
+          "uv0_front_corners_complete": true,
+          "u_increases_left_to_right": true,
+          "v_orientation": "Source Blender UV V increases upward; glTF TEXCOORD_0 V increases downward, as specified.",
+          "triangles": 2
+        }
+      ],
+      "pass": true
+    },
+    {
+      "part_id": "signboard_frame_w2p00_h0p55__LOD1",
+      "glb_bytes": 9456,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "material_primitives": 3,
+      "role_materials": [
+        "Metal",
+        "SignFace",
+        "Frame"
+      ],
+      "triangles": 84,
+      "budget": 300,
+      "budget_provisional": true,
+      "budget_pass": true,
+      "glb_transform_identity": true,
+      "roundtrip_objects": 1,
+      "roundtrip_bounds_min_m": [
+        0.0,
+        -0.10000000149011612,
+        0.0
+      ],
+      "roundtrip_bounds_max_m": [
+        2.0,
+        0.019999999552965164,
+        0.550000011920929
+      ],
+      "roundtrip_bounds_max_error_m": 0.0,
+      "producerVersion": "5.2.1 LTS",
+      "normals_present": true,
+      "normals_max_length_error": 0,
+      "minimum_winding_normal_dot": 0.9999999403953552,
+      "minimum_triangle_area_m2": 0.0003124996777294812,
+      "coordinate_welded_unpaired_edges": 0,
+      "coordinate_welded_unbalanced_edges": 0,
+      "coordinate_welded_contact_edges_multiplicity_gt2": 4,
+      "topology_note": "Source component shells are manifold. glTF seam-split vertices are expected; coordinate-welded triangle edges all paired and winding-balanced. Touching closed assembly shells can share edge coordinates. No intentionally one-sided surfaces.",
+      "uv0_present_finite_in_0_1": true,
+      "signface_validation": [
+        {
+          "front_normal_blender": [
+            0,
+            -1,
+            0
+          ],
+          "front_normal_gltf": [
+            0,
+            0,
+            1
+          ],
+          "uv0_front_corners_complete": true,
+          "u_increases_left_to_right": true,
+          "v_orientation": "Source Blender UV V increases upward; glTF TEXCOORD_0 V increases downward, as specified.",
+          "triangles": 2
+        }
+      ],
+      "pass": true
+    },
+    {
+      "part_id": "signboard_frame_w3p00_h0p55__LOD0",
+      "glb_bytes": 51408,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "material_primitives": 3,
+      "role_materials": [
+        "Metal",
+        "SignFace",
+        "Frame"
+      ],
+      "triangles": 672,
+      "budget": 1300,
+      "budget_provisional": true,
+      "budget_pass": true,
+      "glb_transform_identity": true,
+      "roundtrip_objects": 1,
+      "roundtrip_bounds_min_m": [
+        0.0,
+        -0.10000000149011612,
+        0.0
+      ],
+      "roundtrip_bounds_max_m": [
+        3.0,
+        0.019999999552965164,
+        0.550000011920929
+      ],
+      "roundtrip_bounds_max_error_m": 0.0,
+      "producerVersion": "5.2.1 LTS",
+      "normals_present": true,
+      "normals_max_length_error": 7.450580330470302e-08,
+      "minimum_winding_normal_dot": 0.9999998733401299,
+      "minimum_triangle_area_m2": 8.659772953525932e-07,
+      "coordinate_welded_unpaired_edges": 0,
+      "coordinate_welded_unbalanced_edges": 0,
+      "coordinate_welded_contact_edges_multiplicity_gt2": 8,
+      "topology_note": "Source component shells are manifold. glTF seam-split vertices are expected; coordinate-welded triangle edges all paired and winding-balanced. Touching closed assembly shells can share edge coordinates. No intentionally one-sided surfaces.",
+      "uv0_present_finite_in_0_1": true,
+      "signface_validation": [
+        {
+          "front_normal_blender": [
+            0,
+            -1,
+            0
+          ],
+          "front_normal_gltf": [
+            0,
+            0,
+            1
+          ],
+          "uv0_front_corners_complete": true,
+          "u_increases_left_to_right": true,
+          "v_orientation": "Source Blender UV V increases upward; glTF TEXCOORD_0 V increases downward, as specified.",
+          "triangles": 2
+        }
+      ],
+      "pass": true
+    },
+    {
+      "part_id": "signboard_frame_w3p00_h0p55__LOD1",
+      "glb_bytes": 10296,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "material_primitives": 3,
+      "role_materials": [
+        "Metal",
+        "SignFace",
+        "Frame"
+      ],
+      "triangles": 96,
+      "budget": 300,
+      "budget_provisional": true,
+      "budget_pass": true,
+      "glb_transform_identity": true,
+      "roundtrip_objects": 1,
+      "roundtrip_bounds_min_m": [
+        0.0,
+        -0.10000000149011612,
+        0.0
+      ],
+      "roundtrip_bounds_max_m": [
+        3.0,
+        0.019999999552965164,
+        0.550000011920929
+      ],
+      "roundtrip_bounds_max_error_m": 0.0,
+      "producerVersion": "5.2.1 LTS",
+      "normals_present": true,
+      "normals_max_length_error": 0,
+      "minimum_winding_normal_dot": 0.9999999403953552,
+      "minimum_triangle_area_m2": 0.0003124996777294812,
+      "coordinate_welded_unpaired_edges": 0,
+      "coordinate_welded_unbalanced_edges": 0,
+      "coordinate_welded_contact_edges_multiplicity_gt2": 4,
+      "topology_note": "Source component shells are manifold. glTF seam-split vertices are expected; coordinate-welded triangle edges all paired and winding-balanced. Touching closed assembly shells can share edge coordinates. No intentionally one-sided surfaces.",
+      "uv0_present_finite_in_0_1": true,
+      "signface_validation": [
+        {
+          "front_normal_blender": [
+            0,
+            -1,
+            0
+          ],
+          "front_normal_gltf": [
+            0,
+            0,
+            1
+          ],
+          "uv0_front_corners_complete": true,
+          "u_increases_left_to_right": true,
+          "v_orientation": "Source Blender UV V increases upward; glTF TEXCOORD_0 V increases downward, as specified.",
+          "triangles": 2
+        }
+      ],
+      "pass": true
+    },
+    {
+      "part_id": "roof_stairhead_w2p40_h2p70_d2p80__LOD0",
+      "glb_bytes": 77960,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "material_primitives": 4,
+      "role_materials": [
+        "Trim",
+        "Plaster",
+        "Concrete",
+        "Metal"
+      ],
+      "triangles": 968,
+      "budget": 2200,
+      "budget_provisional": true,
+      "budget_pass": true,
+      "glb_transform_identity": true,
+      "roundtrip_objects": 1,
+      "roundtrip_bounds_min_m": [
+        -0.07999999821186066,
+        -0.10000000149011612,
+        0.0
+      ],
+      "roundtrip_bounds_max_m": [
+        2.4800000190734863,
+        2.9000000953674316,
+        2.6999998092651367
+      ],
+      "roundtrip_bounds_max_error_m": 0.0,
+      "producerVersion": "5.2.1 LTS",
+      "normals_present": true,
+      "normals_max_length_error": 7.450580330470302e-08,
+      "minimum_winding_normal_dot": 0.9999997913837433,
+      "minimum_triangle_area_m2": 8.659407675294124e-07,
+      "coordinate_welded_unpaired_edges": 0,
+      "coordinate_welded_unbalanced_edges": 0,
+      "coordinate_welded_contact_edges_multiplicity_gt2": 8,
+      "topology_note": "Source component shells are manifold. glTF seam-split vertices are expected; coordinate-welded triangle edges all paired and winding-balanced. Touching closed assembly shells can share edge coordinates. No intentionally one-sided surfaces.",
+      "uv0_present_finite_in_0_1": true,
+      "signface_validation": [],
+      "pass": true
+    },
+    {
+      "part_id": "roof_stairhead_w2p40_h2p70_d2p80__LOD1",
+      "glb_bytes": 14580,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "material_primitives": 4,
+      "role_materials": [
+        "Trim",
+        "Plaster",
+        "Concrete",
+        "Metal"
+      ],
+      "triangles": 144,
+      "budget": 500,
+      "budget_provisional": true,
+      "budget_pass": true,
+      "glb_transform_identity": true,
+      "roundtrip_objects": 1,
+      "roundtrip_bounds_min_m": [
+        -0.07999999821186066,
+        -0.10000000149011612,
+        0.0
+      ],
+      "roundtrip_bounds_max_m": [
+        2.4800000190734863,
+        2.9000000953674316,
+        2.6999998092651367
+      ],
+      "roundtrip_bounds_max_error_m": 0.0,
+      "producerVersion": "5.2.1 LTS",
+      "normals_present": true,
+      "normals_max_length_error": 0,
+      "minimum_winding_normal_dot": 0.9999999403953552,
+      "minimum_triangle_area_m2": 0.0009624990520370513,
+      "coordinate_welded_unpaired_edges": 0,
+      "coordinate_welded_unbalanced_edges": 0,
+      "coordinate_welded_contact_edges_multiplicity_gt2": 8,
+      "topology_note": "Source component shells are manifold. glTF seam-split vertices are expected; coordinate-welded triangle edges all paired and winding-balanced. Touching closed assembly shells can share edge coordinates. No intentionally one-sided surfaces.",
+      "uv0_present_finite_in_0_1": true,
+      "signface_validation": [],
+      "pass": true
+    }
+  ],
+  "pair_count": 7,
+  "export_count": 14,
+  "saved_blend_reopened": true,
+  "metre_scene_units_verified": true,
+  "linked_component_meshes_reused": 81,
+  "maximum_component_mesh_reuse": 12,
+  "unreal_tested": false,
+  "pass": true
+}

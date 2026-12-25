@@ -1,0 +1,814 @@
+{
+  "metadata": {
+    "frame": {
+      "horizontal_crs": "EPSG:32644",
+      "units": "metres",
+      "local_origin": {
+        "name": "Traffic Chowk",
+        "latitude": 27.7019,
+        "longitude": 83.4662,
+        "utm_easting_m": 743189.9630886554,
+        "utm_northing_m": 3066615.0644775545,
+        "elevation_offset_m": 0
+      },
+      "local_axes": {
+        "x": "east",
+        "y": "north",
+        "z": "up"
+      },
+      "horizontal_scale": 1.0,
+      "vertical_scale": 1.0,
+      "vertical_datum": "ALOS AW3D30 EGM96 approximate orthometric elevation; no geoid conversion",
+      "geojson_coordinates": "RFC 7946 longitude, latitude, orthometric z where 3D; local metre geometry supplied in properties"
+    },
+    "target_era": 2024,
+    "schema_version": "1.0",
+    "build_utc": "2026-10-12T13:49:17.661850+00:00",
+    "evidence_policy": "Only physical Street View or photo observations are confirmed. OSM geometry and model estimates are labelled separately."
+  },
+  "overall_status": "NEEDS_SOURCE_REVIEW",
+  "failed_checks": [
+    "minor_canals_depth",
+    "roads_connected",
+    "no_building_straddling_centreline"
+  ],
+  "checks": {
+    "terrain_files": {
+      "status": "PASS",
+      "results": [
+        {
+          "name": "core",
+          "shape": [
+            6520,
+            4668
+          ],
+          "pass": true,
+          "quantisation_error_max_m": 0.0055857785208672794
+        },
+        {
+          "name": "outer",
+          "shape": [
+            2397,
+            2096
+          ],
+          "pass": true,
+          "quantisation_error_max_m": 0.007473590734662139
+        }
+      ]
+    },
+    "scale_1_to_1": {
+      "status": "PASS",
+      "original_osm_node_pairs_tested": 6784,
+      "min_distance_ratio": 0.9999519170026988,
+      "max_distance_ratio": 1.0000743561558803,
+      "geojson_projection_error_max_m": 2.3592994769174557e-09,
+      "distinct_osm_highway_ways": 3056,
+      "scales": [
+        1.0,
+        1.0
+      ]
+    },
+    "osm_highway_coverage": {
+      "status": "PASS",
+      "expected_source_ways": 3056,
+      "exported_source_ways": 3056,
+      "missing_source_way_ids": []
+    },
+    "bridge_clearances": {
+      "status": "PASS",
+      "length_m": 235.56469162568226,
+      "year_built": 1981,
+      "dry_bar_deck_top_clearance_min_max_m": [
+        7.8119354248046875,
+        8.332168579101562
+      ],
+      "wet_bed_deck_top_clearance_min_max_m": [
+        9.089019775390625,
+        9.102691650390625
+      ],
+      "criterion_m": [
+        7,
+        9
+      ],
+      "deck_thickness_m": 1,
+      "bridge_count": 1
+    },
+    "weir_downstream": {
+      "status": "PASS",
+      "distance_from_bridge_m": 49.76525262155464,
+      "northing_delta_m": -49.19562715951645
+    },
+    "danav_depth": {
+      "status": "PASS",
+      "crossings_tested": 5,
+      "outside_target_count": 0,
+      "depth_min_max_m": [
+        1.950669467146838,
+        2.511622203114854
+      ],
+      "outliers": [],
+      "raster_tolerance_m": 0.25
+    },
+    "khola_depth": {
+      "status": "PASS",
+      "crossings_tested": 54,
+      "outside_target_count": 0,
+      "depth_min_max_m": [
+        3.358220178005979,
+        4.091318917638546
+      ],
+      "outliers": [],
+      "raster_tolerance_m": 0.25
+    },
+    "minor_canals_depth": {
+      "status": "FAIL",
+      "crossings_tested": 139,
+      "outside_target_count": 47,
+      "depth_min_max_m": [
+        -7.150036006464688e-05,
+        4.671941896964995
+      ],
+      "outliers": [
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w327864440_0",
+          "road_part_id": "347367431_0",
+          "kind": "canal",
+          "depth_below_road_m": 4.671941896964995,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w617378574_0",
+          "road_part_id": "1363858346_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.4935286935472334,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w617378574_0",
+          "road_part_id": "1431977094_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.671819991857717,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w617378574_0",
+          "road_part_id": "612837254_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.446460196472259,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w983119131_0",
+          "road_part_id": "983120587_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.5750075716822778,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w983119131_0",
+          "road_part_id": "983120583_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.31336531861481376,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w983119156_0",
+          "road_part_id": "913639741_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.3209751046032636,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w983120580_0",
+          "road_part_id": "983120574_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.10143399916563567,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w983120580_0",
+          "road_part_id": "983120577_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.6174346145992047,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w983120580_0",
+          "road_part_id": "983120579_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.6384698535774476,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w983120585_0",
+          "road_part_id": "913638043_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.15370403238568997,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w983120589_0",
+          "road_part_id": "913638044_0",
+          "kind": "canal",
+          "depth_below_road_m": 4.244031060807174e-06,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w983120591_0",
+          "road_part_id": "327864464_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.4706366877035464,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w983122181_0",
+          "road_part_id": "983122179_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.2071903675042961,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w983122862_0",
+          "road_part_id": "327761673_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.19106585420573197,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w983122864_0",
+          "road_part_id": "327864464_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.6507251276681529,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w983122866_0",
+          "road_part_id": "913639763_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.40587917170313403,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w983122868_0",
+          "road_part_id": "913639762_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.7182131193627299,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w983122870_0",
+          "road_part_id": "913639758_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.18581940072985503,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w983122872_0",
+          "road_part_id": "913639754_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.48402349269102274,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w983122874_0",
+          "road_part_id": "983122175_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.6414997389778136,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w983122878_0",
+          "road_part_id": "913639756_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.39689655623138265,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w983122880_0",
+          "road_part_id": "913639770_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.6816776900720924,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w983122882_0",
+          "road_part_id": "327761655_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.0879063300464793,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w983122884_0",
+          "road_part_id": "983447880_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.5958548497156073,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w1094109666_0",
+          "road_part_id": "1094109668_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.10287363572803088,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w1094109667_0",
+          "road_part_id": "1314649577_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.6231689453125,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w1094109667_0",
+          "road_part_id": "1314649581_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.263893872116995,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w1094109667_0",
+          "road_part_id": "1314649583_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.6521394302956764,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w1094109667_0",
+          "road_part_id": "1314649584_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.6601352824596916,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w1094109667_0",
+          "road_part_id": "1314649574_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.5607910165351484,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w1099670078_0",
+          "road_part_id": "697220634_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.09098191851799697,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w1099670078_0",
+          "road_part_id": "1099670091_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.08015673594408668,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w1099670078_0",
+          "road_part_id": "1167678915_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.4160062962572795,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w1099670078_0",
+          "road_part_id": "1167678917_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.7380297182567688,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w1446861812_0",
+          "road_part_id": "1464093389_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.11684878360244966,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w1446861825_0",
+          "road_part_id": "1464093397_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.7130286120226685,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w1446861829_0",
+          "road_part_id": "1446861820_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.4322968269844125,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w1446861829_0",
+          "road_part_id": "1446861815_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.5144152125130006,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w1446861833_0",
+          "road_part_id": "1446861832_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.0009849801580230633,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w1446861833_0",
+          "road_part_id": "1464093395_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.5787777654207957,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w1446861835_0",
+          "road_part_id": "1464093399_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.7169058172227096,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w1446861841_0",
+          "road_part_id": "1446861838_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.09618332793638729,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w1446862946_0",
+          "road_part_id": "1446862934_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.368490872280006,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w1446862950_0",
+          "road_part_id": "1446862949_0",
+          "kind": "canal",
+          "depth_below_road_m": -7.150036006464688e-05,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w1446862954_0",
+          "road_part_id": "1446862953_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.6352434881652869,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        },
+        {
+          "tinau_bed_governed": false,
+          "water_id": "w1446862954_0",
+          "road_part_id": "1464093381_0",
+          "kind": "canal",
+          "depth_below_road_m": 0.2822605830937448,
+          "expected_m": [
+            1,
+            1.5
+          ]
+        }
+      ],
+      "raster_tolerance_m": 0.25
+    },
+    "roads_connected": {
+      "status": "FAIL",
+      "weak_components": 33,
+      "component_sizes_nodes": [
+        309655,
+        897,
+        735,
+        467,
+        275,
+        258,
+        198,
+        176,
+        141,
+        111,
+        109,
+        103,
+        101,
+        88,
+        65,
+        64,
+        61,
+        61,
+        58,
+        56,
+        53,
+        46,
+        45,
+        29,
+        27,
+        24,
+        21,
+        16,
+        16,
+        14,
+        12,
+        12,
+        10
+      ],
+      "missing_graph_vertices": 0,
+      "graph_z_error_max_m": 3.059234619140625,
+      "junction_no_gaps_status": "FAIL",
+      "note": "All represented junctions are exact; isolated source networks are retained, so global connectivity can fail."
+    },
+    "no_building_straddling_centreline": {
+      "status": "FAIL",
+      "count": 86,
+      "resolution": "Mapping review required; all footprints retained and conflict-flagged."
+    },
+    "landmark_corrected_positions": {
+      "status": "PASS",
+      "anchors_tested": 18,
+      "results": [
+        {
+          "id": "traffic_chowk",
+          "offset_m": 0.0
+        },
+        {
+          "id": "amarpath",
+          "offset_m": 0.0
+        },
+        {
+          "id": "buddhanagar",
+          "offset_m": 0.0
+        },
+        {
+          "id": "shanti_chowk",
+          "offset_m": 0.0
+        },
+        {
+          "id": "lions_eye",
+          "offset_m": 0.0
+        },
+        {
+          "id": "sub_metro_office",
+          "offset_m": 0.0
+        },
+        {
+          "id": "hyatt",
+          "offset_m": 0.0
+        },
+        {
+          "id": "tinau_bridge_mahendra",
+          "offset_m": 0.0
+        },
+        {
+          "id": "devinagar_tinau_bridge",
+          "offset_m": 0.0
+        },
+        {
+          "id": "siddhababa_checkpost",
+          "offset_m": 0.0
+        },
+        {
+          "id": "buddhanagar_chautari",
+          "offset_m": 0.0
+        },
+        {
+          "id": "majuwa_bridge",
+          "offset_m": 0.0
+        },
+        {
+          "id": "mainabagar",
+          "offset_m": 0.0
+        },
+        {
+          "id": "pakhapani",
+          "offset_m": 0.0
+        },
+        {
+          "id": "hanumangadhi",
+          "offset_m": 0.0
+        },
+        {
+          "id": "padma_chaitya",
+          "offset_m": 0.0
+        },
+        {
+          "id": "tinau_bridge_north",
+          "offset_m": 0.0
+        },
+        {
+          "id": "tinau_suspension",
+          "offset_m": 0.0
+        }
+      ],
+      "criterion_m": 15,
+      "scope": "Corrected anchor transcription only; internal components, physical existence and real-world positional error not certified."
+    },
+    "town_south_slope": {
+      "status": "PASS",
+      "measured_percent": 0.8757895119531802,
+      "public_anchor_elevations_m": [
+        187.00047302246094,
+        177.53173828125,
+        168.2703094482422,
+        161.50352478027344,
+        154.5013885498047
+      ],
+      "nominal_percent": [
+        0.8,
+        1.2
+      ]
+    },
+    "privacy_scan": {
+      "status": "PASS",
+      "files_scanned": 34,
+      "flagged_files": [],
+      "scope": "Output filenames/labels/keys and public-only plot annotations; no sensitive coordinate lookup performed. The supplied dossier contains no sensitive coordinate to blacklist."
+    },
+    "frame_in_all_metadata": {
+      "status": "PASS",
+      "missing_or_inconsistent": []
+    },
+    "language_rule": {
+      "status": "PASS",
+      "flagged_files": []
+    },
+    "era_2024_complete_snapshot": {
+      "status": "UNVERIFIED",
+      "reason": "OSM snapshot is 2026-10-11; historical 2024 geometry and dates of every feature were not supplied. Documented 2024 overrides applied."
+    }
+  }
+}

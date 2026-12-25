@@ -1,0 +1,145 @@
+{
+ "_source": "Hand-maintained road-marking rules read by Tools/make_markings.py. Playtest 2026-10-15: build road markings, lane markings, turn marking and all other signs. Class defaults follow the read-only survey synthesis (Data/survey_derived/conventions.md, 2026-10-15): Mahendra Hwy yellow edge lines + white/pale dashed centre; Siddhartha divided carriageways dashed lane divider, no centre line; town main roads white/pale dashed centre; minor lanes unmarked unless a survey record on that part says marked (per-part overrides from markings_observations.json; parts surveyed only as unmarked stay unmarked). Zebras only at the surveyed sites (none seen at Traffic Chowk). Stop lines / turn arrows are NOT in the survey (none recorded, absence not proven): they are drawn at major-major junction approaches because the playtest asked for turn markings - project review. Every value is editable.",
+ "line_width_m": 0.12,
+ "edge_inset_m": 0.25,
+ "dash_m": [
+  2.0,
+  2.0
+ ],
+ "lift_m": 0.012,
+ "junction_clear_m": 6.0,
+ "min_width_for_centre_m": 5.5,
+ "classes": {
+  "trunk": {
+   "centre": {
+    "colour": "White",
+    "pattern": "dashed"
+   },
+   "edge": {
+    "colour": "Yellow",
+    "pattern": "solid"
+   },
+   "lane": {
+    "colour": "White",
+    "pattern": "dashed"
+   }
+  },
+  "trunk_link": {
+   "centre": null,
+   "edge": {
+    "colour": "Yellow",
+    "pattern": "solid"
+   },
+   "lane": null
+  },
+  "secondary": {
+   "centre": {
+    "colour": "White",
+    "pattern": "dashed"
+   },
+   "edge": null,
+   "lane": null
+  },
+  "tertiary": {
+   "centre": {
+    "colour": "White",
+    "pattern": "dashed"
+   },
+   "edge": null,
+   "lane": null
+  }
+ },
+ "approach": {
+  "classes": [
+   "trunk",
+   "trunk_link",
+   "secondary",
+   "tertiary"
+  ],
+  "stop_line_width_m": 0.3,
+  "stop_line_setback_m": 1.5,
+  "arrow_setback_m": [
+   10.0,
+   30.0
+  ],
+  "arrow_length_m": 5.0,
+  "min_arm_length_m": 25.0,
+  "arrows_enabled": true,
+  "arrows_basis": "Playtest 2026-10-15 asked for turn markings; survey MARKINGS-SIGNS-20261015-001 AS-LANE-ARROW: no painted lane arrow positively verified in Butwal Street View (hold). Kept ON for review; set false to remove all arrows (stop lines stay)."
+ },
+ "zebra": {
+  "bar_width_m": 0.45,
+  "gap_m": 0.5,
+  "depth_m": 2.0,
+  "setback_from_stop_m": 0.6,
+  "auto_at_major_junctions": false,
+  "sites": [
+   {
+    "near_local_m": [
+     -221.0,
+     -23.0
+    ],
+    "basis": "survey Mahendra crossing near 27.7017,83.4640 (views (-223,-26)/(-219,-20), one crossing)"
+   },
+   {
+    "near_local_m": [
+     -72.0,
+     -392.0
+    ],
+    "basis": "survey Mahendra Chowk SW view, white crossing bars (Jul 2024)"
+   },
+   {
+    "near_local_m": [
+     559.0,
+     -1237.0
+    ],
+    "basis": "survey Dharma Path vicinity, school side mouth (May 2024, CROSS-SE)"
+   },
+   {
+    "near_local_m": [
+     295.0,
+     -1297.0
+    ],
+    "basis": "survey 'transverse white crossing bars ahead' (May 2024)"
+   }
+  ],
+  "site_offset_ahead_m": 8.0
+ },
+ "kerb_paint": {
+  "pattern_m": 0.5,
+  "colours": [
+   "Yellow",
+   "Black"
+  ],
+  "parts": []
+ },
+ "observations": {
+  "path": "survey_derived/markings_observations.json",
+  "snap_m": 12.0,
+  "kerb_paint_half_run_m": 40.0
+ },
+ "proxies_basis": "Dash 2.0/2.0 m and zebra stripe 0.45 x 2.0 m are the survey's MARKINGS-SIGNS-20261015-001 AS-DASH / AS-ZEBRA adjustable master proxies (UNMEASURED).",
+ "wear": {
+  "enabled": true,
+  "lift_m": 0.006,
+  "dust_width_m": [
+   0.25,
+   0.8
+  ],
+  "dust_coverage": 0.75,
+  "dust_classes": [
+   "trunk",
+   "secondary",
+   "tertiary"
+  ],
+  "patch_per_100m": {
+   "trunk": 1.6,
+   "secondary": 1.2,
+   "tertiary": 1.0,
+   "unclassified": 0.6,
+   "residential": 0.4
+  },
+  "basis": "Survey conventions + MEDIAN-ROAD-EDGES-20261016-001 (May/Jul 2024 Street View): grey asphalt with darker repair patches and tan dusty/granular margins where no kerbed footpath; kept as separate thin surfaces (no whole-road gravel). Widths/densities ESTIMATE.",
+  "dust_piece_m": 6.0
+ }
+}

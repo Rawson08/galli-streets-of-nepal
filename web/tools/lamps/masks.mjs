@@ -1,0 +1,5 @@
+// Lamp masks of all vehicle models as pictures and numbers, for the PC version. usage: node tools/lamps/masks.mjs <folder>
+import {build} from 'esbuild';import sharp from 'sharp';import fs from 'fs';import path from 'path';import {pathToFileURL} from 'url';
+const out=process.argv[2];fs.mkdirSync(out,{recursive:true});const tmp=path.resolve('build/masks_tmp.mjs');await build({entryPoints:['src/lampglass.js'],bundle:true,format:'esm',platform:'node',outfile:tmp,logLevel:'error'});const m=(await import(pathToFileURL(tmp).href)).masks(),S=m.S,J={};
+for(const[i,n]of m.NAMES.entries()){const o=J[n]={warm:m.C[i][0],power:m.C[i][1],paint:m.C[i][2]};for(const[j,s]of['front','rear'].entries()){const b=m.B[i*2+j];if(b[1]<-9)continue;/* no lamp on this side */o[s]={file:`${n}_${s}.png`,side_min_cm:+(b[0]*100).toFixed(1),height_min_cm:+(b[1]*100).toFixed(1),size_cm:+(100/b[2]).toFixed(1),beyond_cm:b[3]*100};const D=Buffer.from(m.D.buffer,m.at[i*2+j]*S*S*4,S*S*4);await sharp(D,{raw:{width:S,height:S,channels:4}}).flip().png().toFile(`${out}/${n}_${s}.png`)}}
+fs.writeFileSync(`${out}/lamps.json`,JSON.stringify(J,null,1));console.log(m.N,'models')

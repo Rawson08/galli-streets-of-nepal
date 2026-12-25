@@ -1,0 +1,32 @@
+// "Greater Nepal" on walls, cloth, boards, posters and flags all over the town (pictures: tools/bake_greater.mjs). Where they hang follows a rule, the same on every visit:
+// a few in every second piece of the map, more round the fort, Traffic Chowk, the Campus and the Bus Park. Never over a window, door, shop board or road sign.
+import {B,CLOTH,flat} from './life_props.js';
+const HOT=[['jitgadhi',95,5],['traffic_chowk',75,4],['campus',95,4],['bus_park',90,4],['mahendra_chowk',70,2],['bp_chowk',60,2],['golpark',80,2],['hospital',80,1],['hatbazar',70,2],['fulbari',90,2],['tinau_bridge',90,2]];
+const RATIO={gn_wall0:2,gn_wall1:2,gn_wall2:4,gn_wall3:4,gn_wall4:2},made=new Map,keep=(k,f)=>{let g=made.get(k);if(!g){g=f();g.big=1;made.set(k,g)}return g};
+const board=n=>keep('b'+n,()=>{const b=new B;for(const x of[-2,2]){b.tube([x,0,0],[x,2,0],.035,{col:0x34363a,rough:.6},4);b.tube([x,0,-.9],[x,1.5,-.03],.025,{col:0x34363a,rough:.6},4)}b.box(-2.4,.7,0,4.8,1.2,.05,{col:0x55585c,rough:.6},{cell:'gn_board'+n,col:0xffffff,rough:.5,glow:.1});return b.bake()});
+const flag=()=>keep('f',()=>{const b=new B;b.tube([0,0,0],[0,1.7,.55],.018,{col:0xb9a77c},4);const p=(u,v)=>[u*1.0,1.62-v*.68-u*.05,.53-v*.2];b.quad(p(0,1),p(1,1),p(1,0),p(0,0),{cell:'gn_flag',kind:CLOTH,rough:.9},undefined,[.05,.7,.7,.05]);return b.bake()});
+// a cloth banner hung on two ropes from wall to wall; both sides can be read
+function cloth(dx,dz,n){const b=new B,L=Math.hypot(dx,dz),w=Math.min(6.4,L-1.6),s=(1-w/L)/2,ux=dx/L,uz=dz/L,P=t=>[dx*t,-4*.45*t*(1-t),dz*t],h=w*.1875,rope={col:0x2a2622,sway:.06};
+  for(const[a,c]of[[0,s],[1-s,1]]){const p=P(a),q=P(c);for(const e of[0,-h])b.quad([p[0],p[1]+(a===0?0:e),p[2]],[q[0],q[1]+(a===0?e:0),q[2]],[q[0],q[1]+(a===0?e:0)+.02,q[2]],[p[0],p[1]+(a===0?0:e)+.02,p[2]],rope)}
+  const N=6;for(const k of[1,-1])for(let i=0;i<N;i++){const a=i/N,c=(i+1)/N,p=P(s+(1-2*s)*a),q=P(s+(1-2*s)*c),o=k*.012,X=-uz*o,Z=ux*o,A=[p[0]+X,p[1],p[2]+Z],C=[q[0]+X,q[1],q[2]+Z],d=v=>[v[0],v[1]-h,v[2]],y={cell:'gn_cloth'+n,kind:CLOTH,rough:.92},sw=[.4,.4,.08,.08];
+    k>0?b.quad(d(A),d(C),C,A,y,[a,c,0,1],sw):b.quad(d(C),d(A),A,C,y,[1-c,1-a,0,1],sw)}
+  const g=b.bake();g.big=1;return g}
+export function*greater(L0,t,L,{free,put,mark,inT,shops},hash){const G=L0.G,W=G.world,T=W.w.tile,cx=(t.tx+.5)*T,cz=(t.tz+.5)*T;
+  let hot=0;for(const[id,r,n]of HOT){const p=(G.places||[]).find(p=>p.id===id);if(!p)continue;const dx=Math.max(0,Math.abs(p.x-cx)-T/2),dz=Math.max(0,Math.abs(p.z-cz)-T/2);if(Math.hypot(dx,dz)<r*.2)hot=Math.max(hot,n)}
+  const q=hash(cx,cz,90),want={wall:hot>3?2:hot?1:q<.2?1:0,cloth:hot>1?1:q>.8?1:0,board:hot>3?1:q>.32&&q<.45?1:0,post:hot>3?2:hot?1:q>.5&&q<.62?1:0,flag:hot>3?3:hot>1?2:0};
+  const near=(x,z)=>G.graph.nearest(x,z,false),C={wall:[],cloth:[],board:[],post:[],flag:[]},temple=(x,z)=>(G.places||[]).some(p=>/mandir|masjid|temple/.test(p.id)&&Math.hypot(p.x-x,p.z-z)<26);
+  // bare walls that can be seen from a road
+  let n=0;for(const p of t.polys){if(p.life||p.own||p.h<2)continue;const v=p.v;for(let i=0,j=v.length-2;i<v.length;j=i,i+=2){const ax=v[j],az=v[j+1],l=Math.hypot(v[i]-ax,v[i+1]-az);if(l<3.4)continue;const ux=(v[i]-ax)/l,uz=(v[i+1]-az)/l,mx=ax+ux*l/2,mz=az+uz*l/2;if(!inT(mx,mz))continue;let nx=uz,nz=-ux;if(++n%4===0)yield;
+      if(L0.ins(mx+nx*.35,p.y+.8,mz+nz*.35)){nx=-nx;nz=-nz;if(L0.ins(mx+nx*.35,p.y+.8,mz+nz*.35))continue}const r=near(mx+nx*3,mz+nz*3);if(!r||r.d>16||temple(mx,mz))continue;const o={h:hash(mx,mz,91),mx,mz,nx,nz,l,p,a:Math.atan2(nz,nx),r};C.wall.push(o);if(p.h>5.5&&p.h<15&&l>5.4&&r.d<r.e.w/2+9&&r.e.w>=5)C.board.push(o)}}
+  yield;const by=(a,b)=>a.h-b.h;let k=0;
+  for(const o of C.wall.sort(by)){if(k>=want.wall)break;const low=o.p.h<3.3,c=low?(o.h*991%2<1?'gn_wall2':'gn_wall3'):['gn_wall0','gn_wall1','gn_wall4','gn_wall0','gn_wall1','gn_wall2'][o.h*7919%6|0],w=Math.min(RATIO[c]===4?5.4:4.8,o.l-.8),H=w/RATIO[c],y=W.height(o.mx+o.nx*.4,o.mz+o.nz*.4);
+    if(y===null||y+.6+H>o.p.y+o.p.h-.15||!free(o.mx+o.nx*.35,o.mz+o.nz*.35,w/2,.12,o.a,-1)||L0.hasPart(t,o.mx,o.mz,w/2+.2,y))continue;put(keep(c+w.toFixed(1),()=>flat(c,w,H,0,{rough:.95})),o.mx+o.nx*.05,y+.55,o.mz+o.nz*.05,o.a);mark(o.mx+o.nx*.35,o.mz+o.nz*.35,w/2,.1,o.a);k++;G.greater?.push(['wall',o.mx,o.mz,o.nx,o.nz])}
+  yield;k=0;for(const o of C.board.sort((a,b)=>b.h-a.h)){if(k>=want.board)break;const x=o.mx-o.nx*.35,z=o.mz-o.nz*.35,y=o.p.y+o.p.h-.05;put(board(o.h*4999%2|0),x,y,z,o.a);k++;G.greater?.push(['board',x,z,o.nx,o.nz,y])}
+  // posters on shop shutters that stay down
+  k=0;for(const o of shops.filter(o=>o.kind===undefined&&o.gy!==undefined&&o.n!=='shopglass').sort((a,b)=>hash(a.x,a.z,92)-hash(b.x,b.z,92))){if(k>=want.post)break;const c=Math.cos(o.a),s=Math.sin(o.a),h=hash(o.x,o.z,93);if(temple(o.cx,o.cz))continue;for(let i=0;i<2;i++){const d=(i-.5)*.95+h*.2,m='gn_post'+((h*97+i)%3|0);put(keep(m,()=>flat(m,.62,.9,0,{rough:.85})),o.cx+s*d+c*.075,o.y+1.05+h*.2-i*.08,o.cz-c*d+s*.075,o.a)}k++;G.greater?.push(['post',o.cx,o.cz,c,s])}
+  // flags and posters on the poles
+  k=0;for(const o of t.obj){if(k>=want.flag)break;if(W.obj[o.k].name!=='pole')continue;const r=near(o.x,o.z);if(!r||r.d>14)continue;const a=hash(o.x,o.z,94)*6.28,rd=Math.atan2(r.z-o.z||0,r.x-o.x||0);put(flag(),o.x+Math.cos(rd)*.14,o.y+4.3,o.z+Math.sin(rd)*.14,rd+(a-3.14)*.15);const m='gn_post'+(a*7%3|0);if(a>2)put(keep(m,()=>flat(m,.62,.9,0,{rough:.85})),o.x+Math.cos(rd)*.2,o.y+1.5,o.z+Math.sin(rd)*.2,rd);k++;G.greater?.push(['flag',o.x,o.z,Math.cos(rd),Math.sin(rd)])}
+  yield;if(!want.cloth)return;
+  // one cloth across a street, between two houses, high enough for the bus
+  const S=[];for(const e of G.graph.edges){if(e.w<4||e.w>15||/track|foot|path|steps/.test(e.c||''))continue;for(let i=1;i<e.pts.length;i++){const a=e.pts[i-1],b=e.pts[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let d=4;d<l-2;d+=7){const x=a[0]+(b[0]-a[0])*d/l,z=a[1]+(b[1]-a[1])*d/l;if(inT(x,z))S.push({x,z,ux:(b[0]-a[0])/l,uz:(b[1]-a[1])/l,w:e.w,h:hash(x,z,95)-(e.w>6?.4:0)})}}}
+  k=0;for(const o of S.sort(by).slice(0,40)){if(++k%4===0)yield;const y=W.height(o.x,o.z);if(y===null||temple(o.x,o.z))continue;const H=y+6.3,find=s=>{for(let q=o.w/2+.2;q<o.w/2+10;q+=.35){const X=o.x-o.uz*s*q,Z=o.z+o.ux*s*q;if(L0.ins(X,H,Z))return[X,Z]}},A=find(1),D=A&&find(-1);if(!D)continue;const g=cloth(D[0]-A[0],D[1]-A[1],Math.abs(o.h*9973)%2|0);L.items.push({g,x:A[0],y:H,z:A[1],a:null,s:1,t:[1,1,1]});G.greater?.push(['cloth',o.x,o.z,o.ux,o.uz]);break}}

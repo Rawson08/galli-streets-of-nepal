@@ -1,0 +1,473 @@
+{
+ "_source": "Hand-maintained; from survey guides Milan_corrections_v001 (SV Sep 2024), BusPark_corrections_v001 (SV Apr/May 2024), Tinau_Jitgadhi_corrections_v001 (SV Jun/Jul 2024, photos 2024-2026) and HOSPITAL-LINE-MAHENDRA-CHOWK-20261013-001 (SV May/Jul 2024). All bindings own-geom: camera lat/lon -> UTM44N local metres, heading, quadrant/road-mouth geometry against buildings.geojson + roads.geojson. Colours are visual approximations; null storeys = unresolved (keep previous). Storeys include ground; billboards/parapets/roof frames excluded. open_top = extra open railed band ABOVE the storeys (blender_facades.py). | 2026-10-13 05:52Z: Milan NW/SE bindings withdrawn per survey addendum v001; NE w346394642 + SW w984451463 kept.",
+ "w984451463": {
+  "storeys": 3,
+  "colour": "#e8dcc0",
+  "trim": "#4a3a30",
+  "roof_colour": "#b04a32",
+  "commercial": true,
+  "binding": "own-geom",
+  "confidence": "medium",
+  "note": "Milan MC-SW DREAM/Avenue: cream/beige, ground+2, arched top openings, red tile-like gables (not a storey); wedge between SW tertiary mouth and highway, heading 225 at 30 m"
+ },
+ "w346394642": {
+  "storeys": null,
+  "colour": "#e2d39a",
+  "trim": "#b03a32",
+  "roof_colour": "#8a8d8f",
+  "commercial": false,
+  "binding": "own-geom",
+  "confidence": "medium",
+  "note": "Milan MC-NE low compound building: cream/yellow panels between red strips, shallow pitched grey corrugated roof; north cam heading 90 hits it. Guide says LOW single volume but floor count unresolved (data has 3) - reviewer may cap at 1. Do not assign a POI"
+ },
+ "w982043960": {
+  "storeys": null,
+  "colour": "#2f4f7a",
+  "trim": "#d0603a",
+  "commercial": true,
+  "glass": true,
+  "binding": "own-geom",
+  "confidence": "medium",
+  "note": "BusPark BP-S glazed roadside commercial group: grey/dark-blue glazing, pale vertical divisions, ground shops; heading 220 at ~60 m; storeys explicitly unknown | survey BusPark clarification v001: dark-blue grid glazing, grey strips, red/orange lower fascia; storeys unknown"
+ },
+ "w984148430": {
+  "storeys": 4,
+  "colour": "#e0b830",
+  "trim": "#2a2a2a",
+  "commercial": true,
+  "binding": "own-geom",
+  "confidence": "medium",
+  "note": "HM-B1 yellow/black frontage (BUTWAL HOSPITAL sign), 4 levels incl ground, crenellated parapet not a storey; east frontage at heading ~88 across from compound (was 6)"
+ },
+ "w984148432": {
+  "storeys": 7,
+  "colour": "#8a5a3c",
+  "trim": "#e0d8c8",
+  "commercial": true,
+  "binding": "own-geom",
+  "confidence": "medium",
+  "note": "HM-B2 narrow brown brick-pattern tower, ground+6, AC units; narrow 4 m road frontage immediately south of HM-B1 at heading ~101 (was 2)"
+ },
+ "w984148431": {
+  "storeys": 7,
+  "colour": "#8a5a3c",
+  "trim": "#e0d8c8",
+  "commercial": true,
+  "binding": "own-geom",
+  "confidence": "low",
+  "note": "HM-B2 rear volume behind w984148432 (same narrow tower); storeys already 7, colour only"
+ },
+ "w984148433": {
+  "storeys": null,
+  "colour": "#3a6a9a",
+  "trim": "#8a8e90",
+  "shutter_colour": "#4f7f4a",
+  "commercial": true,
+  "glass": true,
+  "binding": "own-geom",
+  "confidence": "low",
+  "note": "HM-B3 broad blue glazed frontage (Citizens sign), grey panel bands, green lower frontage; next frontage south at heading ~125; storeys unknown"
+ },
+ "w984148437": {
+  "storeys": 4,
+  "colour": "#d0603a",
+  "trim": "#2a3a5a",
+  "commercial": true,
+  "binding": "own-geom",
+  "confidence": "low",
+  "note": "HM-B4 orange/red frontage, 4 levels incl ground, blue/dark paired windows, stepped roof edge + advertising not a storey; farther south at heading ~129 (was 5)"
+ },
+ "w984148429": {
+  "storeys": 3,
+  "colour": "#9a7a6a",
+  "trim": "#6a6a66",
+  "commercial": true,
+  "open_top": true,
+  "binding": "own-geom",
+  "confidence": "low",
+  "note": "HM lower commercial row north/left of HM-B1: brick/grey, ground + 2 enclosed bands, open covered roof terrace under sheet roof (open_top) (was 2)"
+ },
+ "w982043965": {
+  "storeys": null,
+  "colour": "#ece6d4",
+  "trim": "#9a9a94",
+  "commercial": false,
+  "binding": "own-geom",
+  "confidence": "low",
+  "note": "HM hospital rear mass: long white/cream institutional block behind blue boundary (west compound); storeys unknown, colour only"
+ },
+ "w984156635": {
+  "storeys": null,
+  "colour": "#ece6d4",
+  "trim": "#9a9a94",
+  "commercial": false,
+  "binding": "own-geom",
+  "confidence": "low",
+  "note": "HM hospital institutional block behind blue boundary; storeys unknown, colour only"
+ },
+ "_unbound": [
+  {
+   "guide": "Milan_corrections_v001",
+   "label": "MC-SW adjoining southward strip",
+   "reason": "described only as similarly low-rise pastel; w984451462 (2 st) plausible but no count given - no change needed"
+  },
+  {
+   "guide": "Milan_corrections_v001",
+   "label": "MC-NE second volume",
+   "reason": "w346394641 (2 st, north of w346394642) may be part of the same low compound volume; not resolvable from guide"
+  },
+  {
+   "guide": "Milan_corrections_v001",
+   "label": "MC-SE front strip / Yarsha alt",
+   "reason": "w984467046 (thin strip on Milan Path edge) may belong to e-planet; w984467041 (narrow highway frontage) is an alternative Yarsha candidate"
+  },
+  {
+   "guide": "Milan_corrections_v001",
+   "label": "Overbridge stair (north of MC-NW)",
+   "reason": "position only 'farther north'; not a building"
+  },
+  {
+   "guide": "BusPark_corrections_v001",
+   "label": "Bus-park shelter rows w984140590, w1409125471, w984140589, w984140588, w984140587",
+   "reason": "use=shelter but storeys 4-7 from area estimate; guide describes only 'modest low stalls/shelters' with no count. Strongly suggest reviewer sets 1 storey (or canopy) - not applied because no count was given"
+  },
+  {
+   "guide": "BusPark_corrections_v001",
+   "label": "BP-IN blue reflective grid-faced block",
+   "reason": "gallery photo, camera not geolocated; guide says plan location and floor count unknown"
+  },
+  {
+   "guide": "BusPark_corrections_v001",
+   "label": "BP-S lower adjoining frontage",
+   "reason": "'visually distinct' lower frontage, no position/count"
+  },
+  {
+   "guide": "BusPark_corrections_v001",
+   "label": "BP-E billboards / BP-N stalls",
+   "reason": "free-standing billboards on tall pale columns and low stalls are props, not buildings"
+  },
+  {
+   "guide": "Tinau_Jitgadhi_corrections_v001",
+   "label": "Jitgadhi main gateway",
+   "reason": "custom public structure (two red rounded flank bays, central barred opening, two disc canopies on cream columns), north edge of gate-front spur at ~(-699,130) local; no OSM building clearly matches (w350663920 lies just west) - build as bespoke asset"
+  },
+  {
+   "guide": "Tinau_Jitgadhi_corrections_v001",
+   "label": "Old rampart",
+   "reason": "battered curved brick earthwork; location not given; not a roofed building"
+  },
+  {
+   "guide": "Tinau_Jitgadhi_corrections_v001",
+   "label": "Generic fort-building placeholders",
+   "reason": "guide asks to replace them but names no footprint; w350683197 (769 m2, 1 st, in fort grounds south of highway) is the likely placeholder - reviewer check"
+  },
+  {
+   "guide": "HOSPITAL-LINE-MAHENDRA-CHOWK-20261013-001",
+   "label": "Elevated water tank",
+   "reason": "open legs + closed tank behind boundary; no footprint identified"
+  },
+  {
+   "guide": "HOSPITAL-LINE-MAHENDRA-CHOWK-20261013-001",
+   "label": "Pale-yellow entrance arch",
+   "reason": "gate structure on compound boundary; not a building"
+  },
+  {
+   "label": "Milan MC-NW KRISH: grey/white grid face, blue-green glazing, red/pink top fascia, ground+3; roof billboard frame not a storey; NW quadrant main frontage block at heading ~307 (was 2)",
+   "was_bound_to": "w984417685",
+   "reason": "survey Milan_OSM_binding_addendum_v001: NW grouped candidates only / SE unresolved - do not force"
+  },
+  {
+   "label": "Milan MC-NW attached orange/tan section with green glazing turning into the west side road; thin strip along tertiary mouth south of w984417685; storeys not given",
+   "was_bound_to": "w984456933",
+   "reason": "survey Milan_OSM_binding_addendum_v001: NW grouped candidates only / SE unresolved - do not force"
+  },
+  {
+   "label": "Milan MC-NW low northern neighbour: weathered grey ~2 storeys, red sloping awning/roof edge, dark upper railing; next frontage north of KRISH (was 3)",
+   "was_bound_to": "w984417686",
+   "reason": "survey Milan_OSM_binding_addendum_v001: NW grouped candidates only / SE unresolved - do not force"
+  },
+  {
+   "label": "Milan MC-SE e-planet: green glazed bays, tan/orange framing, ground+3, rooftop letters not a storey; SE block south of Milan Path mouth (w984467046 strip in front may be part of it) (was 2)",
+   "was_bound_to": "w984467047",
+   "reason": "survey Milan_OSM_binding_addendum_v001: NW grouped candidates only / SE unresolved - do not force"
+  },
+  {
+   "label": "Milan MC-SE Yarsha (hotel lettering): light grey/cream, ground+2, balconies/AC units; immediately south of e-planet block",
+   "was_bound_to": "w984467042",
+   "reason": "survey Milan_OSM_binding_addendum_v001: NW grouped candidates only / SE unresolved - do not force"
+  }
+ ],
+ "_conflicts": [],
+ "_roads_and_ground": [
+  {
+   "guide": "Milan_corrections_v001",
+   "label": "P0/M1-M4",
+   "what": "Highway carriageway through Milan junction (45313663_0, 669250697_0, 1458962772_0)",
+   "approx_local_east": -87,
+   "approx_local_north": -1230,
+   "radius_m": 40,
+   "surface_or_cover": "grey asphalt, smooth/continuous",
+   "note": "no broad steps/humps; smooth erroneous joins, keep local repairs separate; no grade numbers"
+  },
+  {
+   "guide": "Milan_corrections_v001",
+   "label": "M1-M4 medians",
+   "what": "North and south linear medians",
+   "approx_local_east": -87,
+   "approx_local_north": -1230,
+   "radius_m": 20,
+   "surface_or_cover": "reddish base/kerb, fence, shrubs, panel lamp poles",
+   "note": "medians stop at the junction opening; do not fill turning opening"
+  },
+  {
+   "guide": "Milan_corrections_v001",
+   "label": "M4 shelter",
+   "what": "Central raised open-sided shelter/platform",
+   "approx_local_east": -87,
+   "approx_local_north": -1228,
+   "radius_m": 3,
+   "surface_or_cover": "sky-blue base, pale supports, blue/white/red striped column under ad cabinet",
+   "note": "separate raised object, not road; position approximate (near camera); function unconfirmed"
+  },
+  {
+   "guide": "Milan_corrections_v001",
+   "label": "M1 forecourt",
+   "what": "MC-SW forecourt",
+   "approx_local_east": -104,
+   "approx_local_north": -1245,
+   "radius_m": 10,
+   "surface_or_cover": "pale grey rough granular with dust -> dark asphalt at road edge",
+   "note": "not brown earth"
+  },
+  {
+   "guide": "Milan_corrections_v001",
+   "label": "M1-M4 side mouths",
+   "what": "West (tertiary 672172673_0) and east (Milan Path 236948090_0) mouths/shoulders",
+   "approx_local_east": -87,
+   "approx_local_north": -1232,
+   "radius_m": 15,
+   "surface_or_cover": "lighter dusty granular shoulders; small kerb lips/ramps",
+   "note": "no terraces; drain/crossfall/kerb height unknown"
+  },
+  {
+   "guide": "BusPark_corrections_v001",
+   "label": "BP-E",
+   "what": "Bus yard behind fence",
+   "approx_local_east": -140,
+   "approx_local_north": -740,
+   "radius_m": 45,
+   "surface_or_cover": "grey paving with tan dust and dark patches; granular margins",
+   "note": "NOT a brown-earth field; internal bays/drainage unknown"
+  },
+  {
+   "guide": "BusPark_corrections_v001",
+   "label": "BP-E fence",
+   "what": "Highway-side yard boundary",
+   "approx_local_east": -104,
+   "approx_local_north": -740,
+   "radius_m": 30,
+   "surface_or_cover": "low blue-grey metal fence on low masonry/concrete base",
+   "note": "linear N-S along yard edge; billboards on tall pale columns are separate props"
+  },
+  {
+   "guide": "BusPark_corrections_v001",
+   "label": "BP-E/BP-S taxi strip",
+   "what": "Loose/dusty parking strip outside fence and in front of BP-S",
+   "approx_local_east": -101,
+   "approx_local_north": -760,
+   "radius_m": 35,
+   "surface_or_cover": "pale grey granular/dusty shoulder",
+   "note": "parked cars/three-wheelers; not a raised slab"
+  },
+  {
+   "guide": "BusPark_corrections_v001",
+   "label": "B1-B4",
+   "what": "Highway frontage at bus park (669250697_0, 45313663_0)",
+   "approx_local_east": -92,
+   "approx_local_north": -736,
+   "radius_m": 40,
+   "surface_or_cover": "grey asphalt, small dark repairs",
+   "note": "continuous, no sudden step; no new internal median"
+  },
+  {
+   "guide": "BusPark_corrections_v001",
+   "label": "BP-N",
+   "what": "Bus entrance north of fenced edge (service 1458971428_0 at north~-716)",
+   "approx_local_east": -100,
+   "approx_local_north": -716,
+   "radius_m": 8,
+   "surface_or_cover": "paved, dusty",
+   "note": "gate/kerb geometry unresolved (coach blocked view)"
+  },
+  {
+   "guide": "BusPark_corrections_v001",
+   "label": "BP-IN",
+   "what": "Raised pale-grey concrete tree platform with rounded corner + large tree",
+   "approx_local_east": null,
+   "approx_local_north": null,
+   "radius_m": null,
+   "surface_or_cover": "pale grey concrete platform/footway",
+   "note": "plan location unknown (gallery photo); keep as local raised feature, not road tile"
+  },
+  {
+   "guide": "Tinau_Jitgadhi_corrections_v001",
+   "label": "S1",
+   "what": "Gadhi Tole south approach to underpass (347255079_0)",
+   "approx_local_east": -700,
+   "approx_local_north": 220,
+   "radius_m": 25,
+   "surface_or_cover": "patterned interlocking pavers: ochre/yellow + red diagonal/check bands, grey worn areas",
+   "note": "data already paving_stones; apply pattern; not gravel/earth"
+  },
+  {
+   "guide": "Tinau_Jitgadhi_corrections_v001",
+   "label": "S2",
+   "what": "New Road north approach (Ganesh Path 117484949_0 south end)",
+   "approx_local_east": -694,
+   "approx_local_north": 275,
+   "radius_m": 30,
+   "surface_or_cover": "grey interlocking pavers with red/yellow pattern areas; narrow edge drains; raised shop aprons",
+   "note": "data says concrete -> paving_stones for inspected stretch; no road-height step"
+  },
+  {
+   "guide": "Tinau_Jitgadhi_corrections_v001",
+   "label": "S1-S3 underpass",
+   "what": "Lower-road underpass under Mahendra Highway (363539157_0 crosses at layer 0)",
+   "approx_local_east": -697,
+   "approx_local_north": 248,
+   "radius_m": 8,
+   "surface_or_cover": "weathered grey-brown concrete portal, flared wing walls, planted embankment",
+   "note": "separate upper highway and lower road levels; lower road continuous through portal; clearance/offset unknown"
+  },
+  {
+   "guide": "Tinau_Jitgadhi_corrections_v001",
+   "label": "S1 east patch",
+   "what": "Side opening east of south portal",
+   "approx_local_east": -690,
+   "approx_local_north": 240,
+   "radius_m": 5,
+   "surface_or_cover": "light grey/tan granular or worn paving + dust, slab/drain covers",
+   "note": "provisional; do not spread over patterned road"
+  },
+  {
+   "guide": "Tinau_Jitgadhi_corrections_v001",
+   "label": "S3",
+   "what": "Upper highway above underpass (363539157_0)",
+   "approx_local_east": -697,
+   "approx_local_north": 252,
+   "radius_m": 15,
+   "surface_or_cover": "grey asphalt, faded yellow edge stripe, dark linear repairs, brownish shoulder",
+   "note": "north solid low parapet with black/white bands; two small rises at its east end to pinkish raised footway; then pale posts + rails"
+  },
+  {
+   "guide": "Tinau_Jitgadhi_corrections_v001",
+   "label": "S8",
+   "what": "Bridge approach footway (west end of 27032646_0)",
+   "approx_local_east": -588,
+   "approx_local_north": 231,
+   "radius_m": 20,
+   "surface_or_cover": "reddish interlocking footway, black/white curb, debris gap; then pale slab footway + dense pale balustrade",
+   "note": "camera not geolocated; preserve transition, do not repeat one rail"
+  },
+  {
+   "guide": "Tinau_Jitgadhi_corrections_v001",
+   "label": "S7",
+   "what": "Tinau river bridge deck (27032646_0)",
+   "approx_local_east": -470,
+   "approx_local_north": 220,
+   "radius_m": 120,
+   "surface_or_cover": "straight dark grey/brown beam/deck, triangular brackets, piers with wider caps",
+   "note": "no arch/cable tower; span count/elevation unknown"
+  },
+  {
+   "guide": "Tinau_Jitgadhi_corrections_v001",
+   "label": "S4-S5",
+   "what": "Gate-front spur street (756562408_0)",
+   "approx_local_east": -690,
+   "approx_local_north": 113,
+   "radius_m": 30,
+   "surface_or_cover": "pale grey/tan rectangular paving with spaced reddish accent units; narrow edge drain",
+   "note": "already paving_stones"
+  },
+  {
+   "guide": "Tinau_Jitgadhi_corrections_v001",
+   "label": "S4-S5 landing",
+   "what": "Gate landing, W-to-E ramp and east-end steps",
+   "approx_local_east": -699,
+   "approx_local_north": 130,
+   "radius_m": 10,
+   "surface_or_cover": "pale grey/tan tiled landing on red retaining base",
+   "note": "modest pedestrian level change; not linked to highway"
+  },
+  {
+   "guide": "HOSPITAL-LINE-MAHENDRA-CHOWK-20261013-001",
+   "label": "HM-S1",
+   "what": "Hospital Line carriageway (669250697_0, 45313663_0)",
+   "approx_local_east": -88,
+   "approx_local_north": -539,
+   "radius_m": 40,
+   "surface_or_cover": "grey/brown asphalt, dark patches, dusty edges",
+   "note": "raised kerb + pale slab footpath separate; not pavers/gravel"
+  },
+  {
+   "guide": "HOSPITAL-LINE-MAHENDRA-CHOWK-20261013-001",
+   "label": "HM-S1 median",
+   "what": "Planted centre strip",
+   "approx_local_east": -88,
+   "approx_local_north": -520,
+   "radius_m": 40,
+   "surface_or_cover": "green planting, low red wall, metal mesh fence, lights",
+   "note": "open gaps at approaches/turning mouths"
+  },
+  {
+   "guide": "HOSPITAL-LINE-MAHENDRA-CHOWK-20261013-001",
+   "label": "HM-S1/S3 boundary",
+   "what": "Hospital compound frontage (west side)",
+   "approx_local_east": -104,
+   "approx_local_north": -500,
+   "radius_m": 45,
+   "surface_or_cover": "continuous solid blue sheet boundary + low greenery strip, pale-yellow entrance arch",
+   "note": "do not replace with shop row"
+  },
+  {
+   "guide": "HOSPITAL-LINE-MAHENDRA-CHOWK-20261013-001",
+   "label": "HM-S3/S4",
+   "what": "Mahendra Chowk junction approaches (ring 61014418_0, 215622791_0, 317157715_0 tagged gravel)",
+   "approx_local_east": -77,
+   "approx_local_north": -388,
+   "radius_m": 30,
+   "surface_or_cover": "paved, dusty/worn, seams/patches",
+   "note": "data says gravel -> paved/asphalt; connected meshes, no vertical break"
+  },
+  {
+   "guide": "HOSPITAL-LINE-MAHENDRA-CHOWK-20261013-001",
+   "label": "HM-S4",
+   "what": "Mahendra Chowk monument island",
+   "approx_local_east": -77,
+   "approx_local_north": -388,
+   "radius_m": 17,
+   "surface_or_cover": "black/yellow kerb, curved black fence with pale/gold-tipped uprights, circular low-walled recessed basin (dry), white tapered monument with disc",
+   "note": "radius = ring centreline radius (not island); dimensions unknown; island interior hard, not lawn"
+  },
+  {
+   "guide": "HOSPITAL-LINE-MAHENDRA-CHOWK-20261013-001",
+   "label": "HM-S2/S4",
+   "what": "Adjoining planted divider sections",
+   "approx_local_east": -77,
+   "approx_local_north": -388,
+   "radius_m": 35,
+   "surface_or_cover": "green planting",
+   "note": "distinct from monument island"
+  },
+  {
+   "guide": "HOSPITAL-LINE-MAHENDRA-CHOWK-20261013-001",
+   "label": "HM-S3",
+   "what": "SW approach crossing",
+   "approx_local_east": -92,
+   "approx_local_north": -403,
+   "radius_m": 10,
+   "surface_or_cover": "white crossing bars on paved approach",
+   "note": "approximate position from heading 233"
+  }
+ ]
+}

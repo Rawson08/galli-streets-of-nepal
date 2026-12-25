@@ -1,0 +1,21 @@
+{
+  "version":"0.5.0",
+  "units":"metres",
+  "status":"illustrative_unverified",
+  "budget_status":"Provisional authoring targets, not approved near-player budgets or measured engine costs.",
+  "parts":[
+    {"part_id":"steel_house_door_w1p00_h2p20","asset_id":"steel_house_door","variant_id":"w1p00_h2p20","width":1.0,"height":2.2,"budgets":{"LOD0":2500,"LOD1":600}},
+    {"part_id":"wood_house_door_w1p00_h2p20","asset_id":"wood_house_door","variant_id":"w1p00_h2p20","width":1.0,"height":2.2,"budgets":{"LOD0":2500,"LOD1":600}},
+    {"part_id":"shop_glass_front_w3p00_h2p70","asset_id":"shop_glass_front","variant_id":"w3p00_h2p70","width":3.0,"height":2.7,"budgets":{"LOD0":2200,"LOD1":400}},
+    {"part_id":"signboard_frame_w1p00_h0p55","asset_id":"signboard_frame","variant_id":"w1p00_h0p55","width":1.0,"height":0.55,"budgets":{"LOD0":1300,"LOD1":300}},
+    {"part_id":"signboard_frame_w2p00_h0p55","asset_id":"signboard_frame","variant_id":"w2p00_h0p55","width":2.0,"height":0.55,"budgets":{"LOD0":1300,"LOD1":300}},
+    {"part_id":"signboard_frame_w3p00_h0p55","asset_id":"signboard_frame","variant_id":"w3p00_h0p55","width":3.0,"height":0.55,"budgets":{"LOD0":1300,"LOD1":300}},
+    {"part_id":"roof_stairhead_w2p40_h2p70_d2p80","asset_id":"roof_stairhead","variant_id":"w2p40_h2p70_d2p80","width":2.4,"height":2.7,"depth":2.8,"budgets":{"LOD0":2200,"LOD1":500}}
+  ],
+  "material_roles":{
+    "Frame":[0.34,0.38,0.39,1],"Glass":[0.045,0.105,0.14,1],
+    "Plaster":[0.68,0.64,0.54,1],"Trim":[0.83,0.79,0.68,1],
+    "Concrete":[0.48,0.49,0.46,1],"Metal":[0.18,0.22,0.23,1],
+    "Wood":[0.28,0.125,0.055,1],"SignFace":[0.88,0.85,0.73,1]
+  }
+}

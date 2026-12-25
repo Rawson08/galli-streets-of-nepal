@@ -1,0 +1,70 @@
+{
+  "package_id": "galli_world_v002",
+  "asset_id": "timber_window",
+  "variant_id": "w1p60_h1p40",
+  "nominal_opening_m": [
+    1.6,
+    1.4
+  ],
+  "pivot": "bottom-left nominal opening at Y=0; front -Y; sill overhangs intentional",
+  "source_binding": null,
+  "illustrative_unverified": true,
+  "lods": [
+    {
+      "level": "LOD0",
+      "file": "exports/timber_window_w1p60_h1p40__LOD0.glb",
+      "triangles": 7020,
+      "bounds_min_m": [
+        -0.05000000074505806,
+        -0.07999999821186066,
+        -0.04500000178813934
+      ],
+      "bounds_max_m": [
+        1.649999976158142,
+        0.14000000059604645,
+        1.399999976158142
+      ],
+      "envelope_m": [
+        1.6999999769032001,
+        0.2199999988079071,
+        1.4449999779462814
+      ],
+      "material_roles": [
+        "Wood",
+        "Glass",
+        "Metal"
+      ],
+      "identity_transform": true,
+      "uv0": "per-face planar; finite; overlapping; not lightmap"
+    },
+    {
+      "level": "LOD1",
+      "file": "exports/timber_window_w1p60_h1p40__LOD1.glb",
+      "triangles": 348,
+      "bounds_min_m": [
+        -0.05000000074505806,
+        -0.07999999821186066,
+        -0.04500000178813934
+      ],
+      "bounds_max_m": [
+        1.649999976158142,
+        0.14000000059604645,
+        1.399999976158142
+      ],
+      "envelope_m": [
+        1.6999999769032001,
+        0.2199999988079071,
+        1.4449999779462814
+      ],
+      "material_roles": [
+        "Wood",
+        "Glass",
+        "Metal"
+      ],
+      "identity_transform": true,
+      "uv0": "per-face planar; finite; overlapping; not lightmap"
+    }
+  ],
+  "provenance": "Original new coordinate geometry; no suitable timber window found in the four delivered model registries or r4 index; not a traditional-style reconstruction",
+  "limits": "Static eight-pane two-leaf appearance; opaque glazing; no operable rig/interior, collision or lightmap UVs; no UE test"
+}

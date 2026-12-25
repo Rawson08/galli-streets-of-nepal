@@ -1,0 +1,32 @@
+name: Bug report
+description: A crash, glitch, or something that doesn't work
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Build / version
+      description: "galli.pasalpay.com" with the date you played, or a commit hash if you built it yourself
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Teleport to Traffic Chowk (T)\n2. Press C to call a car\n3. ..."
+  - type: textarea
+    id: system
+    attributes:
+      label: System
+      description: Windows version, GPU, RAM
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log
+      description: Attach `GalliPoC/Saved/Logs/GalliPoC.log` (in the build folder, or under LocalProfile) if the game crashed

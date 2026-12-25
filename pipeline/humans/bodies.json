@@ -1,0 +1,457 @@
+{
+ "_doc": "v6-humans body library for make_bodies.py. macros = MakeHuman macro sliders (gender 0 f..1 m; age 0=1y, 0.1875=11y, 0.5=25y, 1=90y; race mix (asian .5 / caucasian .5) is the body's neutral face, race_* shapes move it). Heights are only nominal: body.gd decides stature, the game scales uniformly. Every body lists the hair proxies it carries (Human keeps one per person).",
+ "bodies": [
+  {
+   "name": "m_adult",
+   "macros": {
+    "gender": 1.0,
+    "age": 0.54,
+    "muscle": 0.5,
+    "weight": 0.45,
+    "height": 0.35,
+    "proportions": 0.6,
+    "race": {
+     "asian": 0.5,
+     "caucasian": 0.5,
+     "african": 0.0
+    }
+   },
+   "skin": "young_asian_male",
+   "eyebrows": "eyebrow001",
+   "eyelashes": "eyelashes02",
+   "hair": [
+    "culturalibre_hair_02",
+    "elvs_grump_hair",
+    "short04",
+    "culturalibre_hair_05"
+   ],
+   "shoes": [
+    "shoes01",
+    "shoes02",
+    "shoes04",
+    "shoes05",
+    "shoes06"
+   ]
+  },
+  {
+   "name": "m_slim",
+   "macros": {
+    "gender": 1.0,
+    "age": 0.52,
+    "muscle": 0.42,
+    "weight": 0.22,
+    "height": 0.35,
+    "proportions": 0.6,
+    "race": {
+     "asian": 0.5,
+     "caucasian": 0.5,
+     "african": 0.0
+    }
+   },
+   "skin": "young_asian_male",
+   "eyebrows": "eyebrow002",
+   "eyelashes": "eyelashes02",
+   "hair": [
+    "culturalibre_hair_02",
+    "elvs_grump_hair",
+    "short04",
+    "culturalibre_hair_05"
+   ],
+   "shoes": [
+    "shoes01",
+    "shoes02",
+    "shoes04",
+    "shoes05",
+    "shoes06"
+   ]
+  },
+  {
+   "name": "m_heavy",
+   "macros": {
+    "gender": 1.0,
+    "age": 0.64,
+    "muscle": 0.45,
+    "weight": 0.82,
+    "height": 0.35,
+    "proportions": 0.5,
+    "race": {
+     "asian": 0.5,
+     "caucasian": 0.5,
+     "african": 0.0
+    }
+   },
+   "skin": "middleage_asian_male",
+   "eyebrows": "eyebrow001",
+   "eyelashes": "eyelashes02",
+   "hair": [
+    "culturalibre_hair_02",
+    "elvs_grump_hair",
+    "short04",
+    "culturalibre_hair_05"
+   ],
+   "shoes": [
+    "shoes01",
+    "shoes02",
+    "shoes04",
+    "shoes05",
+    "shoes06"
+   ]
+  },
+  {
+   "name": "m_elder",
+   "macros": {
+    "gender": 1.0,
+    "age": 0.86,
+    "muscle": 0.3,
+    "weight": 0.38,
+    "height": 0.3,
+    "proportions": 0.5,
+    "race": {
+     "asian": 0.5,
+     "caucasian": 0.5,
+     "african": 0.0
+    }
+   },
+   "skin": "old_asian_male",
+   "eyebrows": "eyebrow003",
+   "eyelashes": "eyelashes01",
+   "hair": [
+    "culturalibre_hair_02",
+    "elvs_grump_hair",
+    "short04",
+    "culturalibre_hair_05"
+   ],
+   "shoes": [
+    "shoes01",
+    "shoes02",
+    "shoes04",
+    "shoes05",
+    "shoes06"
+   ]
+  },
+  {
+   "name": "f_adult",
+   "macros": {
+    "gender": 0.0,
+    "age": 0.53,
+    "muscle": 0.45,
+    "weight": 0.45,
+    "height": 0.35,
+    "proportions": 0.6,
+    "cupsize": 0.5,
+    "firmness": 0.5,
+    "race": {
+     "asian": 0.5,
+     "caucasian": 0.5,
+     "african": 0.0
+    }
+   },
+   "skin": "young_asian_female",
+   "eyebrows": "eyebrow006",
+   "eyelashes": "eyelashes03",
+   "hair": [
+    "long01",
+    "ponytail01",
+    "rehmanpolanski_hair_bun_brown"
+   ],
+   "shoes": [
+    "shoes01",
+    "shoes02",
+    "shoes04",
+    "shoes05",
+    "shoes06"
+   ]
+  },
+  {
+   "name": "f_slim",
+   "macros": {
+    "gender": 0.0,
+    "age": 0.52,
+    "muscle": 0.4,
+    "weight": 0.25,
+    "height": 0.35,
+    "proportions": 0.6,
+    "cupsize": 0.45,
+    "firmness": 0.55,
+    "race": {
+     "asian": 0.5,
+     "caucasian": 0.5,
+     "african": 0.0
+    }
+   },
+   "skin": "young_asian_female",
+   "eyebrows": "eyebrow007",
+   "eyelashes": "eyelashes03",
+   "hair": [
+    "long01",
+    "ponytail01",
+    "rehmanpolanski_hair_bun_brown"
+   ],
+   "shoes": [
+    "shoes01",
+    "shoes02",
+    "shoes04",
+    "shoes05",
+    "shoes06"
+   ]
+  },
+  {
+   "name": "f_heavy",
+   "macros": {
+    "gender": 0.0,
+    "age": 0.63,
+    "muscle": 0.4,
+    "weight": 0.8,
+    "height": 0.35,
+    "proportions": 0.5,
+    "cupsize": 0.6,
+    "firmness": 0.4,
+    "race": {
+     "asian": 0.5,
+     "caucasian": 0.5,
+     "african": 0.0
+    }
+   },
+   "skin": "middleage_asian_female",
+   "eyebrows": "eyebrow006",
+   "eyelashes": "eyelashes03",
+   "hair": [
+    "long01",
+    "ponytail01",
+    "rehmanpolanski_hair_bun_brown"
+   ],
+   "shoes": [
+    "shoes01",
+    "shoes02",
+    "shoes04",
+    "shoes05",
+    "shoes06"
+   ]
+  },
+  {
+   "name": "f_elder",
+   "macros": {
+    "gender": 0.0,
+    "age": 0.86,
+    "muscle": 0.3,
+    "weight": 0.42,
+    "height": 0.3,
+    "proportions": 0.5,
+    "cupsize": 0.5,
+    "firmness": 0.2,
+    "race": {
+     "asian": 0.5,
+     "caucasian": 0.5,
+     "african": 0.0
+    }
+   },
+   "skin": "old_asian_female",
+   "eyebrows": "eyebrow008",
+   "eyelashes": "eyelashes01",
+   "hair": [
+    "long01",
+    "ponytail01",
+    "rehmanpolanski_hair_bun_brown"
+   ],
+   "shoes": [
+    "shoes01",
+    "shoes02",
+    "shoes04",
+    "shoes05",
+    "shoes06"
+   ]
+  },
+  {
+   "name": "m_teen",
+   "macros": {
+    "gender": 1.0,
+    "age": 0.232,
+    "muscle": 0.45,
+    "weight": 0.4,
+    "height": 0.45,
+    "proportions": 0.5,
+    "race": {
+     "asian": 0.5,
+     "caucasian": 0.5,
+     "african": 0.0
+    }
+   },
+   "skin": "young_asian_male",
+   "eyebrows": "eyebrow010",
+   "eyelashes": "eyelashes01",
+   "hair": [
+    "culturalibre_hair_02",
+    "short04",
+    "culturalibre_hair_05"
+   ],
+   "shoes": [
+    "shoes01",
+    "shoes02",
+    "shoes04",
+    "shoes05",
+    "shoes06"
+   ]
+  },
+  {
+   "name": "f_teen",
+   "macros": {
+    "gender": 0.0,
+    "age": 0.232,
+    "muscle": 0.42,
+    "weight": 0.4,
+    "height": 0.45,
+    "proportions": 0.5,
+    "cupsize": 0.2,
+    "firmness": 0.6,
+    "race": {
+     "asian": 0.5,
+     "caucasian": 0.5,
+     "african": 0.0
+    }
+   },
+   "skin": "young_asian_female",
+   "eyebrows": "eyebrow011",
+   "eyelashes": "eyelashes03",
+   "hair": [
+    "long01",
+    "ponytail01",
+    "rehmanpolanski_hair_bun_brown"
+   ],
+   "shoes": [
+    "shoes01",
+    "shoes02",
+    "shoes04",
+    "shoes05",
+    "shoes06"
+   ]
+  },
+  {
+   "name": "m_kid10",
+   "macros": {
+    "gender": 1.0,
+    "age": 0.16875,
+    "muscle": 0.5,
+    "weight": 0.42,
+    "height": 0.45,
+    "proportions": 0.5,
+    "race": {
+     "asian": 0.5,
+     "caucasian": 0.5,
+     "african": 0.0
+    }
+   },
+   "skin": "young_asian_male",
+   "eyebrows": "eyebrow010",
+   "eyelashes": "eyelashes01",
+   "hair": [
+    "culturalibre_hair_02",
+    "short04",
+    "culturalibre_hair_05"
+   ],
+   "shoes": [
+    "shoes01",
+    "shoes02",
+    "shoes04",
+    "shoes05",
+    "shoes06"
+   ]
+  },
+  {
+   "name": "f_kid10",
+   "macros": {
+    "gender": 0.0,
+    "age": 0.16875,
+    "muscle": 0.5,
+    "weight": 0.42,
+    "height": 0.45,
+    "proportions": 0.5,
+    "cupsize": 0.0,
+    "firmness": 0.5,
+    "race": {
+     "asian": 0.5,
+     "caucasian": 0.5,
+     "african": 0.0
+    }
+   },
+   "skin": "young_asian_female",
+   "eyebrows": "eyebrow011",
+   "eyelashes": "eyelashes01",
+   "hair": [
+    "long01",
+    "ponytail01",
+    "rehmanpolanski_hair_bun_brown"
+   ],
+   "shoes": [
+    "shoes01",
+    "shoes02",
+    "shoes04",
+    "shoes05",
+    "shoes06"
+   ]
+  },
+  {
+   "name": "m_kid7",
+   "macros": {
+    "gender": 1.0,
+    "age": 0.1125,
+    "muscle": 0.5,
+    "weight": 0.45,
+    "height": 0.45,
+    "proportions": 0.5,
+    "race": {
+     "asian": 0.5,
+     "caucasian": 0.5,
+     "african": 0.0
+    }
+   },
+   "skin": "young_asian_male",
+   "eyebrows": "eyebrow010",
+   "eyelashes": "eyelashes01",
+   "hair": [
+    "culturalibre_hair_02",
+    "short04",
+    "culturalibre_hair_05"
+   ],
+   "shoes": [
+    "shoes01",
+    "shoes02",
+    "shoes04",
+    "shoes05",
+    "shoes06"
+   ]
+  },
+  {
+   "name": "f_kid7",
+   "macros": {
+    "gender": 0.0,
+    "age": 0.1125,
+    "muscle": 0.5,
+    "weight": 0.45,
+    "height": 0.45,
+    "proportions": 0.5,
+    "cupsize": 0.0,
+    "firmness": 0.5,
+    "race": {
+     "asian": 0.5,
+     "caucasian": 0.5,
+     "african": 0.0
+    }
+   },
+   "skin": "young_asian_female",
+   "eyebrows": "eyebrow011",
+   "eyelashes": "eyelashes01",
+   "hair": [
+    "long01",
+    "ponytail01",
+    "rehmanpolanski_hair_bun_brown"
+   ],
+   "shoes": [
+    "shoes01",
+    "shoes02",
+    "shoes04",
+    "shoes05",
+    "shoes06"
+   ]
+  }
+ ]
+}

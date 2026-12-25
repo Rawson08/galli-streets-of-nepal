@@ -1,0 +1,675 @@
+{
+ "_source": "Hand-maintained road level overrides, read by Tools/road_profile.apply_level_overrides (in memory; butwal_data is never edited). Remove an entry to revert it.",
+ "straight_passages": [
+  {
+   "id": "tinau_gadhi_tole_underpass_axis",
+   "parts": [
+    "117484949_0",
+    "347255079_0"
+   ],
+   "axis_from": [
+    -689.05,
+    263.53
+   ],
+   "axis_to": [
+    -699.4,
+    224.89
+   ],
+   "axis_bearing_deg": 195.0,
+   "blend_m": 10.0,
+   "width_m": 5.0,
+   "max_offset_m": 8.0,
+   "join_m": 4.0,
+   "basis": "Playtest 2026-10-14 (review build): 'a straight underpass with straight sidewalls'. Axis = ESTIMATE (NOT surveyed): the line through the gap between the flanking OSM footprints north and south of the highway that keeps the most clearance (5.0 m to the nearest footprint within 20 m of the crossing, 3.8 m within 30 m; w983910303 excluded, it is clipped), bearing 195.0 deg = the Gadhi Tole way's own bearing (~194 deg). The two OSM ways (117484949 ends at 212.9 deg, 347255079 at ~194 deg, ~1.3 m apart under the deck) are snapped onto it from axis_from to axis_to (crossing +-20 m: deck + fill toes + run-out) and blend back to OSM over blend_m beyond. width_m 5.0 = the wider mapped section (347255079; 117484949 is mapped 3.5 m), NOT measured, constant through the passage. Deck z, through-road grades and footprints are unchanged."
+  }
+ ],
+ "overpasses": [
+  {
+   "id": "tinau_gadhi_tole_underpass",
+   "upper_part": "363539157_0",
+   "upper_name": "Mahendra Highway (west approach of the Tinau bridge)",
+   "lower_parts": [
+    "117484949_0",
+    "347255079_0"
+   ],
+   "lower_names": "New Road (OSM Ganesh Path, north) / Gadhi Tole passage (south); provider labels, not verified municipal names",
+   "portal_local_en_m": [
+    -697,
+    248
+   ],
+   "deck_span_m": 12.0,
+   "deck_span_basis": "NOT measured: nominal length of highway carried on the underpass deck (lower road width + wing walls). Guide: no portal dimensions observed.",
+   "clearance_m": 3.5,
+   "clearance_basis": "NOT measured: nominal light-vehicle clearance. roads.geojson has no clearance/tunnel/layer data for this crossing; the guide says do not assume buses fit and gives no portal height.",
+   "deck_thickness_m": 1.0,
+   "deck_thickness_basis": "NOT measured: nominal concrete roof/deck thickness.",
+   "upper_z_rule": "deck pinned at the existing (source) highway centreline z",
+   "src": "survey Tinau_Jitgadhi_corrections_v001 items 1 and 4, S1-S3 (Jun/Jul 2024 Street View): separate upper highway and lower local road; lower road continuous through a short rectangular concrete portal; no vertical offset, slope or clearance measured.",
+   "retaining_walls": true,
+   "cut_margin_m": 0.5,
+   "cut_basis": "Playtest/QA 2026-10-13: short underpass with vertical portal/retaining walls and street-level frontages, not a sloped grassy cut. Cut = carriageway + footpaths + 0.5 m (NOT measured), vertical concrete sides where the road is > 0.5 m below terrain; ramp at the 15 % residential grade limit, as short as that allows (lengths/grades NOT measured).",
+   "cut_extent_m": 45.0,
+   "cut_extent_basis": "NOT measured: vertical-sided cut and walls only within 45 m of the portal (15 % ramp for clearance+deck 4.5 m = 30 m, plus margin); elsewhere the lanes keep the normal carve.",
+   "lower_z_rule": "natural",
+   "lower_z_basis": "Playtest 2026-10-14: the passage floor stays at natural ground; the raised highway profile sets the deck (station W2 = natural + clearance 3.5 + deck 1.0, NOT measured)."
+  }
+ ],
+ "carriageway_pairs": [
+  {
+   "id": "tc_siddhartha_main_street",
+   "parts": [
+    "45313664_0",
+    "1262917228_0"
+   ],
+   "max_cross_fall": 0.01,
+   "pair_gap_m": 20.0,
+   "basis": "Playtest 2026-10-13: Traffic Chowk main street levelling defects. The two one-way Siddhartha Hwy carriageways (14 m apart) differed by up to 0.97 m (source 30 m DSM sampled per carriageway), shown as a step at the median line. Levelled to their mean with at most 1 % cross-fall (<= ~0.17 m step at the median line) between them (NOT measured). 2026-10-15: OSM centrelines 14 m apart with 8.5 m carriageways left a ~5.5 m grass gap beside the 2.2 m median (local knowledge: 'center dividers are also not too wide'); carriageways moved inward to a 2.2 m edge gap (= median width), lane widths unchanged.",
+   "target_edge_gap_m": 2.2
+  }
+ ],
+ "local_blends": [
+  {
+   "id": "lions_approach_shoulder",
+   "kind": "shoulder",
+   "part_id": "345343702_0",
+   "location": "Lions Eye Hospital approach, junction with the Mahendra Hwy (QA44)",
+   "location_local_m": [
+    -796.7,
+    254.0
+   ],
+   "radius_m": 25.0,
+   "width_m": 5.0,
+   "side_slope_h_per_v": 1.5,
+   "estimate": true,
+   "basis": "ESTIMATE (NOT measured): nominal value, editable; remove the entry to revert. Playtest QA44 2026-10-14 (Tour 20261013_233329): lip at the highway edge and grass wedges where the fill side slope meets the ramp. Flat 5 m shoulder each side within 25 m of the junction, then the ground is held within a 1.5H:1V slope of the ramp level. survey W010: Lions access lower than the highway, descent apparent; no grade/offset measured."
+  },
+  {
+   "id": "manimukunda_junction_shoulder",
+   "kind": "shoulder",
+   "part_id": "363539158_0",
+   "location": "Manimukunda road junction with the Mahendra Hwy (QA42)",
+   "location_local_m": [
+    -1029.3,
+    267.0
+   ],
+   "radius_m": 40.0,
+   "width_m": 5.0,
+   "side_slope_h_per_v": 1.5,
+   "estimate": true,
+   "basis": "ESTIMATE (NOT measured): nominal value, editable; remove the entry to revert. Same wedge as QA44 measured in the current Data: ground 2.5-7 m beside the ramp within 40 m of the highway stands up to 4.13 m above / 3.39 m below the road (Lions: 0.86 / 2.57 m). Other QA42 side roads not changed. Radius 40 m: the road meets the highway obliquely, so its fill-slope crossing lies 24-36 m from the junction vertex."
+  },
+  {
+   "id": "underpass_north_portal_wing",
+   "kind": "portal_wing",
+   "part_ids": [
+    "117484949_0"
+   ],
+   "location": "Tinau/Gadhi Tole underpass, north mouth (New Road side) (QA46)",
+   "location_local_m": [
+    -693.6,
+    250.3
+   ],
+   "wall_min_cut_m": 0.3,
+   "cap_grades_to_terrain": true,
+   "estimate": true,
+   "basis": "ESTIMATE (NOT measured): nominal value, editable; remove the entry to revert. Playtest QA46: near-vertical grass face and flat shelf beside the portal frame where the cut wall ends. Wing walls continue down to a 0.3 m cut (default 0.5 m) and the planted cap behind them grades down to the terrain; channel width, portal void/frame and footprints unchanged."
+  },
+  {
+   "id": "underpass_south_portal_wing",
+   "kind": "portal_wing",
+   "part_ids": [
+    "347255079_0"
+   ],
+   "location": "Tinau/Gadhi Tole underpass, south mouth (Gadhi Tole passage side) (QA46)",
+   "location_local_m": [
+    -697.4,
+    238.4
+   ],
+   "wall_min_cut_m": 0.3,
+   "cap_grades_to_terrain": true,
+   "estimate": true,
+   "basis": "ESTIMATE (NOT measured): nominal value, editable; remove the entry to revert. As the north mouth."
+  }
+ ],
+ "stairs": [
+  {
+   "id": "newroad_highway_stairs",
+   "near_local_m": [
+    -658.23,
+    254.98
+   ],
+   "connects_part": "354115483_0",
+   "highway_part": "363539157_0",
+   "layout": "straight flight perpendicular to the highway, up the north fill slope from the east end of OSM path 354115483 to the highway's north carriageway edge",
+   "width_m": 1.8,
+   "riser_m": 0.175,
+   "tread_m": 0.28,
+   "landing_bottom_m": 0.0,
+   "landing_top_m": 1.0,
+   "wall_thickness_m": 0.15,
+   "wall_height_m": 0.9,
+   "estimate": true,
+   "basis": "Local knowledge 2026-10-14: 'a little east of the underpass, kinda next to it, there's an uphill staircase that takes people from the New Road side up to the Mahendra Highway'. Position = the highway end of OSM path 354115483 (earth footpath, 1.8 m wide, ending at the north fill toe (-658.2, 255.0), 36 m east of the north portal), assumed to be that pedestrian link. Bottom step lands directly on the path (no bottom landing: the fill toe is at the path). Position, width (= the path's mapped width), riser/tread, landings and solid 0.9 m concrete side walls are ESTIMATES (NOT measured); exact location/orientation/handrails unverified (no Street View check).",
+   "max_flight_risers": 16,
+   "turn_landing_m": 1.5,
+   "max_flight_basis": "Overnight 2026-10-16 (approved world pass): > 20 risers on one straight flight is unrealistic for public stairs; switchback of equal flights <= 16 risers with 1.5 m 180-degree turn landings, flights along the slope (road_profile._dogleg_layout). ESTIMATE. Remove max_flight_risers to revert to the straight flight."
+  },
+  {
+   "id": "hwy_east_stairs_s1",
+   "near_local_m": [
+    -290.7,
+    224.8
+   ],
+   "connects_part": "350658793_0",
+   "highway_part": "1327163971_0",
+   "width_m": 1.8,
+   "riser_m": 0.17,
+   "tread_m": 0.28,
+   "landing_bottom_m": 1.2,
+   "landing_top_m": 1.0,
+   "wall_thickness_m": 0.15,
+   "wall_height_m": 0.9,
+   "estimate": true,
+   "basis": "Playtest 2026-10-14: pedestrian stairs from the low side up to the east approach at S1 (-290.7,224.8); the mapped road there ends at the stair foot. Perpendicular flight, dimensions ESTIMATE."
+  },
+  {
+   "id": "hwy_east_stairs_s2",
+   "near_local_m": [
+    -321.5,
+    206.3
+   ],
+   "connects_part": "756560665_0",
+   "highway_part": "1327163971_0",
+   "width_m": 1.8,
+   "riser_m": 0.17,
+   "tread_m": 0.28,
+   "landing_bottom_m": 1.2,
+   "landing_top_m": 1.0,
+   "wall_thickness_m": 0.15,
+   "wall_height_m": 0.9,
+   "estimate": true,
+   "basis": "Playtest 2026-10-14: stairs at S2 (-321.5,206.3) on the east approach; OSM 756560665 ends at their foot (no road join to the highway). Dimensions ESTIMATE.",
+   "max_flight_risers": 16,
+   "turn_landing_m": 1.5,
+   "max_flight_basis": "Overnight 2026-10-16 (approved world pass): > 20 risers on one straight flight is unrealistic for public stairs; switchback of equal flights <= 16 risers with 1.5 m 180-degree turn landings, flights along the slope (road_profile._dogleg_layout). ESTIMATE. Remove max_flight_risers to revert to the straight flight."
+  },
+  {
+   "id": "hwy_west_stairs_s3",
+   "near_local_m": [
+    -598.8,
+    233.8
+   ],
+   "side_toward_local_m": [
+    -598.8,
+    215.0
+   ],
+   "natural_bottom": true,
+   "highway_part": "363539157_0",
+   "width_m": 1.8,
+   "riser_m": 0.17,
+   "tread_m": 0.28,
+   "landing_bottom_m": 1.2,
+   "landing_top_m": 1.0,
+   "wall_thickness_m": 0.15,
+   "wall_height_m": 0.9,
+   "estimate": true,
+   "basis": "Playtest 2026-10-14 (clarified): pedestrian stairs on BOTH north and south sides at the Tinau bridge's west end; the lanes that look connected there are stairs for people only. Position/width ESTIMATE.",
+   "max_flight_risers": 16,
+   "turn_landing_m": 1.5,
+   "max_flight_basis": "Overnight 2026-10-16 (approved world pass): > 20 risers on one straight flight is unrealistic for public stairs; switchback of equal flights <= 16 risers with 1.5 m 180-degree turn landings, flights along the slope (road_profile._dogleg_layout). ESTIMATE. Remove max_flight_risers to revert to the straight flight."
+  },
+  {
+   "id": "hwy_west_stairs_s3_north",
+   "near_local_m": [
+    -598.8,
+    233.8
+   ],
+   "side_toward_local_m": [
+    -598.8,
+    252.6
+   ],
+   "natural_bottom": true,
+   "highway_part": "363539157_0",
+   "width_m": 1.8,
+   "riser_m": 0.17,
+   "tread_m": 0.28,
+   "landing_bottom_m": 1.2,
+   "landing_top_m": 1.0,
+   "wall_thickness_m": 0.15,
+   "wall_height_m": 0.9,
+   "estimate": true,
+   "basis": "Playtest 2026-10-14 (clarified): pedestrian stairs on BOTH north and south sides at the Tinau bridge's west end; the lanes that look connected there are stairs for people only. Position/width ESTIMATE.",
+   "max_flight_risers": 16,
+   "turn_landing_m": 1.5,
+   "max_flight_basis": "Overnight 2026-10-16 (approved world pass): > 20 risers on one straight flight is unrealistic for public stairs; switchback of equal flights <= 16 risers with 1.5 m 180-degree turn landings, flights along the slope (road_profile._dogleg_layout). ESTIMATE. Remove max_flight_risers to revert to the straight flight."
+  }
+ ],
+ "embankments_disabled": [
+  {
+   "id": "mahendra_west_of_tinau_fill",
+   "highway_parts": [
+    "363539157_0",
+    "334659698_0"
+   ],
+   "highway_name": "Mahendra Highway from the Tinau bridge west abutment to the Mainabagar khola bridges (OSM 363539157, 334659698); the khola-bridge decks 363539156_0/334659699_0 and the Tinau bridge kit stay as they are",
+   "low_area_polygon_local_m": [
+    [
+     -1090.0,
+     -260.0
+    ],
+    [
+     -575.0,
+     -260.0
+    ],
+    [
+     -575.0,
+     360.0
+    ],
+    [
+     -1090.0,
+     360.0
+    ],
+    [
+     -1090.0,
+     -260.0
+    ]
+   ],
+   "low_area_basis": "PROVISIONAL, for review. Playtest 2026-10-13: Gadhi Tole street and the whole Mainabagar area sit below the Mahendra Hwy, which runs on fill west of the Tinau. Public anchors only (butwal_data landmarks): Mainabagar place candidate (-954,-174), Pari Butwal west-bank candidate (-864,271), Mainabagar highway khola bridges (-1011,257)/culvert (-923,281), Jitgadhi (-659,158), underpass portal (-697,248). East edge = Tinau west bank (river/water polygons are never lowered); west edge = the Mainabagar khola bridge (-1075); north/south limits ~80 m north / ~500 m south of the highway are NOT surveyed. No private coordinates used. 2026-10-13 23:00 update: west edge at -1090 (just past the Manimukunda road junction (-1029,267) and the khola-bridge fill end (-1060..-1083)); the source highway already rises west of there (188.5-190.5 m), i.e. the project's 'then slowly slopes up', so no fill/lowering is extended west (the earlier -1350 edge sank the highway itself). Belbas (local (-4671,-1926)) is ~4.5 km further along the falling highway. 2026-10-14 update: north edge 330 -> 360 and blend 60 -> 90 m so New Road (OSM Ganesh Path) north of the highway and the Lions Eye Hospital approach descend gently into the low area (local knowledge: those are lower, reached by a descending approach).",
+   "drop_m": 4.5,
+   "drop_basis": "Playtest 2026-10-13: 'roughly that' (nominal 4.5 m = 3.5 m clearance + 1 m deck), still NOT measured. Drop is applied at the underpass portal reference; elsewhere the target follows target_profile.",
+   "side_slope_h_per_v": 1.5,
+   "side_slope_basis": "NOT measured: nominal 1.5H:1V planted fill slope from the highway edge (+1 m) down to neighbourhood level.",
+   "boundary_blend_m": 90.0,
+   "boundary_basis": "NOT measured: smooth blend to the unchanged terrain over 90 m outside the polygon (local knowledge: descending approaches, smooth transitions; e.g. New Road north into Gadhi Tole, Lions Eye Hospital (-756,284)).",
+   "src": "Correction 2026-10-13 (direct); survey Tinau_north_portal_building_edge_addendum_v003 (building bases belong to the lower-road setting below the highway).",
+   "level_tolerance_m": 1.5,
+   "level_fade_m": 8.0,
+   "level_basis": "NOT measured: full lowering where the smoothed neighbourhood road level is within 1.5 m of the highway z (the 30 m ALOS surface smears the fill into the neighbourhood); above that it shrinks linearly to 0 by +9.5 m, so ground clearly above the highway (rising north) is kept and slopes stay continuous.",
+   "target_profile": {
+    "ref_en": [
+     -697.0,
+     245.0
+    ],
+    "points": [
+     {
+      "en": [
+       -588.0,
+       231.0
+      ],
+      "dz_m": 0.6,
+      "note": "Tinau bridge west abutment side: highest part of the low area"
+     },
+     {
+      "en": [
+       -697.0,
+       245.0
+      ],
+      "dz_m": 0.0,
+      "note": "underpass portal reference: highway z - drop_m"
+     },
+     {
+      "en": [
+       -1029.0,
+       267.0
+      ],
+      "dz_m": -1.2,
+      "note": "Manimukunda road junction (OSM 363539158_0): low point"
+     }
+    ],
+    "grade_beyond_west": 0.0,
+    "basis": "Playtest 2026-10-13 (direct): area below the bridge level, slopes down a little to the Manimukunda road, then slowly up, then eventually down before Belbase. dz values are NOT measured (nominal: 0.6 m fall over 110 m and 1.2 m over 330 m, i.e. 0.4-0.5 %, amplitude 1.8 m); the slow rise west of the fill is west_taper_m. Control points by east coordinate (this stretch runs west-east).",
+    "max_drop_m": 6.0,
+    "max_drop_basis": "NOT measured: fill never more than 6.0 m (drop + level tolerance) above the target, where the current highway profile is high (khola bridge, 188.6 m)."
+   },
+   "west_taper_m": 0.0,
+   "dip_allowance_m": 0.5,
+   "dip_basis": "NOT measured: lowering never takes ground below target - 0.5 m; ground the source already has lower (Danav channel, moat, Mainabagar south) keeps its own level.",
+   "highway_max_grade": 0.05,
+   "highway_max_grade_basis": "NOT measured: the held highway is smoothed at <= 5 % (the source west approach dropped 5.3 m in 64 m, 8 %, off the Tinau bridge deck; 4.9 m over the 104 m to the underpass deck needs 4.7 %).",
+   "keep_road_names": [
+    "Mahendra Highway"
+   ],
+   "keep_basis": "Every Mahendra Highway part (incl. 327761682_0 west of the khola bridge and the east approach) is kept at its own level with fill side slopes: 2026-10-13 22:40Z the low area was lowering the highway west of the khola bridge by up to 4.9 m (local knowledge: altitude mismatch after the Tinau bridge).",
+   "disabled_basis": "Disabled 2026-10-14 by correction: the highway is RAISED on fill and the neighbourhoods keep natural ground (see raised_highways). Kept for reference; move back to 'embankments' to restore the lowering model."
+  }
+ ],
+ "raised_highways": [
+  {
+   "id": "mahendra_tinau_approaches_raised",
+   "parts": [
+    "1327163971_0",
+    "27032646_0",
+    "363539157_0",
+    "363539156_0",
+    "334659698_0",
+    "334659699_0"
+   ],
+   "keep_parts": [
+    "27032646_0"
+   ],
+   "half_width_m": 3.75,
+   "shoulder_m": 1.0,
+   "side_slope_h_per_v": 1.5,
+   "ring_m": [
+    45.0,
+    75.0
+   ],
+   "ring_fade_m": 15.0,
+   "ring_sigma_m": 20.0,
+   "stations": [
+    {
+     "name": "E1",
+     "at": [
+      -236.5,
+      123.2
+     ],
+     "rule": "source",
+     "basis": "local knowledge: the highway starts rising here (natural level)"
+    },
+    {
+     "name": "E2",
+     "at": [
+      -251.8,
+      175.9
+     ],
+     "rule": "mean",
+     "basis": "local knowledge: halfway up"
+    },
+    {
+     "name": "E3",
+     "at": [
+      -293.8,
+      206.8
+     ],
+     "of": "E4",
+     "dz_m": -0.4,
+     "basis": "local knowledge: the rise slows here (0.4 m below the bridge level, nominal)"
+    },
+    {
+     "name": "E4",
+     "at": [
+      -363.4,
+      210.6
+     ],
+     "basis": "local knowledge: slope ends; bridge deck starts shortly after (deck level as mapped) 2026-10-15 terrain pass: = pinned Tinau deck 188.5 m (z_pins).",
+     "z_m": 188.5
+    },
+    {
+     "name": "W1",
+     "at": [
+      -590.5,
+      233.0
+     ],
+     "basis": "local knowledge: bridge west end; road flush with the deck (deck slightly higher than the west highway beyond) 2026-10-15 terrain pass: = pinned Tinau deck 188.5 m (z_pins).",
+     "z_m": 188.5
+    },
+    {
+     "name": "W2",
+     "at": [
+      -694.22,
+      244.21
+     ],
+     "rule": "overpass",
+     "clearance_m": 3.5,
+     "deck_m": 1.0,
+     "basis": "local knowledge, W2 (-690.5,243.6) = the Gadhi Tole/New Road underpass; station on the passage axis crossing; deck = natural floor + 3.5 m clearance + 1.0 m deck (NOT measured)"
+    },
+    {
+     "name": "Lions",
+     "at": [
+      -794.4,
+      259.0
+     ],
+     "of": "W2",
+     "dz_m": -0.2,
+     "basis": "local knowledge: roughly flat, still raised"
+    },
+    {
+     "name": "Island",
+     "at": [
+      -869.9,
+      263.0
+     ],
+     "of": "W2",
+     "dz_m": -0.4,
+     "basis": "local knowledge: Mainabagar access (island), still raised"
+    },
+    {
+     "name": "Mani",
+     "at": [
+      -1029.3,
+      267.0
+     ],
+     "rule": "source",
+     "basis": "local knowledge: Manimukunda junction, highway meets the rising ground (as mapped)"
+    }
+   ],
+   "access": [
+    {
+     "part": "345343702_0",
+     "max_grade": 0.08,
+     "basis": "local knowledge: Lions Chowk access, slopes gently down to the Eye Hospital"
+    },
+    {
+     "part": "609341381_0",
+     "max_grade": 0.08,
+     "basis": "local knowledge: Mainabagar access at the island, slopes down to (-917.8,22.3)"
+    },
+    {
+     "part": "363539158_0",
+     "basis": "local knowledge: Manimukunda Park access"
+    },
+    {
+     "part": "249522545_0",
+     "basis": "local knowledge: road opposite Manimukunda, steeply down to Mainabagar"
+    }
+   ],
+   "estimate": true,
+   "basis": "Correction 2026-10-14 (local knowledge + Street View Jun/Jul 2024): the Mahendra Hwy (AH2) is RAISED on approach fill on both sides of the Tinau bridge; the surrounding areas stay at natural (lower) ground; west of the bridge it slopes gently down to the underpass, then stays roughly flat and raised to the Manimukunda junction; road access only at the listed access parts, other side roads end below (stairs at S1-S3 and the New Road stairs). Playtest: highway about 2 storeys (~6 m) above the houses just west of the bridge. Natural ground = the 1 m DEM with the fill mound removed (ring 45-75 m, NOT surveyed). Station z values are ESTIMATE (playtest points, NOT measured)."
+  },
+  {
+   "id": "danav_bridge_approaches_raised",
+   "parts": [
+    "346402214_0",
+    "1457963589_0",
+    "346402212_0"
+   ],
+   "keep_parts": [],
+   "half_width_m": 3.5,
+   "shoulder_m": 0.5,
+   "side_slope_h_per_v": 1.5,
+   "ring_m": [
+    30.0,
+    60.0
+   ],
+   "ring_fade_m": 15.0,
+   "ring_sigma_m": 15.0,
+   "stations": [
+    {
+     "name": "DanavW_foot",
+     "at": [
+      -803.1,
+      23.99
+     ],
+     "basis": "reference photo: west ramp joins the asphalt at a straight transverse joint; ramp length 55 m ESTIMATE (keeps the 8 % secondary-road grade limit)",
+     "rule": "source"
+    },
+    {
+     "name": "DanavW_deck",
+     "at": [
+      -755.6,
+      -3.8
+     ],
+     "basis": "local knowledge: raised bridge, concrete road runs noticeably downhill west to the asphalt; ramp 2.4 m over 55 m ESTIMATE 2026-10-15 FABDEM pass: 2.4 -> 2.0 m so the east ramp (346402212_0) stays within the 8 % grade limit on the lower FABDEM market ground; deck still ~5.2 m above it.",
+     "of": "DanavW_foot",
+     "dz_m": 2.0
+    },
+    {
+     "name": "DanavE_deck",
+     "at": [
+      -637.1,
+      -69.5
+     ],
+     "basis": "flat RCC deck (reference photo); same level as the west end ESTIMATE",
+     "of": "DanavW_deck",
+     "dz_m": 0.0
+    },
+    {
+     "name": "DanavE_foot",
+     "at": [
+      -664.13,
+      -155.12
+     ],
+     "basis": "east approach back at natural ground 90 m from the deck (grade limit) ESTIMATE",
+     "rule": "source"
+    }
+   ],
+   "access": [
+    {
+     "part": "1457963588_0",
+     "max_grade": 0.12,
+     "basis": "road north along the east bank meets the deck east end (ramp, ESTIMATE)"
+    }
+   ],
+   "estimate": true,
+   "basis": "Playtest 2026-10-14 (Street View photos of the Danav River Bridge, sign 'DANAV RIVER BRIDGE 112.20 m, 3 spans'): the bridge is raised above the neighbourhood; from the west end a plain concrete road runs downhill (a short ramp, tens of metres) to a straight joint with the asphalt; ground and shops beside it are lower. Natural ground kept (DEM mound only). Raise and ramp lengths are ESTIMATES."
+  }
+ ],
+ "islands": [
+  {
+   "id": "mainabagar_junction_island",
+   "near_local_m": [
+    -869.9,
+    263.0
+   ],
+   "side_part": "609341381_0",
+   "highway_part": "363539157_0",
+   "offset_from_highway_edge_m": 4.0,
+   "length_m": 5.5,
+   "width_m": 2.8,
+   "kerb_height_m": 0.18,
+   "post_height_m": 2.5,
+   "estimate": true,
+   "basis": "Playtest 2026-10-14 (game screenshot + Street View 2024): at Mainabagar the road EXPANDS at the highway into a wide flared mouth, curves left round a raised kerbed island (grass top, crimson/white/blue banded pedestal with signs) and slopes down into Mainabagar; roundabout-like but not a roundabout. Island where the parked car stood in the old mouth (about 4 m beyond the highway edge), long axis along the highway. Flare = circular kerb returns of radius 14 m on both sides, clipped 0.3 m clear of footprints. Sizes/radius ESTIMATE, not measured. Survey pilot TARGETED-ACCESS-PILOT-20261015-001: separate hard footways/kerbs along the mouth -> 1.5 m footways behind the returns (ESTIMATE width).",
+   "shape": "oval",
+   "top_slot": "IslandGrass",
+   "kerb_slot": "KerbYellow",
+   "post_half_width_m": 0.2,
+   "flare": {
+    "radius_m": 14.0,
+    "kerb_height_m": 0.15,
+    "footprint_clear_m": 0.3,
+    "footway_m": 1.5
+   }
+  }
+ ],
+ "footbridges": [
+  {
+   "id": "rajmarg_south_footbridge",
+   "centre_local_m": [
+    -84.9,
+    -1838.0
+   ],
+   "across_unit": [
+    1.0,
+    0.0
+   ],
+   "stairs_toward": [
+    0.0,
+    -1.0
+   ],
+   "span_m": 26.8,
+   "road_z_m": 167.1,
+   "clear_m": 5.5,
+   "deck_width_m": 2.4,
+   "stair_width_m": 1.6,
+   "pier_offsets_m": [
+    -12.9,
+    0.0,
+    12.9
+   ],
+   "estimate": true,
+   "basis": "Survey C07-RJ03-PLACEMENT-20261015-001 (RJ03, May 2024, 3 views): one green-fascia pedestrian span over the Rajmarg south approach, between cameras P02 (27.6855413,83.4649419 = local (-87.8,-1815.5)) and P07 (27.6851356,83.464934 = (-87.7,-1860.5)), i.e. a loose 10-60 m south bracket; west stairs land on the shop-front/pedestrian strip outside the black-white highway rail, east stairs toward the commercial/service pedestrian strip. RECONSTRUCTION (all ESTIMATE, not observed): centre at the bracket middle (n -1838), span = outer footpath edges of carriageways 614512444_0/205039492_0 (x -98.3..-71.5), 5.5 m clearance, 2.4 m deck, straight 1.6 m flights on the outer footpaths descending south, 3 piers. No ground zebra or signal inferred. Playtest 2026-10-15 (Street View photo heading south from the junction): one side has a single straight stair flight (west, descending toward the junction), the other a Z-shaped accessible ramp (east); green DEPARTMENT OF ROADS sign panel on the north face; small green-roofed shelter on top at the east end. Ramp slope 1:10, 3 legs, 1.5 m wide = ESTIMATES. Playtest 2026-10-15 (2nd): the Z ramp is on BOTH sides so a wheelchair user can exit on either side -> west end also gets a Z ramp (2 legs, 1:8, fits before the west service lane) beside its straight stairs. 2026-10-15 terrain pass: road_z 168.3 -> 167.1 (FABDEM road level, agent impact run C).",
+   "ends": {
+    "-1": [
+     {
+      "type": "stairs",
+      "toward": [
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "type": "zramp",
+      "legs": 2,
+      "slope": 0.125,
+      "width_m": 1.5,
+      "toward": [
+       0.0,
+       -1.0
+      ]
+     }
+    ],
+    "1": [
+     {
+      "type": "zramp",
+      "legs": 3,
+      "slope": 0.1,
+      "width_m": 1.5,
+      "toward": [
+       0.0,
+       -1.0
+      ]
+     }
+    ]
+   },
+   "sign_face": -1,
+   "shelter_end": 1
+  }
+ ],
+ "highway_edges": [
+  {
+   "id": "tinau_east_approach_sidewalks",
+   "part": "1327163971_0",
+   "s_from": 0.0,
+   "s_to": 194.6,
+   "right": {
+    "footway_m": 1.8,
+    "kerb_h": 0.18,
+    "grille_w": 0.3
+   },
+   "left": {
+    "footway_m": 1.8,
+    "kerb_h": 0.18,
+    "rail_h": 1.0,
+    "inset_m": 0.15
+   },
+   "estimate": true,
+   "basis": "Playtest 2026-10-15 (in-game screenshot from the Tinau bridge east end): 'you are yet to put sidewalks around here' -> raised sidewalks on both sides of the raised highway approaches. Survey E2 (corridor-003 FV1/FV2, 002 EA01): south side raised footway with long grille strips; north side railed edge with lower frontage beyond (rail kept at the north footway's outer edge). Widths/heights are ESTIMATES; no ground, building or highway level changed."
+  },
+  {
+   "id": "tinau_west_approach_sidewalks",
+   "part": "363539157_0~east",
+   "s_from": 0.0,
+   "s_to": 1000.0,
+   "right": {
+    "footway_m": 1.8,
+    "kerb_h": 0.18
+   },
+   "left": {
+    "footway_m": 1.8,
+    "kerb_h": 0.18
+   },
+   "estimate": true,
+   "basis": "Playtest 2026-10-15 (in-game screenshot from the Tinau bridge east end): 'you are yet to put sidewalks around here' -> raised sidewalks on both sides of the raised highway approaches. (east approach evidence; west side by analogy) Survey E2 (corridor-003 FV1/FV2, 002 EA01): south side raised footway with long grille strips; north side railed edge with lower frontage beyond (rail kept at the north footway's outer edge). Widths/heights are ESTIMATES; no ground, building or highway level changed."
+  }
+ ],
+ "z_pins": [
+  {
+   "id": "tinau_mahendra_deck_pin",
+   "part": "27032646_0",
+   "z_m": 188.5,
+   "basis": "Playtest 2026-10-15: 'The height of tinau bridge entry when coming from hospital line is still messed up, still very low' + earlier: highway ~2 storeys above the houses just west of the bridge. With FABDEM ground: east terrace ~184.3 m (E1), west houses ~182 m, water ~176.3 m -> deck 188.5 m = ~4.2 m above the east terrace, ~6.5 m above the west houses. ESTIMATE."
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+  "metadata": {
+    "frame": {
+      "horizontal_crs": "EPSG:32644",
+      "units": "metres",
+      "local_origin": {
+        "name": "Traffic Chowk",
+        "latitude": 27.7019,
+        "longitude": 83.4662,
+        "utm_easting_m": 743189.9630886554,
+        "utm_northing_m": 3066615.0644775545,
+        "elevation_offset_m": 0
+      },
+      "local_axes": {
+        "x": "east",
+        "y": "north",
+        "z": "up"
+      },
+      "horizontal_scale": 1.0,
+      "vertical_scale": 1.0,
+      "vertical_datum": "ALOS AW3D30 EGM96 approximate orthometric elevation; no geoid conversion",
+      "geojson_coordinates": "RFC 7946 longitude, latitude, orthometric z where 3D; local metre geometry supplied in properties"
+    },
+    "target_era": 2024,
+    "schema_version": "1.0",
+    "build_utc": "2026-10-12T13:49:17.661850+00:00",
+    "evidence_policy": "Only physical Street View or photo observations are confirmed. OSM geometry and model estimates are labelled separately."
+  },
+  "sources": [
+    {
+      "path": "pipeline/butwal/dl/overpass/butwal_all.json",
+      "sha256": "7ad1a8bd7fc7f7292faa213f6b90e4cc2f2ff60d110d246c43971ae38c259689",
+      "size_bytes": 66149694
+    },
+    {
+      "path": "pipeline/butwal/dl/alos/alos_butwal.tif",
+      "sha256": "ff655f6a8bc26bd4381577928a6986b7ce4b6fc3843acd8965489feedf1971a2",
+      "size_bytes": 189223
+    },
+    {
+      "path": "<workspace>/_bmad-output/v6/butwal_dossier/owner_refs.md",
+      "sha256": "04805ee3185125c2a50b115e7f92b25284ec1b2e10e1fc048b31a212a0dba9c9",
+      "size_bytes": 9436
+    },
+    {
+      "path": "<workspace>/_bmad-output/v6/butwal_dossier/build_refs.md",
+      "sha256": "e0b98838987a64a17e75814440b0a9d57064c053489f178d50b5c0cd11818ad2",
+      "size_bytes": 15965
+    },
+    {
+      "path": "<workspace>/_bmad-output/v6/butwal_dossier/google_survey.md",
+      "sha256": "9fdd22f1515e60cc9be20043f7b68a574067a60933384b07d9953af5af48a1b1",
+      "size_bytes": 24736
+    },
+    {
+      "path": "<workspace>/_bmad-output/v6/butwal_dossier/corrections.json",
+      "sha256": "8448f6fd96d0658db81e03016f0297bd19a370bfdb13da69ed1f332da06cc1a7",
+      "size_bytes": 8878
+    },
+    {
+      "path": "<workspace>/_bmad-output/v6/butwal_dossier/elevation.md",
+      "sha256": "ab7551c968ca4d05644841ab60a0a213dac43cf0321d6ec4fdc881ef8aa79ad5",
+      "size_bytes": 9356
+    },
+    {
+      "path": "<workspace>/_bmad-output/v6/butwal_dossier/streets.md",
+      "sha256": "bce8d954c199b503cb80bffc0fe47a3a1207cef263b556cf8c150f37e1f29efb",
+      "size_bytes": 8479
+    },
+    {
+      "path": "<workspace>/_bmad-output/v6/butwal_dossier/buildings.md",
+      "sha256": "8468f9ad8693f358212f225bc90074506fe98b2fce6cd5b66815efed7a33cbe7",
+      "size_bytes": 4438
+    },
+    {
+      "path": "<workspace>/_bmad-output/v6/butwal_dossier/places.json",
+      "sha256": "d45c75056ddab4d2c4763168fcbff657e9eaab427c2d76a11c25101962edfc51",
+      "size_bytes": 34197
+    },
+    {
+      "path": "<workspace>/_bmad-output/v6/butwal_dossier/extent.md",
+      "sha256": "8c3c62ef0a95f5917a3b7c6ae58a6152ede5145fbe91a4bff5966c49c049884c",
+      "size_bytes": 4169
+    },
+    {
+      "path": "<workspace>/_bmad-output/v6/COMMON.md",
+      "sha256": "c642ff3af7ef84342a3280051d2bab670496706bc6a4841bf9fcf338b3218fce",
+      "size_bytes": 8104
+    }
+  ],
+  "priority": [
+    "owner_refs.md",
+    "build_refs.md",
+    "google_survey.md",
+    "corrections.json",
+    "elevation.md",
+    "streets.md",
+    "buildings.md",
+    "places.json",
+    "extent.md"
+  ],
+  "geometry_date": "2026-10-11",
+  "target_era": 2024,
+  "historical_gap": "OSM is a 2026 snapshot, not a complete 2024 extract. Documentary 2024 corrections override attributes; future twin bridges are not modelled. Individual features added after 2024 may remain.",
+  "dem_source": "JAXA ALOS AW3D30 cached clip; ~30m optical DSM; exact release not proven by cache",
+  "model_methods": {
+    "bare_earth": "20m UTM, open-ground road/field/park weighted Gaussian 180m, plain blend ~80m, forest canopy -3m; cubic 1/4m upsampling",
+    "river": "OSM outline; survey elevation anchors, west-half 25m sinuous wet strip and bounded braided relief",
+    "channels": "OSM plus corrected Danav route; trapezoidal cuts tied to nearby roads",
+    "roads": "survey/class rules, smoothed profile, 2.5% crossfall, 5m edge blend; separate crossing decks"
+  }
+}

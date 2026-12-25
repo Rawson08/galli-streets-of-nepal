@@ -1,0 +1,267 @@
+{
+  "scope": "GLB and FBX re-imported into Blender only; no UE test or automatic LOD/collision association claim.",
+  "files": [
+    {
+      "file": "Roadster_SoftTop_2019_Collision_Setup.glb",
+      "Blender_import_succeeded": true,
+      "triangle_instances": 312,
+      "expected_triangles": 312,
+      "dimension_residual_m": 0.0,
+      "dimensions_blender_m": [
+        3.7699999809265137,
+        1.7050000429153442,
+        1.2108500003814697
+      ],
+      "hubs": {},
+      "maximum_hub_residual_m": 0,
+      "material_names": [],
+      "pass": true
+    },
+    {
+      "file": "Roadster_SoftTop_2019_LOD0.glb",
+      "Blender_import_succeeded": true,
+      "triangle_instances": 104444,
+      "expected_triangles": 104444,
+      "dimension_residual_m": 0.0,
+      "dimensions_blender_m": [
+        3.914858102798462,
+        1.9824835062026978,
+        1.2360395789146423
+      ],
+      "hubs": {
+        "Hub_FL_LOD0": [
+          1.1699999570846558,
+          0.7475000023841858,
+          0.3081499934196472
+        ],
+        "Hub_FR_LOD0": [
+          1.1699999570846558,
+          -0.7475000023841858,
+          0.3081499934196472
+        ],
+        "Hub_RL_LOD0": [
+          -1.1399999856948853,
+          0.7524999976158142,
+          0.3081499934196472
+        ],
+        "Hub_RR_LOD0": [
+          -1.1399999856948853,
+          -0.7524999976158142,
+          0.3081499934196472
+        ]
+      },
+      "maximum_hub_residual_m": 0.0,
+      "material_names": [
+        "Roadster_Opaque_Palette",
+        "glass",
+        "lamp_cover"
+      ],
+      "pass": true
+    },
+    {
+      "file": "Roadster_SoftTop_2019_LOD0_with_UCX.fbx",
+      "Blender_import_succeeded": true,
+      "triangle_instances": 104444,
+      "expected_triangles": 104444,
+      "dimension_residual_m": 0.0,
+      "dimensions_blender_m": [
+        3.914858102798462,
+        1.9824835062026978,
+        1.2360395789146423
+      ],
+      "hubs": {
+        "Hub_FL_LOD0": [
+          1.1699998378753662,
+          0.7475001215934753,
+          0.3081499934196472
+        ],
+        "Hub_FR_LOD0": [
+          1.1700000762939453,
+          -0.7474998831748962,
+          0.3081499934196472
+        ],
+        "Hub_RL_LOD0": [
+          -1.1400001049041748,
+          0.7524998784065247,
+          0.3081499934196472
+        ],
+        "Hub_RR_LOD0": [
+          -1.1399998664855957,
+          -0.7525001168251038,
+          0.3081499934196472
+        ]
+      },
+      "maximum_hub_residual_m": 1.1920928955078125e-07,
+      "material_names": [
+        "Roadster_Opaque_Palette",
+        "glass",
+        "lamp_cover"
+      ],
+      "pass": true
+    },
+    {
+      "file": "Roadster_SoftTop_2019_LOD1.fbx",
+      "Blender_import_succeeded": true,
+      "triangle_instances": 43493,
+      "expected_triangles": 43493,
+      "dimension_residual_m": 0.0,
+      "dimensions_blender_m": [
+        3.91537868976593,
+        1.9819746017456055,
+        1.2357329726219177
+      ],
+      "hubs": {
+        "Hub_FL_LOD1": [
+          1.1699998378753662,
+          0.7475001215934753,
+          0.3081499934196472
+        ],
+        "Hub_FR_LOD1": [
+          1.1700000762939453,
+          -0.7474998831748962,
+          0.3081499934196472
+        ],
+        "Hub_RL_LOD1": [
+          -1.1400001049041748,
+          0.7524998784065247,
+          0.3081499934196472
+        ],
+        "Hub_RR_LOD1": [
+          -1.1399998664855957,
+          -0.7525001168251038,
+          0.3081499934196472
+        ]
+      },
+      "maximum_hub_residual_m": 1.1920928955078125e-07,
+      "material_names": [
+        "Roadster_Opaque_Palette",
+        "glass",
+        "lamp_cover"
+      ],
+      "pass": true
+    },
+    {
+      "file": "Roadster_SoftTop_2019_LOD1.glb",
+      "Blender_import_succeeded": true,
+      "triangle_instances": 43493,
+      "expected_triangles": 43493,
+      "dimension_residual_m": 0.0,
+      "dimensions_blender_m": [
+        3.91537868976593,
+        1.9819746017456055,
+        1.2357329726219177
+      ],
+      "hubs": {
+        "Hub_FL_LOD1": [
+          1.1699999570846558,
+          0.7475000023841858,
+          0.3081499934196472
+        ],
+        "Hub_FR_LOD1": [
+          1.1699999570846558,
+          -0.7475000023841858,
+          0.3081499934196472
+        ],
+        "Hub_RL_LOD1": [
+          -1.1399999856948853,
+          0.7524999976158142,
+          0.3081499934196472
+        ],
+        "Hub_RR_LOD1": [
+          -1.1399999856948853,
+          -0.7524999976158142,
+          0.3081499934196472
+        ]
+      },
+      "maximum_hub_residual_m": 0.0,
+      "material_names": [
+        "Roadster_Opaque_Palette",
+        "glass",
+        "lamp_cover"
+      ],
+      "pass": true
+    },
+    {
+      "file": "Roadster_SoftTop_2019_LOD2.fbx",
+      "Blender_import_succeeded": true,
+      "triangle_instances": 15377,
+      "expected_triangles": 15377,
+      "dimension_residual_m": 0.0,
+      "dimensions_blender_m": [
+        3.915898561477661,
+        1.986107587814331,
+        1.235452950000763
+      ],
+      "hubs": {
+        "Hub_FL_LOD2": [
+          1.1699998378753662,
+          0.7475001215934753,
+          0.3081499934196472
+        ],
+        "Hub_FR_LOD2": [
+          1.1700000762939453,
+          -0.7474998831748962,
+          0.3081499934196472
+        ],
+        "Hub_RL_LOD2": [
+          -1.1400001049041748,
+          0.7524998784065247,
+          0.3081499934196472
+        ],
+        "Hub_RR_LOD2": [
+          -1.1399998664855957,
+          -0.7525001168251038,
+          0.3081499934196472
+        ]
+      },
+      "maximum_hub_residual_m": 1.1920928955078125e-07,
+      "material_names": [
+        "Roadster_Opaque_Palette",
+        "glass",
+        "lamp_cover"
+      ],
+      "pass": true
+    },
+    {
+      "file": "Roadster_SoftTop_2019_LOD2.glb",
+      "Blender_import_succeeded": true,
+      "triangle_instances": 15377,
+      "expected_triangles": 15377,
+      "dimension_residual_m": 0.0,
+      "dimensions_blender_m": [
+        3.915898561477661,
+        1.986107587814331,
+        1.235452950000763
+      ],
+      "hubs": {
+        "Hub_FL_LOD2": [
+          1.1699999570846558,
+          0.7475000023841858,
+          0.3081499934196472
+        ],
+        "Hub_FR_LOD2": [
+          1.1699999570846558,
+          -0.7475000023841858,
+          0.3081499934196472
+        ],
+        "Hub_RL_LOD2": [
+          -1.1399999856948853,
+          0.7524999976158142,
+          0.3081499934196472
+        ],
+        "Hub_RR_LOD2": [
+          -1.1399999856948853,
+          -0.7524999976158142,
+          0.3081499934196472
+        ]
+      },
+      "maximum_hub_residual_m": 0.0,
+      "material_names": [
+        "Roadster_Opaque_Palette",
+        "glass",
+        "lamp_cover"
+      ],
+      "pass": true
+    }
+  ]
+}

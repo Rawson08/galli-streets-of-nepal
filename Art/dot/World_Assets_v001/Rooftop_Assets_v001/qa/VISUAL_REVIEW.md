@@ -1,0 +1,9 @@
+# Actual-export visual review — 2026-10-15
+
+PASS for this illustrative template release. Both final 1600 x 1600 overview sheets were opened and inspected, covering all thirteen LOD0/LOD1 pairs. The individual clothes-line LOD0 render was also opened to check the five dark sagging cords. The final sheet shows all five cords in both levels, complete framing without clipped column tops, solid concrete caps/stubs, inset rebar cages, seated-lid blue/white tanks, a collector/tank heater on supports, an open mono-pitch canopy, and a concave dish/feed assembly.
+
+Expected LOD changes are visible: removed column/cap bevels, fewer cage ties/facets, absent collector mullions and coarser tank facets, absent fine tank grip ribs, simplified flat canopy sheet, fewer dish facets and fewer cord segments. Paired camera framing is held constant per asset. Cells are individually fitted, so their displayed scale is not a cross-asset physical comparison.
+
+Final canopy exports were rendered again after moving the origin to the actual low roof corner. Its legs extend below Z=0; the manifest and README give the 2.26 m ground-placement offset. All geometry remains at identity transform. The saved blend was reopened and all 26 mesh pivots, identity transforms and bounds verified. Three read-only source reference hashes remain unchanged. Tank LOD0 triangle geometry fingerprints match the chosen v006 reference; both tank levels preserve its full envelope.
+
+All 26 previews are CPU Cycles renders of actual individual GLBs. No photographs, downloaded assets, GPU rendering, Unreal, UE import or runtime review was used. Geometry consists of intersecting/touching closed component shells rather than engineering/CSG assemblies. Tiny elements remain distance-sensitive. No collision, lightmap UV or performance certification is claimed.

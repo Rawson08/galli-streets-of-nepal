@@ -1,0 +1,28 @@
+// Fewer triangles without tearing: half-edge collapse with error quadrics, where loose edges of separate panels that lie close may also be joined.
+// in: X points (nv*3, welded: id), corner attributes, T [{v:[3 point ids], a:[3 corner ids], k:picture, w:weight}]; tile(k)->[u0,v0,u1,v1]
+export function qem(T,X,attr,want,o={}){const{N,U,key,box,gap=.012,edgeW=3,paintW=1.5,cutW=.15,openFull}=o;const np=X.length/3,Q=new Float64Array(np*10),VT=Array.from({length:np},()=>null),ver=new Uint32Array(np),dead=new Uint8Array(np);
+  const p=i=>[X[i*3],X[i*3+1],X[i*3+2]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],len=a=>Math.hypot(...a);
+  const add=(i,n,d,w)=>{const q=i*10,[a,b,c]=n;Q[q]+=w*a*a;Q[q+1]+=w*a*b;Q[q+2]+=w*a*c;Q[q+3]+=w*a*d;Q[q+4]+=w*b*b;Q[q+5]+=w*b*c;Q[q+6]+=w*b*d;Q[q+7]+=w*c*c;Q[q+8]+=w*c*d;Q[q+9]+=w*d*d};
+  const err=(i,x,y,z)=>{const q=i*10;return Q[q]*x*x+2*Q[q+1]*x*y+2*Q[q+2]*x*z+2*Q[q+3]*x+Q[q+4]*y*y+2*Q[q+5]*y*z+2*Q[q+6]*y+Q[q+7]*z*z+2*Q[q+8]*z+Q[q+9]};
+  const norm=(a,b,c)=>cr(sub(b,a),sub(c,a));let live=0;const E=new Map;
+  T.forEach((t,ti)=>{t.on=true;live++;for(const v of t.v)(VT[v]??=[]).push(ti);const[a,b,c]=t.v.map(p),n=norm(a,b,c),l=len(n)||1e-12,u=n.map(x=>x/l);t.n=u;const w=(l/2*t.w+1e-7)/3;for(const v of t.v)add(v,u,-dot(u,a),w);for(let k=0;k<3;k++){const x=t.v[k],y=t.v[(k+1)%3],s=x<y?x*np+y:y*np+x;(E.get(s)||E.set(s,[]).get(s)).push([ti,k])}});
+  const loose=new Uint8Array(np);
+  for(const[s,l]of E){let w=0;if(l.length===1)w=openFull&&!openFull.has(s)?cutW:edgeW;else{const ks=new Set(l.map(([ti,k])=>T[ti].m));if(ks.size>1)w=new Set(l.map(([ti])=>T[ti].c)).size>1?paintW:paintW*.35}if(!w)continue;for(const[ti,k]of l){const t=T[ti],x=t.v[k],y=t.v[(k+1)%3],e=sub(p(y),p(x)),L=len(e);if(L<1e-9)continue;const n=cr(e,t.n),q=len(n)||1,u=n.map(v=>v/q);const d=-dot(u,p(x)),W=w*L*L*.5*Math.min(1,t.w+.1);add(x,u,d,W);add(y,u,d,W);if(l.length===1)loose[x]=loose[y]=1}}
+  const H=[],push=e=>{let i=H.length;H.push(e);while(i){const q=i-1>>1;if(H[q][0]<=e[0])break;H[i]=H[q];i=q}H[i]=e},pop=()=>{const r=H[0],e=H.pop();if(H.length){let i=0;for(;;){let c=2*i+1;if(c>=H.length)break;if(c+1<H.length&&H[c+1][0]<H[c][0])c++;if(H[c][0]>=e[0])break;H[i]=H[c];i=c}H[i]=e}return r};
+  const near=Array.from({length:np},()=>null);{const g=new Map,c=i=>[0,1,2].map(k=>Math.floor(X[i*3+k]/gap));for(let i=0;i<np;i++)if(loose[i]){const s=c(i).join();(g.get(s)||g.set(s,[]).get(s)).push(i)}for(let i=0;i<np;i++)if(loose[i]){const q=c(i);for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)for(let d=-1;d<2;d++)for(const j of g.get((q[0]+a)+','+(q[1]+b)+','+(q[2]+d))||[])if(j!==i&&(X[i*3]-X[j*3])**2+(X[i*3+1]-X[j*3+1])**2+(X[i*3+2]-X[j*3+2])**2<gap*gap)(near[i]??=new Set).add(j)}}
+  const cost=(u,v)=>{const x=X[v*3],y=X[v*3+1],z=X[v*3+2];let e=Math.max(0,err(u,x,y,z))+1e-12;const P=[x,y,z];for(const ti of VT[u]){const t=T[ti];if(!t.on||t.v.includes(v))continue;const q=t.v.map(i=>i===u?P:p(i)),n=norm(...q),l=len(n);if(l<1e-10)continue;const c=dot(n,t.n)/l;if(c<.15)return 1e9;e+=l/2*t.w*(1-c)*2.5e-4;const a=len(sub(q[1],q[0]))+len(sub(q[2],q[1]))+len(sub(q[0],q[2]));if(l/(a*a)<.002)e+=l*1e-5+1e-9}return e};
+  const nb=u=>{const s=new Set;for(const ti of VT[u])if(T[ti].on)for(const v of T[ti].v)if(v!==u)s.add(v);if(near[u])for(const v of near[u])if(!dead[v]&&v!==u)s.add(v);return s};
+  const queue=u=>{let b=1e9,bv=-1;for(const v of nb(u)){const c=cost(u,v);if(c<b){b=c;bv=v}}if(bv>=0&&b<1e9)push([b,u,bv,ver[u],ver[bv]])};
+  for(let u=0;u<np;u++)if(VT[u])queue(u);else dead[u]=1;
+  let last=0;while(live>want&&H.length){const[c,u,v,a,b]=pop();if(dead[u]||ver[u]!==a)continue;if(dead[v]||ver[v]!==b){queue(u);continue}last=c;
+    // corners of v by paint, for the triangles that now end there
+    const at=[];for(const ti of VT[v])if(T[ti].on){const t=T[ti];at.push([t.m,t.a[t.v.indexOf(v)]])}const pv=p(v);
+    for(const ti of VT[u]){const t=T[ti];if(!t.on)continue;if(t.v.includes(v)){t.on=false;live--;continue}const k=t.v.indexOf(u),ca=t.a[k];let bd=.35,ba=null;for(const[m,x]of at)if(m===t.m){const d=dot([0,1,2].map(j=>N[ca*3+j]),[0,1,2].map(j=>N[x*3+j])),du=t.k?Math.hypot(U[ca*2]-U[x*2],U[ca*2+1]-U[x*2+1]):0;const uv=t.k?uvAt(t,pv):null,q=t.k?1-Math.min(1,Math.hypot(uv[0]-U[x*2],uv[1]-U[x*2+1])*20/(1)):1;if(d>.35&&q>0&&d*q>bd){bd=d*q;ba=x}}
+      if(ba===null)ba=attr(ca,t.k?uvAt(t,pv):null,t.k);t.a[k]=ba;t.v[k]=v;const n=norm(...t.v.map(p)),l=len(n);if(l<1e-10){t.on=false;live--;continue}VT[v].push(ti)}
+    for(let j=0;j<10;j++)Q[v*10+j]+=Q[u*10+j];if(near[u])for(const x of near[u])if(x!==v&&!dead[x]){(near[v]??=new Set).add(x);(near[x]??=new Set).add(v)}
+    dead[u]=1;ver[v]++;VT[v]=[...new Set(VT[v])].filter(t=>T[t].on);if(!VT[v].length){dead[v]=1;continue}
+    // pieces shrunk to a needle or doubled up go
+    const seen=new Map;for(const ti of VT[v]){const s=[...T[ti].v].sort((a,b)=>a-b).join();if(seen.has(s)){const q=T[seen.get(s)];if(q.m===T[ti].m||T[ti].w<q.w){T[ti].on=false;live--}}else seen.set(s,ti)}VT[v]=VT[v].filter(t=>T[t].on);if(!VT[v].length){dead[v]=1;continue}
+    for(const x of nb(v)){ver[x]++;}for(const x of nb(v))queue(x);queue(v)}
+  function uvAt(t,q){const[a,b,c]=t.v.map(p),e=sub(b,a),f=sub(c,a),d=sub(q,a),ee=dot(e,e),ef=dot(e,f),ff=dot(f,f),de=dot(d,e),df=dot(d,f),D=ee*ff-ef*ef||1e-12,s=(ff*de-ef*df)/D,r=(ee*df-ef*de)/D,g=j=>U[t.a[0]*2+j]+s*(U[t.a[1]*2+j]-U[t.a[0]*2+j])+r*(U[t.a[2]*2+j]-U[t.a[0]*2+j]);const[x0,y0,x1,y1]=box(t.k);return[Math.max(x0,Math.min(x1,g(0))),Math.max(y0,Math.min(y1,g(1)))]}
+  return{T:T.filter(t=>t.on),last}}

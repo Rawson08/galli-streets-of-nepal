@@ -1,0 +1,86 @@
+// Riding and driving poses, worked out once: hips on the seat, hands on the bars, feet on the pegs. Metres, +z ahead, +x to the left of the rider.
+import * as THREE from 'three';
+import {SPECS} from './specs.js';
+import {roll,getUp} from './moves/falls.js';
+import {HIP,BODY,SPINE,HEAD,HAND,ELB,FING,FOOT,KNEE,FP,FY,CHEST} from './moves/nums.js';
+const V=THREE.Vector3,Q=THREE.Quaternion,X=new V(1,0,0),Y=new V(0,1,0),PAR=[-1,0,1,2,3,4,3,6,7,8,9,0,11,12,13,3,15,16,17,18,0,20,21,22];
+const KIDS=PAR.map((_,i)=>{const o=[];for(let k=i;k<24;k++){let j=k;while(j>i)j=PAR[j];if(j===i)o.push(k)}return o});
+// seat = top of the saddle [forward, up], back = pillion's place, grip = [half width, up, forward], peg = [half width, up, forward]
+export const TWO={bike:{seat:[-.29,.90],back:[-.55,.70],grip:[.2,.95,.16],lean:.18,crank:[-.09,.29,.16],peg:[.12,.29,-.09],bpeg:[.2,.3,-.45]},
+ scooter:{seat:[-.2,.75],back:[-.5,.77],grip:[.25,.95,.29],lean:.02,peg:[.13,.27,.2],bpeg:[.2,.33,-.28]},
+ Scooter2:{seat:[-.2,.77],back:[-.5,.79],grip:[.25,.98,.3],lean:.03,peg:[.15,.25,.15],bpeg:[.2,.33,-.28]},
+ Pulsar135:{seat:[-.2,.84],back:[-.56,.93],grip:[.34,1.01,.36],lean:.16,peg:[.2,.33,-.1],bpeg:[.21,.42,-.42]},
+ TVS_Apache:{seat:[-.3,.85],back:[-.64,.92],grip:[.37,1.06,.27],lean:.15,peg:[.2,.33,-.14],bpeg:[.21,.42,-.46]},
+ FZ16:{seat:[-.26,.79],back:[-.58,.86],grip:[.3,1.0,.32],lean:.14,peg:[.2,.31,-.1],bpeg:[.21,.4,-.42]},
+ RX100:{seat:[-.32,.86],back:[-.64,.87],grip:[.31,1.03,.31],lean:.08,peg:[.2,.33,-.1],bpeg:[.21,.36,-.45]}};
+// three-wheelers: the driver in front, passengers behind
+export const THREEW={AutoRickshaw:{seat:[.05,.57],grip:[.22,.93,.5],peg:[.14,.3,.62],bench:[-.55,.57],n:2},TukTuk:{seat:[.15,.61],grip:[.22,.96,.6],peg:[.14,.32,.72],bench:[-.5,.62],n:2}};
+// face = the bench behind the driver, on it one looks back. [ahead, up]; w = how far from the middle one sits
+THREEW.ERick=THREEW.ERick2={seat:[.30,.865],grip:[.29,1.30,.80],peg:[.15,.375,.88],bench:[-1.27,.87],face:[-.24,.87],n:6,w:.33,floor:.44};THREEW.ERick3={seat:[.24,.655],grip:[.28,1.09,.71],peg:[.14,.235,.80],bench:[-1.06,.655],face:[-.17,.655],n:4,w:.21,floor:.30};for(const k of['Open','Box','Cage','Tarp'])THREEW['ELoad'+k]={...THREEW.ERick,face:null,n:0};
+// cars, vans and buses: the numbers of the driver's seat come from specs.js [ahead, up, to the right]
+export const CAB={};for(const[k,v]of Object.entries(SPECS))if(!v.two&&!THREEW[k]&&v.seat?.h&&!v.seat.hide)CAB[k]={...v.seat};
+if(CAB.IndianBus){CAB.IndianBus.rows=[];for(let i=0;i<8;i++)for(const x of[-.82,-.42,.42,.82])CAB.IndianBus.rows.push([-1.1-i*.95,x])}
+if(CAB.CoachA){CAB.CoachA.rows=[];CAB.CoachA.oy=.53;for(let i=0;i<10;i++)for(const x of[-.963,-.485,.485,.963])CAB.CoachA.rows.push([3.27-i*.93,x])}
+if(CAB.MidiBus){CAB.MidiBus.rows=[];CAB.MidiBus.oy=.36;for(let i=0;i<6;i++)for(const x of[-.82,-.42,.42,.82])CAB.MidiBus.rows.push([1.2-i*.735,x])}
+const q=new Q,v1=new V,v2=new V;
+const turn=(A,i,r)=>{for(const k of KIDS[i])A.q[k].premultiply(r)};
+const aim=(A,i,c,d)=>{q.setFromUnitVectors(v1.copy(A.p[c]).sub(A.p[i]).normalize(),d);turn(A,i,q);};
+function limb(A,s,a,b,c,T,hint){const l1=A.loc[s][b].length(),l2=A.loc[s][c].length(),t=T.clone().sub(A.p[a]),d=Math.min(l1+l2-.004,Math.max(.08,t.length()));t.normalize();const h=hint.clone().addScaledVector(t,-hint.dot(t)).normalize(),ca=Math.max(-1,Math.min(1,(l1*l1+d*d-l2*l2)/(2*l1*d))),k=t.clone().multiplyScalar(ca*l1).addScaledVector(h,Math.sqrt(1-ca*ca)*l1),e=t.multiplyScalar(d).sub(k).normalize();aim(A,a,b,k.normalize());A.chain(s,a+1);aim(A,b,c,e);A.chain(s,a+1)}
+// hip [x,up,forward], lean of the back, hands, feet; yaw turns the whole body (side-saddle)
+function sit(A,s,o){const yaw=o.yaw||0,d=o.lean||0;if(yaw)turn(A,0,q.setFromAxisAngle(Y,yaw).clone());const ax=X.clone().applyAxisAngle(Y,yaw);
+  // upright first: take the chair's own backward lean out, then lean as wanted
+  const up=A.p[4].clone().sub(A.p[0]).normalize(),f=new V(0,0,1).applyAxisAngle(Y,yaw),now=Math.atan2(up.dot(f),up.y);turn(A,0,q.setFromAxisAngle(ax,-now+d*.45).clone());turn(A,1,q.setFromAxisAngle(ax,d*.3).clone());turn(A,2,q.setFromAxisAngle(ax,d*.35).clone());
+  turn(A,5,q.copy(A.q[5]).multiply(A.rest[s][5].q.clone().invert()).invert().premultiply(new Q().setFromAxisAngle(ax,(o.look||0))).premultiply(new Q()).clone());if(yaw)turn(A,5,q.setFromAxisAngle(Y,yaw*.45).clone());
+  A.p[0].set(...o.hip);A.chain(s);
+  for(const[m,th,sh,ft,toe,ua,fa,ha,fi]of[[1,11,12,13,14,7,8,9,10],[-1,20,21,22,23,16,17,18,19]]){const F=o.feet(m);limb(A,s,th,sh,ft,new V(...F),new V(...(o.knee?o.knee(m):[m*.25,.3,1])));
+    for(const k of[ft,toe]){A.q[k].copy(A.rest[s][k].q);if(yaw)A.q[k].premultiply(q.setFromAxisAngle(Y,yaw));if(o.tip)A.q[k].premultiply(q.setFromAxisAngle(ax,o.tip))}A.chain(s);
+    const H=o.hands(m);limb(A,s,ua,fa,ha,new V(...H),new V(...(o.elbow?o.elbow(m):[m*.55,-1,-.35])));const n=o.fing?new V(...o.fing(m)).normalize():new V(-m*.1,-.25,1).normalize();aim(A,ha,fi,n);A.chain(s);if(!o.flat)turn(A,fi,q.setFromAxisAngle(ax,1.05).clone());A.chain(s)}}
+const arms=(A,s,m,p,e,f)=>{const[ua,fa,ha,fi]=m>0?[7,8,9,10]:[16,17,18,19];limb(A,s,ua,fa,ha,p,e);aim(A,ha,fi,f.normalize());A.chain(s)},stickHand=(A,s,z)=>{const k=A.leg[s]/.8;arms(A,s,-1,new V(-.25*k,.87*k,z*k),new V(-1,-.4,-.7),new V(.05,-.35,1))};
+// walks with something else to do for the arms: [name, which walk, what the arms do]
+export const walks=()=>[
+  ['walkBehind','slow',(A,s,t)=>{const k=A.leg[s]/.8;for(const m of[1,-1])arms(A,s,m,new V(-m*.02,A.p[0].y+(.05+.012*m)*k,A.p[0].z-.19*k),new V(m,.1,-.8),new V(-m,-.5,.05))}],
+  ['walkStick','slow',(A,s,t)=>stickHand(A,s,.2+.11*Math.sin(t*6.28319))],
+  ['walkHead','slow',(A,s,t)=>{const k=A.leg[s]/.8,h=A.p[5];arms(A,s,-1,new V(h.x-.17*k,h.y+.2*k,h.z+.05*k),new V(-1,.1,.3),new V(.5,.8,.1))}]];
+const FALLN=30;export const FALL=1.7,BACK=1.45,REC={at:null};
+export function poses(){const L=[];
+  for(const[k,b]of Object.entries(TWO)){const hip=[0,b.seat[1]+.095,b.seat[0]],hands=m=>[m*b.grip[0],b.grip[1]+.035,b.grip[2]-.085],base={hip,lean:b.lean,look:b.lean*.2,hands};
+    const foot=(m,x)=>[m*x[0],x[1]+.115,x[2]-.1],w=k==='bike'?.1:.32;
+    if(b.crank)L.push([k,12,(A,s,t)=>sit(A,s,{...base,knee:m=>[m*.1,.2,1],feet:m=>{const a=t*6.28319+(m>0?0:Math.PI);return[m*.115,b.crank[1]+Math.cos(a)*b.crank[2]+.105,b.crank[0]+Math.sin(a)*b.crank[2]-.09]}})]);
+    else L.push([k,1,(A,s)=>sit(A,s,{...base,knee:m=>[m*w,.2,1],feet:m=>foot(m,b.peg)})]);
+    // waiting: the left foot is on the road
+    L.push([k+'_stop',1,(A,s)=>sit(A,s,{...base,lean:b.lean*.6,knee:m=>[m*.5,.1,1],feet:m=>m>0?[.27,.095,b.seat[0]+.16]:foot(m,b.peg)})]);
+    // on the horn: the thumb reaches in, the elbow comes out, the head goes up
+    L.push([k+'_horn',1,(A,s)=>sit(A,s,{...base,lean:b.lean*.6,look:-.12,elbow:m=>m>0?[1,-.5,-.35]:[m*.55,-1,-.35],hands:m=>[m*b.grip[0]-(m>0?.035:0),b.grip[1]+.035,b.grip[2]-.085],knee:m=>[m*.5,.1,1],feet:m=>m>0?[.27,.095,b.seat[0]+.16]:foot(m,b.peg)})]);
+    const bh=[0,b.back[1]+.095,b.back[0]];
+    L.push([k+'_back',1,(A,s)=>sit(A,s,{hip:bh,lean:.06,hands:m=>[m*.13,bh[1]+.12,bh[2]+.33],flat:1,fing:m=>[-m*.15,-.35,1],knee:m=>[m*.5,.25,1],feet:m=>foot(m,b.bpeg)})]);
+    L.push([k+'_side',1,(A,s)=>sit(A,s,{hip:[.02,bh[1],bh[2]+.03],yaw:Math.PI/2,lean:.02,flat:1,hands:m=>m>0?[.3,bh[1]+.1,bh[2]-.02]:[.16,bh[1]+.13,bh[2]+.17],fing:m=>[1,-.3,m*.3],elbow:m=>[-.3,-1,-m*.55],knee:()=>[1,.4,0],feet:m=>[.4+(m>0?.05:0),bh[1]-.62,bh[2]+.02-m*.09]})])}
+  for(const[k,b]of Object.entries(THREEW)){const hip=[0,b.seat[1]+.095,b.seat[0]];L.push([k,1,(A,s)=>sit(A,s,{hip,lean:.05,hands:m=>[m*b.grip[0],b.grip[1]+.035,b.grip[2]-.085],knee:m=>[m*.4,.5,1],feet:m=>[m*b.peg[0],b.peg[1]+.095,b.peg[2]-.05]})]);
+    const h=[0,b.bench[1]+.095,b.bench[0]];L.push([k+'_back',1,(A,s)=>sit(A,s,{hip:h,lean:-.08,flat:1,hands:m=>[m*.12,h[1]+.12,h[2]+.32],fing:m=>[-m*.2,-.3,1],knee:m=>[m*.15,.6,1],feet:m=>[m*.11,b.floor?b.floor+.095:Math.max(.42,h[1]-.38),h[2]+.5]})])}
+  for(const[k,b]of Object.entries(CAB)){const n=1/(b.s||1),h=[0,b.h[1]*n,b.h[0]*n],lean=Math.max(-.3,b.lean||0);L.push([k,1,(A,s)=>sit(A,s,{hip:h,lean,look:-lean*.5,hands:m=>[m*b.g[2]*n,b.g[1]*n+.02,b.g[0]*n-.09],knee:m=>[m*.35,.8,1],feet:m=>[m*b.f[2]*n,b.f[1]*n,b.f[0]*n]})]);
+    L.push([k+'_horn',1,(A,s)=>sit(A,s,{hip:h,lean:lean+.10,look:-lean*.5-.1,hands:m=>m>0?[b.g[2]*n,b.g[1]*n+.02,b.g[0]*n-.09]:[-.01,b.g[1]*n-.02,b.g[0]*n-.07],elbow:m=>m>0?[.55,-1,-.35]:[-1,-.3,-.2],knee:m=>[m*.35,.8,1],feet:m=>[m*b.f[2]*n,b.f[1]*n,b.f[0]*n]})]);
+    L.push([k+'_ride',1,(A,s)=>sit(A,s,{hip:h,lean:lean*.8,look:-lean*.4,flat:1,hands:m=>[m*.12,h[1]+.13,h[2]+.3],fing:m=>[-m*.2,-.3,1],knee:m=>[m*.15,.8,1],feet:m=>[m*.12,b.f[1]*n,h[2]+Math.max(.5,(b.f[0]-b.h[0])*n*.9)]})])}
+  // standing gestures, built on the first moment of standing still: hands together, and an officer directing traffic
+  const stand=(A,s,o)=>{A.p[0].y-=0;for(const[m,ua,fa,ha,fi]of[[1,7,8,9,10],[-1,16,17,18,19]]){const h=o.hands(m,A.p[3],s);if(!h)continue;limb(A,s,ua,fa,ha,h.p,h.e);aim(A,ha,fi,h.f);A.chain(s)}};
+  L.push(['namaste',14,(A,s,t)=>{const b=Math.sin(Math.min(1,t*1.25)*Math.PI)*.3;turn(A,2,q.setFromAxisAngle(X,b*.4).clone());turn(A,4,q.setFromAxisAngle(X,b).clone());A.chain(s);const k=A.leg[s]/.8;stand(A,s,{hands:(m,c)=>({p:new V(m*.028*k,c.y-.06*k,c.z+.2*k),e:new V(m*1,-.5,-.15),f:new V(-m*.1,1,.2).normalize()})})},7,'idle']);
+  L.push(['direct',40,(A,s,t)=>{const w=t<.5?1:0,u=Math.sin(t*2*Math.PI*4)*.5+.5,look=Math.sin(t*6.28319)*.7;turn(A,4,q.setFromAxisAngle(Y,look).clone());A.chain(s);stand(A,s,{hands:(m,c)=>{const stop=(m>0)===(w>0),a=stop?0:u;return stop?{p:new V(m*.42,c.y+.3,c.z+.3),e:new V(m,-.5,-.2),f:new V(0,1,-.12).normalize()}:{p:new V(m*(.62-.3*a),c.y-.02+.12*a,c.z+.12+.2*a),e:new V(m*.6,-1,-.1),f:new V(m*(1-1.6*a),.25+a*.4,.25).normalize()}}})},7,'idle']);
+  // filming with the phone held up in front of the face; pushing with both hands; clapping
+  L.push(['film',24,(A,s,t)=>{const u=Math.sin(t*6.28319),k=A.leg[s]/.8;turn(A,4,q.setFromAxisAngle(Y,u*.05).clone());A.chain(s);stand(A,s,{hands:(m,c)=>m>0?null:{p:new V(.0*k+u*.012,c.y+.13*k+u*.006,c.z+.36*k),e:new V(-.8,-1,-.1),f:new V(.05,1,-.05).normalize()}})},8,'idle']);
+  L.push(['push',20,(A,s,t)=>{const u=.5+.5*Math.sin(t*6.28319),k=A.leg[s]/.8;turn(A,1,q.setFromAxisAngle(X,.22+.1*u).clone());turn(A,2,q.setFromAxisAngle(X,.12).clone());turn(A,4,q.setFromAxisAngle(X,-.2).clone());A.chain(s);stand(A,s,{hands:(m,c)=>({p:new V(m*.2*k,c.y-.12*k,c.z+(.36+.07*u)*k),e:new V(m,-.8,-.3),f:new V(-m*.1,.9,.4).normalize()})})},14,'idle']);
+  L.push(['clap',16,(A,s,t)=>{const u=Math.abs(Math.sin(t*6.28319*2)),k=A.leg[s]/.8;stand(A,s,{hands:(m,c)=>({p:new V(m*(.035+.13*u)*k,c.y+.0*k,c.z+.27*k),e:new V(m,-.7,-.1),f:new V(-m*.35,.75,.55).normalize()})})},16,'idle']);
+  // sweeping the front of a shop with a short grass broom, bent over, the other hand on the back
+  L.push(['sweep',30,(A,s,t)=>{const u=Math.sin(t*6.28319),k=A.leg[s]/.8;turn(A,0,q.setFromAxisAngle(X,.22).clone());turn(A,1,q.setFromAxisAngle(X,.38).clone());turn(A,2,q.setFromAxisAngle(X,.25).clone());turn(A,4,q.setFromAxisAngle(X,-.3).clone());A.chain(s);for(const[m,th,sh,ft]of[[1,11,12,13],[-1,20,21,22]])limb(A,s,th,sh,ft,new V(m*.13*k,.1*k,(m>0?.12:-.14)*k),new V(m*.2,.2,1));for(const i of[13,14,22,23])A.q[i].copy(A.rest[s][i].q);A.chain(s);
+    stand(A,s,{hands:(m,c)=>m>0?{p:new V(.1*k,A.p[0].y+.2*k,A.p[0].z-.1*k),e:new V(1,.2,-.6),f:new V(-.8,.1,-.3).normalize()}:{p:new V((-.12+u*.2)*k,(.62+.02*u*u)*k,(.5+.03*u)*k),e:new V(-1,.2,-.2),f:new V(u*.15,-.75,.6).normalize()}})},22,'idle']);
+  // sitting on a doorstep: hip .30 m up, arms on the knees, the feet on the ground in front
+  L.push(['sitStep',24,(A,s,t)=>{const u=Math.sin(t*6.28319),k=A.leg[s]/.8;sit(A,s,{hip:[0,.395,0],lean:.32+.02*u,look:-.12+.07*u,flat:1,hands:m=>[m*.1,.47*k+.02,.40],fing:m=>[-m*.6,-.55,.6],knee:m=>[m*.3,.9,1],feet:m=>[m*.13,.095,.44+m*.03]})},5]);
+  // leaning on a stick
+  L.push(['stick',30,(A,s,t)=>{const u=Math.sin(t*6.28319);turn(A,1,q.setFromAxisAngle(X,.07+.01*u).clone());turn(A,4,q.setFromAxisAngle(Y,u*.25).clone());A.chain(s);stickHand(A,s,.17)},6,'idle']);
+  // falling off a bike as the player does it: the same numbers (moves/falls.js), first the roll, then lying and getting up. FALL seconds in all; fallenB = thrown off backwards.
+  // Written by hand at first; once the recorded moves are there (REC.at), friend.js has these rows worked out again
+  const p=new Float32Array(60),at=(o,m,z)=>new V(p[o+(m>0?0:3)],p[o+1+(m>0?0:3)],p[o+2+(m>0?0:3)]).multiplyScalar(z),ey=new THREE.Euler,eu=(x,y,z)=>new Q().setFromEuler(ey.set(x,y,z,'YXZ'));
+  for(const back of[false,true])L.push([back?'fallenB':'fallen',FALLN,(A,s,t)=>{const u=Math.min(1,t*FALLN/(FALLN-1)),z=A.leg[s]/A.leg[0],rec=REC.at;if(rec)rec(p,u,back);else if(u<.53)roll(p,u/.53);else getUp(p,(u-.53)/.47);
+    const R=eu(p[BODY],p[BODY+1],p[BODY+2]);turn(A,0,R);
+    if(rec){/* the back bends in the body's own frame, the head is given as it stands in the end */const D=R.clone();for(const k of[1,2,3]){const S=eu(p[SPINE]/3,p[SPINE+1]/3,p[SPINE+2]/3),w=D.clone().multiply(S).multiply(D.clone().invert());turn(A,k,w);D.multiply(S)}const w=eu(p[HEAD],p[HEAD+1],p[HEAD+2]).multiply(D.invert());turn(A,4,new Q().slerp(w,.5));turn(A,5,w.clone().multiply(new Q().slerp(w,.5).invert()))}
+    else{const ax=X.clone().applyQuaternion(R);for(const k of[1,2,3])turn(A,k,q.setFromAxisAngle(ax,p[SPINE]/3).clone());turn(A,4,q.setFromAxisAngle(ax,Math.max(-1,Math.min(1,p[HEAD]-p[BODY]-p[SPINE]))).clone())}
+    A.p[0].set(p[HIP]*z,p[HIP+1]*z,p[HIP+2]*z);A.chain(s);
+    for(const[m,th,sh,ft,toe,ua,fa,ha,fi]of[[1,11,12,13,14,7,8,9,10],[-1,20,21,22,23,16,17,18,19]]){const i=m>0?0:1,c=rec&&p[CHEST+i]>.5,D=c?A.q[3].clone().multiply(A.rest[s][3].q.clone().invert()):null,W=(v,pos)=>c?(v.applyQuaternion(D),pos?v.add(A.p[3]):v):v;limb(A,s,th,sh,ft,at(FOOT,m,z),at(KNEE,m,1));const F=eu(p[FP+i],rec?p[FY+i]:0,0);for(const k of[ft,toe])A.q[k].copy(A.rest[s][k].q).premultiply(F);A.chain(s);limb(A,s,ua,fa,ha,W(at(HAND,m,z),1),W(at(ELB,m,1)));aim(A,ha,fi,W(at(FING,m,1)).normalize());A.chain(s)}},FALLN,'idle']);
+  return L}

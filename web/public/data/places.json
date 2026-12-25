@@ -1,0 +1,145 @@
+[
+ {
+  "id": "traffic_chowk",
+  "name": "Traffic Chowk",
+  "ne": "ट्राफिक चोक",
+  "x": 232,
+  "z": -22,
+  "line": "Shops, buses and horns: the busy middle of Butwal's main market area."
+ },
+ {
+  "id": "bp_chowk",
+  "name": "B.P. Chowk",
+  "ne": "बी.पी. चोक",
+  "x": 126,
+  "z": -24,
+  "line": "Named after B.P. Koirala, the first elected prime minister of Nepal."
+ },
+ {
+  "id": "ram_mandir",
+  "name": "Ram Mandir Line",
+  "ne": "राम मन्दिर लाइन",
+  "x": 182,
+  "z": -76,
+  "line": "Mandir means temple. The street is named after the temple of Ram."
+ },
+ {
+  "id": "amarpath",
+  "name": "Amarpath",
+  "ne": "अमरपथ",
+  "x": 73,
+  "z": -96,
+  "line": "In Nepali, amar means undying and path means road."
+ },
+ {
+  "id": "mahendra_chowk",
+  "name": "Mahendra Chowk",
+  "ne": "महेन्द्र चोक",
+  "x": 151,
+  "z": 368,
+  "line": "A chowk is a place where roads meet. This one has a round island in the middle."
+ },
+ {
+  "id": "jitgadhi",
+  "name": "Jitgadhi Fort",
+  "ne": "जितगढी किल्ला",
+  "x": -427,
+  "z": -179,
+  "line": "Here Nepali soldiers under Ujir Singh Thapa beat back the British army in the war of 1814 to 1816."
+ },
+ {
+  "id": "jama_masjid",
+  "name": "Jama Masjid",
+  "ne": "जामा मस्जिद",
+  "x": -385,
+  "z": -298,
+  "line": "Jama Masjid means Friday mosque: the place for the big prayer of the week."
+ },
+ {
+  "id": "tinau_bridge",
+  "name": "Tinau Bridge",
+  "ne": "तिनाउ पुल",
+  "x": -266,
+  "z": -243,
+  "line": "The Tinau comes down from the hills of Palpa and meets the plains here."
+ },
+ {
+  "id": "hospital_line",
+  "name": "Hospital Line",
+  "ne": "हस्पिटल लाइन",
+  "x": 221,
+  "z": 462
+ },
+ {
+  "id": "bus_park",
+  "name": "Butwal Bus Park",
+  "ne": "बुटवल बस पार्क",
+  "x": 69,
+  "z": 829,
+  "line": "Painted long-distance buses rest here under the shade trees."
+ },
+ {
+  "id": "hospital",
+  "name": "Lumbini Provincial Hospital",
+  "ne": "लुम्बिनी प्रादेशिक अस्पताल",
+  "x": 52,
+  "z": 540,
+  "line": "The big public hospital. In 2024 new blocks were going up behind a long blue fence."
+ },
+ {
+  "id": "fulbari",
+  "name": "Manimukunda Sen Park",
+  "ne": "मणिमुकुन्द सेन उद्यान",
+  "x": -694,
+  "z": -469,
+  "line": "Everybody says Fulbari, the flower garden. Inside are the ruins of a Sen palace."
+ },
+ {
+  "id": "hatbazar",
+  "name": "Hatbazar",
+  "ne": "हाटबजार",
+  "x": -14,
+  "z": -538,
+  "line": "The old market beside Amarpath: vegetables and fruit under tin roofs and blue tarps."
+ },
+ {
+  "id": "kanti",
+  "name": "Kanti Secondary School",
+  "ne": "कान्ति माध्यमिक विद्यालय",
+  "x": 113,
+  "z": -551,
+  "line": "A long cream school with white railings on every floor."
+ },
+ {
+  "id": "city_office",
+  "name": "Butwal City Office",
+  "ne": "बुटवल उपमहानगरपालिका",
+  "x": 1,
+  "z": -693,
+  "line": "The city is run from here, behind a red gate with palms."
+ },
+ {
+  "id": "golpark",
+  "name": "Golpark",
+  "ne": "गोलपार्क",
+  "x": 285,
+  "z": -1142,
+  "line": "The four-lane highway runs into the foot of the Chure hills here."
+ },
+ {
+  "id": "campus",
+  "name": "Butwal Multiple Campus",
+  "ne": "बुटवल बहुमुखी क्याम्पस",
+  "x": 455,
+  "z": -1054,
+  "line": "Students cross a green yard with palms to reach the long open corridors."
+ },
+ {
+  "id": "lions_eye",
+  "name": "Lions Eye Hospital",
+  "ne": "लायन्स आँखा अस्पताल",
+  "x": -523,
+  "z": -306,
+  "line": "Four floors of yellow balconies, just below the highway."
+ }
+]

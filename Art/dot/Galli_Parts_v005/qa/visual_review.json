@@ -1,0 +1,44 @@
+{
+  "review_date_utc": "2026-10-13",
+  "method": "Actual exported joined-mesh Cycles renders inspected with view_image, including the overview and all-pairs sheet containing all 14 source renders. Selected individual close previews were inspected too.",
+  "reviewed_render_files": [
+    "previews/steel_house_door_w1p00_h2p20__LOD0.png",
+    "previews/steel_house_door_w1p00_h2p20__LOD1.png",
+    "previews/wood_house_door_w1p00_h2p20__LOD0.png",
+    "previews/wood_house_door_w1p00_h2p20__LOD1.png",
+    "previews/shop_glass_front_w3p00_h2p70__LOD0.png",
+    "previews/shop_glass_front_w3p00_h2p70__LOD1.png",
+    "previews/signboard_frame_w1p00_h0p55__LOD0.png",
+    "previews/signboard_frame_w1p00_h0p55__LOD1.png",
+    "previews/signboard_frame_w2p00_h0p55__LOD0.png",
+    "previews/signboard_frame_w2p00_h0p55__LOD1.png",
+    "previews/signboard_frame_w3p00_h0p55__LOD0.png",
+    "previews/signboard_frame_w3p00_h0p55__LOD1.png",
+    "previews/roof_stairhead_w2p40_h2p70_d2p80__LOD0.png",
+    "previews/roof_stairhead_w2p40_h2p70_d2p80__LOD1.png"
+  ],
+  "reviewed_composites": [
+    "previews/Galli_Parts_v005_Overview.png",
+    "previews/Galli_Parts_v005_AllPairs.png"
+  ],
+  "checks": {
+    "all_variants_visible": true,
+    "all_lods_visible": true,
+    "same_camera_per_pair": true,
+    "no_clipped_models": true,
+    "silhouettes_retained": true,
+    "structural_thickness_retained": true,
+    "signs_blank": true,
+    "no_logos_or_private_identities": true,
+    "labels_legible": true
+  },
+  "fixes_during_review": [
+    "Split the shopfront mullion below and above the transom to eliminate a coplanar-overlap black square; rerendered both LODs and re-ran all geometry/GLB checks."
+  ],
+  "limitations": [
+    "This is visual render review, not Unreal viewport or runtime testing.",
+    "Glass is opaque placeholder shading; other roles are flat-colour placeholders.",
+    "Studio ground visible through stairhead doorway is not exported geometry."
+  ],
+  "pass": true
+}

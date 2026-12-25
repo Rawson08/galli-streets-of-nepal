@@ -1,0 +1,278 @@
+{
+  "marker": "# cx-sketchfab",
+  "models": [
+    {
+      "uid": "027c4f62a76e402c8540e3e7670b583e",
+      "use": "prop",
+      "slot": null,
+      "note": "Mahindra Scorpio SUV candidate; verify source provenance from author description, RHD, wheel topology and material quality before integration.",
+      "quality_note": "Preview shows detailed SUV exterior but glossy/noisy presentation; source and interior require review."
+    },
+    {
+      "uid": "06fac75c72ed4780a19034447c81e72c",
+      "use": "prop",
+      "slot": null,
+      "note": "Bajaj Pulsar 150 traffic motorcycle candidate; split wheels/fork/handlebars and add collision, repaint branding if needed.",
+      "quality_note": "Preview shows recognisable South Asian commuter motorcycle at modest mesh cost."
+    },
+    {
+      "uid": "07db4b58036042caae1b2a5a8487d256",
+      "use": "aircraft swap",
+      "slot": "gyro",
+      "note": "Open-frame Midwest Hornet gyro candidate; map free rotor plus pusher prop, confirm seat position and wheel contact.",
+      "quality_note": "Preview shows real open-frame gyro topology and separate-looking rotor/prop geometry."
+    },
+    {
+      "uid": "0e34ef43107b4917b1dd0c25a6e56a5c",
+      "use": "aircraft swap",
+      "slot": "atr alternate",
+      "note": "Higher-detail ATR 72-600 alternative; remove Bahamasair livery; inspect source attribution chain and split moving parts.",
+      "quality_note": "Preview shows better exterior curves than the lower-budget ATR; airline branding present."
+    },
+    {
+      "uid": "1e1a7186f7444d288675262fcee44744",
+      "use": "aircraft swap",
+      "slot": "atr",
+      "note": "Low-budget ATR 72-600 visual replacement; remove Wings airline livery, split prop_l/prop_r and control surfaces.",
+      "quality_note": "Preview shows detailed-enough exterior for traffic; branded airline textures need repaint."
+    },
+    {
+      "uid": "1f5bf7002a1341d4aa7d417f54178b8d",
+      "use": "heritage",
+      "slot": null,
+      "note": "Photogrammetry shrine from Golden Temple, Patan; high-value low-poly courtyard heritage dressing.",
+      "quality_note": "Preview and description show baked photogrammetry detail on efficient geometry."
+    },
+    {
+      "uid": "375b68ac192d4ef68e473bb244ee93e3",
+      "use": "heritage",
+      "slot": null,
+      "note": "Restored Dallu chiva heritage scan candidate; use for site-authentic landmark, with LOD/collision simplification.",
+      "quality_note": "Community heritage/restoration description and preview support scan provenance; mid/high poly."
+    },
+    {
+      "uid": "38aa9a9e585d4bcd956897b472165fd0",
+      "use": "heritage",
+      "slot": null,
+      "note": "Nagbahal dhunge dhara fountain scan for Patan/Kathmandu courtyard; model basin/collision and water separately later.",
+      "quality_note": "Preview shows useful brick, stone and algae detail; static captured water should be reviewed."
+    },
+    {
+      "uid": "3975835d31634f1ca1027aa82836aba7",
+      "use": "heritage",
+      "slot": null,
+      "note": "Kala Bhairava Kathmandu shrine sculpture; strong detailed heritage dressing candidate; use suitable LOD and texture resolution.",
+      "quality_note": "Preview shows realistic painted relief; author describes 7.5k/1.5k LODs, verify what converted archive contains."
+    },
+    {
+      "uid": "39d450564b0f43998af8a28b845a2d34",
+      "use": "heritage",
+      "slot": null,
+      "note": "Boudhanath layout/silhouette reference, not a scan; material and detail pass required for realism.",
+      "quality_note": "Preview shows a largely white low-poly stupa reconstruction; no texture detail."
+    },
+    {
+      "uid": "44bc6c3fc17b4d04914a7903f34c28b9",
+      "use": "heritage",
+      "slot": null,
+      "note": "Swayambhu stupa silhouette/layout candidate, not surveyed scan; check architectural proportions and textures.",
+      "quality_note": "Preview shows coloured simple stupa reconstruction, not photoreal material work."
+    },
+    {
+      "uid": "450785278df149f6be5127fb2f911688",
+      "use": "prop",
+      "slot": null,
+      "note": "Honda CB125R motorcycle candidate; low-poly modern road-bike option, verify wheel/fork pivots and scale.",
+      "quality_note": "Preview shows clean realistic-proportion motorcycle with simple materials."
+    },
+    {
+      "uid": "4daaa992332f43419f85783a120cea44",
+      "use": "prop",
+      "slot": null,
+      "note": "Ashok Leyland Viking regional bus candidate; repaint Tamil/operator text to fictional Nepal livery and verify RHD/doors.",
+      "quality_note": "Preview shows older South Asian bus shape and detailed exterior."
+    },
+    {
+      "uid": "52c926f621ff4d61a2fb66a9160b3c91",
+      "use": "prop",
+      "slot": null,
+      "note": "500-litre rooftop plastic water tank alternative; repaint brand label and verify metre scale.",
+      "quality_note": "Preview shows recognisable black rooftop tank with simple branded material."
+    },
+    {
+      "uid": "558fac1fa00c43a49f131327ea7f0245",
+      "use": "heritage",
+      "slot": null,
+      "note": "Himalayan stupa environment asset; authored reconstruction, not surveyed Nepal landmark. Good mountain shrine dressing.",
+      "quality_note": "Preview shows realistic weathered stupa; author says created for their Far Cry-inspired environment, not a game rip."
+    },
+    {
+      "uid": "5fff040320f84718b8d514236a048653",
+      "use": "heritage",
+      "slot": null,
+      "note": "Pimbahal peetha shrine scan; authentic small courtyard feature; check scan skirt and collision.",
+      "quality_note": "Preview shows weathered stone/basin detail baked into low-poly mesh."
+    },
+    {
+      "uid": "62272b3249514ac79ea73a1748ef694f",
+      "use": "aircraft swap",
+      "slot": "twin_otter",
+      "note": "DHC-6 Twin Otter candidate; decimate for traffic, split twin props/flaps/ailerons/elevator/rudder, verify metre scale.",
+      "quality_note": "Preview is top-down and dark; shape recognisable, surface quality needs closer review."
+    },
+    {
+      "uid": "69d45b35d4c146dfad42d9bda6a7b5b8",
+      "use": "heritage",
+      "slot": null,
+      "note": "Nyakha Chowk, Patan Buddha chaitya scan; reusable authentic local shrine after scale/ground cleanup.",
+      "quality_note": "Preview shows realistic stone surface with efficient geometry."
+    },
+    {
+      "uid": "6e723690d42748ad9887ce2d7dfa1acc",
+      "use": "prop",
+      "slot": null,
+      "note": "Mahindra Thar jeep silhouette candidate for rural/police traffic; improve materials, check RHD, wheel split and suspension pivots.",
+      "quality_note": "Preview shows plausible simple jeep; sparse interior/material detail."
+    },
+    {
+      "uid": "704a942b531846bfbbfa067c24d501a5",
+      "use": "prop",
+      "slot": null,
+      "note": "Cycle rickshaw for Terai towns; separate bicycle wheels/pedals and passenger canopy; make lower traffic LODs. Author identifies Indonesian variant; adapt passenger geometry to Nepal context.",
+      "quality_note": "Preview shows detailed conventional cycle rickshaw; near the vehicle triangle budget."
+    },
+    {
+      "uid": "76cf31c232bf4514ab1794d28a2b0ee1",
+      "use": "aircraft swap",
+      "slot": "heli_light / heli_police",
+      "note": "AS350-class replacement candidate; separate main/tail rotors, align pivots and scale; create rescue/police paint variants.",
+      "quality_note": "Preview shows clean low-poly AS350 silhouette; cockpit/glass detail modest."
+    },
+    {
+      "uid": "88b4d282a73342e4a3c0021b73a53786",
+      "use": "heritage",
+      "slot": null,
+      "note": "Lumbini Maya Devi temple architectural reference; authored reconstruction, not a survey. Inspect incomplete/detached site pieces.",
+      "quality_note": "Preview shows temple and detached courtyard pieces with basic materials."
+    },
+    {
+      "uid": "89ad68e33d884b4bbefec619eae3fb70",
+      "use": "prop",
+      "slot": null,
+      "note": "Tata-style traffic bus candidate; check RHD and left-side passenger door, split wheels, add Nepali unbranded livery.",
+      "quality_note": "Preview shows plausible bus proportions and modest interior/window detail at low cost."
+    },
+    {
+      "uid": "8da83b65c713447586d7e6182d78dd06",
+      "use": "prop",
+      "slot": null,
+      "note": "Handheld prayer wheel for shrine/vendor dressing or NPC prop; verify inscription and separate spindle if animated.",
+      "quality_note": "Preview shows a plausible handheld brass/wood prayer wheel."
+    },
+    {
+      "uid": "8f1a4fd96dac49ad83202250be80ff78",
+      "use": "heritage",
+      "slot": null,
+      "note": "Golden Temple chaitya scan with surrounding dressing; remove or gate captured grass/ground for efficient repeated placement.",
+      "quality_note": "Author says shrine itself about 7k polys, surrounding grass dominates total; preview includes grass/rocks."
+    },
+    {
+      "uid": "940e4bfa9ab14c6cb3a6c5b0199564f1",
+      "use": "prop",
+      "slot": null,
+      "note": "Cargo tempo traffic candidate; not a Safa passenger tempo. Separate wheels and create local cargo/paint variants.",
+      "quality_note": "Preview shows textured compact cargo three-wheeler with very low geometry cost."
+    },
+    {
+      "uid": "9c94e65aa7eb494a953e5c506d1287b2",
+      "use": "prop",
+      "slot": null,
+      "note": "Enclosed cargo auto-tempo alternative; not a verified Safa tempo. Validate body scale and steering wheel arrangement.",
+      "quality_note": "Preview shows clean enclosed utility three-wheeler, basic materials."
+    },
+    {
+      "uid": "9f263c7473c042cc97d5f6426affbd87",
+      "use": "prop",
+      "slot": null,
+      "note": "Standing prayer wheel candidate for monastery rows; validate mantra lettering, scale and barrel pivot.",
+      "quality_note": "Preview shows simple red/gold wheel; title says '-ish', authenticity needs review."
+    },
+    {
+      "uid": "9fae82db0f314effb7020fa0e43afb86",
+      "use": "aircraft swap",
+      "slot": "paraglider reference only",
+      "note": "Pilot/harness visual reference only: preview has no canopy. Cannot replace the complete procedural paraglider.",
+      "quality_note": "Author declares Meshy AI generation; preview shows a pilot and harness, anatomical/rigging quality unverified."
+    },
+    {
+      "uid": "ab981d28f7124a489cd1b1992b2e467b",
+      "use": "aircraft swap",
+      "slot": "heli_army",
+      "note": "Mi-8-family army transport alternative; not an exact Mi-17 variant. Repaint military markings, split main/tail rotors, validate pivots, scale and rotor animation.",
+      "quality_note": "Preview shows realistic worn exterior and PBR detail; texture payload is large. Author presents it as their created asset; no declared game-rip description."
+    },
+    {
+      "uid": "b4de261f3ad94b1c8d91070fbdca3d08",
+      "use": "prop",
+      "slot": null,
+      "note": "Black ribbed rooftop pani tanki candidate; verify capacity scale and add simple collision/LOD.",
+      "quality_note": "Preview shows common round ribbed plastic rooftop tank, compact untextured geometry."
+    },
+    {
+      "uid": "bf73366362cb42bba9d10fd96568741a",
+      "use": "heritage",
+      "slot": null,
+      "note": "Nagbahal white stupa shrine, Patan; textured courtyard heritage prop, crop scan ground skirt if needed.",
+      "quality_note": "Preview shows textured white stupa and small captured ground patch."
+    },
+    {
+      "uid": "d0543f928aea4cf592e31d7cce9d1bd5",
+      "use": "prop",
+      "slot": null,
+      "note": "South Asian LPG cylinder shop/kitchen dressing; repaint Bharatgas branding to fictional local supplier.",
+      "quality_note": "Preview shows weathered red cylinder with familiar collar and valve at very low geometry cost."
+    },
+    {
+      "uid": "dedca951739f4362b51b777d3ea826e1",
+      "use": "heritage",
+      "slot": null,
+      "note": "Yetkha Bahal Kathmandu stupa scan candidate; create decimated LODs and keep site-specific placement.",
+      "quality_note": "Preview shows captured stupa and platform; substantially heavier than the small Patan shrines."
+    },
+    {
+      "uid": "e07f3affdf0a4909a9fcbf4f66dd6062",
+      "use": "aircraft swap",
+      "slot": "paraglider canopy reference",
+      "note": "Paramotor canopy/lines geometry reference; assess wing proportions and line attachment before any paraglider adaptation. Retain procedural canopy until validated.",
+      "quality_note": "Preview shows untextured canopy and suspension lines; only an adaptation reference."
+    },
+    {
+      "uid": "e104f0a64da5499d9b8b9d60dc896cf8",
+      "use": "aircraft swap",
+      "slot": "trainer",
+      "note": "Cessna 172 trainer candidate with cockpit; map prop and control surface nodes, create unbranded flying-school paint.",
+      "quality_note": "Preview shows cockpit/interior and useful low-poly airframe detail."
+    },
+    {
+      "uid": "e46dc97ec14947d3ab337fac3e9fb807",
+      "use": "heritage",
+      "slot": null,
+      "note": "Low-poly Buddha statue photogrammetry for shrine interiors/courtyards; confirm physical scale and material response.",
+      "quality_note": "Preview shows realistic weathered statue and compact geometry."
+    },
+    {
+      "uid": "f9b6e7c807a04690beb3a071236ada3f",
+      "use": "heritage",
+      "slot": null,
+      "note": "Kasthamandap/Nepali pagoda reconstruction reference; add carved wood, roof detail and site-accurate scale.",
+      "quality_note": "Preview shows recognisable multi-tier pagoda; flat materials and simplified detail."
+    },
+    {
+      "uid": "fd4f937f1ad545519685fb9e59ddf5ea",
+      "use": "prop",
+      "slot": null,
+      "note": "Basantapur-inspired Nepali carved door for Newari buildings; authored from a photographed reference, not a scan.",
+      "quality_note": "Preview shows detailed carved timber; large texture payload should be downscaled later."
+    }
+  ]
+}

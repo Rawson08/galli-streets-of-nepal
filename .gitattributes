@@ -1,0 +1,44 @@
+# Normalise text line endings in the repo; check out with the platform default.
+* text=auto
+
+# Scripts that must keep a specific line ending
+*.sh   text eol=lf
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf
+
+# Binary assets (never diff or convert)
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.glb   binary
+*.gltf  binary
+*.fbx   binary
+*.blend binary
+*.wav   binary
+*.ogg   binary
+*.npy   binary
+*.r16   binary
+*.gmesh binary
+*.ginst binary
+*.uasset binary
+*.umap   binary
+*.zip   binary
+*.webp  binary
+*.gif   binary
+*.mp4   binary
+*.mp3   binary
+*.woff2 binary
+*.hdr   binary
+*.bin   binary
+
+# The built browser game: same bytes everywhere, not counted as source
+web/public/** -text linguist-generated=true
+
+# Large data files: keep diffs readable on GitHub
+*.geojson linguist-generated=true -diff
+map_data/**/*.json linguist-generated=true
+Data/character_assign.json linguist-generated=true -diff
+Data/road_centrelines.json linguist-generated=true -diff
+Data/street_poles.json linguist-generated=true -diff
+pipeline/sketchfab/search_results.json linguist-generated=true -diff

@@ -1,0 +1,168 @@
+{
+  "status": "PASS",
+  "png_checks": [
+    {
+      "file": "surfaces/ceramic_tiled_band__BaseColor.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "crc": "PASS",
+      "opposite_edges_equal": true
+    },
+    {
+      "file": "surfaces/ceramic_tiled_band__ORM.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "crc": "PASS",
+      "opposite_edges_equal": true
+    },
+    {
+      "file": "surfaces/ceramic_tiled_band__NormalDX.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "crc": "PASS",
+      "opposite_edges_equal": true
+    },
+    {
+      "file": "surfaces/painted_acp_panels__BaseColor.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "crc": "PASS",
+      "opposite_edges_equal": true
+    },
+    {
+      "file": "surfaces/painted_acp_panels__ORM.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "crc": "PASS",
+      "opposite_edges_equal": true
+    },
+    {
+      "file": "surfaces/painted_acp_panels__NormalDX.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "crc": "PASS",
+      "opposite_edges_equal": true
+    },
+    {
+      "file": "surfaces/running_bond_brick__BaseColor.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "crc": "PASS",
+      "opposite_edges_equal": true
+    },
+    {
+      "file": "surfaces/running_bond_brick__ORM.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "crc": "PASS",
+      "opposite_edges_equal": true
+    },
+    {
+      "file": "surfaces/running_bond_brick__NormalDX.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "crc": "PASS",
+      "opposite_edges_equal": true
+    },
+    {
+      "file": "signs/sample_grocer__Artwork.png",
+      "dimensions": [
+        2048,
+        336
+      ],
+      "mask_alpha": {
+        "zero": 636837,
+        "full": 46212,
+        "partial": 5079
+      },
+      "mask_bbox": [
+        578,
+        64,
+        1469,
+        271
+      ],
+      "unicode_and_glyphs": "PASS"
+    },
+    {
+      "file": "signs/sample_clothing__Artwork.png",
+      "dimensions": [
+        2048,
+        336
+      ],
+      "mask_alpha": {
+        "zero": 590993,
+        "full": 90517,
+        "partial": 6618
+      },
+      "mask_bbox": [
+        271,
+        64,
+        1776,
+        271
+      ],
+      "unicode_and_glyphs": "PASS"
+    },
+    {
+      "file": "signs/sample_eatery__Artwork.png",
+      "dimensions": [
+        2048,
+        336
+      ],
+      "mask_alpha": {
+        "zero": 625136,
+        "full": 56690,
+        "partial": 6302
+      },
+      "mask_bbox": [
+        470,
+        64,
+        1577,
+        271
+      ],
+      "unicode_and_glyphs": "PASS"
+    }
+  ],
+  "recipes": [
+    {
+      "file": "glass_acp_commercial.recipe.json",
+      "placements": 3,
+      "schema_and_resolution": "PASS"
+    },
+    {
+      "file": "old_brick_timber_windows.recipe.json",
+      "placements": 2,
+      "schema_and_resolution": "PASS"
+    },
+    {
+      "file": "pastel_residential_grille_balcony.recipe.json",
+      "placements": 3,
+      "schema_and_resolution": "PASS"
+    },
+    {
+      "file": "rcc_tiled_band.recipe.json",
+      "placements": 4,
+      "schema_and_resolution": "PASS"
+    }
+  ],
+  "original_selected_GLBS_unchanged": 24,
+  "schema_note": "Unchanged v009 schema restricts package IDs to galli_v002..v008; a separate explicit local extension adds galli_world_v002 for the new timber window. Frozen index/schema files are untouched.",
+  "limits": "Code checks are not visual or Unreal validation."
+}

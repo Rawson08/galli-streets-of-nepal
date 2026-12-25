@@ -1,0 +1,1118 @@
+{
+  "palette_material": "Roadster_Opaque_Palette",
+  "atlas_pixels": [
+    256,
+    256
+  ],
+  "grid": [
+    8,
+    8
+  ],
+  "cell_pixels": 32,
+  "uniform_gutter_pixels": 4,
+  "material_count": 19,
+  "shared_coat_roughness": 0.15,
+  "color_encoding": "BaseColor/Emission RGB sRGB, ORM/Coat Non-Color; alpha1",
+  "sampling": "Closest in Blender; NEAREST min/mag, CLAMP_TO_EDGE in patched GLB; no-mipmap setting requires confirmation in UE",
+  "palette": [
+    {
+      "index": 0,
+      "source_material": "alloy",
+      "cell": [
+        0,
+        0
+      ],
+      "base_color_linear": [
+        0.5699999928474426,
+        0.6000000238418579,
+        0.6399999856948853
+      ],
+      "metallic": 0.8799999952316284,
+      "roughness": 0.2199999988079071,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.15000000596046448,
+      "emission_linear": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emission_strength_source": 0.0,
+      "encoded_RGBA8": {
+        "BaseColor": [
+          199,
+          203,
+          209,
+          255
+        ],
+        "ORM": [
+          255,
+          56,
+          224,
+          255
+        ],
+        "Coat": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "Emission": [
+          0,
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "source_material": "cavity",
+      "cell": [
+        1,
+        0
+      ],
+      "base_color_linear": [
+        0.004000000189989805,
+        0.006000000052154064,
+        0.008999999612569809
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8399999737739563,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.15000000596046448,
+      "emission_linear": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emission_strength_source": 0.0,
+      "encoded_RGBA8": {
+        "BaseColor": [
+          13,
+          18,
+          24,
+          255
+        ],
+        "ORM": [
+          255,
+          214,
+          0,
+          255
+        ],
+        "Coat": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "Emission": [
+          0,
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "source_material": "chrome",
+      "cell": [
+        2,
+        0
+      ],
+      "base_color_linear": [
+        0.800000011920929,
+        0.8500000238418579,
+        0.8899999856948853
+      ],
+      "metallic": 0.9800000190734863,
+      "roughness": 0.10499999672174454,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.15000000596046448,
+      "emission_linear": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emission_strength_source": 0.0,
+      "encoded_RGBA8": {
+        "BaseColor": [
+          231,
+          237,
+          242,
+          255
+        ],
+        "ORM": [
+          255,
+          27,
+          250,
+          255
+        ],
+        "Coat": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "Emission": [
+          0,
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "source_material": "dark_alloy",
+      "cell": [
+        3,
+        0
+      ],
+      "base_color_linear": [
+        0.02500000037252903,
+        0.029999999329447746,
+        0.03500000014901161
+      ],
+      "metallic": 0.75,
+      "roughness": 0.27000001072883606,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.15000000596046448,
+      "emission_linear": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emission_strength_source": 0.0,
+      "encoded_RGBA8": {
+        "BaseColor": [
+          44,
+          48,
+          53,
+          255
+        ],
+        "ORM": [
+          255,
+          69,
+          191,
+          255
+        ],
+        "Coat": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "Emission": [
+          0,
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "source_material": "dial",
+      "cell": [
+        4,
+        0
+      ],
+      "base_color_linear": [
+        0.699999988079071,
+        0.7400000095367432,
+        0.7300000190734863
+      ],
+      "metallic": 0.10000000149011612,
+      "roughness": 0.6000000238418579,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.15000000596046448,
+      "emission_linear": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emission_strength_source": 0.0,
+      "encoded_RGBA8": {
+        "BaseColor": [
+          218,
+          223,
+          222,
+          255
+        ],
+        "ORM": [
+          255,
+          153,
+          26,
+          255
+        ],
+        "Coat": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "Emission": [
+          0,
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "source_material": "disc",
+      "cell": [
+        5,
+        0
+      ],
+      "base_color_linear": [
+        0.30000001192092896,
+        0.3199999928474426,
+        0.3499999940395355
+      ],
+      "metallic": 0.8799999952316284,
+      "roughness": 0.41999998688697815,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.15000000596046448,
+      "emission_linear": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emission_strength_source": 0.0,
+      "encoded_RGBA8": {
+        "BaseColor": [
+          149,
+          153,
+          160,
+          255
+        ],
+        "ORM": [
+          255,
+          107,
+          224,
+          255
+        ],
+        "Coat": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "Emission": [
+          0,
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "index": 6,
+      "source_material": "fabric",
+      "cell": [
+        6,
+        0
+      ],
+      "base_color_linear": [
+        0.014000000432133675,
+        0.01600000075995922,
+        0.019999999552965164
+      ],
+      "metallic": 0.0,
+      "roughness": 0.949999988079071,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.15000000596046448,
+      "emission_linear": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emission_strength_source": 0.0,
+      "encoded_RGBA8": {
+        "BaseColor": [
+          31,
+          34,
+          39,
+          255
+        ],
+        "ORM": [
+          255,
+          242,
+          0,
+          255
+        ],
+        "Coat": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "Emission": [
+          0,
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "index": 7,
+      "source_material": "lamp_amber",
+      "cell": [
+        7,
+        0
+      ],
+      "base_color_linear": [
+        0.699999988079071,
+        0.1599999964237213,
+        0.00800000037997961
+      ],
+      "metallic": 0.25,
+      "roughness": 0.23999999463558197,
+      "coat_weight": 0.44999998807907104,
+      "coat_roughness": 0.15000000596046448,
+      "emission_linear": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emission_strength_source": 0.0,
+      "encoded_RGBA8": {
+        "BaseColor": [
+          218,
+          111,
+          22,
+          255
+        ],
+        "ORM": [
+          255,
+          61,
+          64,
+          255
+        ],
+        "Coat": [
+          115,
+          0,
+          0,
+          255
+        ],
+        "Emission": [
+          0,
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "index": 8,
+      "source_material": "lamp_red",
+      "cell": [
+        0,
+        1
+      ],
+      "base_color_linear": [
+        0.44999998807907104,
+        0.003000000026077032,
+        0.007000000216066837
+      ],
+      "metallic": 0.20000000298023224,
+      "roughness": 0.20000000298023224,
+      "coat_weight": 0.6499999761581421,
+      "coat_roughness": 0.15000000596046448,
+      "emission_linear": [
+        0.0539999973624945,
+        0.00035999999508261674,
+        0.0008400000071525568
+      ],
+      "emission_strength_source": 0.11999999731779099,
+      "encoded_RGBA8": {
+        "BaseColor": [
+          179,
+          10,
+          20,
+          255
+        ],
+        "ORM": [
+          255,
+          51,
+          51,
+          255
+        ],
+        "Coat": [
+          166,
+          0,
+          0,
+          255
+        ],
+        "Emission": [
+          66,
+          1,
+          3,
+          255
+        ]
+      }
+    },
+    {
+      "index": 9,
+      "source_material": "leather",
+      "cell": [
+        1,
+        1
+      ],
+      "base_color_linear": [
+        0.01899999938905239,
+        0.020999999716877937,
+        0.02500000037252903
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5299999713897705,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.15000000596046448,
+      "emission_linear": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emission_strength_source": 0.0,
+      "encoded_RGBA8": {
+        "BaseColor": [
+          38,
+          40,
+          44,
+          255
+        ],
+        "ORM": [
+          255,
+          135,
+          0,
+          255
+        ],
+        "Coat": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "Emission": [
+          0,
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "index": 10,
+      "source_material": "leather_insert",
+      "cell": [
+        2,
+        1
+      ],
+      "base_color_linear": [
+        0.03099999949336052,
+        0.03400000184774399,
+        0.03799999877810478
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6499999761581421,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.15000000596046448,
+      "emission_linear": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emission_strength_source": 0.0,
+      "encoded_RGBA8": {
+        "BaseColor": [
+          49,
+          52,
+          55,
+          255
+        ],
+        "ORM": [
+          255,
+          166,
+          0,
+          255
+        ],
+        "Coat": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "Emission": [
+          0,
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "index": 11,
+      "source_material": "lens",
+      "cell": [
+        3,
+        1
+      ],
+      "base_color_linear": [
+        0.36000001430511475,
+        0.4300000071525574,
+        0.47999998927116394
+      ],
+      "metallic": 0.12999999523162842,
+      "roughness": 0.11999999731779099,
+      "coat_weight": 0.07999999821186066,
+      "coat_roughness": 0.15000000596046448,
+      "emission_linear": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emission_strength_source": 0.0,
+      "encoded_RGBA8": {
+        "BaseColor": [
+          162,
+          175,
+          184,
+          255
+        ],
+        "ORM": [
+          255,
+          31,
+          33,
+          255
+        ],
+        "Coat": [
+          20,
+          0,
+          0,
+          255
+        ],
+        "Emission": [
+          0,
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "index": 12,
+      "source_material": "mirror",
+      "cell": [
+        4,
+        1
+      ],
+      "base_color_linear": [
+        0.7400000095367432,
+        0.8100000023841858,
+        0.8500000238418579
+      ],
+      "metallic": 0.9800000190734863,
+      "roughness": 0.03999999910593033,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.15000000596046448,
+      "emission_linear": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emission_strength_source": 0.0,
+      "encoded_RGBA8": {
+        "BaseColor": [
+          223,
+          232,
+          237,
+          255
+        ],
+        "ORM": [
+          255,
+          10,
+          250,
+          255
+        ],
+        "Coat": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "Emission": [
+          0,
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "index": 13,
+      "source_material": "paint",
+      "cell": [
+        5,
+        1
+      ],
+      "base_color_linear": [
+        0.7300000190734863,
+        0.7450000047683716,
+        0.75
+      ],
+      "metallic": 0.07999999821186066,
+      "roughness": 0.2750000059604645,
+      "coat_weight": 0.3799999952316284,
+      "coat_roughness": 0.15000000596046448,
+      "emission_linear": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emission_strength_source": 0.0,
+      "encoded_RGBA8": {
+        "BaseColor": [
+          222,
+          224,
+          225,
+          255
+        ],
+        "ORM": [
+          255,
+          70,
+          20,
+          255
+        ],
+        "Coat": [
+          97,
+          0,
+          0,
+          255
+        ],
+        "Emission": [
+          0,
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "index": 14,
+      "source_material": "red_needle",
+      "cell": [
+        6,
+        1
+      ],
+      "base_color_linear": [
+        0.6499999761581421,
+        0.014000000432133675,
+        0.009999999776482582
+      ],
+      "metallic": 0.10000000149011612,
+      "roughness": 0.5,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.15000000596046448,
+      "emission_linear": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emission_strength_source": 0.0,
+      "encoded_RGBA8": {
+        "BaseColor": [
+          211,
+          31,
+          25,
+          255
+        ],
+        "ORM": [
+          255,
+          128,
+          26,
+          255
+        ],
+        "Coat": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "Emission": [
+          0,
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "index": 15,
+      "source_material": "rubber",
+      "cell": [
+        7,
+        1
+      ],
+      "base_color_linear": [
+        0.012000000104308128,
+        0.014000000432133675,
+        0.017000000923871994
+      ],
+      "metallic": 0.0,
+      "roughness": 0.75,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.15000000596046448,
+      "emission_linear": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emission_strength_source": 0.0,
+      "encoded_RGBA8": {
+        "BaseColor": [
+          29,
+          31,
+          35,
+          255
+        ],
+        "ORM": [
+          255,
+          191,
+          0,
+          255
+        ],
+        "Coat": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "Emission": [
+          0,
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "index": 16,
+      "source_material": "screen",
+      "cell": [
+        0,
+        2
+      ],
+      "base_color_linear": [
+        0.009999999776482582,
+        0.01600000075995922,
+        0.019999999552965164
+      ],
+      "metallic": 0.05000000074505806,
+      "roughness": 0.18000000715255737,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.15000000596046448,
+      "emission_linear": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emission_strength_source": 0.0,
+      "encoded_RGBA8": {
+        "BaseColor": [
+          25,
+          34,
+          39,
+          255
+        ],
+        "ORM": [
+          255,
+          46,
+          13,
+          255
+        ],
+        "Coat": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "Emission": [
+          0,
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "index": 17,
+      "source_material": "stitch",
+      "cell": [
+        1,
+        2
+      ],
+      "base_color_linear": [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10999999940395355
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6499999761581421,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.15000000596046448,
+      "emission_linear": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emission_strength_source": 0.0,
+      "encoded_RGBA8": {
+        "BaseColor": [
+          89,
+          89,
+          93,
+          255
+        ],
+        "ORM": [
+          255,
+          166,
+          0,
+          255
+        ],
+        "Coat": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "Emission": [
+          0,
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "index": 18,
+      "source_material": "trim",
+      "cell": [
+        2,
+        2
+      ],
+      "base_color_linear": [
+        0.017999999225139618,
+        0.02199999988079071,
+        0.026000000536441803
+      ],
+      "metallic": 0.07999999821186066,
+      "roughness": 0.4300000071525574,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.15000000596046448,
+      "emission_linear": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emission_strength_source": 0.0,
+      "encoded_RGBA8": {
+        "BaseColor": [
+          36,
+          41,
+          45,
+          255
+        ],
+        "ORM": [
+          255,
+          110,
+          20,
+          255
+        ],
+        "Coat": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "Emission": [
+          0,
+          0,
+          0,
+          255
+        ]
+      }
+    }
+  ],
+  "invariance_checks": [
+    {
+      "object": "SM_Roadster_Wheel_FL_LOD0",
+      "geometry_and_UV1_sha256_before": "abbaa3a0664312874e50ca4fdf53f056130ecfc539ff03201176053e3da8bfbc",
+      "geometry_and_UV1_sha256_after": "abbaa3a0664312874e50ca4fdf53f056130ecfc539ff03201176053e3da8bfbc",
+      "pass": true
+    },
+    {
+      "object": "SM_Roadster_Chassis_LOD0",
+      "geometry_and_UV1_sha256_before": "a8371f7b104e76b879d5c5975f07cb7d78392a83560c8c0cec3c80ccc28583cf",
+      "geometry_and_UV1_sha256_after": "a8371f7b104e76b879d5c5975f07cb7d78392a83560c8c0cec3c80ccc28583cf",
+      "pass": true
+    },
+    {
+      "object": "SM_Roadster_Wheel_FL_LOD1",
+      "geometry_and_UV1_sha256_before": "08661f475895f803e0701a4b0ebac697eeead7491518a41fe64e923ce0d3ab27",
+      "geometry_and_UV1_sha256_after": "08661f475895f803e0701a4b0ebac697eeead7491518a41fe64e923ce0d3ab27",
+      "pass": true
+    },
+    {
+      "object": "SM_Roadster_Chassis_LOD1",
+      "geometry_and_UV1_sha256_before": "3712173930cdbf78d11328d48fd98b90890d9ec3a89f41598a13ce178e49f0ca",
+      "geometry_and_UV1_sha256_after": "3712173930cdbf78d11328d48fd98b90890d9ec3a89f41598a13ce178e49f0ca",
+      "pass": true
+    },
+    {
+      "object": "SM_Roadster_Wheel_FL_LOD2",
+      "geometry_and_UV1_sha256_before": "476eaa06d882f03a38eb46af2d0e1bcdcd883ab6618a1dea3eeaa7bc6939d675",
+      "geometry_and_UV1_sha256_after": "476eaa06d882f03a38eb46af2d0e1bcdcd883ab6618a1dea3eeaa7bc6939d675",
+      "pass": true
+    },
+    {
+      "object": "SM_Roadster_Chassis_LOD2",
+      "geometry_and_UV1_sha256_before": "e0bec2b7d074ec04f6f6447acbb6c91759dd5a2b85f9c6877961236248f3ca5d",
+      "geometry_and_UV1_sha256_after": "e0bec2b7d074ec04f6f6447acbb6c91759dd5a2b85f9c6877961236248f3ca5d",
+      "pass": true
+    }
+  ],
+  "uv_repairs": [
+    {
+      "object": "SM_Roadster_Wheel_FL_LOD0",
+      "rounds": [
+        {
+          "iteration": 0,
+          "problem_triangles": 0,
+          "zero_area_triangles": 0,
+          "overlap_pairs": 0
+        }
+      ],
+      "original_material_cells_preserved": true,
+      "main_chart_interior_pixels": [
+        24,
+        20
+      ],
+      "repair_region": "upper constant-color strip, individual isolated triangle charts"
+    },
+    {
+      "object": "SM_Roadster_Chassis_LOD0",
+      "rounds": [
+        {
+          "iteration": 0,
+          "problem_triangles": 12,
+          "zero_area_triangles": 4,
+          "overlap_pairs": 4
+        },
+        {
+          "iteration": 1,
+          "problem_triangles": 0,
+          "zero_area_triangles": 0,
+          "overlap_pairs": 0
+        }
+      ],
+      "original_material_cells_preserved": true,
+      "main_chart_interior_pixels": [
+        24,
+        20
+      ],
+      "repair_region": "upper constant-color strip, individual isolated triangle charts"
+    },
+    {
+      "object": "SM_Roadster_Wheel_FL_LOD1",
+      "rounds": [
+        {
+          "iteration": 0,
+          "problem_triangles": 0,
+          "zero_area_triangles": 0,
+          "overlap_pairs": 0
+        }
+      ],
+      "original_material_cells_preserved": true,
+      "main_chart_interior_pixels": [
+        24,
+        20
+      ],
+      "repair_region": "upper constant-color strip, individual isolated triangle charts"
+    },
+    {
+      "object": "SM_Roadster_Chassis_LOD1",
+      "rounds": [
+        {
+          "iteration": 0,
+          "problem_triangles": 5,
+          "zero_area_triangles": 5,
+          "overlap_pairs": 0
+        },
+        {
+          "iteration": 1,
+          "problem_triangles": 0,
+          "zero_area_triangles": 0,
+          "overlap_pairs": 0
+        }
+      ],
+      "original_material_cells_preserved": true,
+      "main_chart_interior_pixels": [
+        24,
+        20
+      ],
+      "repair_region": "upper constant-color strip, individual isolated triangle charts"
+    },
+    {
+      "object": "SM_Roadster_Wheel_FL_LOD2",
+      "rounds": [
+        {
+          "iteration": 0,
+          "problem_triangles": 0,
+          "zero_area_triangles": 0,
+          "overlap_pairs": 0
+        }
+      ],
+      "original_material_cells_preserved": true,
+      "main_chart_interior_pixels": [
+        24,
+        20
+      ],
+      "repair_region": "upper constant-color strip, individual isolated triangle charts"
+    },
+    {
+      "object": "SM_Roadster_Chassis_LOD2",
+      "rounds": [
+        {
+          "iteration": 0,
+          "problem_triangles": 4,
+          "zero_area_triangles": 2,
+          "overlap_pairs": 1
+        },
+        {
+          "iteration": 1,
+          "problem_triangles": 0,
+          "zero_area_triangles": 0,
+          "overlap_pairs": 0
+        }
+      ],
+      "original_material_cells_preserved": true,
+      "main_chart_interior_pixels": [
+        24,
+        20
+      ],
+      "repair_region": "upper constant-color strip, individual isolated triangle charts"
+    }
+  ],
+  "quantization": {
+    "base_color_maximum_absolute_quantization_error": 0.0031267923319998614,
+    "metallic_maximum_absolute_quantization_error": 0.0019607828236093694,
+    "roughness_maximum_absolute_quantization_error": 0.0019607843137254832,
+    "coat_weight_maximum_absolute_quantization_error": 0.00156862566284105,
+    "emission_maximum_absolute_quantization_error": 0.0004802790799478679
+  },
+  "source_values_from": "Prepared game scene constants, not hidden master"
+}

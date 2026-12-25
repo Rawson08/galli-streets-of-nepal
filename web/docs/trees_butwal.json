@@ -1,0 +1,38 @@
+{
+ "what": "Which plants stand where in Butwal, for the browser game and the PC version. tools/trees_place.mjs reads this file.",
+ "how": "Google Street View, 45 random spots spread over the map plus 10 chosen ones (offices, campus, markets, chowks, park, hill road), one direction each, pictures of 2022 to 2024, looked at in December 2026. Kinds were judged by eye from the shape of the crown, so mango, litchi, jackfruit and fig are often not told apart. The shares are rounded from the count and filled up with kinds named in public sources.",
+ "sources": ["Kathmandu Post 2025-09-30, trees felled for the Butwal-Gorusinghe road: banyan, peepal, mango and swami as roadside trees", "Bird study of Butwal 2021: Ficus religiosa, Ficus racemosa and Morus alba dominant in town"],
+ "counted": {
+  "columns": ["spots", "big fig or mango", "other round broad-leaved", "light, sissoo-like", "tall straight, sal or teak", "mast tree (ashoka)", "clipped round", "thuja or other cone", "palm", "banana", "flowering"],
+  "main": [15, 7, 10, 0, 6, 1, 5, 2, 0, 0, 0],
+  "road": [9, 10, 15, 1, 0, 8, 0, 0, 4, 0, 0],
+  "lane": [16, 3, 29, 13, 0, 2, 0, 1, 1, 1, 3],
+  "river": [7, 3, 6, 20, 0, 0, 0, 0, 0, 0, 0],
+  "hill": [8, 0, 6, 2, 35, 2, 2, 0, 4, 0, 0]
+ },
+ "notes": ["Medians: grass and low bushes behind a fence, small clipped round trees and thuja cones; no palm in any median seen.", "Traffic Chowk, Golpark and the shopping streets of the centre have no trees at all.", "Open slopes, waste ground and ditches are full of knee-high broad-leaved scrub; creepers hang over garden walls, gates and poles.", "Trees along unpaved and busy roads are grey-brown with dust."],
+ "shares": {
+  "main": {"mango": 0.32, "neem": 0.22, "peepal": 0.18, "ashoka": 0.12, "sissoo": 0.08, "sal": 0.05, "boug": 0.03},
+  "lane": {"mango": 0.35, "neem": 0.24, "sissoo": 0.13, "ashoka": 0.1, "peepal": 0.04, "banana": 0.07, "boug": 0.065},
+  "yard": {"mango": 0.38, "neem": 0.2, "sissoo": 0.12, "banana": 0.1, "ashoka": 0.06, "peepal": 0.05, "sal": 0.04, "boug": 0.042},
+  "chowk": {"peepal": 0.45, "mango": 0.2, "neem": 0.2, "ashoka": 0.15},
+  "river": {"sissoo": 0.55, "mango": 0.16, "neem": 0.15, "peepal": 0.06, "banana": 0.05, "sal": 0.03},
+  "hill": {"sal": 0.45, "sissoo": 0.2, "mango": 0.14, "neem": 0.12, "peepal": 0.04, "banana": 0.03, "boug": 0.02},
+  "median": {"ball": 0.65, "thuja": 0.35}
+ },
+ "density": {"main": 0.15, "lane": 0.21, "yard": 0.25, "chowk": 0.15, "river": 0.42, "hill": 0.36},
+ "kinds": {
+  "mango": "also stands for litchi, jackfruit and guava (small ones)", "peepal": "also bar, swami and other figs", "neem": "also mulberry and other middle-sized trees", "sal": "also teak", "ashoka": "mast tree, in rows at gates and walls", "sissoo": "sissoo and khair", "boug": "bougainvillea and other flowering bushes", "coco": "coconut and other tall palms", "ball": "clipped round tree", "thuja": "thuja cone", "creeper": "creepers on walls", "weed": "knee-high broad-leaved scrub", "kans": "kans grass", "shrub": "bush", "hedge": "clipped hedge"
+ },
+ "keep_free": [[36, 60, -517, -435]],
+ "palms_seen": [
+  {"where": "Amarpath, behind the wall on the west side", "x": -55, "z": -786, "n": 2},
+  {"where": "City Office, beside the gate", "x": 9, "z": -700, "n": 2},
+  {"where": "lane north of the campus, garden on its north side", "x": 457, "z": -1084, "n": 2},
+  {"where": "lane in the south", "x": 409, "z": 970, "n": 1},
+  {"where": "Campus gate at the highway, south side: three royal palms (1 to 2 m exact)", "x": 396, "z": -948, "n": 3, "at": [[391, -950.4, 1.2], [390.5, -947.5, 1.38], [406.6, -947.2, 1.12]]},
+  {"where": "B.P. Chowk, garden island", "x": 126, "z": -24, "n": 2},
+  {"where": "Fulbari garden, visitor picture of 2022, number and points not sure", "x": -668, "z": -456, "n": 3},
+  {"where": "highway bus stop, west side, mast trees behind the low wall; x estimated (+-3 m)", "k": "ashoka", "x": 295, "z": -406, "n": 9, "at": [[295, -400.8, 1.05], [295, -402.1, 1.00], [295, -406.2, 1.10], [295, -407.1, 1.20], [295, -407.8, 1.10], [295, -409.7, 1.05], [295, -411.1, 0.95], [295, -404.5, 0.55], [295, -412.2, 0.50]]}
+ ]
+}

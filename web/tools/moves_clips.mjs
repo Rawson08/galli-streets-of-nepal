@@ -1,0 +1,7 @@
+// which clips go into the game, and those that were tried
+const USED='walk jog sprint land roll getup fix sitIn sit fold slideA knock'.split(' ');
+export const TRY={walk:[1,'Walk_Loop',24,1,1],walkf:[1,'Walk_Formal_Loop',24,1,1],jog:[1,'Jog_Fwd_Loop',24,1,1],sprint:[1,'Sprint_Loop',30,1,1],idle:[1,'Idle_Loop',8,1,1],jumpA:[1,'Jump_Start',24,0,1],jumpB:[1,'Jump_Loop',10,1,1],land:[1,'Jump_Land',24,0,1],roll:[1,'Roll',24,0,0],getup:[2,'LayToIdle',24,0,0],
+ fix:[1,'Fixing_Kneeling',12,0,0],sitIn:[1,'Sitting_Enter',16,0,0],sit:[1,'Sitting_Idle_Loop',8,1,0],sitTalk:[1,'Sitting_Talking_Loop',10,1,0],sitOut:[1,'Sitting_Exit',16,0,0],talk:[1,'Idle_Talking_Loop',10,1,1],fold:[2,'Idle_FoldArms_Loop',8,1,1],phone:[2,'Idle_TalkingPhone_Loop',10,1,1],rail:[2,'Idle_Rail_Loop',8,1,0],carry:[2,'Walk_Carry_Loop',20,1,1],push:[1,'Push_Loop',14,1,0],
+ slideA:[2,'Slide_Start',24,0,0],slideB:[2,'Slide_Loop',8,1,0],slideC:[2,'Slide_Exit',24,0,0],climb:[2,'ClimbUp_1m',24,0,0],ninA:[2,'NinjaJump_Start',24,0,1],ninB:[2,'NinjaJump_Idle_Loop',10,1,1],swim:[1,'Swim_Fwd_Loop',18,1,1],swimI:[1,'Swim_Idle_Loop',10,1,1],eat:[2,'Consume',16,0,1],pick:[1,'PickUp_Table',18,0,1],use:[1,'Interact',16,0,1],
+ knock:[2,'Hit_Knockback',24,0,0],dance:[1,'Dance_Loop',20,1,1],yes:[2,'Yes',10,1,1],call:[2,'Idle_Rail_Call',12,1,0],crouch:[1,'Crouch_Fwd_Loop',16,1,1],plant:[2,'Farm_PlantSeed',12,0,0],harvest:[2,'Farm_Harvest',12,0,0],water:[2,'Farm_Watering',12,0,1],no:[2,'Idle_No_Loop',10,1,1],throw:[2,'OverhandThrow',18,0,1]};
+export const CLIPS=Object.fromEntries(USED.map(n=>[n,TRY[n]]));

@@ -1,0 +1,11 @@
+{
+  "preview": "previews/Galli_Parts_v003_Overview.png",
+  "inspected_actual_pixels": true,
+  "actual_joined_exports_rendered": true,
+  "final_coplanar_corner_artifacts_fixed": true,
+  "all_nine_parts_readable": true,
+  "labels_budget_counts_and_footer_fit": true,
+  "producer": "Blender 4.3.2 Cycles CPU",
+  "unreal_tested": false,
+  "pass": true
+}

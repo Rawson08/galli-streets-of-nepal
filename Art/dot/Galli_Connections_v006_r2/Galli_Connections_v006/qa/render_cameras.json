@@ -1,0 +1,146 @@
+[
+  {
+    "name": "wire_before_v002_close",
+    "target": [
+      3.0,
+      1.2999999523162842,
+      7.730000019073486
+    ],
+    "offset": [
+      2,
+      -4,
+      2.7
+    ],
+    "ortho_scale_m": 2.2,
+    "resolution_px": [
+      1000,
+      850
+    ]
+  },
+  {
+    "name": "wire_after_v006_close",
+    "target": [
+      0.0,
+      0.10000000149011612,
+      7.730000019073486
+    ],
+    "offset": [
+      2,
+      -4,
+      2.7
+    ],
+    "ortho_scale_m": 2.2,
+    "resolution_px": [
+      1000,
+      850
+    ]
+  },
+  {
+    "name": "wire_after_v006_clamp_detail",
+    "target": [
+      -0.6399999856948853,
+      0.12999999523162842,
+      7.699999809265137
+    ],
+    "offset": [
+      0.6,
+      -1,
+      1
+    ],
+    "ortho_scale_m": 0.52,
+    "resolution_px": [
+      1000,
+      850
+    ]
+  },
+  {
+    "name": "wire_after_v006_full",
+    "target": [
+      0.0,
+      3.5,
+      4.099999904632568
+    ],
+    "offset": [
+      10,
+      -13,
+      8
+    ],
+    "ortho_scale_m": 12,
+    "resolution_px": [
+      1000,
+      850
+    ]
+  },
+  {
+    "name": "wire_after_v006_wide",
+    "target": [
+      0.0,
+      3.5,
+      4.099999904632568
+    ],
+    "offset": [
+      10,
+      -13,
+      8
+    ],
+    "ortho_scale_m": 28,
+    "resolution_px": [
+      1000,
+      850
+    ]
+  },
+  {
+    "name": "tank_before_v002",
+    "target": [
+      0.5799999833106995,
+      0.5799999833106995,
+      0.800000011920929
+    ],
+    "offset": [
+      2,
+      -3,
+      2
+    ],
+    "ortho_scale_m": 2.4,
+    "resolution_px": [
+      1000,
+      850
+    ]
+  },
+  {
+    "name": "tank_after_v006",
+    "target": [
+      2.5799999237060547,
+      0.5799999833106995,
+      0.800000011920929
+    ],
+    "offset": [
+      2,
+      -3,
+      2
+    ],
+    "ortho_scale_m": 2.4,
+    "resolution_px": [
+      1000,
+      850
+    ]
+  },
+  {
+    "name": "tank_after_v006_lid_detail",
+    "target": [
+      2.5799999237060547,
+      0.5799999833106995,
+      1.5
+    ],
+    "offset": [
+      1,
+      -1.4,
+      1.4
+    ],
+    "ortho_scale_m": 0.8,
+    "resolution_px": [
+      1000,
+      850
+    ]
+  }
+]

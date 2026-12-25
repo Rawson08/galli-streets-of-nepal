@@ -1,0 +1,602 @@
+[
+ {
+  "id": "traffic_chowk",
+  "name": "Traffic Chowk",
+  "ue_cm": [
+   0.0,
+   0.0,
+   18567.506408691406
+  ],
+  "yaw": 90.0
+ },
+ {
+  "id": "tc_police_room",
+  "name": "Traffic Chowk police room",
+  "ue_cm": [
+   7250.0,
+   1400.0,
+   0.0
+  ],
+  "yaw": 270.0
+ },
+ {
+  "id": "tinau_bridge_mahendra",
+  "name": "Tinau bridge (Mahendra Hwy)",
+  "ue_cm": [
+   22197.576331136726,
+   -49925.6840552646,
+   0.0
+  ],
+  "yaw": -84.44578015524213,
+  "snapped_from_m": 12.0
+ },
+ {
+  "id": "tinau_bridge_deck",
+  "name": "Tinau bridge deck",
+  "ue_cm": [
+   21895.755944891604,
+   -46821.94818979565,
+   18370.138549804688
+  ]
+ },
+ {
+  "id": "jitgadhi",
+  "name": "Jitgadhi Fort complex",
+  "ue_cm": [
+   13000.0,
+   -69500.0,
+   0.0
+  ],
+  "yaw": 0.0
+ },
+ {
+  "id": "fulbari",
+  "name": "Manimukunda Sen Park / Fulbari",
+  "ue_cm": [
+   43958.3626759604,
+   -90008.43293652347,
+   0.0
+  ],
+  "yaw": 15.87855601389623,
+  "snapped_from_m": 27.6
+ },
+ {
+  "id": "milan_chowk",
+  "name": "Rajmarg Chauraha (Lakhan Chowk)",
+  "ue_cm": [
+   -180220.0,
+   -8500.0,
+   0.0
+  ],
+  "yaw": 0.0
+ },
+ {
+  "id": "milan_chowk_sv",
+  "name": "Milan Chowk",
+  "ue_cm": [
+   -123260.11763324316,
+   -10518.500733445986,
+   0.0
+  ],
+  "yaw": 49.74055551387275,
+  "snapped_from_m": 7.3
+ },
+ {
+  "id": "golpark",
+  "name": "Golpark",
+  "ue_cm": [
+   113178.51604730822,
+   4699.953254894353,
+   0.0
+  ],
+  "yaw": 168.8775264770062,
+  "snapped_from_m": 15.2
+ },
+ {
+  "id": "bus_park",
+  "name": "Butwal Bus Park",
+  "ue_cm": [
+   -85143.42721127905,
+   -16257.114209001884,
+   17572.52197265625
+  ]
+ },
+ {
+  "id": "lph",
+  "name": "Lumbini Provincial Hospital",
+  "ue_cm": [
+   -56240.77598131262,
+   -18019.51246233657,
+   17846.39892578125
+  ]
+ },
+ {
+  "id": "mahendra_chowk",
+  "name": "Mahendra Chowk obelisk",
+  "ue_cm": [
+   -39460.42325116314,
+   -9235.907122286364,
+   0.0
+  ],
+  "yaw": 156.52695266530154,
+  "snapped_from_m": 12.4
+ },
+ {
+  "id": "devinagar_tinau_bridge",
+  "name": "Devinagar Tinau bridge",
+  "ue_cm": [
+   -183339.0629033995,
+   -118087.75137732094,
+   0.0
+  ],
+  "yaw": -76.42138034113334,
+  "snapped_from_m": 14.1
+ },
+ {
+  "id": "horizon_chowk",
+  "name": "Horizon Chowk",
+  "ue_cm": [
+   -248513.2377185393,
+   -7857.566661853343,
+   16249.763488769531
+  ]
+ },
+ {
+  "id": "shanti_chowk",
+  "name": "Shanti Chowk",
+  "ue_cm": [
+   -158323.86975242783,
+   -263887.96643930924,
+   0.0
+  ],
+  "yaw": 172.29446509047432,
+  "snapped_from_m": 5.8
+ },
+ {
+  "id": "buddhanagar",
+  "name": "Buddhanagar",
+  "ue_cm": [
+   -184876.6927948185,
+   -127744.75179496262,
+   0.0
+  ],
+  "yaw": -149.69488170933215,
+  "snapped_from_m": 9.5
+ },
+ {
+  "id": "bmc",
+  "name": "Butwal Multiple Campus",
+  "ue_cm": [
+   103327.92197921922,
+   23660.945096656786,
+   0.0
+  ],
+  "yaw": 175.73103160257713,
+  "snapped_from_m": 13.6
+ },
+ {
+  "id": "jama_masjid",
+  "name": "Butwal Jama Masjid",
+  "ue_cm": [
+   23609.844256823297,
+   -62348.940183167484,
+   0.0
+  ],
+  "yaw": 98.76731893031045,
+  "snapped_from_m": 40.3
+ },
+ {
+  "id": "amarpath",
+  "name": "Amarpath Road",
+  "ue_cm": [
+   7442.119383113459,
+   -15938.268572581,
+   18692.28973388672
+  ]
+ },
+ {
+  "id": "sub_metro_office",
+  "name": "Butwal Sub-Metropolitan City Office",
+  "ue_cm": [
+   67171.34541305713,
+   -23054.20817192644,
+   18675.540161132812
+  ]
+ },
+ {
+  "id": "lions_eye",
+  "name": "Lions Eye Hospital",
+  "ue_cm": [
+   30735.808726506464,
+   -75249.27839806142,
+   0.0
+  ],
+  "yaw": -82.18005974106937,
+  "snapped_from_m": 23.3
+ },
+ {
+  "id": "hyatt",
+  "name": "Hyatt Place Butwal",
+  "ue_cm": [
+   -173499.47685302628,
+   52882.47309214174,
+   0.0
+  ],
+  "yaw": -28.911392150253057,
+  "snapped_from_m": 10.5
+ },
+ {
+  "id": "hatbazar",
+  "name": "Hatbazar",
+  "ue_cm": [
+   51529.22625624759,
+   -26724.131770668067,
+   0.0
+  ],
+  "yaw": 177.53021549279936,
+  "snapped_from_m": 20.1
+ },
+ {
+  "id": "kanti_secondary",
+  "name": "Kanti Secondary School",
+  "ue_cm": [
+   51824.8030371964,
+   -11835.211698280182,
+   0.0
+  ],
+  "yaw": 1.229996182735197,
+  "snapped_from_m": 11.6
+ },
+ {
+  "id": "siddhababa_checkpost",
+  "name": "Siddhababa police checkpost",
+  "ue_cm": [
+   212134.75945903832,
+   21148.118852217794,
+   0.0
+  ],
+  "yaw": -137.06383967704335,
+  "snapped_from_m": 31.0
+ },
+ {
+  "id": "buddhanagar_chautari",
+  "name": "Buddhanagar Chautari",
+  "ue_cm": [
+   -178758.6441559224,
+   -128080.41464002988,
+   0.0
+  ],
+  "yaw": -168.75124091902242,
+  "snapped_from_m": 4.0
+ },
+ {
+  "id": "majuwa_bridge",
+  "name": "Danav River Bridge",
+  "ue_cm": [
+   -1034.9447239444517,
+   -74373.28903949441,
+   0.0
+  ],
+  "yaw": 119.00748368469553,
+  "snapped_from_m": 7.6
+ },
+ {
+  "id": "mainabagar_culvert",
+  "name": "Mainabagar highway khola culvert",
+  "ue_cm": [
+   26720.37797368879,
+   -92457.2759495812,
+   0.0
+  ],
+  "yaw": 95.07343972027135,
+  "snapped_from_m": 13.8
+ },
+ {
+  "id": "tinau_board_west",
+  "name": "Tinau bridge rusty name board (west end)",
+  "ue_cm": [
+   23057.207956444472,
+   -58765.60881896876,
+   18370.13702392578
+  ]
+ },
+ {
+  "id": "tinau_board_east",
+  "name": "Tinau bridge rusty name board (east end)",
+  "ue_cm": [
+   20777.232248568907,
+   -35319.73604402738,
+   18370.138549804688
+  ]
+ },
+ {
+  "id": "qa_mango",
+  "name": "QA park mango",
+  "ue_cm": [
+   -221872.375,
+   154683.15625,
+   0.0
+  ],
+  "yaw": 0.0
+ },
+ {
+  "id": "qa_tinau_portal",
+  "name": "QA Tinau underpass portal (lower road)",
+  "ue_cm": [
+   27480.171500523837,
+   -68593.11648670386,
+   0.0
+  ],
+  "yaw": -157.5598736013507
+ },
+ {
+  "id": "qa_tc_south_gap",
+  "name": "QA Traffic Chowk south median gap",
+  "ue_cm": [
+   -8347.07292943491,
+   -1303.8791937348058,
+   0.0
+  ],
+  "yaw": 144.6512661744536
+ },
+ {
+  "id": "qa_tinau_portal_s",
+  "name": "QA Tinau underpass portal (south approach)",
+  "ue_cm": [
+   21491.27013545497,
+   -70326.25459224112,
+   0.0
+  ],
+  "yaw": 10.717781833542418
+ },
+ {
+  "id": "qa_tc_gap_c2c3",
+  "name": "QA TC median gap C2/C3",
+  "ue_cm": [
+   -10000.0,
+   -1019.9999999999999,
+   0.0
+  ],
+  "yaw": 191.0
+ },
+ {
+  "id": "qa_tc_east_frontage",
+  "name": "QA TC east frontage",
+  "ue_cm": [
+   -30.0,
+   2000.0,
+   0.0
+  ],
+  "yaw": 90.0
+ },
+ {
+  "id": "qa_tc_north_median",
+  "name": "QA TC north-arm median",
+  "ue_cm": [
+   4000.0,
+   1550.0,
+   0.0
+  ],
+  "yaw": 10.0
+ },
+ {
+  "id": "qa_buspark_yard",
+  "name": "QA Bus Park paved yard (visible part)",
+  "ue_cm": [
+   -74500.0,
+   -13800.0,
+   0.0
+  ],
+  "yaw": 90.0
+ },
+ {
+  "id": "qa_tinau_bridge_west_abutment",
+  "name": "QA Tinau bridge west abutment (Mahendra Hwy)",
+  "ue_cm": [
+   23450.0,
+   -61200.0,
+   0.0
+  ],
+  "yaw": 98.29714496983688
+ },
+ {
+  "id": "qa_mahendra_embankment_mid",
+  "name": "QA Mahendra Hwy embankment midway (Mainabagar)",
+  "ue_cm": [
+   25600.0,
+   -81000.0,
+   0.0
+  ],
+  "yaw": -84.28940686250037
+ },
+ {
+  "id": "qa_manimukunda_junction",
+  "name": "QA Manimukunda road junction / khola bridge",
+  "ue_cm": [
+   27200.0,
+   -98500.0,
+   0.0
+  ],
+  "yaw": -96.48307369289724
+ },
+ {
+  "id": "qa_new_road_north_descent",
+  "name": "QA New Road north of the highway (descending approach)",
+  "ue_cm": [
+   34056.0,
+   -62373.0,
+   0.0
+  ],
+  "yaw": -116.40571632704432
+ },
+ {
+  "id": "qa_lions_eye_approach",
+  "name": "QA Lions Eye Hospital approach (from the highway)",
+  "ue_cm": [
+   25800.0,
+   -79500.0,
+   0.0
+  ],
+  "yaw": 15.708637829015744
+ },
+ {
+  "id": "qa_tc_main_street",
+  "name": "QA Traffic Chowk main street along the carriageways",
+  "ue_cm": [
+   -10000.0,
+   -1400.0,
+   0.0
+  ],
+  "yaw": 10.203973721731684
+ },
+ {
+  "id": "qa_underpass_inside_looking_south",
+  "name": "QA underpass inside, looking south (Gadhi Tole)",
+  "ue_cm": [
+   25001.0,
+   -69267.0,
+   0.0
+  ],
+  "yaw": -165.00188064162478
+ },
+ {
+  "id": "qa_underpass_inside_looking_north",
+  "name": "QA underpass inside, looking north (New Road)",
+  "ue_cm": [
+   23842.0,
+   -69578.0,
+   0.0
+  ],
+  "yaw": 15.003823035848873
+ },
+ {
+  "id": "qa_newroad_stairs_bottom",
+  "name": "QA New Road stairs up to the highway (bottom, looking up)",
+  "ue_cm": [
+   25480.0,
+   -65400.0,
+   0.0
+  ],
+  "yaw": -152.4879973761486
+ },
+ {
+  "id": "qa_hwy_east_e2_up_ramp",
+  "name": "QA Mahendra Hwy east approach E2, looking west up the ramp",
+  "ue_cm": [
+   17590.0,
+   -25180.0,
+   0.0
+  ],
+  "yaw": -53.657551477165875
+ },
+ {
+  "id": "qa_stairs_s1_bottom",
+  "name": "QA east approach stairs S1 (bottom, looking up)",
+  "ue_cm": [
+   22480.0,
+   -29070.0,
+   0.0
+  ],
+  "yaw": 176.34777721969368
+ },
+ {
+  "id": "qa_bridge_w1_houses_below",
+  "name": "QA Tinau bridge west end W1, looking at the houses below",
+  "ue_cm": [
+   23300.0,
+   -59050.0,
+   0.0
+  ],
+  "yaw": -130.6012946450045
+ },
+ {
+  "id": "qa_mainabagar_island",
+  "name": "QA Mainabagar junction island",
+  "ue_cm": [
+   26100.0,
+   -85200.0,
+   0.0
+  ],
+  "yaw": -107.52556837372288
+ },
+ {
+  "id": "qa_danav_deck_along",
+  "name": "QA Danav River Bridge deck, looking along it",
+  "ue_cm": [
+   -860.0,
+   -74690.0,
+   0.0
+  ],
+  "yaw": 119.01471379720505
+ },
+ {
+  "id": "qa_danav_beside_ground",
+  "name": "QA Danav River Bridge from the east market ground",
+  "ue_cm": [
+   -16250.0,
+   -62490.0,
+   0.0
+  ],
+  "yaw": -27.416902874573882
+ },
+ {
+  "id": "qa_zebra_mahendra_crossing",
+  "name": "QA zebra + yellow edge lines, Mahendra crossing (survey site)",
+  "ue_cm": [
+   -4500.0,
+   -21800.0,
+   0.0
+  ],
+  "yaw": -7.765166018425333
+ },
+ {
+  "id": "qa_rajmarg_arrows",
+  "name": "QA turn arrows / stop line, Rajmarg Chauraha south approach",
+  "ue_cm": [
+   -184500.0,
+   -9100.0,
+   0.0
+  ],
+  "yaw": 1.273030020056711
+ },
+ {
+  "id": "qa_dharma_path_zebra",
+  "name": "QA town road footpaths + zebra, Dharma Path (survey site)",
+  "ue_cm": [
+   -126000.0,
+   55900.0,
+   0.0
+  ],
+  "yaw": 0.0
+ },
+ {
+  "id": "qa_laxmi_path_board",
+  "name": "QA Laxmi Path direction board (S03, survey label)",
+  "ue_cm": [
+   -332820.0,
+   11150.0,
+   0.0
+  ],
+  "yaw": -90.0
+ },
+ {
+  "id": "qa_rajmarg_footbridge",
+  "name": "QA Rajmarg south-approach footbridge (RJ03 reconstruction)",
+  "ue_cm": [
+   -181200.0,
+   -9160.0,
+   0.0
+  ],
+  "yaw": 167.84505830277777
+ },
+ {
+  "id": "qa_tinau_east_join",
+  "name": "QA Tinau bridge east join (approach -> deck, facing west)",
+  "ue_cm": [
+   20640.0,
+   -33830.0,
+   0.0
+  ],
+  "yaw": -84.63226315284383
+ }
+]

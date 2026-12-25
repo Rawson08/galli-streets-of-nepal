@@ -1,0 +1,196 @@
+{
+  "metadata": {
+    "frame": {
+      "horizontal_crs": "EPSG:32644",
+      "units": "metres",
+      "local_origin": {
+        "name": "Traffic Chowk",
+        "latitude": 27.7019,
+        "longitude": 83.4662,
+        "utm_easting_m": 743189.9630886554,
+        "utm_northing_m": 3066615.0644775545,
+        "elevation_offset_m": 0
+      },
+      "local_axes": {
+        "x": "east",
+        "y": "north",
+        "z": "up"
+      },
+      "horizontal_scale": 1.0,
+      "vertical_scale": 1.0,
+      "vertical_datum": "ALOS AW3D30 EGM96 approximate orthometric elevation; no geoid conversion",
+      "geojson_coordinates": "RFC 7946 longitude, latitude, orthometric z where 3D; local metre geometry supplied in properties"
+    },
+    "target_era": 2024,
+    "schema_version": "1.0",
+    "build_utc": "2026-10-12T13:49:17.661850+00:00",
+    "evidence_policy": "Only physical Street View or photo observations are confirmed. OSM geometry and model estimates are labelled separately."
+  },
+  "files": [
+    {
+      "path": "buildings.geojson",
+      "bytes": 61901702,
+      "sha256": "b14a01abaf7b073f7e7b872e0f87380c77345729d471dde2197e3704af43581c"
+    },
+    {
+      "path": "CREDITS.md",
+      "bytes": 835,
+      "sha256": "7bd9bfbe6cca35d265d3fcce362f014436be721a04831bb39968688151777edb"
+    },
+    {
+      "path": "landmarks.json",
+      "bytes": 119676,
+      "sha256": "367bf591bd68bbd8e39e9bb7ffa655965f5ef2cdf33a40bdaac1a2efacd01323"
+    },
+    {
+      "path": "README.md",
+      "bytes": 10930,
+      "sha256": "14032807cfccccf1b63577f20510560ebe3ddb36ac76867c72aafea9baed8324"
+    },
+    {
+      "path": "roads.geojson",
+      "bytes": 45869726,
+      "sha256": "0a0dab6c3bebe3d5f5727edeb23a25c7976e60a4a0de00eba821b40457b4826e"
+    },
+    {
+      "path": "roads_graph.json",
+      "bytes": 125466044,
+      "sha256": "55097acb41815eb398e09b395830552f4a3ed4b967bff86b11a62fb9c0e683b9"
+    },
+    {
+      "path": "sources.meta.json",
+      "bytes": 3683,
+      "sha256": "a679ef095086fd1c96d13a5fb2893e4282a9a9da0f1c29c423b506a668de9c59"
+    },
+    {
+      "path": "terrain/core.meta.json",
+      "bytes": 1733,
+      "sha256": "df1376dcea8cee0ebc14083278d9c10421ab9b42254c6aa182ad94cdb027d09e"
+    },
+    {
+      "path": "terrain/core_core_mask.png",
+      "bytes": 45013,
+      "sha256": "0e6874e0a17a23537e02292cefb1fbf23d60833887761fc35c7bfbc9f0772968"
+    },
+    {
+      "path": "terrain/core_extent_mask.png",
+      "bytes": 43326,
+      "sha256": "ad45353f274e2d9ae2aedda4594ca9d7157a71c919438cd51b06cddd26bda9a6"
+    },
+    {
+      "path": "terrain/core_height16.png",
+      "bytes": 14526896,
+      "sha256": "3f7e1375828151f2017516bcea49d06b16cf7542090406e5243c40e7fa8fcced"
+    },
+    {
+      "path": "terrain/core_height_m.npy",
+      "bytes": 121741568,
+      "sha256": "b6681fc48730d000aedbabb15961a620fd99e83db559536a9d57adcf13ec19c1"
+    },
+    {
+      "path": "terrain/core_hillshade.png",
+      "bytes": 5724077,
+      "sha256": "ac64e14ce5a6fada9968597fd9af3f41c04de00fd73e2e41b33c0bc30e024103"
+    },
+    {
+      "path": "terrain/core_water_mask.png",
+      "bytes": 76918,
+      "sha256": "c134292879eb5f230dd13faf31116b02baf42aa012204cd221585bc081114a4d"
+    },
+    {
+      "path": "terrain/core_water_surface_m.npy",
+      "bytes": 121741568,
+      "sha256": "93b37ab340f9176a8447bcb3a4f3dcae2cc4390f3dbae80d763e620f297b27c7"
+    },
+    {
+      "path": "terrain/outer.meta.json",
+      "bytes": 1734,
+      "sha256": "4c1d0211d759d042a8a77643cd556d73184bd4e7be0cd6b3e395614b895edbe2"
+    },
+    {
+      "path": "terrain/outer_core_mask.png",
+      "bytes": 8622,
+      "sha256": "fc2eecaa924e4b18b2c787669c112b7334de3f284ec90b7291e18457e113ce23"
+    },
+    {
+      "path": "terrain/outer_extent_mask.png",
+      "bytes": 10322,
+      "sha256": "3aa6c31691d61a832ce01e0ae939e2124ea9e42790d2f4354dcc98679469026f"
+    },
+    {
+      "path": "terrain/outer_height16.png",
+      "bytes": 4709253,
+      "sha256": "667fc8882815795255b2bacceddae79fff6cc089f4877f784dbaec8474a741e5"
+    },
+    {
+      "path": "terrain/outer_height_m.npy",
+      "bytes": 20096576,
+      "sha256": "1783fad904c38db78d5900c74a3070f2918e25e13bfca57630976da61f6599a6"
+    },
+    {
+      "path": "terrain/outer_hillshade.png",
+      "bytes": 1631075,
+      "sha256": "233a6362de8652c1e13d917caa7f532556825372ea26cfbab05d0b34c6f5b8d5"
+    },
+    {
+      "path": "terrain/outer_water_mask.png",
+      "bytes": 19786,
+      "sha256": "18ff4ddb66ce1ed39a5ecb384c529daac5d7fac1201083a15e54b1697812b041"
+    },
+    {
+      "path": "terrain/outer_water_surface_m.npy",
+      "bytes": 20096576,
+      "sha256": "8005085313981981e35aea38db42e444912377888a2f709016758b1b40cf71f3"
+    },
+    {
+      "path": "validation/bridge_deck_vs_bed.png",
+      "bytes": 90823,
+      "sha256": "7a17bb7ea3ed1204873df90beea7d23e4bd1afda885ecd56964639dc69f9586f"
+    },
+    {
+      "path": "validation/build_stats.json",
+      "bytes": 4018,
+      "sha256": "b3ebaf928458ad44f79d97a4dea4e058e29a57776e33980785e301af52b6353a"
+    },
+    {
+      "path": "validation/building_road_conflicts.json",
+      "bytes": 10569,
+      "sha256": "feb15eac865bfd283aeb506a701f6ae4c0a8aaeec780cc069b451146727aba8b"
+    },
+    {
+      "path": "validation/channel_crossings.json",
+      "bytes": 51642,
+      "sha256": "83d2884ff73765c102fbe6543807973bb534d979ce9a52e3f9ad2ee50bd568a1"
+    },
+    {
+      "path": "validation/checks.json",
+      "bytes": 21683,
+      "sha256": "ba86215209243883d52f8de5d00716006443dc5146ec0fd5ad41fdce7d567533"
+    },
+    {
+      "path": "validation/road_profiles.png",
+      "bytes": 178111,
+      "sha256": "24e5fdc262b3fbe338601f2ad5a88eebe8fdee7b86a03e0a33e59bb9198b898d"
+    },
+    {
+      "path": "validation/terrain_roads.png",
+      "bytes": 2558810,
+      "sha256": "5e06e178c9e87dcb8f5d3cc99886560360bf4c93cd5ec474d1c240cf02978ac3"
+    },
+    {
+      "path": "validation/tinau_cross_sections.png",
+      "bytes": 341588,
+      "sha256": "cd063c0126696952f209b691b20f004e011be2dc3f1d3f0f6f801c27f084944a"
+    },
+    {
+      "path": "vegetation.geojson",
+      "bytes": 1963937,
+      "sha256": "9a09f34a662f316ecff539ad0d47d3b6fdd7972ef8ff9e234078bf83886f2ad3"
+    },
+    {
+      "path": "water.geojson",
+      "bytes": 14649753,
+      "sha256": "59a12bc85c6f779784efa0b5a966dd7f0658b3c30e398936db19db1b1789acef"
+    }
+  ]
+}

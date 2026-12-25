@@ -1,0 +1,22 @@
+[
+ {"id": "01_greet_calm", "voice": "m_rohit", "emo": "calm", "d": "नमस्ते दाइ, सञ्चै हुनुहुन्छ?", "e": "Namaste brother, you keeping well?"},
+ {"id": "02_greet_f", "voice": "f_amrita", "emo": "calm", "d": "के छ दाजु, कता हिँड्नु भएको, तलैया तिर?", "e": ""},
+ {"id": "03_momo_angry", "voice": "m_karan", "emo": "angry", "d": "ए, सुन्नुस्! यो नेपाल हो, मोमो! एक प्लेट मोमो! एस चाहिँ थप चार्ज हो!", "e": ""},
+ {"id": "04_momo_angry_f", "voice": "f_divya", "emo": "angry", "d": "होइन बाबु, एस भन्दैमा स्वाद बढ्दैन। अब मोमो खाने कि घर जाने?", "e": ""},
+ {"id": "05_conductor", "voice": "m_bikram", "emo": "shout", "d": "रत्नपार्क, रत्नपार्क! भित्र आउनुस् है, मोमो खाने ठाउँ नजिकै ओर्लाछौं!", "e": ""},
+ {"id": "06_conductor2", "voice": "m_aman", "emo": "shout", "d": "कलंकी! कलंकी! कलंकी हाजुर, खाली छ!", "e": ""},
+ {"id": "07_cop_shout", "voice": "m_sanjay", "emo": "command", "d": "रोकिनुस्! प्रहरी! नत्र मोमो खान पाउनुहुन्न!", "e": ""},
+ {"id": "08_cop_arrest", "voice": "m_rohit", "emo": "command", "d": "ल, अब थानामा गएर चिया खाऊ, तीन सय रूपैयाँको!", "e": ""},
+ {"id": "09_cop_radio", "voice": "m_prakash", "emo": "radio", "d": "युनिट दुई, चिया खानुहोला तर नाका छोड्नुहोस्, ओभर!", "e": ""},
+ {"id": "10_tourist_en", "voice": "en_m_tourist", "emo": "happy", "d": "", "e": "Excuse me, this traffic jam... it's beautiful, but it's long!"},
+ {"id": "11_tourist_en_f", "voice": "en_f_tourist", "emo": "happy", "d": "", "e": "Namaste! One momo... and one milk tea! Thank you!"},
+ {"id": "12_old_woman", "voice": "f_elder", "emo": "calm", "d": "बाबु, यो जाममा त मेरो घुँडा नै दुख्यो, कहिले खुल्छ होला?", "e": ""},
+ {"id": "13_old_man", "voice": "m_elder", "emo": "calm", "d": "हाम्रो पालामा त रिङ रोडमा एउटा पनि गाडी थिएन नि!", "e": ""},
+ {"id": "14_child", "voice": "kid", "emo": "happy", "d": "आमा, मलाई पनि मोमो चाहियो, एक प्लेट मात्र!", "e": ""},
+ {"id": "15_bishnu", "voice": "bishnu", "emo": "calm", "d": "ए भाइ, रत्नपार्क अगाडि भेटौंला है!", "e": ""},
+ {"id": "16_bishnu_angry", "voice": "bishnu", "emo": "angry", "d": "पुलिसलाई किन चलाएको? शान्त हो भाइ, शान्त!", "e": ""},
+ {"id": "17_player", "voice": "player", "emo": "happy", "d": "सर्री दाइ, इमर्जेन्सी छ! त्यो रिङ रोडको जाम नै कारण हो!", "e": ""},
+ {"id": "18_terai", "voice": "m_terai", "emo": "calm", "d": "बुटवलको गर्मीमा रक्सी नभए के गर्ने भाइया?", "e": ""},
+ {"id": "19_scared", "voice": "f_rani", "emo": "fear", "d": "नगर्नुस्! गाडी लैजानुस्, मलाई केही नगर्नुस्!", "e": ""},
+ {"id": "20_driver_rage", "voice": "m_nikhil", "emo": "angry", "d": "होरा! अगाडि सर न, बाहिरा!", "e": ""}
+]

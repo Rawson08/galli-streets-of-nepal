@@ -1,0 +1,77 @@
+// Opt-in portable Danav acceptance. No behavior without -GalliDanavQALog=.
+#include "GalliPedestrianPilot.h"
+#include "GalliVehicle.h"
+#include "Tickable.h"
+#include "Components/BoxComponent.h"
+#include "Components/CapsuleComponent.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "Kismet/GameplayStatics.h"
+#include "Engine/World.h"
+#include "EngineUtils.h"
+#include "Dom/JsonObject.h"
+#include "Serialization/JsonWriter.h"
+#include "Serialization/JsonSerializer.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
+#include "HAL/FileManager.h"
+
+namespace {
+TArray<TSharedPtr<FJsonValue>> DV(const FVector& V) {return {MakeShared<FJsonValueNumber>(V.X),MakeShared<FJsonValueNumber>(V.Y),MakeShared<FJsonValueNumber>(V.Z)};}
+struct DRoute {FString Id;TArray<FVector> P;};
+class FDanavPackagedQA final:public FTickableGameObject {
+ TWeakObjectPtr<UWorld> W;TWeakObjectPtr<ACharacter> Player;TWeakObjectPtr<AGalliVehicle> Car;
+ FString Output,Phase=TEXT("wait"),Error;TArray<DRoute> Routes;TArray<double> Arc;
+ TArray<TSharedPtr<FJsonValue>> Rows,Trace,Parking,Contacts;double Started=FPlatformTime::Seconds(),At=0,RouteStart=0,LastProgress=0,Best=1e30,NextTrace=0,NextSample=0,Stable=-1,Station=0,LastStation=0,Wheelbase=0,SteerMax=0,MaxPitch=0,MaxRoll=0;
+ int32 Job=0,Point=1;float Half=90;bool Done=false,ColdPassed=false,AllSupport=true;double MaxGap=0;
+ double Time()const{return W.IsValid()?W->GetTimeSeconds():0;}
+ int32 RouteIndex()const{return Job%2;}
+ int32 Spec()const{return Job<2?-1:(Job<4?2:(Job<6?8:0));}
+ FString Mode()const{return Job<2?TEXT("walk"):(Job<4?TEXT("Scorpio"):(Job<6?TEXT("Innova"):TEXT("WagonR")));}
+ bool NPCReady()const{int32 N=0;for(TActorIterator<AGalliPilotPedestrian> It(W.Get());It;++It){++N;if(It->WaypointVisits<2||It->Circuits<1||It->PilotState==EGalliPilotState::SafeIdle)return false;}return N==6;}
+ FCollisionQueryParams Params(bool Complex=true)const{FCollisionQueryParams P(SCENE_QUERY_STAT(DotDanavPortable),Complex);if(Player.IsValid())P.AddIgnoredActor(Player.Get());if(Car.IsValid())P.AddIgnoredActor(Car.Get());return P;}
+ TSharedPtr<FJsonObject> Sample(bool Park) {
+  auto R=MakeShared<FJsonObject>();auto* C=Car.Get();auto* M=C->GetVehicleMovement();FVector Q=C->GetActorLocation(),V=C->GetVelocity();FRotator Rot=C->GetActorRotation();bool Supported=M->GetNumWheels()==4;TArray<TSharedPtr<FJsonValue>> Wheels;
+  for(int32 I=0;I<M->GetNumWheels();++I){const auto& S=M->GetWheelState(I);auto X=MakeShared<FJsonObject>();FHitResult H;bool Hit=S.bInContact&&W->LineTraceSingleByChannel(H,S.ContactPoint+FVector(0,0,100),S.ContactPoint-FVector(0,0,150),ECC_Visibility,Params());double Gap=Hit?FMath::Abs(S.ContactPoint.Z-H.ImpactPoint.Z):1e9;bool Good=S.bInContact&&Hit&&Gap<=35&&H.ImpactNormal.Z>=.7;Supported&=Good;
+   X->SetNumberField(TEXT("index"),I);X->SetBoolField(TEXT("in_contact"),S.bInContact);X->SetArrayField(TEXT("contact_cm"),DV(S.ContactPoint));X->SetBoolField(TEXT("blocking_surface"),Hit);X->SetNumberField(TEXT("gap_cm"),Gap);X->SetArrayField(TEXT("surface_normal"),DV(H.ImpactNormal));X->SetArrayField(TEXT("surface_impact_cm"),DV(H.ImpactPoint));X->SetStringField(TEXT("surface_actor"),H.GetActor()?H.GetActor()->GetName():TEXT("none"));Wheels.Add(MakeShared<FJsonValueObject>(X));if(Hit)MaxGap=FMath::Max(MaxGap,Gap);
+  }
+  R->SetArrayField(TEXT("wheels"),Wheels);R->SetBoolField(TEXT("supported"),Supported);R->SetArrayField(TEXT("position_cm"),DV(Q));R->SetArrayField(TEXT("velocity_cm_s"),DV(V));R->SetNumberField(TEXT("t"),Time()-RouteStart);R->SetNumberField(TEXT("pitch"),Rot.Pitch);R->SetNumberField(TEXT("roll"),Rot.Roll);R->SetNumberField(TEXT("station_cm"),Station);
+  if(Park){auto* Box=C->FindComponentByClass<UBoxComponent>();bool Blocked=!Box||W->OverlapBlockingTestByChannel(Q,C->GetActorQuat(),ECC_WorldDynamic,FCollisionShape::MakeBox(Box->GetScaledBoxExtent()),Params(false));double Drift=FVector::Dist2D(Q,Routes[RouteIndex()].P[0]);bool Gate=Supported&&Drift<=15&&V.Size2D()<=3&&FMath::Abs(V.Z)<=3&&!Blocked&&M->GetTargetGear()>=0&&M->GetBrakeInput()==0&&M->GetThrottleInput()==0&&M->GetHandbrakeInput();R->SetBoolField(TEXT("gate_now"),Gate);R->SetBoolField(TEXT("chassis_overlap"),Blocked);R->SetNumberField(TEXT("horizontal_drift_cm"),Drift);R->SetNumberField(TEXT("raw_brake"),M->GetBrakeInput());R->SetNumberField(TEXT("raw_throttle"),M->GetThrottleInput());R->SetBoolField(TEXT("handbrake"),M->GetHandbrakeInput());R->SetNumberField(TEXT("target_gear"),M->GetTargetGear());R->SetNumberField(TEXT("current_gear"),M->GetCurrentGear());}else AllSupport&=Supported;
+  return R;
+ }
+ void Save(bool Final=false){auto R=MakeShared<FJsonObject>();bool Passed=Final&&Error.IsEmpty()&&Rows.Num()==8&&NPCReady();for(const auto& X:Rows)Passed&=X->AsObject()->GetBoolField(TEXT("passed"));R->SetBoolField(TEXT("passed"),Passed);R->SetBoolField(TEXT("final"),Final);R->SetStringField(TEXT("error"),Error);R->SetStringField(TEXT("map"),W.IsValid()?W->GetMapName():TEXT("invalid"));R->SetBoolField(TEXT("editor_process"),GIsEditor);R->SetStringField(TEXT("completion_exit_policy"),GIsEditor?TEXT("editor_driver_end_play_then_exit"):TEXT("process_exit"));R->SetBoolField(TEXT("no_Saved_Tour_writes"),true);R->SetBoolField(TEXT("no_vehicle_tuning_or_midroute_teleport"),true);R->SetArrayField(TEXT("rows"),Rows);TArray<TSharedPtr<FJsonValue>> NPC;
+  if(W.IsValid())for(TActorIterator<AGalliPilotPedestrian> It(W.Get());It;++It){auto N=MakeShared<FJsonObject>();N->SetStringField(TEXT("name"),It->GetName());N->SetNumberField(TEXT("visits"),It->WaypointVisits);N->SetNumberField(TEXT("circuits"),It->Circuits);N->SetBoolField(TEXT("safe_idle"),It->PilotState==EGalliPilotState::SafeIdle);NPC.Add(MakeShared<FJsonValueObject>(N));}R->SetArrayField(TEXT("NPCs"),NPC);R->SetBoolField(TEXT("NPC_passed"),W.IsValid()&&NPCReady());R->SetNumberField(TEXT("capsule_half_height_cm"),Half);R->SetNumberField(TEXT("world_seconds"),Time());FString S;auto Writer=TJsonWriterFactory<>::Create(&S);FJsonSerializer::Serialize(R,Writer);FFileHelper::SaveStringToFile(S,*Output,FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
+ }
+ void Finish(const FString& E=FString()){if(Done)return;Done=true;Error=E;if(Car.IsValid())Car->Destroy();Save(true);UE_LOG(LogTemp,Display,TEXT("DOTDANAVQA complete rows=%d error=%s report=%s"),Rows.Num(),*Error,*Output);/* PIE teardown belongs to the editor Python driver, after end-play completes. */ if(!GIsEditor)FPlatformMisc::RequestExit(false);}
+ void End(bool Endpoint,const FString& Why){auto R=MakeShared<FJsonObject>();bool Passed=Endpoint&&(Job<2||(ColdPassed&&AllSupport&&MaxPitch<=25&&MaxRoll<=15));R->SetStringField(TEXT("route"),Routes[RouteIndex()].Id);R->SetStringField(TEXT("mode"),Mode());R->SetBoolField(TEXT("passed"),Passed);R->SetBoolField(TEXT("endpoint_passed"),Endpoint);R->SetBoolField(TEXT("cold_passed"),ColdPassed);R->SetBoolField(TEXT("support_passed"),AllSupport);R->SetStringField(TEXT("reason"),Why);R->SetNumberField(TEXT("max_gap_cm"),MaxGap);R->SetNumberField(TEXT("max_pitch"),MaxPitch);R->SetNumberField(TEXT("max_roll"),MaxRoll);R->SetNumberField(TEXT("elapsed_s"),Time()-RouteStart);R->SetNumberField(TEXT("reached_waypoints"),Point);R->SetNumberField(TEXT("wheelbase_cm"),Wheelbase);R->SetNumberField(TEXT("max_steer_deg"),SteerMax);R->SetArrayField(TEXT("trace"),Trace);R->SetArrayField(TEXT("parking"),Parking);R->SetArrayField(TEXT("contacts"),Contacts);Rows.Add(MakeShared<FJsonValueObject>(R));if(Car.IsValid()){Car->Destroy();Car=nullptr;}++Job;Phase=TEXT("setup");Save();}
+ FVector Target(const FVector& Q){const auto& P=Routes[RouteIndex()].P;double BestDistance=1e30,S=Station;for(int32 I=0;I<P.Num()-1;++I){FVector D=P[I+1]-P[I];D.Z=0;double T=FMath::Clamp(FVector::DotProduct(Q-P[I],D)/D.SizeSquared(),0.,1.);double Candidate=Arc[I]+T*D.Size();if(Candidate<Station-200)continue;double Dist=FVector::Dist2D(Q,P[I]+D*T);if(Dist<BestDistance){BestDistance=Dist;S=Candidate;}}Station=FMath::Max(Station,S);double Ahead=FMath::Min(Arc.Last(),S+350);for(int32 I=0;I<Arc.Num()-1;++I)if(Ahead<=Arc[I+1])return FMath::Lerp(P[I],P[I+1],(Ahead-Arc[I])/(Arc[I+1]-Arc[I]));return P.Last();}
+ public:
+ FDanavPackagedQA(UWorld* World,const FString& File,const FString& Plan):W(World),Output(File){FString Text;TSharedPtr<FJsonObject> J;if(!FFileHelper::LoadFileToString(Text,*Plan)||!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text),J)){Error=TEXT("Invalid QA plan");return;}for(const auto& Value:J->GetArrayField(TEXT("routes"))){auto O=Value->AsObject();DRoute R;R.Id=O->GetStringField(TEXT("id"));for(const auto& V:O->GetArrayField(TEXT("points_cm"))){const auto& A=V->AsArray();if(A.Num()!=3){Error=TEXT("Invalid route vector");return;}R.P.Add(FVector(A[0]->AsNumber(),A[1]->AsNumber(),A[2]->AsNumber()));}Routes.Add(R);}if(Routes.Num()!=2||Routes[0].P.Num()<2||Routes[1].P.Num()<2)Error=TEXT("Expected original two routes");}
+ virtual TStatId GetStatId()const override{RETURN_QUICK_DECLARE_CYCLE_STAT(FDanavPackagedQA,STATGROUP_Tickables);}
+ virtual bool IsTickable()const override{return !Done;}
+ virtual UWorld* GetTickableGameObjectWorld()const override{return W.Get();}
+ virtual void Tick(float Delta)override{
+  if(Done)return;if(!Error.IsEmpty()){Finish(Error);return;}if(!W.IsValid()||FPlatformTime::Seconds()-Started>1200){Finish(TEXT("Bounded QA timeout/world lost"));return;}double Now=Time();
+  if(Phase==TEXT("wait")){auto* P=UGameplayStatics::GetPlayerCharacter(W.Get(),0);if(!P)return;Player=P;Half=P->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();P->GetCharacterMovement()->MaxWalkSpeed=240;At=Now;Phase=TEXT("warm");return;}
+  if(Phase==TEXT("warm")){if(Now-At<10)return;Phase=TEXT("setup");}
+  if(Phase==TEXT("setup")){if(Job==8){if(!NPCReady()){Phase=TEXT("npc");At=Now;return;}Finish();return;}auto* P=Player.Get();P->GetCharacterMovement()->StopMovementImmediately();auto& Route=Routes[RouteIndex()];Point=1;Best=1e30;At=RouteStart=LastProgress=Now;NextTrace=NextSample=0;Stable=-1;Station=LastStation=0;Wheelbase=SteerMax=MaxGap=MaxPitch=MaxRoll=0;AllSupport=true;ColdPassed=false;Trace.Reset();Parking.Reset();Contacts.Reset();Arc={0};for(int32 I=1;I<Route.P.Num();++I)Arc.Add(Arc.Last()+FVector::Dist2D(Route.P[I-1],Route.P[I]));
+   if(Job<2){P->SetActorEnableCollision(true);P->SetActorHiddenInGame(false);P->GetCharacterMovement()->SetMovementMode(MOVE_Walking);P->SetActorLocation(Route.P[0]+FVector(0,0,Half+5),false,nullptr,ETeleportType::TeleportPhysics);}else{P->SetActorEnableCollision(false);P->SetActorHiddenInGame(true);P->GetCharacterMovement()->DisableMovement();auto* C=AGalliVehicle::SpawnVehicle(W.Get(),Spec(),FTransform(FRotator(0,(Route.P[1]-Route.P[0]).Rotation().Yaw,0),Route.P[0]));if(!C){Finish(TEXT("Vehicle spawn failed"));return;}Car=C;auto* M=C->GetVehicleMovement();M->SetRequiresControllerForInputs(false);M->SetHandbrakeInput(true);M->SetBrakeInput(0);M->SetThrottleInput(0);M->SetSteeringInput(0);M->SetTargetGear(1,true);}Phase=TEXT("settle");return;}
+  if(Phase==TEXT("settle")){
+   if(Job<2){if(Now-At<1.5)return;}else{auto* M=Car->GetVehicleMovement();M->SetHandbrakeInput(true);M->SetBrakeInput(0);M->SetThrottleInput(0);M->SetSteeringInput(0);M->SetTargetGear(1,true);if(Now-RouteStart>=NextSample){auto S=Sample(true);Parking.Add(MakeShared<FJsonValueObject>(S));NextSample+=.1;if(S->GetBoolField(TEXT("gate_now"))&&Now-At>=1.5){if(Stable<0)Stable=Now;}else Stable=-1;}if(Now-At>12){End(false,TEXT("Cold stationary support gate failed at original start"));Finish(TEXT("Stopped remaining cases after invalid cold fixture"));return;}if(Stable<0||Now-Stable<1)return;ColdPassed=true;if(M->GetNumWheels()!=4||M->Wheels.Num()!=4){Finish(TEXT("Wheel count mismatch"));return;}FVector F=(M->GetWheelState(0).ContactPoint+M->GetWheelState(1).ContactPoint)*.5,R=(M->GetWheelState(2).ContactPoint+M->GetWheelState(3).ContactPoint)*.5;Wheelbase=FVector::Dist2D(F,R);SteerMax=M->Wheels[0]->MaxSteerAngle;if(Wheelbase<150||Wheelbase>450||SteerMax<15||SteerMax>70){Finish(TEXT("Steering model bounds invalid"));return;}M->SetHandbrakeInput(false);M->SetBrakeInput(0);M->SetTargetGear(1,true);NextSample=0;}LastProgress=Now;Phase=TEXT("move");return;
+  }
+  if(Phase==TEXT("move")){auto& Pts=Routes[RouteIndex()].P;AActor* A=Job<2?static_cast<AActor*>(Player.Get()):static_cast<AActor*>(Car.Get());FVector Q=A->GetActorLocation();FRotator Rot=A->GetActorRotation();MaxPitch=FMath::Max(MaxPitch,FMath::Abs(Rot.Pitch));MaxRoll=FMath::Max(MaxRoll,FMath::Abs(Rot.Roll));if(Now-RouteStart>=NextTrace){auto R=MakeShared<FJsonObject>();R->SetNumberField(TEXT("t"),Now-RouteStart);R->SetArrayField(TEXT("position_cm"),DV(Q));Trace.Add(MakeShared<FJsonValueObject>(R));NextTrace+=1;}
+   if(Job<2){FVector D=Pts[Point]-Q;double Distance=D.Size2D(),FloorError=Q.Z-Half-Pts[Point].Z;if(Distance<25&&FMath::Abs(FloorError)<45){++Point;Best=1e30;LastProgress=Now;if(Point==Pts.Num()){End(true,TEXT("All waypoints reached with native CharacterMovement"));return;}}else{if(Distance<Best-5){Best=Distance;LastProgress=Now;}if(Distance>1){D.Z=0;Player->AddMovementInput(D/Distance,1,true);}}}else{auto* M=Car->GetVehicleMovement();FVector Goal=Target(Q);double Err=FMath::FindDeltaAngleDegrees(Rot.Yaw,(Goal-Q).Rotation().Yaw),Speed=M->GetForwardSpeed()*.036,Desired=9;double Steering=FMath::RadiansToDegrees(FMath::Atan2(2*Wheelbase*FMath::Sin(FMath::DegreesToRadians(Err)),350))/SteerMax;M->SetSteeringInput(FMath::Clamp(Steering,-1.,1.));M->SetHandbrakeInput(false);M->SetBrakeInput(Speed>Desired+3?.3:0);M->SetThrottleInput(Speed<Desired?FMath::Clamp((Desired-Speed)/8,.15,1.):0);if(Now-RouteStart>=NextSample){Contacts.Add(MakeShared<FJsonValueObject>(Sample(false)));NextSample+=.5;}if(Station>LastStation+10){LastStation=Station;LastProgress=Now;}if(Arc.Last()-Station<200&&FVector::Dist2D(Q,Pts.Last())<250){End(true,TEXT("Native Chaos full original route endpoint"));return;}if(FMath::Abs(Rot.Roll)>60){End(false,TEXT("Excessive vehicle roll"));return;}}
+   if(Now-LastProgress>5){End(false,TEXT("No route progress for5s"));return;}if(Now-RouteStart>120){End(false,TEXT("Route timeout"));return;}double MinZ=Pts[0].Z;for(const auto& P:Pts)MinZ=FMath::Min(MinZ,P.Z);if(Q.Z<MinZ-250){End(false,TEXT("Fell below route"));return;}
+  }
+  if(Phase==TEXT("npc")){if(NPCReady())Finish();else if(Now-At>100)Finish(TEXT("NPC regression timeout"));}
+ }
+};TUniquePtr<FDanavPackagedQA> DanavQA;
+}
+void GalliBeginDanavPackagedQA(UWorld* World){
+#if !UE_BUILD_SHIPPING
+ if(!World||!World->IsGameWorld()||DanavQA)return;FString Output,Plan;if(!FParse::Value(FCommandLine::Get(),TEXT("GalliDanavQALog="),Output)||!FParse::Value(FCommandLine::Get(),TEXT("GalliDanavQAPlan="),Plan))return;
+ Output=FPaths::ConvertRelativePathToFull(Output);Plan=FPaths::ConvertRelativePathToFull(Plan);FPaths::NormalizeFilename(Output);FPaths::NormalizeFilename(Plan);const FString Root=(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir())/TEXT("QA/"));if(!Output.StartsWith(Root,ESearchCase::IgnoreCase)||!Plan.StartsWith(Root,ESearchCase::IgnoreCase)||!Output.EndsWith(TEXT(".json"))||IFileManager::Get().FileExists(*Output)||!IFileManager::Get().DirectoryExists(*FPaths::GetPath(Output))||!IFileManager::Get().FileExists(*Plan))return;
+ DanavQA=MakeUnique<FDanavPackagedQA>(World,Output,Plan);UE_LOG(LogTemp,Display,TEXT("DOTDANAVQA armed report=%s"),*Output);
+#endif
+}

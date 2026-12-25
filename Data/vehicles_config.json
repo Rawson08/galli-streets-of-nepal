@@ -1,0 +1,4 @@
+{
+ "_doc": "include_personal: place / offer the personal-use (NonCommercial: Cuda, MX5_2019, Perkoz, Creta, i10) vehicles. false = default and every public build; set true only for your own private build, then re-run make_street.py + make_clutter.py and rebuild.",
+ "include_personal": false
+}

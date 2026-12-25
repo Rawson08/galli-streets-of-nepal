@@ -1,0 +1,731 @@
+{
+  "status": "PASS",
+  "assets": 13,
+  "GLBs": 26,
+  "saved_blend_identity_meshes_verified": 26,
+  "read_only_source_hashes_unchanged": 3,
+  "checks": "Independent GLB byte parser, one identity mesh node, finite positions/normals/UV0, unit normals, triangle winding, no external resources, Blender reimport, welded closed manifold outward shells, strict LOD reduction and matched envelopes/roles, v006 tank LOD0 triangle fingerprint and both LOD envelopes, saved blend reopen and pivot/bounds checks",
+  "tank_reference_version": "v006 r0p58_h1p45_seated_lid; LOD1 removes 12 fine grip-rib shells from same source; no v002 LOD mixed",
+  "results": [
+    {
+      "triangles": 44,
+      "min_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_m": [
+        0.30000001192092896,
+        0.30000001192092896,
+        0.30000001192092896
+      ],
+      "min_winding_dot": 0.9999998807907104,
+      "mesh_nodes": 1,
+      "mesh_resources": 1,
+      "materials": [
+        "Concrete"
+      ],
+      "bytes": 4576,
+      "sha256": "eebbee9109ccded6f07cf77af753427817bd052607f00f11dea1cc1bc5139390",
+      "triangle_geometry_sha256_rounded_1e7": "3589baffa45cccad0198df76494bc968c7aa22390e80a5afbf7cb9b22d523456",
+      "file": "exports/column_stub_w0p30_d0p30_h0p30__LOD0.glb",
+      "roundtrip_one_identity_mesh": true,
+      "closed_outward_shells": 1,
+      "finite_uv0": true,
+      "external_resources": false
+    },
+    {
+      "triangles": 12,
+      "min_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_m": [
+        0.30000001192092896,
+        0.30000001192092896,
+        0.30000001192092896
+      ],
+      "min_winding_dot": 1.0,
+      "mesh_nodes": 1,
+      "mesh_resources": 1,
+      "materials": [
+        "Concrete"
+      ],
+      "bytes": 2072,
+      "sha256": "061b73895fab80377701c40225f2f9ac60f672a45b673607f01aff59bc1da8eb",
+      "triangle_geometry_sha256_rounded_1e7": "2495713b0276afdd07f0c65bf330476daf59e87ce6c2d426129a4f29f112857a",
+      "file": "exports/column_stub_w0p30_d0p30_h0p30__LOD1.glb",
+      "roundtrip_one_identity_mesh": true,
+      "closed_outward_shells": 1,
+      "finite_uv0": true,
+      "external_resources": false
+    },
+    {
+      "triangles": 576,
+      "min_m": [
+        0.04399999976158142,
+        0.04399999976158142,
+        0.0
+      ],
+      "max_m": [
+        0.25600001215934753,
+        0.25600001215934753,
+        0.30000001192092896
+      ],
+      "min_winding_dot": 0.9999999403953552,
+      "mesh_nodes": 1,
+      "mesh_resources": 1,
+      "materials": [
+        "Rebar"
+      ],
+      "bytes": 35460,
+      "sha256": "b3726c15d4c0037428089ceba8e51ef9a0fe7bbd43e4c65153bd34a1c21c84bb",
+      "triangle_geometry_sha256_rounded_1e7": "4c42728992c402a699ee6fd33115b853e44a933eb44cd9a34b81d6c3dd790318",
+      "file": "exports/rebar_cage_w0p30_d0p30_h0p30__LOD0.glb",
+      "roundtrip_one_identity_mesh": true,
+      "closed_outward_shells": 16,
+      "finite_uv0": true,
+      "external_resources": false
+    },
+    {
+      "triangles": 208,
+      "min_m": [
+        0.04399999976158142,
+        0.04399999976158142,
+        0.0
+      ],
+      "max_m": [
+        0.25600001215934753,
+        0.25600001215934753,
+        0.30000001192092896
+      ],
+      "min_winding_dot": 0.9999998509883881,
+      "mesh_nodes": 1,
+      "mesh_resources": 1,
+      "materials": [
+        "Rebar"
+      ],
+      "bytes": 14816,
+      "sha256": "e1bebec98758c413cac112294b547c56b3707ce8bf39e5b4e0f807d534c9ebda",
+      "triangle_geometry_sha256_rounded_1e7": "dcb77551417ba11ac649c9c2e8495315484d9d2e56b1464d9188ea1a5c43c34b",
+      "file": "exports/rebar_cage_w0p30_d0p30_h0p30__LOD1.glb",
+      "roundtrip_one_identity_mesh": true,
+      "closed_outward_shells": 12,
+      "finite_uv0": true,
+      "external_resources": false
+    },
+    {
+      "triangles": 44,
+      "min_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_m": [
+        0.30000001192092896,
+        0.30000001192092896,
+        0.550000011920929
+      ],
+      "min_winding_dot": 0.9999999105930328,
+      "mesh_nodes": 1,
+      "mesh_resources": 1,
+      "materials": [
+        "Concrete"
+      ],
+      "bytes": 4572,
+      "sha256": "4895f602e3eef5dbc38ba47928cc9bdf631b24af777de2f2665c11bf5b67c3b4",
+      "triangle_geometry_sha256_rounded_1e7": "9f0d14b8f133bd1278ab4e4af7c2a5698658e40680acbbe1d7400d0ab5155428",
+      "file": "exports/column_stub_w0p30_d0p30_h0p55__LOD0.glb",
+      "roundtrip_one_identity_mesh": true,
+      "closed_outward_shells": 1,
+      "finite_uv0": true,
+      "external_resources": false
+    },
+    {
+      "triangles": 12,
+      "min_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_m": [
+        0.30000001192092896,
+        0.30000001192092896,
+        0.550000011920929
+      ],
+      "min_winding_dot": 1.0,
+      "mesh_nodes": 1,
+      "mesh_resources": 1,
+      "materials": [
+        "Concrete"
+      ],
+      "bytes": 2068,
+      "sha256": "b44bcd1a16637f7f5e4acc2d8d78d45dc9100e56c4291149f3ac604d0d14ed8a",
+      "triangle_geometry_sha256_rounded_1e7": "b70e7922c98b932090fd7914bede7fd72acc6f54936d52e6b10c38ad3a98d80d",
+      "file": "exports/column_stub_w0p30_d0p30_h0p55__LOD1.glb",
+      "roundtrip_one_identity_mesh": true,
+      "closed_outward_shells": 1,
+      "finite_uv0": true,
+      "external_resources": false
+    },
+    {
+      "triangles": 576,
+      "min_m": [
+        0.04399999976158142,
+        0.04399999976158142,
+        0.0
+      ],
+      "max_m": [
+        0.25600001215934753,
+        0.25600001215934753,
+        0.550000011920929
+      ],
+      "min_winding_dot": 0.9999999403953552,
+      "mesh_nodes": 1,
+      "mesh_resources": 1,
+      "materials": [
+        "Rebar"
+      ],
+      "bytes": 35460,
+      "sha256": "c36c6cd256c0139b4fc3239dc6d40a0221fba055c7588b3d95130d0ca91747a7",
+      "triangle_geometry_sha256_rounded_1e7": "ae22e09ba03b82a37ec995ce8489099332a69fa55a3357ba6abfa5426efa948a",
+      "file": "exports/rebar_cage_w0p30_d0p30_h0p55__LOD0.glb",
+      "roundtrip_one_identity_mesh": true,
+      "closed_outward_shells": 16,
+      "finite_uv0": true,
+      "external_resources": false
+    },
+    {
+      "triangles": 208,
+      "min_m": [
+        0.04399999976158142,
+        0.04399999976158142,
+        0.0
+      ],
+      "max_m": [
+        0.25600001215934753,
+        0.25600001215934753,
+        0.550000011920929
+      ],
+      "min_winding_dot": 0.9999998509883881,
+      "mesh_nodes": 1,
+      "mesh_resources": 1,
+      "materials": [
+        "Rebar"
+      ],
+      "bytes": 14812,
+      "sha256": "8047166c3fb2dfa6ac1ca075fd578499ab7ed2fd2594e24a4da6a2fc77ab1a7e",
+      "triangle_geometry_sha256_rounded_1e7": "aac41ddd803b5cc7dec88b1ad717521360fcaea3c86df5f83641a09899c6aabf",
+      "file": "exports/rebar_cage_w0p30_d0p30_h0p55__LOD1.glb",
+      "roundtrip_one_identity_mesh": true,
+      "closed_outward_shells": 12,
+      "finite_uv0": true,
+      "external_resources": false
+    },
+    {
+      "triangles": 44,
+      "min_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_m": [
+        0.30000001192092896,
+        0.30000001192092896,
+        0.800000011920929
+      ],
+      "min_winding_dot": 0.9999999403953552,
+      "mesh_nodes": 1,
+      "mesh_resources": 1,
+      "materials": [
+        "Concrete"
+      ],
+      "bytes": 4572,
+      "sha256": "f2ab74314e9f3759e049ac8d263ca4db1fc3e27556834fc93f825ac2b9e00b0c",
+      "triangle_geometry_sha256_rounded_1e7": "d2c52b369d2115d25ae40c5166f2cac747564ec0c47238d5180cc2c8d50806f1",
+      "file": "exports/column_stub_w0p30_d0p30_h0p80__LOD0.glb",
+      "roundtrip_one_identity_mesh": true,
+      "closed_outward_shells": 1,
+      "finite_uv0": true,
+      "external_resources": false
+    },
+    {
+      "triangles": 12,
+      "min_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_m": [
+        0.30000001192092896,
+        0.30000001192092896,
+        0.800000011920929
+      ],
+      "min_winding_dot": 1.0,
+      "mesh_nodes": 1,
+      "mesh_resources": 1,
+      "materials": [
+        "Concrete"
+      ],
+      "bytes": 2068,
+      "sha256": "1849cdff5bd737181d8d3ff785b327d5c20b2d1772d7de50c736c9334402b5c2",
+      "triangle_geometry_sha256_rounded_1e7": "1f7d6d589b1bd413f207740114f68d3d0c9aac77635785030535fca0a67186e8",
+      "file": "exports/column_stub_w0p30_d0p30_h0p80__LOD1.glb",
+      "roundtrip_one_identity_mesh": true,
+      "closed_outward_shells": 1,
+      "finite_uv0": true,
+      "external_resources": false
+    },
+    {
+      "triangles": 576,
+      "min_m": [
+        0.04399999976158142,
+        0.04399999976158142,
+        0.0
+      ],
+      "max_m": [
+        0.25600001215934753,
+        0.25600001215934753,
+        0.800000011920929
+      ],
+      "min_winding_dot": 0.9999999403953552,
+      "mesh_nodes": 1,
+      "mesh_resources": 1,
+      "materials": [
+        "Rebar"
+      ],
+      "bytes": 35460,
+      "sha256": "6dcd92b18a4bba864e06412584b7deadc2cf6ab4794dc7bc369e0f64829bd6d9",
+      "triangle_geometry_sha256_rounded_1e7": "8e2030db6b1dab93c271d8da9b0ec5f57ed50abd163c2bde671b5b888aac1027",
+      "file": "exports/rebar_cage_w0p30_d0p30_h0p80__LOD0.glb",
+      "roundtrip_one_identity_mesh": true,
+      "closed_outward_shells": 16,
+      "finite_uv0": true,
+      "external_resources": false
+    },
+    {
+      "triangles": 208,
+      "min_m": [
+        0.04399999976158142,
+        0.04399999976158142,
+        0.0
+      ],
+      "max_m": [
+        0.25600001215934753,
+        0.25600001215934753,
+        0.800000011920929
+      ],
+      "min_winding_dot": 0.9999998509883881,
+      "mesh_nodes": 1,
+      "mesh_resources": 1,
+      "materials": [
+        "Rebar"
+      ],
+      "bytes": 14812,
+      "sha256": "c67731780cb426114925758a613d90f6fe15bae81958ec3bee6b2cb0a861d9f2",
+      "triangle_geometry_sha256_rounded_1e7": "e3b6e861d5f12a8916e98eb7ae8926420b5a2281aba73365aadca65e2298c92a",
+      "file": "exports/rebar_cage_w0p30_d0p30_h0p80__LOD1.glb",
+      "roundtrip_one_identity_mesh": true,
+      "closed_outward_shells": 12,
+      "finite_uv0": true,
+      "external_resources": false
+    },
+    {
+      "triangles": 44,
+      "min_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_m": [
+        0.30000001192092896,
+        0.30000001192092896,
+        0.05999999865889549
+      ],
+      "min_winding_dot": 0.9999999403953552,
+      "mesh_nodes": 1,
+      "mesh_resources": 1,
+      "materials": [
+        "Concrete"
+      ],
+      "bytes": 4572,
+      "sha256": "abf87eb6403e869d13f2c3a0543eed3df0845abc10176614156b62b86bddc91d",
+      "triangle_geometry_sha256_rounded_1e7": "1f3b5423ec3127067743d38878faacc7acdb9050382572a5a49f71e8f3f24cc0",
+      "file": "exports/column_cap_w0p30_d0p30_h0p06__LOD0.glb",
+      "roundtrip_one_identity_mesh": true,
+      "closed_outward_shells": 1,
+      "finite_uv0": true,
+      "external_resources": false
+    },
+    {
+      "triangles": 12,
+      "min_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_m": [
+        0.30000001192092896,
+        0.30000001192092896,
+        0.05999999865889549
+      ],
+      "min_winding_dot": 1.0,
+      "mesh_nodes": 1,
+      "mesh_resources": 1,
+      "materials": [
+        "Concrete"
+      ],
+      "bytes": 2068,
+      "sha256": "408c4d00a05236a4edc8275eec3a174545844089c82da61be2a47ea60fe0b766",
+      "triangle_geometry_sha256_rounded_1e7": "fffeea6e9996383d2f1fd77ca1441d0e8d94e2eba9b54a18f166b15baa596d9d",
+      "file": "exports/column_cap_w0p30_d0p30_h0p06__LOD1.glb",
+      "roundtrip_one_identity_mesh": true,
+      "closed_outward_shells": 1,
+      "finite_uv0": true,
+      "external_resources": false
+    },
+    {
+      "triangles": 964,
+      "min_m": [
+        0.0,
+        -0.02581094019114971,
+        -0.0013629570603370667
+      ],
+      "max_m": [
+        2.0,
+        1.1899999380111694,
+        1.3100001811981201
+      ],
+      "min_winding_dot": 0.9999998658895493,
+      "mesh_nodes": 1,
+      "mesh_resources": 1,
+      "materials": [
+        "Frame",
+        "Glass",
+        "Metal"
+      ],
+      "bytes": 58888,
+      "sha256": "172601e97d0b5bbdc0b690a32d73206ff5ad6c07b5aa3b8b147c0e7e039655ad",
+      "triangle_geometry_sha256_rounded_1e7": "59c0d85110bd21a57c1fccdfb7fc1b10b2a74a0b2f59444996283df6c57bd912",
+      "file": "exports/solar_heater_collector2x1_tank150proxy__LOD0.glb",
+      "roundtrip_one_identity_mesh": true,
+      "closed_outward_shells": 19,
+      "finite_uv0": true,
+      "external_resources": false
+    },
+    {
+      "triangles": 448,
+      "min_m": [
+        0.0,
+        -0.02581094019114971,
+        -0.0013629570603370667
+      ],
+      "max_m": [
+        2.0,
+        1.1899999380111694,
+        1.3100001811981201
+      ],
+      "min_winding_dot": 0.9999998738057911,
+      "mesh_nodes": 1,
+      "mesh_resources": 1,
+      "materials": [
+        "Frame",
+        "Glass",
+        "Metal"
+      ],
+      "bytes": 30436,
+      "sha256": "6e6aedcd0cd7568cfe8fccd8fdb13f25d05f3f0baaf4d8039927bc5ecda0110b",
+      "triangle_geometry_sha256_rounded_1e7": "e8c3d83a54f4f9a6f42862c08b7421f378dc2bc11a26a2e984c24c9519adc165",
+      "file": "exports/solar_heater_collector2x1_tank150proxy__LOD1.glb",
+      "roundtrip_one_identity_mesh": true,
+      "closed_outward_shells": 16,
+      "finite_uv0": true,
+      "external_resources": false
+    },
+    {
+      "triangles": 2888,
+      "min_m": [
+        -0.023000001907348633,
+        -0.1600000113248825,
+        0.0
+      ],
+      "max_m": [
+        1.1829999685287476,
+        1.1829999685287476,
+        1.5809999704360962
+      ],
+      "min_winding_dot": 0.9999998211860657,
+      "mesh_nodes": 1,
+      "mesh_resources": 1,
+      "materials": [
+        "Metal",
+        "Plastic_Blue"
+      ],
+      "bytes": 242704,
+      "sha256": "8f7aa32c271a4beeaf1df7c4c25be0bfc09052759b6b0d34d3ce163437e9cb59",
+      "triangle_geometry_sha256_rounded_1e7": "399cb2ef1cfc4557f912ba9d535f730fb68288330105d051de1d99c81eb80363",
+      "file": "exports/water_tank_blue_existing_dimensions__LOD0.glb",
+      "roundtrip_one_identity_mesh": true,
+      "closed_outward_shells": 22,
+      "finite_uv0": true,
+      "external_resources": false
+    },
+    {
+      "triangles": 2360,
+      "min_m": [
+        -0.023000001907348633,
+        -0.1600000113248825,
+        0.0
+      ],
+      "max_m": [
+        1.1829999685287476,
+        1.1829999685287476,
+        1.5809999704360962
+      ],
+      "min_winding_dot": 0.9999998211860657,
+      "mesh_nodes": 1,
+      "mesh_resources": 1,
+      "materials": [
+        "Metal",
+        "Plastic_Blue"
+      ],
+      "bytes": 197168,
+      "sha256": "2ea27f0835b167dffdaeb00bb371298e7dca8ee0ea28d16382f1932cee6d88c7",
+      "triangle_geometry_sha256_rounded_1e7": "a5db62f88b6096627e62a5e11a21bdcb3f5717395fee295a8e61a329b9dae05f",
+      "file": "exports/water_tank_blue_existing_dimensions__LOD1.glb",
+      "roundtrip_one_identity_mesh": true,
+      "closed_outward_shells": 10,
+      "finite_uv0": true,
+      "external_resources": false
+    },
+    {
+      "triangles": 2888,
+      "min_m": [
+        -0.023000001907348633,
+        -0.1600000113248825,
+        0.0
+      ],
+      "max_m": [
+        1.1829999685287476,
+        1.1829999685287476,
+        1.5809999704360962
+      ],
+      "min_winding_dot": 0.9999998211860657,
+      "mesh_nodes": 1,
+      "mesh_resources": 1,
+      "materials": [
+        "Metal",
+        "Plastic_White"
+      ],
+      "bytes": 242708,
+      "sha256": "b0ef3b6bf97ded9fb51ea6b5a19107d86a6ed5552263f94e3b12373accf05279",
+      "triangle_geometry_sha256_rounded_1e7": "399cb2ef1cfc4557f912ba9d535f730fb68288330105d051de1d99c81eb80363",
+      "file": "exports/water_tank_white_existing_dimensions__LOD0.glb",
+      "roundtrip_one_identity_mesh": true,
+      "closed_outward_shells": 22,
+      "finite_uv0": true,
+      "external_resources": false
+    },
+    {
+      "triangles": 2360,
+      "min_m": [
+        -0.023000001907348633,
+        -0.1600000113248825,
+        0.0
+      ],
+      "max_m": [
+        1.1829999685287476,
+        1.1829999685287476,
+        1.5809999704360962
+      ],
+      "min_winding_dot": 0.9999998211860657,
+      "mesh_nodes": 1,
+      "mesh_resources": 1,
+      "materials": [
+        "Metal",
+        "Plastic_White"
+      ],
+      "bytes": 197172,
+      "sha256": "59ca8dc5a6b91b4023f910aa70c5ec17cf13c0500b9e0e4561e62ca6b36af80b",
+      "triangle_geometry_sha256_rounded_1e7": "a5db62f88b6096627e62a5e11a21bdcb3f5717395fee295a8e61a329b9dae05f",
+      "file": "exports/water_tank_white_existing_dimensions__LOD1.glb",
+      "roundtrip_one_identity_mesh": true,
+      "closed_outward_shells": 10,
+      "finite_uv0": true,
+      "external_resources": false
+    },
+    {
+      "triangles": 956,
+      "min_m": [
+        0.0,
+        0.0,
+        -2.259999990463257
+      ],
+      "max_m": [
+        4.0,
+        3.0,
+        0.5999999046325684
+      ],
+      "min_winding_dot": 0.9999998584389687,
+      "mesh_nodes": 1,
+      "mesh_resources": 1,
+      "materials": [
+        "Frame",
+        "Metal"
+      ],
+      "bytes": 66008,
+      "sha256": "117bfe4705fc335b0e3f6b2aeac84465c709bd48dd80ae777b8adebdb3fb24d1",
+      "triangle_geometry_sha256_rounded_1e7": "54804aeb25010a415dd331483abfeb1324c4cd20d45afb8dbdab5ff89a0430d9",
+      "file": "exports/open_monopitch_canopy_w4_d3__LOD0.glb",
+      "roundtrip_one_identity_mesh": true,
+      "closed_outward_shells": 11,
+      "finite_uv0": true,
+      "external_resources": false
+    },
+    {
+      "triangles": 220,
+      "min_m": [
+        0.0,
+        0.0,
+        -2.259999990463257
+      ],
+      "max_m": [
+        4.0,
+        3.0,
+        0.5999999046325684
+      ],
+      "min_winding_dot": 0.9999999105930328,
+      "mesh_nodes": 1,
+      "mesh_resources": 1,
+      "materials": [
+        "Frame",
+        "Metal"
+      ],
+      "bytes": 16520,
+      "sha256": "f63b3bf824e32d3c52d1780559c853e4e70046b7a53b91a72b1781e773992ac5",
+      "triangle_geometry_sha256_rounded_1e7": "c681d63ecfe943c49635bf6573f9ce9db06141f34a292e11d08cf6703e94adee",
+      "file": "exports/open_monopitch_canopy_w4_d3__LOD1.glb",
+      "roundtrip_one_identity_mesh": true,
+      "closed_outward_shells": 11,
+      "finite_uv0": true,
+      "external_resources": false
+    },
+    {
+      "triangles": 1152,
+      "min_m": [
+        -0.25,
+        -0.411835640668869,
+        0.0
+      ],
+      "max_m": [
+        0.550000011920929,
+        0.36410561203956604,
+        1.1264101266860962
+      ],
+      "min_winding_dot": 0.9999998807907104,
+      "mesh_nodes": 1,
+      "mesh_resources": 1,
+      "materials": [
+        "Frame",
+        "Metal",
+        "Plastic_White"
+      ],
+      "bytes": 84020,
+      "sha256": "5f10797a8f34273bc6052ef06643fd201bc44db8690700cd972493591dc54ce2",
+      "triangle_geometry_sha256_rounded_1e7": "38a3031436bfc026e7ef7e93220a6954a372f5e80c9aac35c9811446a0f2f663",
+      "file": "exports/dish_d0p80__LOD0.glb",
+      "roundtrip_one_identity_mesh": true,
+      "closed_outward_shells": 5,
+      "finite_uv0": true,
+      "external_resources": false
+    },
+    {
+      "triangles": 480,
+      "min_m": [
+        -0.25,
+        -0.411835640668869,
+        0.0
+      ],
+      "max_m": [
+        0.550000011920929,
+        0.36410561203956604,
+        1.1264101266860962
+      ],
+      "min_winding_dot": 0.9999998863786459,
+      "mesh_nodes": 1,
+      "mesh_resources": 1,
+      "materials": [
+        "Frame",
+        "Metal",
+        "Plastic_White"
+      ],
+      "bytes": 36968,
+      "sha256": "b12ed900209e85b3d20ef7dd746a61d5ecd6686867b8bc5aa2a8d93ad67ad44f",
+      "triangle_geometry_sha256_rounded_1e7": "d9cd750c8be869ce35dbfd533e177d67b0ef5ec9b615556dee4def4d1928ec07",
+      "file": "exports/dish_d0p80__LOD1.glb",
+      "roundtrip_one_identity_mesh": true,
+      "closed_outward_shells": 5,
+      "finite_uv0": true,
+      "external_resources": false
+    },
+    {
+      "triangles": 1728,
+      "min_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_m": [
+        3.0,
+        1.5,
+        1.8250000476837158
+      ],
+      "min_winding_dot": 0.9999998966231942,
+      "mesh_nodes": 1,
+      "mesh_resources": 1,
+      "materials": [
+        "Cord",
+        "Frame",
+        "Metal"
+      ],
+      "bytes": 110248,
+      "sha256": "b290e0175922e8515e0eeedf5c8c3212becdd7f866725286ccada77aab8d5331",
+      "triangle_geometry_sha256_rounded_1e7": "c37e27ac7a3c9e2c5b5fed0d31fda848f060ae5c36112298bc490cd647cb2e4b",
+      "file": "exports/clothes_line_frame_w3_d1p5__LOD0.glb",
+      "roundtrip_one_identity_mesh": true,
+      "closed_outward_shells": 72,
+      "finite_uv0": true,
+      "external_resources": false
+    },
+    {
+      "triangles": 512,
+      "min_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_m": [
+        3.0,
+        1.5,
+        1.8250000476837158
+      ],
+      "min_winding_dot": 0.9999999003484845,
+      "mesh_nodes": 1,
+      "mesh_resources": 1,
+      "materials": [
+        "Cord",
+        "Frame",
+        "Metal"
+      ],
+      "bytes": 36896,
+      "sha256": "ab94cf6ebf0bf8c6ddde950b54d133b12ae32b4219b73549f84f147830e1ce4e",
+      "triangle_geometry_sha256_rounded_1e7": "08f71ae94822c3dd07d9234cb7909fc26922d3567aa743a2d4a21769495bb207",
+      "file": "exports/clothes_line_frame_w3_d1p5__LOD1.glb",
+      "roundtrip_one_identity_mesh": true,
+      "closed_outward_shells": 32,
+      "finite_uv0": true,
+      "external_resources": false
+    }
+  ]
+}

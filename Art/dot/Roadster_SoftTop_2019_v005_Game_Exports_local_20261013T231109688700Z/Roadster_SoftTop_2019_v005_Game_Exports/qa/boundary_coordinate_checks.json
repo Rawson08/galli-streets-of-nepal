@@ -1,0 +1,23 @@
+{
+  "scope": "Analytic coordinate continuity of three repaired boundaries; this does not certify tangent continuity, manifold joins or all mesh tessellation.",
+  "checks": [
+    {
+      "boundary": "Bonnet to cockpit shoulder at x=0.50 m",
+      "samples": 201,
+      "max_coordinate_residual_m": 1.1102230246251565e-16,
+      "pass": true
+    },
+    {
+      "boundary": "Rear deck outside edge to quarter panel",
+      "samples": 201,
+      "max_coordinate_residual_m": 9.686696967881048e-07,
+      "pass": true
+    },
+    {
+      "boundary": "Rear deck trailing edge to rear skin upper boundary",
+      "samples": 201,
+      "max_coordinate_residual_m": 0.0,
+      "pass": true
+    }
+  ]
+}

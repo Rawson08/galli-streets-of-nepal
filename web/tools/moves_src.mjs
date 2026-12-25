@@ -1,0 +1,15 @@
+// Reads the clips of a Quaternius Universal Animation Library file (glb): places and turns of every bone in the character's space, at any time.
+import fs from 'fs';import * as T from 'three';import {MeshoptDecoder} from 'meshoptimizer';await MeshoptDecoder.ready;
+export class Src{
+  constructor(file){const b=fs.readFileSync(file),n=b.readUInt32LE(12),j=this.j=JSON.parse(b.subarray(20,20+n)),bin=b.subarray(28+n);this.nodes=j.nodes;this.par=j.nodes.map(()=>-1);j.nodes.forEach((q,i)=>(q.children||[]).forEach(c=>this.par[c]=i));this.id=Object.fromEntries(j.nodes.map((q,i)=>[q.name,i]));
+    this.order=[];const go=i=>{this.order.push(i);(j.nodes[i].children||[]).forEach(go)};this.par.forEach((p,i)=>p<0&&go(i));
+    // plain floats, or packed by meshoptimizer into whole numbers
+    const views=[],view=i=>views[i]??=(()=>{const v=j.bufferViews[i],m=v.extensions?.EXT_meshopt_compression;if(!m){const o=bin.byteOffset+(v.byteOffset||0);return new Uint8Array(bin.buffer.slice(o,o+v.byteLength))}const out=new Uint8Array(m.count*m.byteStride);MeshoptDecoder.decodeGltfBuffer(out,m.count,m.byteStride,bin.subarray(m.byteOffset||0,(m.byteOffset||0)+m.byteLength),m.mode,m.filter);return out})();
+    const acc=i=>{const a=j.accessors[i],N={SCALAR:1,VEC3:3,VEC4:4}[a.type],[A,d]={5126:[Float32Array,1],5122:[Int16Array,32767],5120:[Int8Array,127]}[a.componentType]||[];if(!A)throw Error('numbers of kind '+a.componentType);const u=view(a.bufferView),st=j.bufferViews[a.bufferView].byteStride||A.BYTES_PER_ELEMENT*N,o=new Float32Array(a.count*N),dv=new DataView(u.buffer,u.byteOffset);for(let k=0;k<a.count;k++)for(let c=0;c<N;c++){const p=(a.byteOffset||0)+k*st+c*A.BYTES_PER_ELEMENT;o[k*N+c]=(A===Float32Array?dv.getFloat32(p,true):A===Int16Array?dv.getInt16(p,true):dv.getInt8(p))/d}return o};
+    this.clips={};for(const a of j.animations){const ch=a.channels.map(c=>({n:c.target.node,p:c.target.path,s:a.samplers[c.sampler]})).map(c=>({...c,t:acc(c.s.input),v:acc(c.s.output),step:c.s.interpolation==='STEP'}));this.clips[a.name]={ch,T:Math.max(...ch.map(c=>c.t[c.t.length-1]))}}
+    this.W=j.nodes.map(()=>({p:new T.Vector3,q:new T.Quaternion}))}
+  // {name:{p,q}} at the time t
+  at(name,t){const C=this.clips[name],L=this.nodes.map(n=>({p:new T.Vector3(...(n.translation||[0,0,0])),q:new T.Quaternion(...(n.rotation||[0,0,0,1]))})),a=new T.Quaternion,b=new T.Quaternion;
+    for(const c of C.ch){if(c.p==='scale')continue;let i=0;while(i<c.t.length-2&&c.t[i+1]<=t)i++;const k=c.step||c.t.length<2?0:Math.min(1,Math.max(0,(t-c.t[i])/(c.t[i+1]-c.t[i])));if(c.p==='translation')L[c.n].p.fromArray(c.v,i*3).lerp(new T.Vector3().fromArray(c.v,Math.min(i+1,c.t.length-1)*3),k);else{a.fromArray(c.v,i*4);b.fromArray(c.v,Math.min(i+1,c.t.length-1)*4);L[c.n].q.copy(a).slerp(b,k)}}
+    const R={};for(const i of this.order){const w=this.W[i],l=L[i],p=this.par[i];if(p<0){w.p.copy(l.p);w.q.copy(l.q)}else{w.q.copy(this.W[p].q).multiply(l.q);w.p.copy(l.p).applyQuaternion(this.W[p].q).add(this.W[p].p)}R[this.nodes[i].name]={p:w.p.clone(),q:w.q.clone()}}return R}
+}

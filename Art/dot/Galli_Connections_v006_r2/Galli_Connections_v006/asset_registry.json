@@ -1,0 +1,354 @@
+{
+  "schema_version": "1.0",
+  "library_version": "0.6.0",
+  "registry_scope": "partial_variant_fragment; merge by asset_id + variant_id, preserve older defaults",
+  "units": "metres",
+  "illustrative_unverified": true,
+  "source_binding": {
+    "osm_id": null,
+    "source_id": null,
+    "source_revision": null,
+    "survey_date": null,
+    "survey_date_precision": null
+  },
+  "assets": [
+    {
+      "asset_id": "utility_pole",
+      "variant_id": "connected4_h8p0",
+      "display_name": "utility pole  connected4 h8p0",
+      "description": "Concrete shaft and metal crossarm with four generic stand-offs and mechanically seated saddle clamps. Component identity and engineering rating are intentionally unspecified.",
+      "file": "exports/utility_pole__connected4_h8p0.glb",
+      "editable_master": "MASTER__utility_pole__connected4_h8p0",
+      "nominal_parameters": {
+        "height_m": 8.0,
+        "crossarm_width_m": 1.6,
+        "cable_count": 4,
+        "cable_radius_m": 0.012,
+        "base_radius_m": 0.13,
+        "top_radius_m": 0.085
+      },
+      "bounds": {
+        "bounds_min_m": [
+          0.0,
+          -0.019999999552965164,
+          0.0
+        ],
+        "bounds_max_m": [
+          1.600000023841858,
+          0.25999999046325684,
+          8.0
+        ],
+        "envelope_m": [
+          1.600000023841858,
+          0.279999990016222,
+          8.0
+        ]
+      },
+      "pivot": "X0 crossarm left edge, Y0 nominal front wall plane, Z0 shaft base. Shaft centre is X0.8 Y0.13.",
+      "attachment_anchors": {
+        "span_pos_y_01": {
+          "position_m": [
+            0.16000000000000003,
+            0.09,
+            7.696999999999999
+          ],
+          "outward_tangent": [
+            0,
+            1,
+            0
+          ],
+          "cable_radius_m": 0.012,
+          "seat_overlap_m": 0.012
+        },
+        "span_neg_y_01": {
+          "position_m": [
+            0.16000000000000003,
+            0.17,
+            7.696999999999999
+          ],
+          "outward_tangent": [
+            0,
+            -1,
+            0
+          ],
+          "cable_radius_m": 0.012,
+          "seat_overlap_m": 0.012
+        },
+        "span_pos_y_02": {
+          "position_m": [
+            0.5866666666666668,
+            0.09,
+            7.696999999999999
+          ],
+          "outward_tangent": [
+            0,
+            1,
+            0
+          ],
+          "cable_radius_m": 0.012,
+          "seat_overlap_m": 0.012
+        },
+        "span_neg_y_02": {
+          "position_m": [
+            0.5866666666666668,
+            0.17,
+            7.696999999999999
+          ],
+          "outward_tangent": [
+            0,
+            -1,
+            0
+          ],
+          "cable_radius_m": 0.012,
+          "seat_overlap_m": 0.012
+        },
+        "span_pos_y_03": {
+          "position_m": [
+            1.0133333333333336,
+            0.09,
+            7.696999999999999
+          ],
+          "outward_tangent": [
+            0,
+            1,
+            0
+          ],
+          "cable_radius_m": 0.012,
+          "seat_overlap_m": 0.012
+        },
+        "span_neg_y_03": {
+          "position_m": [
+            1.0133333333333336,
+            0.17,
+            7.696999999999999
+          ],
+          "outward_tangent": [
+            0,
+            -1,
+            0
+          ],
+          "cable_radius_m": 0.012,
+          "seat_overlap_m": 0.012
+        },
+        "span_pos_y_04": {
+          "position_m": [
+            1.4400000000000004,
+            0.09,
+            7.696999999999999
+          ],
+          "outward_tangent": [
+            0,
+            1,
+            0
+          ],
+          "cable_radius_m": 0.012,
+          "seat_overlap_m": 0.012
+        },
+        "span_neg_y_04": {
+          "position_m": [
+            1.4400000000000004,
+            0.17,
+            7.696999999999999
+          ],
+          "outward_tangent": [
+            0,
+            -1,
+            0
+          ],
+          "cable_radius_m": 0.012,
+          "seat_overlap_m": 0.012
+        }
+      },
+      "material_roles": [
+        "Metal",
+        "Concrete",
+        "Trim"
+      ],
+      "triangles": 2548,
+      "status": "illustrative_unverified; single authored correction level; UE untested",
+      "source_binding": {
+        "osm_id": null,
+        "source_id": null,
+        "source_revision": null,
+        "survey_date": null,
+        "survey_date_precision": null
+      },
+      "provenance": "Original project-authored procedural geometry. Tank body retained exactly from v002; no downloaded third-party model or texture."
+    },
+    {
+      "asset_id": "cable_bundle_sag",
+      "variant_id": "anchorbound_4x24mm",
+      "display_name": "cable bundle sag  anchorbound 4x24mm",
+      "description": "Four parallel 24mm-outer-diameter cables generated from the two poles' named anchors, straight clamped lead-ins and sagging centre spans. Regenerate when layout changes.",
+      "file": "exports/cable_bundle_sag__anchorbound_4x24mm.glb",
+      "editable_master": "MASTER__cable_bundle_sag__anchorbound_4x24mm",
+      "nominal_parameters": {
+        "pole_a_position_m": [
+          -0.8,
+          -0.13,
+          0.0
+        ],
+        "pole_b_position_m": [
+          -0.8,
+          6.87,
+          0.0
+        ],
+        "pole_a_rotation_deg": 0,
+        "pole_b_rotation_deg": 0,
+        "sag_m": 0.65,
+        "path_segments": 40
+      },
+      "bounds": {
+        "bounds_min_m": [
+          -0.012000000104308128,
+          0.0,
+          -0.6620000004768372
+        ],
+        "bounds_max_m": [
+          1.2919999361038208,
+          7.079999923706055,
+          0.012000000104308128
+        ],
+        "envelope_m": [
+          1.303999936208129,
+          7.079999923706055,
+          0.6740000005811453
+        ]
+      },
+      "pivot": "Attachment-specific pivot: first cable start anchor at (0,0,0), spans +Y; sag extends below Z0. This is explicitly not a floor pivot.",
+      "attachment_anchors": {
+        "start_01": {
+          "position_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "end_01": {
+          "position_m": [
+            0.0,
+            7.079999923706055,
+            0.0
+          ]
+        },
+        "start_02": {
+          "position_m": [
+            0.42666661739349365,
+            0.0,
+            0.0
+          ]
+        },
+        "end_02": {
+          "position_m": [
+            0.42666661739349365,
+            7.079999923706055,
+            0.0
+          ]
+        },
+        "start_03": {
+          "position_m": [
+            0.8533332943916321,
+            0.0,
+            0.0
+          ]
+        },
+        "end_03": {
+          "position_m": [
+            0.8533332943916321,
+            7.079999923706055,
+            0.0
+          ]
+        },
+        "start_04": {
+          "position_m": [
+            1.2799999713897705,
+            0.0,
+            0.0
+          ]
+        },
+        "end_04": {
+          "position_m": [
+            1.2799999713897705,
+            7.079999923706055,
+            0.0
+          ]
+        }
+      },
+      "material_roles": [
+        "Plastic"
+      ],
+      "triangles": 2992,
+      "status": "illustrative_unverified; single authored correction level; UE untested",
+      "source_binding": {
+        "osm_id": null,
+        "source_id": null,
+        "source_revision": null,
+        "survey_date": null,
+        "survey_date_precision": null
+      },
+      "provenance": "Original project-authored procedural geometry. Tank body retained exactly from v002; no downloaded third-party model or texture."
+    },
+    {
+      "asset_id": "water_tank_ribbed",
+      "variant_id": "r0p58_h1p45_seated_lid",
+      "display_name": "water tank ribbed  r0p58 h1p45 seated lid",
+      "description": "Original v002 ribbed body with a seated collar/skirt/cap, twelve linked grip ribs, bridge handle and connected outlet. No volume or brand claim.",
+      "file": "exports/water_tank_ribbed__r0p58_h1p45_seated_lid.glb",
+      "editable_master": "MASTER__water_tank_ribbed__r0p58_h1p45_seated_lid",
+      "nominal_parameters": {
+        "radius_m": 0.58,
+        "height_m": 1.45,
+        "ribs": 5,
+        "radial_segments": 32
+      },
+      "bounds": {
+        "bounds_min_m": [
+          -0.023000001907348633,
+          -0.1600000113248825,
+          0.0
+        ],
+        "bounds_max_m": [
+          1.1829999685287476,
+          1.1829999685287476,
+          1.5809999704360962
+        ],
+        "envelope_m": [
+          1.2059999704360962,
+          1.34299997985363,
+          1.5809999704360962
+        ]
+      },
+      "pivot": "Bottom-left nominal cylindrical body footprint on Y0 Z0; ribs and outlet overhang bounds.",
+      "attachment_anchors": {
+        "lid_seat_center": {
+          "position_m": [
+            0.58,
+            0.58,
+            1.45
+          ]
+        },
+        "outlet_center": {
+          "position_m": [
+            0.58,
+            -0.16,
+            0.16
+          ]
+        }
+      },
+      "material_roles": [
+        "Plastic",
+        "Metal"
+      ],
+      "triangles": 2888,
+      "status": "illustrative_unverified; single authored correction level; UE untested",
+      "source_binding": {
+        "osm_id": null,
+        "source_id": null,
+        "source_revision": null,
+        "survey_date": null,
+        "survey_date_precision": null
+      },
+      "provenance": "Original project-authored procedural geometry. Tank body retained exactly from v002; no downloaded third-party model or texture."
+    }
+  ]
+}
