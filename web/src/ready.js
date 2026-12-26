@@ -17,7 +17,7 @@ export class Ready{
       // A newly selected ride can otherwise wait behind the entire street.
       // Check ancestry only once per new material and shader variant.
       let p=o;while(p&&p!==this.priority)p=p.parent;
-      if(p)this.prepare(m,o,k);
+      if(p||m.userData.now)this.prepare(m,o,k);   /* now: a room one enters in one step */
       else{this.queue.push([m,o,k]);if(!this.working)this.work()}
     }return false}
   // The shadow picture draws with shaders of its own, which three makes at their first use, in the middle of a picture: a tenth of a second and more. They are made ready beside the game as well;

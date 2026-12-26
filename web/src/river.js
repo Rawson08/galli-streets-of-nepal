@@ -152,13 +152,15 @@ float rh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}`)
       float fade=1./(1.+vd*.012);g*=fade;wN=normalize(vec3(-g.x,1.,-g.y));
       // white water: only where the current breaks, torn into threads and bubbles
       float fr0=n2.a*.62+n1.a*.42,lace=(1.-smoothstep(.0,.055,dp))*smoothstep(.05,.7,sp)*.42;fm=clamp(fm+lace,0.,1.);foam=clamp(foam+smoothstep(.80-fm*.74,1.08-fm*.62,fr0+.06+.10*fm)*smoothstep(.10,.32,fm),0.,1.);
-      float br=rvK.z,V=max(.06,normalize(cameraPosition-vP).y),k=dp*(.55+.75/sqrt(1.-(1.-V*V)*.565));fr=.02+.98*pow(1.-max(dot(wN,normalize(cameraPosition-vP)),0.),5.);
+      float br=rvK.z,V=max(.06,normalize(cameraPosition-vP).y),k=dp*(.55+.75/sqrt(1.-(1.-V*V)*.565));
+      // how much is mirrored: a wave always shows the eye some of its steep side, so even at a flat angle moving water mirrors less than half (Bruneton, by the steepness of the waves)
+      {float sg=.11+.09*min(rough,1.);fr=(.02+.98*pow(1.-max(dot(wN,normalize(cameraPosition-vP)),0.),5.*exp(-2.69*sg))/(1.+22.7*pow(sg,1.5)))*(1.-foam);}
       vec3 clear=mix(vec3(.098,.120,.100),vec3(.060,.090,.066),smoothstep(.05,.8,dp)),mud=vec3(.232,.196,.150)*(.86+.28*n1.a);
       clear=mix(clear,vec3(.026,.046,.026),smoothstep(.6,2.2,dp));aS=1.-exp(-k*mix(1.05+.9*smoothstep(15.,120.,vd),7.5,br));diffuseColor.rgb=mix(mix(clear,mud,br),vec3(.80,.83,.82),foam);aS=max(aS,foam*.92);}`)
       .replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(.07+.13*smoothstep(10.,140.,length(vViewPosition)),.8,foam);')
       .replace('#include <normal_fragment_maps>','normal=normalize((viewMatrix*vec4(wN,0.)).xyz);')
       // the banks, trees and houses stand in front of the low sky: what is reflected near the horizon is darker than the sky picture alone
-      .replace('#include <lights_fragment_end>',`{float fadeR=1./(1.+length(vViewPosition)*.05);vec3 iv=normalize(vP-cameraPosition),rr=reflect(iv,normalize(vec3(wN.x*.42*fadeR,1.,wN.z*.42*fadeR)));rr.y=abs(rr.y);float bk=1.-smoothstep(.035,.17+.05*texture2D(rvN,vec2(atan(rr.x,rr.z)*1.9,.3)).a,rr.y);vec3 bank=irradiance*vec3(.075,.082,.052);radiance=mix(radiance,bank,bk*.72*smoothstep(260.,60.,length(vViewPosition)));
+      .replace('#include <lights_fragment_end>',`{float fadeR=1./(1.+length(vViewPosition)*.05);vec3 iv=normalize(vP-cameraPosition),rr=reflect(iv,normalize(vec3(wN.x*.42*fadeR,1.,wN.z*.42*fadeR)));rr.y=abs(rr.y);float bk=1.-smoothstep(.035,.17+.05*texture2D(rvN,vec2(atan(rr.x,rr.z)*1.9,.3)).a,rr.y);vec3 bank=irradiance*vec3(.075,.082,.052);radiance=mix(radiance,bank,bk*.72*smoothstep(900.,200.,length(vViewPosition)));
       #ifdef REFR
       // what is really there, where the picture shows it
       vec3 vp=-vViewPosition,vr=normalize((viewMatrix*vec4(rr,0.)).xyz);float st=.35+length(vp)*.03,l=st,l0=0.;vec4 hit=vec4(0.);for(int i=0;i<16;i++){vec3 q=vp+vr*l;if(q.z>-.2)break;vec4 c=rfP*vec4(q,1.);vec2 u=c.xy/c.w*.5+.5;if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)break;float dz=-q.z-eyeZ(u);if(dz>0.){
@@ -166,8 +168,9 @@ float rh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}`)
         float a=l0,b=l;vec2 h=u;float e=dz;for(int k=0;k<4;k++){float m=(a+b)*.5;vec3 o=vp+vr*m;vec4 d=rfP*vec4(o,1.);vec2 v=d.xy/d.w*.5+.5;float f=-o.z-eyeZ(v);if(f>0.){b=m;h=v;e=f;}else a=m;}
         if(e<st*.35+.25){vec2 ed=smoothstep(0.,.08,h)*smoothstep(1.,.92,h);hit=vec4(min(textureLod(rfC,h,0.).rgb,vec3(6.)),ed.x*ed.y*(1.-smoothstep(st*.15+.1,st*.35+.25,e)));break;}}l0=l;l+=st;st*=1.32;}radiance=mix(radiance,hit.rgb,hit.a*(1.-foam));
       #endif
-      }
-#include <lights_fragment_end>`)
+       }
+#include <lights_fragment_end>
+       reflectedLight.indirectSpecular=radiance*fr;`)
       .replace('#include <opaque_fragment>',`{vec3 spc=min(totalSpecular,vec3(5.))*(1.-foam*.8),dif=totalDiffuse;float edge=smoothstep(0.,.03,dp);
       #ifdef REFR
       vec2 u=gl_FragCoord.xy*rfV.xy;float z0=-(-vViewPosition).z,zb=eyeZ(u);vec2 of=(viewMatrix*vec4(wN.x,0.,wN.z,0.)).xy*min(zb-z0,1.2)*.42/z0*rfV.zw;vec2 u2=clamp(u+of,vec2(.001),vec2(.999));if(eyeZ(u2)<z0+.02)u2=u;vec3 bg=textureLod(rfC,u2,0.).rgb;

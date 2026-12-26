@@ -28,7 +28,7 @@ const SAY={
   fall:['Oho! Everybody fine? Good. The rickshaw is only tired. No fare!'],
   near:['La, pugyo! Here we are.','Aaipugyo! We have arrived.'],
   went:['The driver did not see you. Try the next one.']};
-const seats=t=>{const w=THREEW[t],c=CAB[t],o=[];if(w?.n){const two=!!w.face,m=two?w.n/2:w.n;for(let i=0;i<w.n;i++){const j=i%m;o.push({x:two?(j-(m-1)/2)*(m>2?w.w:w.w*2):i?-.27:.27,z:i>=m?w.face[0]:w.bench[0],y:w.bench[1],f:i>=m,fl:w.floor??Math.max(.42,w.bench[1]-.38)})}}else if(c?.rows)for(const[z,x]of c.rows)o.push({x,z,y:(c.oy||0)+c.h[1],f:false,fl:(c.oy||0)+.3});return o};
+const seats=t=>{const w=THREEW[t],c=CAB[t],o=[];if(w?.n){const two=!!w.face,m=two?w.n/2:w.n;for(let i=0;i<w.n;i++){const j=i%m;o.push({x:two?(j-(m-1)/2)*(m>2?w.w:w.w*2):i?-.27:.27,z:i>=m?w.face[0]:w.bench[0],y:w.bench[1],f:i>=m,fl:w.floor??Math.max(.42,w.bench[1]-.38)})}}else if(c?.rows)for(const[z,x]of c.rows)o.push({x,z,y:(c.oy||0)+c.h[1],f:false,fl:c.fl??(c.oy||0)+.3});return o};
 
 // what the driver of one vehicle has been asked to do; traffic.js asks choose() at a junction and think() ten times a second
 class Hire{
@@ -83,7 +83,7 @@ loose(){for(const _ of this.loose_());return this.net}
   // where to pull over: near path index `aim` (or as soon as it can stop), not at a junction, best where the road is wide
   spot(v,aim){const i0=Math.floor(v.u),end=v.head-v.nS-2,need=v.v*v.v/2+1;let b=-1,m=INF,d=v.sl[i0&K]*(1-(v.u-i0));const bad=i=>{for(let k=Math.max(i0-3,i-4);k<=Math.min(i+4,v.head);k++)if(v.nd[k&K])return true;return false};for(let i=i0+1;i<end;i++){const s=i&K,e=this.T.L.g.edges[v.ed[s]],w=v.hi[s]-v.hw*2;if(d>=need&&!e.ring&&!bad(i)){const c=(aim>=0?Math.abs(i-aim)*2:d*.6)+(e.one||w>1.9?0:(1.9-w)*7);if(c<m){m=c;b=i}}d+=v.sl[s]}return b}
   // ---- who is there to be waved down
-  offer(){const G=this.G,p=G.player,T=this.T;if(!T?.on||p.mode!=='walk'||p.air||p.carry||p.posing||p.seated||G.camera.mode==='free'||G.jobs?.active||G.jobs?.hold>0||G.ui?.steps||p.swim>.5||p.stun>0)return null;let b=null,m=INF;const x=p.pos.x,z=p.pos.z;
+  offer(){const G=this.G,p=G.player,T=this.T;if(!T?.on||p.mode!=='walk'||p.air||p.carry||p.posing||p.seated||G.camera.mode==='free'||G.jobs?.active||G.jobs?.hold>0||G.ui?.steps&&!G.ui.quietTip||p.swim>.5||p.stun>0)return null;let b=null,m=INF;const x=p.pos.x,z=p.pos.z;
     for(const v of T.list){if(!HIRE[v.type]?.on||v.loose||v.gone||v.fd||v.fade<1||v.tt>0||v.lie||v.hire&&v.hire.free_===undefined||Math.abs(v.y-p.pos.y)>2.5)continue;const dx=x-v.x,dz=z-v.z,d=Math.hypot(dx,dz);if(d>25||d>=m)continue;const lo=dx*v.fx+dz*v.fz;if(v.v>.6&&lo<-5)continue;const r=G.crowd?.rides.get(v);if(!r||r.length>=1+this.seats(v).length)continue;
       if(v.v>.6&&!this.meets(v,15))continue;m=d;b=v}return b}
   seats(v){return(this.sc??={})[v.type]??=seats(v.type)}

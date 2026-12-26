@@ -2,6 +2,8 @@
 import {bits} from './slim.js';
 import {unzip} from './unzip.js';
 import {drawIcon,icon} from './icons.js';
+import {HALL} from './hall.js';
+const WORK={x:HALL.x,z:HALL.z,color:'#8e1018',icon:'wrench',name:'Rangichangi Vehicle Art',ne:'रङ्गीचङ्गी सवारी सजावट'};   /* the painters' hall */
 const $=s=>document.querySelector(s),clamp=(v,a,b)=>v<a?a:v>b?b:v,TAU=Math.PI*2;
 const C={land:'#d3e3bd',block:'#e8a27c',edge:'#b8704f',water:'#4aa3d8',ink:'#1a1536',road:'#fff',case:'#8b8f86',main:'#ffc02e',mainCase:'#a86400',second:'#ffe08a',route:'#1747c9',red:'#d11f2d'};
 const BIG={trunk:1,primary:1,trunk_link:1},MID={secondary:1,tertiary:1};
@@ -24,7 +26,7 @@ export class GameMap{
   around(x,z){if(Math.abs(x-this.bx-384)>170||Math.abs(z-this.bz-384)>170)this.makeBase()}
   // ---- where the player is, or the flying camera
   who(){const{player:p,camera:c}=this.G;return c.mode==='free'?{x:c.focus.x,z:c.focus.z,h:c.heading}:{x:p.pos.x,z:p.pos.z,h:p.h}}
-  markers(){return this.G.jobs?.markers||[]}
+  markers(){const L=this.G.jobs?.markers||[];return this.G.hall?[...L,WORK]:L}
   way(){const j=this.G.jobs;return this.route||(j?.route?.length?j.route:null)}
   target(){const k=this.G.camera.craft?.target;if(k)return k;if(this.pin)return this.pin;const j=this.G.jobs?.goal;if(j&&j.x!=null)return j;const r=this.way();if(r){const e=r[r.length-1];return{x:e[0],z:e[1]}}return null}
   guide(t){this.pin=t;this.redo=0;this.trace()}

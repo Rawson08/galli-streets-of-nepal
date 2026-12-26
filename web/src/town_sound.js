@@ -30,7 +30,7 @@ export class Town{
     else if(st&&Math.abs(P.v||0)<7){const p=G.crowd.posted.get(st),f=WOMAN.test(p.who)?'f':'m',l=SAY[SELL[st.kind]].filter(q=>q[1]===f),q=l[this.other(st.kind+f,Math.random()*l.length|0,l.length)];this.said.set(st,t+rnd(28,55));this.quietT=4;G.crowd.hello=t+3.5;const top=(p.stool!==undefined?1.3:1.8)*p.scale;
       if(this.one('voice',q[0],p.x,p.z,.85,5,32,this.pitch(p)))G.emit('greet',{who:{get x(){return p.x},get y(){return p.y+top},get z(){return p.z}},x:p.x,y:p.y+top,z:p.z,text:q[2]})}}
   // somebody bought a bite: the one who sold it says a word, whether the calling is quiet at the moment or not
-  answer({o,x,z}){const G=this.G,k=SELL[o.kind];let p=null,f,at;if(o.shop){const[a,y,b,w]=o.shop;f=[1,3,4,7].includes(w)?'f':'m';at={x:a,y:y+1.85,z:b}}
+  answer({o,x,z}){if(!o)return;/* bought in the garage: no seller */const G=this.G,k=SELL[o.kind];let p=null,f,at;if(o.shop){const[a,y,b,w]=o.shop;f=[1,3,4,7].includes(w)?'f':'m';at={x:a,y:y+1.85,z:b}}
     else{let d=2.6;for(const[s,q]of G.crowd?.posted||[]){if(o.at&&!s.cook)continue;const e=Math.hypot(s.x-x,s.z-z);if(q.on&&e<d){d=e;p=q}}if(!p)return;f=WOMAN.test(p.who)?'f':'m';const top=(p.stool!==undefined?1.3:1.8)*p.scale;at={get x(){return p.x},get y(){return p.y+top},get z(){return p.z}};this.said.set(o,(G.time||0)+40)}
     let text;if(k){const l=SAY[k].filter(q=>q[1]===f),L=l.length?l:SAY[k],q=L[this.other(o.kind+f,Math.random()*L.length|0,L.length)];text=q[2];this.one('voice',q[0],at.x,at.z,.95,5,32,this.pitch(p||o))}else{const l=THANKS[o.kind];if(!l)return;text=l[this.other(o.kind,Math.random()*l.length|0,l.length)]}
     this.quietT=Math.max(this.quietT,6);G.emit('greet',{who:at,x:at.x,y:at.y,z:at.z,text})}

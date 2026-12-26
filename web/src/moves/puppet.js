@@ -23,7 +23,7 @@ export class Puppet{
     // for every limb bone: its way and its hinge at rest
     const al=(k,to,h)=>{B[k].inv=basis(new Q,O(to,k).normalize(),h).clone().invert()};
     for(const S of SIDES){const u=O('fa'+S,'ua'+S),f=O('hand'+S,'fa'+S),h1=new V().crossVectors(u,f).normalize();al('ua'+S,'fa'+S,h1);al('fa'+S,'hand'+S,h1);const h2=new V(1,0,0);al('th'+S,'sh'+S,h2);al('sh'+S,'foot'+S,h2);
-      const dir=O('mid'+S,'hand'+S).normalize(),ac=O('f1'+S,'f4'+S),pn=S==='L'?new V().crossVectors(dir,ac):new V().crossVectors(ac,dir);pn.normalize();B['hand'+S].inv=basis(new Q,dir,pn).clone().invert();
+      const dir=O('mid'+S,'hand'+S).normalize(),ac=O('f1'+S,'f4'+S),pn=S==='L'?new V().crossVectors(dir,ac):new V().crossVectors(ac,dir);pn.normalize();B['hand'+S].fd=dir.clone();B['hand'+S].pn=pn.clone().addScaledVector(dir,-pn.dot(dir)).normalize();B['hand'+S].inv=basis(new Q,dir,pn).clone().invert();
       // fingers curl about an axis fixed in each finger's own frame
       const cu=new V().crossVectors(dir,pn).normalize();B['hand'+S].f=R.fing[S].map(([o,k])=>{M.copy(inv).multiply(o.matrixWorld);M.decompose(a,q2,s);return{o,k,r:R.rest.find(b=>b[0]===o)[2],ax:cu.clone().applyQuaternion(q2.clone().invert())}});B['hand'+S].g=-1}
     this.rootInv=B.root.q.clone().invert();R.o.position.y=oy;for(const b of keep){b[0].position.copy(b[1]);b[0].quaternion.copy(b[2])}}

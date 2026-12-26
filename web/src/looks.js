@@ -76,3 +76,5 @@ export class Memory{
 // the eight numbers the shader reads
 export function code(L,out,hat){const s=L.shape,q=v=>Math.round(clamp(v,0,1)*7);out[0]=L.pat+(L.seed??=R()*.9);out[1]=L.patl+(L.seed2??=R()*.9);out[2]=pack3(...L.a1.map(v=>Math.sqrt(v)));out[3]=pack3(...L.a2.map(v=>Math.sqrt(v)));out[4]=pack3(...L.skin);
   out[5]=L.hair+8*L.beard+64*L.tika+256*(L.bald?1:0)+512*(hat?1:0);out[6]=L.face+32*L.flip+64*L.glasses+256*L.mask+1024*L.shoe+4096*L.shoeC+32768*L.cop;out[7]=q(s[0])+8*q(s[1])+64*q(s[2])+512*q(s[3])+4096*q(s[4]);return out}
+// parts of a two-wheeler that share a picture with the painted panels but are metal: engine, exhaust guard, frame. In metres, x forward
+export const bare=(name,x,y,z)=>name==='Pulsar135'&&y<.64&&x>-.78&&x<.27&&!(y>.54&&x<.02&&x>-.38&&Math.abs(z)>.075&&Math.abs(z)<.125);

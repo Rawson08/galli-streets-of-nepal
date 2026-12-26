@@ -46,7 +46,7 @@ Object.assign(Climb.prototype,{
 // how far behind the nose of the bus its door is
 const DOORZ=.95;
 export class More{
-  constructor(M){this.M=M;this.G=M.G;this.v0=0;this.still=0;this.aT=0;this.press=new Map;this.menu=0;const G=this.G;G.on('slide!',()=>M.climb.slide());G.on('key',c=>{if((c==='KeyX'||c==='ControlLeft')&&M.pl.mode==='walk')M.climb.slide()});G.on('greet',()=>{if(this.told||!G.touch||M.pl.spec)return;this.told=1;try{if(localStorage.galliWave)return;localStorage.galliWave=1}catch(e){}setTimeout(()=>G.ui?.say?.('Hold a finger on yourself to wave or dance.',4),2600)})}
+  constructor(M){this.M=M;this.G=M.G;this.v0=0;this.still=0;this.aT=0;this.press=new Map;this.menu=0;const G=this.G;G.on('slide!',()=>M.climb.slide());G.on('key',c=>{if((c==='KeyX'||c==='ControlLeft')&&M.pl.mode==='walk')M.climb.slide()});G.on('greet',()=>{if(this.told||!G.touch||M.pl.spec||G.jobs?.active)return;this.told=1;try{if(localStorage.galliWave)return;localStorage.galliWave=1}catch(e){}setTimeout(()=>G.ui?.say?.('Hold a finger on yourself to wave or dance.',4),2600)})}
   act(id,label,fn){const H=this.G.jobs?.hud;if(H?.action&&(label||this[id+'_']))H.action(id,label,fn);this[id+'_']=!!label}
   tick(dt){const M=this.M,P=M.pl,C=M.climb,G=this.G,c=G.ctl;
     // a long fall past an edge he reaches for: the hands may still get it

@@ -39,7 +39,7 @@ export class Street{
   // ---- small things
   tick(dt){const J=this.J,G=this.G,p=G.player;if((this.sT=(this.sT||0)-dt)<0){this.sT=.4;this.seek()}
     const b=this.busy;if(b){b.t+=dt;const c=G.ctl,go=Math.hypot(c.x,c.y)>.35||c.jump;if(go&&b.t>.6||p.mode!=='walk'||b.t>b.T||J.active&&!b.ok)this.end();else{p.v=p.vx=p.vz=0;if(b.h!==undefined)p.h+=wrap(b.h-p.h)*Math.min(1,8*dt);if(!b.said&&b.t>Math.min(b.T*.6,1.8)){b.said=true;b.done?.()}}return}
-    if((this.oT=(this.oT||0)-dt)>0)return;this.oT=.2;this.offer(p.mode==='walk'&&!G.ui?.steps/* the first-minutes guide uses the same boards */&&!p.air&&Math.abs(p.v)<2.2&&!J.active&&J.hold<=0?this.find():null)}
+    if((this.oT=(this.oT||0)-dt)>0)return;this.oT=.2;this.offer(p.mode==='walk'&&!(G.ui?.steps&&!G.ui.quietTip)/* the first-minutes guide uses the same boards */&&!p.air&&Math.abs(p.v)<2.2&&!J.active&&J.hold<=0?this.find():null)}
   find(){const G=this.G,p=G.player.pos,s=Math.sin(G.player.h),c=Math.cos(G.player.h);let best=null,bd=1e9;const see=(o,x,z,R,w)=>{const dx=x-p.x,dz=z-p.z,d=Math.hypot(dx,dz);if(d>R)return;const q=d-(dx*s+dz*c)/(d+.1)*.5+w;if(q<bd){bd=q;best=o}};
     for(const o of G.life?.list||[]){if(Math.abs(o.x-p.x)>3||Math.abs(o.z-p.z)>3||Math.abs((o.y??p.y)-p.y)>2)continue;const seat=o.kind==='busstop'||o.kind==='citybench';if(seat||EAT[o.kind])see(o,o.x,o.z,2.1,0)}
     for(const o of G.crowd?.list||[]){if(o.y===undefined||Math.abs(o.x-p.x)>3||Math.abs(o.z-p.z)>3||o.state==='flee'||Math.abs(o.y-p.y)>2||(this.hi.get(o)||0)>this.J.t)continue;see(o,o.x,o.z,2.3,.6)}

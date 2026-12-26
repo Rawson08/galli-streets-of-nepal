@@ -63,7 +63,7 @@ float bnd(float t,float w,float f){return smoothstep(f,-f,abs(t)-w);}
 // x 0 = back .. 1 = front, y 0 = road .. 1 = roof
 vec3 livery(vec2 p,float d,float s,vec3 A,vec3 B,vec3 D){vec2 fw=fwidth(p);float f=max(fw.x*.6+fw.y,.002),r=1.-p.x,k=fract(s*13.7);vec3 c=A;
  if(d<.5)return c;
- if(d<1.5){float a=.10+.02*k+.95*pow(max(r-.12,0.),1.55+k*.7),b=a-.075-.10*r;c=mix(c,B,smoothstep(-f,f,a-p.y)*smoothstep(-.005,.005,r-.12));c=mix(c,D,bnd(p.y-a-.035-.03*r,.012+.022*r,f)*step(.12,r));c=mix(c,A,bnd(p.y-b,.010+.012*r,f)*step(.3,r));c=mix(c,D,bnd(p.y-b+.10*r+.02,.008+.02*r,f)*step(.42,r));}
+ if(d<1.5){float a=.10+.02*k+.95*pow(max(r-.12,0.),1.55+k*.7),b=a-.075-.10*r;c=mix(c,B,smoothstep(-f,f,a-p.y)*smoothstep(-.005,.005,r-.12));c=mix(c,D,bnd(p.y-a-.035-.03*r,mix(-f,.012+.022*r,smoothstep(.09,.30,r)),f));c=mix(c,A,bnd(p.y-b,.010+.012*r,f)*step(.3,r));c=mix(c,D,bnd(p.y-b+.10*r+.02,.008+.02*r,f)*step(.42,r));}
  else if(d<2.5){float a=.40+.17*sin((p.x*1.15+k*.4)*5.2)*(.55+.45*r);c=mix(c,B,smoothstep(-f,f,a-p.y));c=mix(c,vec3(.86),bnd(p.y-a-.012,.012,f));c=mix(c,D,bnd(p.y-a-.055-.03*sin(p.x*5.),.020,f));}
  else if(d<3.5){float q=r*3.4+(p.y-.4)*(.9+.5*k);for(int i=0;i<5;i++){float w=.24-.042*float(i),m=2.9-float(i)*.36;c=mix(c,i==1||i==3?D:B,bnd(q-m,w*.55,f*3.));}c=mix(c,B,smoothstep(-f,f,.14-p.y));}
  else if(d<4.5){for(int i=0;i<4;i++){float y=.30+.075*float(i)+(.035+.012*float(i))*sin(p.x*(9.+2.*k)+float(i)*.55)+.10*r*float(i);c=mix(c,i%2==0?B:D,bnd(p.y-y,.022,f));}c=mix(c,B,smoothstep(-f,f,.17+.02*sin(p.x*9.)-p.y));}

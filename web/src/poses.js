@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import {SPECS} from './specs.js';
 import {roll,getUp} from './moves/falls.js';
+import {HOLD,shaft,fist} from './umbrella.js';
 import {HIP,BODY,SPINE,HEAD,HAND,ELB,FING,FOOT,KNEE,FP,FY,CHEST} from './moves/nums.js';
 const V=THREE.Vector3,Q=THREE.Quaternion,X=new V(1,0,0),Y=new V(0,1,0),PAR=[-1,0,1,2,3,4,3,6,7,8,9,0,11,12,13,3,15,16,17,18,0,20,21,22];
 const KIDS=PAR.map((_,i)=>{const o=[];for(let k=i;k<24;k++){let j=k;while(j>i)j=PAR[j];if(j===i)o.push(k)}return o});
@@ -19,9 +20,9 @@ export const THREEW={AutoRickshaw:{seat:[.05,.57],grip:[.22,.93,.5],peg:[.14,.3,
 THREEW.ERick=THREEW.ERick2={seat:[.30,.865],grip:[.29,1.30,.80],peg:[.15,.375,.88],bench:[-1.27,.87],face:[-.24,.87],n:6,w:.33,floor:.44};THREEW.ERick3={seat:[.24,.655],grip:[.28,1.09,.71],peg:[.14,.235,.80],bench:[-1.06,.655],face:[-.17,.655],n:4,w:.21,floor:.30};for(const k of['Open','Box','Cage','Tarp'])THREEW['ELoad'+k]={...THREEW.ERick,face:null,n:0};
 // cars, vans and buses: the numbers of the driver's seat come from specs.js [ahead, up, to the right]
 export const CAB={};for(const[k,v]of Object.entries(SPECS))if(!v.two&&!THREEW[k]&&v.seat?.h&&!v.seat.hide)CAB[k]={...v.seat};
-if(CAB.IndianBus){CAB.IndianBus.rows=[];for(let i=0;i<8;i++)for(const x of[-.82,-.42,.42,.82])CAB.IndianBus.rows.push([-1.1-i*.95,x])}
-if(CAB.CoachA){CAB.CoachA.rows=[];CAB.CoachA.oy=.53;for(let i=0;i<10;i++)for(const x of[-.963,-.485,.485,.963])CAB.CoachA.rows.push([3.27-i*.93,x])}
-if(CAB.MidiBus){CAB.MidiBus.rows=[];CAB.MidiBus.oy=.36;for(let i=0;i<6;i++)for(const x of[-.82,-.42,.42,.82])CAB.MidiBus.rows.push([1.2-i*.735,x])}
+// the benches of the buses, where they stand in the models: rows = [ahead, to the left] of each place, oy = how much higher than the driver one sits, fl = the floor there
+const benches=(k,oy,fl,n,x0,d,X,no)=>{const c=CAB[k];if(!c)return;c.oy=oy;c.fl=fl;c.rows=[];for(let i=0;i<n;i++)for(const x of X)if(!no||!no(i,x))c.rows.push([x0-i*d,x])};
+benches('IndianBus',.01,.81,8,3.32,.95,[-.82,-.42,.42,.82],(i,x)=>!i&&x>0);benches('CoachA',.53,1.38,10,3.4,.93,[-.963,-.485,.485,.963]);benches('MidiBus',0,.80,6,1.24,.73,[-.82,-.42,.42,.82]);
 const q=new Q,v1=new V,v2=new V;
 const turn=(A,i,r)=>{for(const k of KIDS[i])A.q[k].premultiply(r)};
 const aim=(A,i,c,d)=>{q.setFromUnitVectors(v1.copy(A.p[c]).sub(A.p[i]).normalize(),d);turn(A,i,q);};
@@ -40,9 +41,13 @@ const arms=(A,s,m,p,e,f)=>{const[ua,fa,ha,fi]=m>0?[7,8,9,10]:[16,17,18,19];limb(
 export const sariStep=(A,s)=>{const h=A.p[0],k=A.leg[s]/.8,F=[];for(const[m,th,sh,ft,toe]of[[1,11,12,13,14],[-1,20,21,22,23]]){const f=A.p[ft],y=A.rest[s][ft].p.y;F.push([th,sh,ft,toe,new V(h.x+(f.x-h.x)*.9,y+Math.max(0,f.y-y)*.22,h.z+(f.z-h.z)*.66),m])}
   h.y+=.012*k;A.chain(s);for(const[th,sh,ft,toe,T,m]of F){const a=A.q[ft].clone(),b=A.q[toe].clone();limb(A,s,th,sh,ft,T,new V(m*.12,.2,1));A.q[ft].copy(a).slerp(A.rest[s][ft].q,.72);A.q[toe].copy(b).slerp(A.rest[s][toe].q,.72);A.chain(s)}
   let y=1e9;for(const o of A.soles(s))y=Math.min(y,o.y);for(const p of A.p)p.y-=y};
+// an umbrella in the right hand: the arm keeps still while he walks, the shaft sways a little, the other arm swings as ever. The fist stands square on the shaft
+const uD=new Q,uR=new Q,uu=new V,uf=new V,up_=new V,um=new THREE.Matrix4,umbrella=(sway,bob)=>(A,s,t)=>{const r=A.rest[s],k=r[16].p.y/1.428,w=t*6.28319,h=HOLD.wrist;limb(A,s,16,17,18,new V(h[0]*k+A.p[3].x*.5,A.p[16].y*.35+(r[16].p.y+A.p[3].y-r[3].p.y)*.65+(h[1]+bob*Math.sin(w*2))*k,A.p[3].z-r[3].p.z+r[16].p.z*.5+h[2]*k),new V(...HOLD.elbow));
+  shaft(uu,HOLD.lean+sway*.6*Math.sin(w*2+.6),sway*Math.sin(w+.4));fist(uu,uf,up_);uD.setFromRotationMatrix(um.makeBasis(uf,up_,uu));/* the same three ways of the hand at rest */const d=r[19].p.clone().sub(r[18].p).normalize(),n=new V(0,0,1).cross(d);n.addScaledVector(d,-n.dot(d)).normalize();uD.multiply(uR.setFromRotationMatrix(um.makeBasis(d,n,d.clone().cross(n))).invert());A.q[18].copy(uD).multiply(r[18].q);A.q[19].copy(uD).multiply(r[19].q).premultiply(uR.setFromAxisAngle(uu,HOLD.curl));A.chain(s)};
 // walks with something else to do for the arms: [name, which walk, what the arms do]
 export const walks=()=>[
   ['walkBehind','slow',(A,s,t)=>{const k=A.leg[s]/.8;for(const m of[1,-1])arms(A,s,m,new V(-m*.02,A.p[0].y+(.05+.012*m)*k,A.p[0].z-.19*k),new V(m,.1,-.8),new V(-m,-.5,.05))}],
+  ['umbrella','idle',umbrella(.012,.002)],['walkUmbrella',{m:'walk2',f:'slow'},umbrella(.03,.006)],
   ['walkStick','slow',(A,s,t)=>stickHand(A,s,.2+.11*Math.sin(t*6.28319))],
   ['walkCart','slow',(A,s,t)=>{const k=A.leg[s]/.8;for(const m of[1,-1])arms(A,s,m,new V(m*.19,1.06,A.p[0].z+.30),new V(m,-.9,-.4),new V(-m*.25,-.2,1))}],
   ['walkHead','slow',(A,s,t)=>{const k=A.leg[s]/.8,h=A.p[5];arms(A,s,-1,new V(h.x-.17*k,h.y+.2*k,h.z+.05*k),new V(-1,.1,.3),new V(.5,.8,.1))}]];

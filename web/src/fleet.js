@@ -1,6 +1,6 @@
 // The changing set of vehicle models in memory. Every quarter of the town and every time of day has its own mix (roster); models are fetched when they are
 // first needed and given back when they have not been seen for a while. All of them share one shader and two pictures (suit.js).
-import {paintOf} from './fits.js';
+import {farPaint} from './fits.js';
 import * as THREE from 'three';
 import {SPECS} from './specs.js';
 import {look,dice,apart} from './fleetlooks.js';
@@ -62,4 +62,4 @@ export class Fleet{
 // the long jeep's stripe along both sides: the simpler models have lost it (second colour, 12 triangles)
 function stripe(){const S=[[-1.84,.864],[-.86,.871],[1,.869],[1.83,.86]],P=[],N=[],J=[];for(const s of[1,-1]){const o=P.length/3;for(const[x,z]of S)for(const y of[.8,.9]){P.push(x,y,s*(z+.012));N.push(0,0,s)}for(let i=0;i<3;i++){const a=o+i*2;J.push(...(s>0?[a,a+2,a+1,a+1,a+2,a+3]:[a,a+1,a+2,a+1,a+3,a+2]))}}const n=P.length/3,g=new THREE.BufferGeometry,put=(k,A,c,q)=>g.setAttribute(k,new THREE.BufferAttribute(A,c,q));put('position',new Float32Array(P),3);put('normal',new Float32Array(N),3);put('uv',new Float32Array(n*2),2);const C=new Uint8Array(n*4).fill(255),T=new Uint8Array(n*4);for(let i=0;i<n;i++){C[i*4+3]=80;T[i*4+1]=240}put('_crm',C,4,true);put('_vt',T,4);g.setIndex(J);return new THREE.Mesh(g,new THREE.MeshStandardMaterial)}
 // how a parked or left vehicle looks: the same as in traffic with the same number
-export const parkLook=(name,p)=>{const t=kindOf(name);if(p.lk?.t===t&&p.lk.no===p.no&&p.lk.fit===p.fit)return p.lk;parkNo(p);p.lk=Object.assign(look(t,p.no,SPECS[t]?.kind),{t,no:p.no,fit:p.fit});const c=paintOf(p.fit);if(c)p.lk.paint=c;return p.lk};
+export const parkLook=(name,p)=>{const t=kindOf(name);if(p.lk?.t===t&&p.lk.no===p.no&&p.lk.fit===p.fit)return p.lk;parkNo(p);p.lk=Object.assign(look(t,p.no,SPECS[t]?.kind),{t,no:p.no,fit:p.fit});const c=farPaint(p.fit);if(c)p.lk.paint=c;return p.lk};
