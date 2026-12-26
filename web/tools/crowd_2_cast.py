@@ -31,6 +31,16 @@ load=lambda n:dict(np.load(f'{RAW}/{n}.npz'))
 def tex(n,part,kind,mode='RGB'):
     f=glob.glob(f'{RB}/Assets/Avatars/*/{n}/Textures/*_{part}_{kind}.tga');return Image.open(f[0]).convert(mode) if f else None
 lum=lambda a:a@np.array([.3,.59,.11]);sm=lambda a,b,x:np.clip((x-a)/(b-a),0,1)**2*(3-2*np.clip((x-a)/(b-a),0,1))
+def blond_hair(hp):
+    """Female_Child_01: her fair hair cannot be told from skin by colour, so the hairline is drawn: soft, broken up along the strands."""
+    d=ImageDraw.Draw(m:=Image.new('L',(1024,1024),0))
+    d.polygon([(0,0),(1024,0),(1024,436),(960,440),(900,420),(850,376),(812,330),(785,316),(752,322),(738,312),(712,284),(690,250),(655,214),(612,184),(578,150),(540,138),(500,146),(462,170),(425,200),(388,240),(352,280),(318,312),(284,328),(262,316),(232,316),(206,330),(186,366),(150,400),(100,414),(0,430)],fill=255)
+    d.polygon([(560,1024),(600,800),(700,690),(850,676),(1024,630),(1024,1024)],fill=255)
+    soft=np.array(m.filter(ImageFilter.GaussianBlur(13))).astype(float)/255
+    l=lum(hp);fine=l-np.array(Image.fromarray(l.clip(0,255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(9))).astype(float)
+    h=sm(.3,.7,soft-fine/60*4*soft*(1-soft))
+    pink=np.array(Image.fromarray(((hp[...,2]>hp[...,1]*.93)&(l>95)).astype(np.uint8)*255).filter(ImageFilter.MedianFilter(9)))>0;yy,xx=np.mgrid[0:1024,0:1024]
+    return np.where((yy>830)&(xx>530)&pink,0,h)
 def skin(px,mc,lo=.45):
     c=px/np.maximum(px.sum(-1,keepdims=True),1);m=mc/mc.sum();d=np.hypot(c[...,0]-m[0],(c[...,1]-m[1])*1.4);return (1-sm(.035,.075,d))*sm(lo-.12,lo+.08,lum(px)/lum(mc))
 def fabric(w,h,seed,kurta=False):
@@ -151,7 +161,7 @@ for name,sex,bn,hn,hem,tone,opt in CAST:
     put(bleed(body,L>0),BODY)
     hp=np.array(tex(hn,'head','color').resize((S,S),Image.LANCZOS)).astype(float);fc=np.median(hp[380:460,470:560].reshape(-1,3),0);sk=skin(hp,fc,.42);print(name,'face',fc.round(),'hand',mc.round(),'skin share',sk[330:560,330:700].mean().round(2))
     face=np.zeros((S,S));yy,xx=np.mgrid[0:S,0:S];face=((xx-512)/190)**2+((yy-420)/200)**2<1;mouth=(yy>800)&(xx<360)
-    if opt.get('blond'):sk=np.where((yy<250)&~(((xx-512)/170)**2+((yy-330)/110)**2<1)|(yy>690),0,sk)
+    if opt.get('blond'):hh_=blond_hair(hp);sk=np.minimum(1-hh_,np.where(((xx-512)/200)**2+((yy-330)/150)**2<1,np.maximum(sk,.0),1));hp=np.where(hh_[...,None]>0,hp*(1-hh_[...,None]*.6)+np.repeat(lum(hp)[...,None],3,2)*np.array([1.04,.98,.92])*hh_[...,None]*.6,hp)
     dark=opt.get('hair',.25 if opt.get('blond') else 1);hk=np.where(mouth,1,np.where(sk>.0,1-(1-dark)*(1-sk),dark));hk=np.where(face&(yy>300),1-(1-hk)*.3,hk);hp*=hk[...,None]
     if tone is not None:hp=hp*(1+((np.array(tone)/fc)-1)*np.where(mouth,0,sk)[...,None])
     sk2=np.maximum(sk,closing(np.where(((xx-512)/215)**2+((yy-345)/215)**2<1,sk,0),61));ha=np.where(sk2>.5,160,208 if hn=='Female_Adult_06' else 110)

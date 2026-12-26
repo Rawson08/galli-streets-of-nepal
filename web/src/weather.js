@@ -51,7 +51,7 @@ if(vWx.x>0.){
   float basin=.57*r.r+.29*texture(squall,pt*.013).g+.14*texture(squall,pt*.041).r;
   basin+=.16*wet+.10*(nm.z-.7)-.17*fine+.11*smoothstep(-3.5,0.,td);
   float wt=smoothstep(.12,.70,vWx.x+(vn(pt*.045)*.6+vn(pt*.16)*.4-.5)*.8*(1.-abs(2.*vWx.x-1.)))*max(vWx.x,.72);
-  float pool=smoothstep(.82,.93,basin+wt*.29)*(1.-smoothstep(.10,.28,length(wn.xz)));
+  float pool=smoothstep(.70,1.02,basin+wt*.29)*(1.-smoothstep(.10,.28,length(wn.xz)));
   float film=wt*(.62+.14*r.b+.24*pool);
   base*=1.-film*.80;
   wet=mix(wet,1.,film);
@@ -59,7 +59,7 @@ if(vWx.x>0.){
 
   vec3 eye=cameraPosition-vP;
   float grazing=1.-clamp(eye.y/max(vd,.01),0.,1.);
-  float shine=.075+.62*pow(grazing,4.)+pool*.195;
+  float shine=.055+.52*pow(grazing,5.)+pool*.30*grazing*grazing;   // from above a puddle is darker than the road; only at a flat angle it is a mirror
   vec2 grain=texture(squall,pt*.148).gb-.5;
   vec2 bend=(nm.xy-.5)*(1.37-.98*pool)+(r.gb-.5)*.13+grain*(.26-.16*pool);
   float wave=0.;
@@ -81,8 +81,9 @@ if(vWx.x>0.){
   float cloud=texture(squall,cloudUV+bend*.004).r;
   vec3 sky=overcast*(.44+.34*r.b+.51*cloud)+vec3(.64,.8,1.)*bolt;
   sky=mix(sky,fogColor,.55*smoothstep(.70,.985,grazing));   // far down the street the wet tarmac shows the bright sky over the horizon
+  sky*=.70;
   // mirror
-  sky*=.62;   // phones have no mirror picture: a pale sky in the puddles looks like snow
+  sky*=.40;   // phones have no mirror picture: a pale sky in the puddles looks like snow
   fx+=film*(sky*shine*(.5+.5*ao)+streak*(.36+.74*pool)*(.8+.76*grain.x)+wave*(.012+.096*pool)*vec3(.6,.8,1.));
 }`;
 
@@ -222,7 +223,7 @@ export class Weather {
     this.shelter=1;this.probe=0;this.open=1;this.hits=this.cursor=0;
     const w=G.world,L=G.light;
     w.weather=this;
-    this.road=G.q.low?road:road.replace('// mirror',mirrorSample).replace(/  sky\*=\.62;.*\n/,'').replace(/  streak\/=.*\n/,'');
+    this.road=G.q.low?road:road.replace('// mirror',mirrorSample).replace(/  sky\*=\.40;.*\n/,'').replace(/  streak\/=.*\n/,'');
     this.uniformsGLSL=uniformsGLSL+(G.q.low?'':'uniform sampler2D streetView;uniform mat4 streetProjection;');
     const u=this.u={
       wx:{value:new T.Vector4(0,0,0,0)},overcast:{value:new T.Color()},

@@ -29,7 +29,7 @@ return p;}
 mat4 body(){if(iB.w>0.&&bi.y<98.5&&abs(bi.y-iC.x)>.5)return mat4(0.);mat4 m=bent(iA.x);if(iA.z<.999)m=bent(iA.y)*(1.-iA.z)+m*iA.z;return m;}
 `;
 // what each person looks like: his skin, a face from the sheet, beard, glasses, tika, mask, hair, shoes, and the weave or print of his clothes
-const LOOKS=`varying vec2 vU,vG;varying vec4 vT;varying vec3 vL,vP;flat varying vec4 vC,vD;uniform float gl;uniform vec3 tn[20];
+const LOOKS=`varying vec2 vU,vG;varying vec4 vT;varying vec3 vL,vP;flat varying vec4 vC,vD;uniform float gl,gk;uniform vec3 tn[20];
 float bt(float v,float a,float n){return mod(floor(v/a+.001),n);}
 vec3 un(float v){return vec3(floor(v/65536.),mod(floor(v/256.),256.),mod(v,256.))/255.;}
 float ln(float x,float w,float f){return 1.-smoothstep(w-f,w+f,abs(fract(x)-.5));}
@@ -49,12 +49,12 @@ return mix(v,m,smoothstep(.45,1.1,f*k));}
 vec3 dressed(vec4 tx,float up,float lo){vec3 C=tx.rgb,T=vT.rgb,W=vL;if(vT.w>gl-.5)return C*(1.-up-lo)+min(C*4.2,vec3(1.6))*(T*up+W*lo);
 int ly=int(vT.w+.5);vec3 S=un(vD.x);S=pow(S,vec3(2.2));vec3 M=S/tn[ly];float hs=vD.y,hr=bt(hs,1.,8.),bd=bt(hs,8.,8.),tk=bt(hs,64.,4.),l=dot(C,vec3(.3,.59,.11));bool bald=bt(hs,256.,2.)>.5;
 vec2 h=(vU*1024.-vec2(568.,0.))/vec2(456.,640.);bool side=vU.x>.552,head=side&&h.y<1.,extra=side&&vU.y>.826;float sk=smoothstep(.555,.61,tx.a)*(1.-up)*(1.-lo);if(head&&h.x<.364&&h.y>.574&&h.y<.785&&tx.a<.6&&tx.a>.48)sk=1.;float ha=side&&!extra?1.-smoothstep(.45,.51,tx.a):0.;
-vec3 H=hr<.5?vec3(.012,.010,.009):hr<1.5?vec3(.045,.022,.012):hr<2.5?vec3(.042,.039,.037):hr<3.5?vec3(.15,.145,.14):hr<4.5?vec3(.42,.41,.40):vec3(.06,.022,.011);
+vec3 H=hr<.5?vec3(.012,.010,.009):hr<1.5?vec3(.034,.020,.0135):hr<2.5?vec3(.042,.039,.037):hr<3.5?vec3(.15,.145,.14):hr<4.5?vec3(.42,.41,.40):vec3(.06,.022,.011);
 if(extra){vec3 b=un(vC.z);b*=b;C=mix(C,b*(.5+l*1.6),sk);}
 else{if(head&&length(vec2(abs(h.x-.5)-.0545,h.y-.281))<.0125&&sk<.5&&C.b>C.r*.8)C=mix(C,vec3(.05,.028,.016),smoothstep(.8,1.05,C.b/(C.r+.001))*(1.-smoothstep(.3,.5,C.r)));C=mix(C,C*M,sk);if(ha>0.){float sf=vU.x*520.+sin(vU.y*60.)*1.5,sw=fwidth(sf);if(hr>1.5)H*=1.+(.7*fract(sin(floor(sf))*43.7)-.42)*(1.-smoothstep(.4,1.2,sw));vec3 g=bald?mix(S,vec3(.045),.45)*(.7+min(l*2.,.2)):hr<.5?C*.75+.002:H*(hr>1.5?.55+min(sqrt(l)*2.2,1.1):.30+min(sqrt(l)*4.,1.5));C=mix(C,g,ha);}
 if(head){vec2 f=(h-vec2(.28,.14))/vec2(.44,.42);if(f.x>.002&&f.x<.998&&f.y>.002&&f.y<.998){float F=vD.z,fc=bt(F,1.,32.),gs=bt(F,64.,4.),mk=bt(F,256.,4.);vec2 kx=vec2(1024./456./.44,1024./640./.42)*.19824,dx=dFdx(vU)*kx,dy=dFdy(vU)*kx,o=vec2(f.x,f.y)*203./1024.+2./1024.;vec2 fo=vec2(bt(F,32.,2.)>.5?205./1024.-o.x+2./1024.:o.x,o.y);
 #define CELL(i,u) textureGrad(ppl,vec3(vec2(mod(i,5.),floor(i/5.+.01))*204./1024.+u,gl+1.),dx,dy).rgb
-vec3 rt=CELL(fc,fo)/.3494;float w=(1.-smoothstep(.74,.98,length((h-vec2(.5,.345))/vec2(.205,.2))))*sk;C=mix(C,S*rt,w);
+vec3 rt=CELL(fc,fo)/.3494;float w=(1.-smoothstep(.74,.98,length((h-vec2(.5,.345))/vec2(.205,.2))))*sk;/* the girl's own high forehead: no fringe of another face on it */if(abs(vT.w-gk)<.5)w*=smoothstep(.17,.225,h.y);C=mix(C,S*rt,w);
 if(bd>.5){vec3 b=CELL(22.,o);float a=bd<1.5?b.r:bd<2.5?b.g:bd<3.5?b.g*.38:b.b;C=mix(C,(hr<.5?vec3(.014,.012,.011):H*.8),clamp(a*.93,0.,1.)*sk);}
 vec3 e=CELL(23.,o),q=CELL(24.,o);if(tk>.5)C=mix(C,tk<1.5?vec3(.42,.02,.015):tk<2.5?vec3(.35,.01,.03):vec3(.75,.55,.25),tk<1.5?e.b:tk<2.5?q.g:q.b);
 if(gs>1.5){vec2 g=vec2((abs(h.x-.5)-.057)/.049,(h.y-.291)/.034);g*=g;float s=max(1.-smoothstep(.85,1.05,dot(g,g)),1.-smoothstep(.004,.006,max(abs(h.y-.274),abs(h.x-.5)-.012)));s=max(s,(1.-smoothstep(.003,.005,abs(h.y-.273)))*step(.1,abs(h.x-.5))*step(abs(h.x-.5),.2));C=mix(C,vec3(.013,.013,.016),s);}else if(gs>.5){C=mix(C,C*.86+.012,e.g);C=mix(C,vec3(.018,.016,.016),e.r);}
@@ -67,14 +67,14 @@ vec3 a1=un(vC.z),a2=un(vC.w);T=mix(T,a1*a1,up>.01?cloth(floor(vC.x),fract(vC.x),
 C=C*(1.-up-lo)+min(tx.rgb*4.2,vec3(1.6))*(T*up+W*lo);if(vG.x>.45)C=vec3(.62+.3*dot(tx.rgb,vec3(.6)));return C;}
 `;
 export class Actors{
-  constructor(G){this.G=G;this.all=[];this.people=[];this.count={m:0};this.ready=false;this.uni={bones:{value:null},rows:{value:1},ppl:{value:null},ppn:{value:null},hats:{value:null},gl:{value:0},tn:{value:Array.from({length:20},()=>new V(.4,.2,.1))},hc:{value:SK.map(()=>new THREE.Vector4)},off:{value:SK.map(()=>new THREE.Vector4(0,0,0,1))}};this.fr=new THREE.Frustum;this.pm=new THREE.Matrix4;this.sp=new THREE.Sphere(new V,1.25);this.stats={}}
+  constructor(G){this.G=G;this.all=[];this.people=[];this.count={m:0};this.ready=false;this.uni={bones:{value:null},rows:{value:1},ppl:{value:null},ppn:{value:null},hats:{value:null},gl:{value:0},gk:{value:99},tn:{value:Array.from({length:20},()=>new V(.4,.2,.1))},hc:{value:SK.map(()=>new THREE.Vector4)},off:{value:SK.map(()=>new THREE.Vector4(0,0,0,1))}};this.fr=new THREE.Frustum;this.pm=new THREE.Matrix4;this.sp=new THREE.Sphere(new V,1.25);this.stats={}}
   // names = who to load
   async load(names){const G=this.G,D='data/c/',low=G.q.low,J=this.J=await get(D+'people.json').then(r=>r.json()),raw=await gun('c/clips.bin');const list=names.map(n=>J.cast.find(c=>c.name===n)).filter(Boolean);
     this.skeleton(J,raw);const rest=()=>new Promise(r=>setTimeout(r,0));let r=0;this.tex=new Uint16Array(W*this.H*4);for(let s=0;s<SK.length;s++)for(r=0;r<this.H;){const t=performance.now();while(r<this.H&&performance.now()-t<6)this.bake(s,r++);await rest()}
     const T=this.bt=new THREE.DataTexture(this.tex,W,this.H,THREE.RGBAFormat,THREE.HalfFloatType);T.minFilter=T.magFilter=THREE.LinearFilter;T.generateMipmaps=false;T.needsUpdate=true;this.uni.bones.value=T;this.uni.rows.value=this.H;
     const S=low?512:1024,n=list.length+2,px=new Uint8Array(S*S*4*n),pn=low?null:new Uint8Array(512*512*4*n),cv=document.createElement('canvas'),g=cv.getContext('2d',{willReadFrequently:true});
     const pic=async(u,s,to,i)=>{const im=await bits(u);cv.width=cv.height=s;g.clearRect(0,0,s,s);g.drawImage(im,0,0,s,s);im.close?.();to.set(g.getImageData(0,0,s,s).data,i*s*s*4)};
-    await Promise.all(list.map(async(c,i)=>{c.i=i;const[a,b]=await Promise.all([gun(`c/${c.name}_l.bin`),low?null:gun(`c/${c.name}_h.bin`),pic(D+c.name+(low?'_512.webp':'_1024.webp'),S,px,i),low?null:pic(D+c.name+'_n.webp',512,pn,i)]);const L=v=>Math.pow(v,2.2);this.uni.tn.value[i].set(...(c.tone||[.67,.49,.37]).map(L));c.geo=[...(b?this.unpack(b):[]),...this.unpack(a)]}).concat(pic(D+(low?'faces_512.webp':'faces_1024.webp'),S,px,n-1)));this.uni.gl.value=n-2;SK.forEach((k,i)=>{const h=this.rest[i][B.head].p;this.uni.hc.value[i].set(h.x,h.y,h.z,i>1?.8:1)});
+    await Promise.all(list.map(async(c,i)=>{c.i=i;const[a,b]=await Promise.all([gun(`c/${c.name}_l.bin`),low?null:gun(`c/${c.name}_h.bin`),pic(D+c.name+(low?'_512.webp':'_1024.webp'),S,px,i),low?null:pic(D+c.name+'_n.webp',512,pn,i)]);const L=v=>Math.pow(v,2.2);this.uni.tn.value[i].set(...(c.tone||[.67,.49,.37]).map(L));c.geo=[...(b?this.unpack(b):[]),...this.unpack(a)]}).concat(pic(D+(low?'faces_512.webp':'faces_1024.webp'),S,px,n-1)));this.uni.gl.value=n-2;this.uni.gk.value=names.indexOf("girl");SK.forEach((k,i)=>{const h=this.rest[i][B.head].p;this.uni.hc.value[i].set(h.x,h.y,h.z,i>1?.8:1)});
     this.gearPic(px,S,n-2);if(pn)for(let i=(n-2)*512*512*4;i<pn.length;i+=4){pn[i]=pn[i+1]=128;pn[i+2]=pn[i+3]=255}
     const arr=(d,s,srgb)=>{const t=new THREE.DataArrayTexture(d,s,s,n);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.anisotropy=low?2:8;t.needsUpdate=true;return lend(t)};this.uni.ppl.value=arr(px,S,true);if(pn)this.uni.ppn.value=arr(pn,512);
     this.materials(!low);const M=[];this.far=low?[]:[];

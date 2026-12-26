@@ -14,6 +14,8 @@ const at=(l,h)=>{for(let i=1;i<l.length;i++)if(h<=l[i][0]){const a=l[i-1],b=l[i]
 export const foot=h=>at(FOOT,h),wheels=h=>at(WHEELS,h);
 // people who run for their health: early, and a few before dark
 export const jog=h=>h>=4.8&&h<7.8?.16:h>=16.5&&h<18.4?.03:0;
+// pigeons on the squares and paper kites over the roofs: only in daylight
+export const birds=h=>h>=6&&h<18;
 // how loud the talk at the food carts is, 0 to 1
 const TALK=[[0,0],[4.8,0],[5.8,.35],[8.5,.4],[10,0],[16.8,0],[18,.8],[21.5,.8],[22.8,.15],[23.6,0],[24,0]];
 export const talk=h=>at(TALK,h);

@@ -61,6 +61,7 @@ export class Light{
 void main(){vec3 n=normalize(d);float el=asin(clamp(n.y,-1.,1.));vec2 u=vec2(atan(n.z,n.x)/6.2831853+.5+yaw,1.-(1.5707963-max(el,.01))/3.14159265/.537109);vec3 c=min(textureLod(m,u,0.).rgb,vec3(.86))*1.25;float l=dot(c,vec3(.3,.5,.2)),k=smoothstep(.0,.6,n.y);
 c*=mix(lo,hi,k);float s=max(dot(n,sd),0.);c+=sc*(.05*s*s*s+.16*pow(s,14.))*(1.-.5*nt);
 c=mix(hz+sc*(.055*s*s+.19*pow(s,9.)),c,smoothstep(-.02,.20+.22*dw,n.y)*(1.-.12*dw));
+c+=nt*vec3(.036,.033,.032)*exp(-max(n.y,0.)*5.);   // glow of the town: the ridges stand dark before it
 if(nt>.45){vec3 p=n*190.,q=floor(p),e=q+.5-p;float r=hs(q);if(r>.9968)c+=(nt-.45)*3.*vec3(.5,.55,.6)*smoothstep(.46,.12,length(e-n*dot(e,n)))*smoothstep(.05,.3,n.y)*(1.-smoothstep(.02,.09,l*.1))*(.25+.75*fract(r*7919.));}
 c+=sc*(smoothstep(.99955,.99975,s)*9.+pow(s,900.)*1.6)*smoothstep(-.01,.03,n.y);gl_FragColor=vec4(c,1.);
 #include <tonemapping_fragment>
@@ -71,12 +72,12 @@ c+=sc*(smoothstep(.99955,.99975,s)*9.+pow(s,900.)*1.6)*smoothstep(-.01,.03,n.y);
   // 'morning', 'golden', 'dusk' or an hour of the day, 0..24. Sun rises in the east at 6, stands in the south at noon, sets in the west at 18.
   set(h){h={morning:8.1,golden:16.75,dusk:17.95,night:20.5}[h]??+h;if(!(h>=0))h=16.75;h%=24;this.time=h;const a=(h-6)/12*Math.PI,el=Math.sin(a)*.86,day=sm(-.10,.10,el),low=1-sm(.12,.62,el),night=this.night=1-sm(-.02,.10,el),dark=1-sm(-.17,.05,el),dusk=Math.max(0,1-Math.abs(el)/.12),dawn=sm(4.6,5.9,h)*(1-sm(6.9,8.6,h)),mist=dawn*this.morning(h),moon=el<-.06;   // night = lamps are on, dark = how little light the sky gives
     if(moon)this.dir.set(-.45,.62,.55).normalize();else{const az=(h-12)/6*(h<12?.3:.12),y=Math.max(.05,h<12?.17*sm(5.6,6.4,h):0,el),k=Math.sqrt(1-y*y);this.dir.set(-Math.sin(az)*k,y,Math.cos(az)*k)}   // a winter sun: low, over the south, so that it shines along the highways
-    const sun=mix([1,.93,.82],[1,.60-.18*dusk,.27-.11*dusk],low);const S=this.sun,k=moon?.72*dark:6.6*sm(-.03,.2,el)*(1-.08*low);
+    const sun=mix([1,.93,.82],[1,.60-.18*dusk,.27-.11*dusk],low);const S=this.sun,k=moon?1.*dark:6.6*sm(-.03,.2,el)*(1-.08*low);
     if(moon)S.color.setRGB(.55,.68,1);else S.color.setRGB(...sun);S.intensity=k;this.color.copy(S.color);
-    this.haze.setRGB(...geo(mix([.56,.66,.76],[.78-.32*dusk,.62-.16*dusk,.47+.03*dusk],low).map((v,i)=>v+([.60,.66,.74][i]-v)*.8*dawn),[.017,.018,.026],dark));this.scene.fog.far=(2300-900*low+1300*dusk*(1-dawn))*(1-.2*dawn)*(1-.4*mist);this.mist=.95*mist;this.u.dw.value=mist;   /* with the sun on the horizon the hills stand dark and bluish, not in a pale veil */
+    this.haze.setRGB(...geo(mix([.56,.66,.76],[.78-.32*dusk,.62-.16*dusk,.47+.03*dusk],low).map((v,i)=>v+([.60,.66,.74][i]-v)*.8*dawn),[.024,.028,.044],dark));this.scene.fog.far=(2300-900*low+1300*dusk*(1-dawn))*(1-.2*dawn)*(1-.4*mist);this.mist=.95*mist;this.u.dw.value=mist;   /* with the sun on the horizon the hills stand dark and bluish, not in a pale veil */
     this.glow.copy(S.color).multiplyScalar(k*.13);this.u.sc.value.copy(S.color).multiplyScalar(k+1.5*dusk*(moon?0:1));this.u.nt.value=dark*dark;
-    this.u.lo.value.set(...geo(mix([1,1,1],[1.12,.90-.15*dusk,.70-.1*dusk],low),[.036,.042,.064],dark));this.u.hi.value.set(...geo(mix([.92,.98,1.06],[.74,.80,.94],low),[.0065,.0095,.021],dark));
-    this.hemi.color.setRGB(...geo(mix([.50,.72,1.04],[.58-.08*dawn+.26*dusk*(1-dawn),.68-.02*dawn-.05*dusk*(1-dawn),.83+.12*dawn-.22*dusk*(1-dawn)],low),[.195,.235,.32],dark));this.hemi.groundColor.setRGB(...geo(mix([.52,.45,.36],[.86,.58,.35],low),[.115,.105,.11],dark));this.hi0=(.57+.15*low)*(1-dark)+1.2*dark;this.dark=dark;   // the sky over a town is never black: roads, people and walls stay readable away from the lamps
+    this.u.lo.value.set(...geo(mix([1,1,1],[1.12,.90-.15*dusk,.70-.1*dusk],low),[.058,.068,.105],dark));this.u.hi.value.set(...geo(mix([.92,.98,1.06],[.74,.80,.94],low),[.0065,.0095,.021],dark));
+    this.hemi.color.setRGB(...geo(mix([.50,.72,1.04],[.58-.08*dawn+.26*dusk*(1-dawn),.68-.02*dawn-.05*dusk*(1-dawn),.83+.12*dawn-.22*dusk*(1-dawn)],low),[.195,.235,.32],dark));this.hemi.groundColor.setRGB(...geo(mix([.52,.45,.36],[.86,.58,.35],low),[.115,.105,.11],dark));this.hi0=(.57+.15*low)*(1-dark)+1.7*dark;this.dark=dark;   // the sky over a town is never black: roads, people and walls stay readable away from the lamps
     this.env0=geo([.54*(1-.25*low)],[.04],dark)[0];this.u.yaw.value=(this.photoAz??0)-Math.atan2(this.dir.z,this.dir.x)/6.2831853;
     this.world.U.night.value=night;this.world.U.low.value=low;this.dirty=true;this.tint();this.world.weather?.daylight()}
   // thick mist on some mornings, a clear blue dawn on the others: drawn anew for every new morning. How often: winter, spring, monsoon, autumn, as hours.js counts the seasons

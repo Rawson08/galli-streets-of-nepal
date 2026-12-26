@@ -53,7 +53,8 @@ vec4 bdMake(vec3 id,float asp,vec2 uv,vec2 ux,vec2 uy){
  vec3 g=vec3(2.2),c0=pow(bdt(pb).rgb/255.,g),c1=pow(bdt(pb+1).rgb/255.,g),c2=pow(bdt(pb+2).rgb/255.,g),c3=pow(bdt(pb+3).rgb/255.,g),col;
  float h1=bdh(id,1.),h2=bdh(id,2.),h3=bdh(id,3.),h4=bdh(id,4.),h5=bdh(id,5.),fw=max(length(gx),length(gy)),al=1.;vec2 T,U=vec2(-9.,1.);
  if(st==6){ // written on a shutter with a brush
-  vec3 ink=h1<.4?vec3(.02,.05,.25):h1<.7?vec3(.35,.02,.02):h1<.85?vec3(.7,.68,.6):vec3(.02);p.y+=.012*sin(p.x*7.+h2*6.);T=bdr(p,gx,gy,a,b,vec2(asp*.5,.36),.62,asp*.94);U=bdd(p,gx,gy,id,vec2(asp*.5,.78),.36,asp*.7);al=max(bdc(T,-.1),bdc(U,-.1))*(.55+.45*smoothstep(.25,.55,bdn(p*9.+id.xy)));bdLi=.12;bdGl=0.;return vec4(ink,al);}
+  vec3 ink=h1<.45?vec3(.78,.76,.68):h1<.75?vec3(.80,.56,.08):h1<.9?vec3(.80,.66,.30):vec3(.62,.78,.80);   // pale paint with a dark edge: can be read on a shutter of any colour
+  p.y+=.012*sin(p.x*7.+h2*6.);T=bdr(p,gx,gy,a,b,vec2(asp*.5,.36),.62,asp*.94);U=bdd(p,gx,gy,id,vec2(asp*.5,.78),.36,asp*.7);float in1=max(bdc(T,-.1),bdc(U,-.1)),rim=max(bdc(T,1.5),bdc(U,1.1));al=max(in1,rim*.72)*(.68+.32*smoothstep(.25,.55,bdn(p*9.+id.xy)));bdLi=.12;bdGl=0.;return vec4(mix(ink*.05,ink,in1),al);}
  if(ty==0){
   int ly=int(h1*7.);bool wide=asp>4.2,ic=wide&&(ly==2||ly==3||ly==5),ir=wide&&ly==5,tel=ly==4&&asp>5.4;float l=ic?1.06:.12,r=asp-(ir?1.06:tel?2.15:.12),x=(l+r)*.5,w=r-l;
   col=st==0||st==3?mix(c0,c1,h2<.6?p.y:uv.x):c0;if(st==4){col=c0*.3+.006;col*=.86+.14*step(.03,fract(p.x*.8));}

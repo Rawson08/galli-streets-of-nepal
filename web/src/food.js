@@ -21,7 +21,9 @@ const MADE={
  // the morning papers, being sorted on a sheet on the ground
  papers:b=>{b.quad([-1,.012,.75],[1,.012,.75],[1,.012,-.75],[-1,.012,-.75],{col:0x3f78b0,rough:.85,n:[0,1,0]});for(const[x,z,h,k]of[[-.62,-.3,.24,1],[-.15,-.36,.33,0],[.4,-.3,.18,1],[-.5,.3,.12,0],[.1,.24,.2,1],[.62,.28,.08,0]])b.box(x-.2,.012,z-.14,.4,h,.28,{col:k?0xe4e0d3:0xd8d3c4,rough:.95},null,'fklr'),b.quad([x-.2,.013+h,z+.14],[x+.2,.013+h,z+.14],[x+.2,.013+h,z-.14],[x-.2,.013+h,z-.14],{cell:'news',rough:.95,n:[0,1,0]})},
  // a cart put away for the night: a sheet over it, tied with a rope
- shut:b=>{const o={tint:1,rough:.9,kind:CLOTH},p=(s,y,k)=>[[-1.02*k,y,.62*k*s],[1.02*k,y,.62*k*s]];for(const s of[1,-1]){const[a,c]=p(s,.3,1),[d,e]=p(s,1.02,.96),[f,g]=p(s,1.32,.42);s>0?(b.quad(a,c,e,d,o),b.quad(d,e,g,f,o)):(b.quad(c,a,d,e,o),b.quad(e,d,f,g,o));b.quad([-1,.66,.625*s],[1,.66,.625*s],[1,.69,.625*s],[-1,.69,.625*s],{col:0xd9c9a0})}for(const s of[1,-1]){b.quad([1.02*s,.3,.62*s],[1.02*s,.3,-.62*s],[.98*s,1.02,-.6*s],[.98*s,1.02,.6*s],o);b.quad([.98*s,1.02,.6*s],[.98*s,1.02,-.6*s],[.43*s,1.32,-.26*s],[.43*s,1.32,.26*s],o)}b.quad([-.43,1.32,.26],[.43,1.32,.26],[.43,1.32,-.26],[-.43,1.32,-.26],o);for(const x of[-.65,.65])for(const z of[-.45,.45])b.lathe(x,0,z,[[.05,0],[.16,.12],[.16,.24],[.05,.32]],7,DARK,false)},
+ shut:b=>{const o={tint:1,rough:.9,kind:CLOTH},p=(s,y,k)=>[[-1.02*k,y,.62*k*s],[1.02*k,y,.62*k*s]];for(const s of[1,-1]){const[a,c]=p(s,.3,1),[d,e]=p(s,1.02,.96),[f,g]=p(s,1.32,.42);s>0?(b.quad(a,c,e,d,o),b.quad(d,e,g,f,o)):(b.quad(c,a,d,e,o),b.quad(e,d,f,g,o));b.quad([-1,.66,.625*s],[1,.66,.625*s],[1,.69,.625*s],[-1,.69,.625*s],{col:0xd9c9a0})}for(const s of[1,-1]){b.quad([1.02*s,.3,.62*s],[1.02*s,.3,-.62*s],[.98*s,1.02,-.6*s],[.98*s,1.02,.6*s],o);b.quad([.98*s,1.02,.6*s],[.98*s,1.02,-.6*s],[.43*s,1.32,-.26*s],[.43*s,1.32,.26*s],o)}b.quad([-.43,1.32,.26],[.43,1.32,.26],[.43,1.32,-.26],[-.43,1.32,-.26],o);for(const x of[-.65,.65])for(const z of[-.45,.45])b.lathe(x,0,z,[[.05,0],[.16,.12],[.16,.24],[.05,.32]],7,DARK,false);
+  // two cords over the sheet, tied to the frame
+  const cord={col:0xd9c9a0};for(const x of[-.5,.36])for(const s of[1,-1])for(const[y0,z0,y1,z1]of[[.26,.632,1.025,.606],[1.025,.606,1.328,.272],[1.328,.272,1.328,0]]){const l=x-.012*s,r=x+.012*s;b.quad([l,y0,z0*s],[r,y0,z0*s],[r*(y1>1.1?.8:1),y1,z1*s],[l*(y1>1.1?.8:1),y1,z1*s],cord)}},
  // bulbs on a wire from pole to pole, 3.7 m
  wire:b=>{b.tube([-1.85,0,0],[-1.85,2.62,0],.022,WOOD,5);let q=null;for(let i=0;i<=6;i++){const t=i/6,x=-1.85+3.7*t,y=2.58-.3*4*t*(1-t),p=[x,y,0];if(q)b.tube(q,p,.007,DARK,3);q=p;if(i&&i<6)b.lathe(x,y-.12,0,[[.015,0],[.046,.035],[.044,.07],[.016,.115]],5,{col:[0xffe2a0,0xffc46b,0xffe9b8][i%3],glow:1},false)}},
  two:b=>{stool(b,-.42,.1);stool(b,.42,-.05,{col:0x2563eb,rough:.4})}};
@@ -39,20 +41,22 @@ const items=[],people=[],R=i=>Math.abs(Math.sin(i*127.1+3)*43758.5)%1;
 const put=(L,z,o,n,m,more={})=>{const[x,Z]=L.at(z,o),q={n,x,z:Z,h:L.h+(more.turn||0),m,s:1,t:more.t||[1,1,1],sell:more.sell};items.push(q);return q};
 // somebody at a cart q: u along the counter, v towards the road, look = turn from facing the cart
 const who=(q,u,v,look,act,m,w,o={})=>{const s=Math.sin(q.h),c=Math.cos(q.h);people.push({x:q.x+c*u+s*v,z:q.z-s*u+c*v,h:q.h+S+look,act,m,who:w,...o})};
+// the turn from facing the cart that makes one at (u, v) look at (a, b)
+const aim=(u,v,a=0,b=0)=>Math.atan2(a-u,b-v)-S;
 let N=0;
 // a cart with the one who cooks, people who wait their turn, some who eat; busy 0..1
 function stand(L,z,o,k,m,busy,t){const q=put(L,z,o,SELLS[k][0],m,{sell:k,t}),i=++N,c=CUP[k]||BITE[k],g=CUP[k]?'cup':'bite',r=R(i),d=i&1?1:-1,W=[MEN,WOM,YOUNG],w=j=>W[(i+j)%3];q.lamp=1;
   who(q,k==='lolly'?.5:k==='roll'?-.5:-.15,-.98,S,'stir',m,COOK,{call:CALL[k],cook:1});
-  who(q,.1*d,1.12,.1*d,r<.5?'talk':'idle2',m,w(0));if(busy>.3)who(q,.28*d+.5*d,1.55,-.35*d,['wait','fold','iBehind','text'][i%4],m,w(1));if(busy>.55)who(q,1.05*d,2.0,-.45*d,['idle','listen','iWait'][i%3],m,w(2));
+  who(q,.1*d,1.12,aim(.1*d,1.12),r<.5?'talk':'idle2',m,w(0));if(busy>.3)who(q,.78*d,1.55,aim(.78*d,1.55),['wait','fold','iBehind','text'][i%4],m,w(1));if(busy>.55)who(q,1.05*d,2.0,aim(1.05*d,2),['idle','listen','iWait'][i%3],m,w(2));
   // two who eat and talk, facing each other
-  who(q,-1.0*d,1.45,-1.25*d,'sip',m,w(2),{gear:[[g,c]]});if(busy>.4)who(q,-1.75*d,1.75,1.7*d,i%3?'talk2':'laugh',m,w(0),{gear:i%3?undefined:[[g,c]]});
-  if(busy>.6){who(q,-.95*d,2.3,2.6,'sipSit',m,w(1),{gear:[[g,c]],stool:-.04,col:i&1?[.5,.03,.03]:[.02,.12,.45]});if(i%2)who(q,-1.7*d,2.45,-2.7,'sitTalk',m,w(0),{stool:-.04,col:[.02,.25,.1]})}return q}
+  who(q,-1.0*d,1.45,aim(-d,1.45,-1.75*d,1.75),'sip',m,w(2),{gear:[[g,c]]});if(busy>.4)who(q,-1.75*d,1.75,aim(-1.75*d,1.75,-d,1.45),i%3?'talk2':'laugh',m,w(0),{gear:i%3?undefined:[[g,c]]});
+  if(busy>.6){who(q,-.95*d,2.3,aim(-.95*d,2.3,i%2?-1.7*d:-.2*d,i%2?1.9:.4),'sipSit',m,w(1),{gear:[[g,c]],stool:-.04,col:i&1?[.5,.03,.03]:[.02,.12,.45]});if(i%2)who(q,-1.7*d,2.45,aim(-1.7*d,2.45,-.95*d,1.9),'sitTalk',m,w(0),{stool:-.04,col:[.02,.25,.1]})}return q}
 // ---- Traffic Chowk. Evening: the wide pavement south-east of the junction, 7 m and more from the corner, carts at the back of it, guests in front, the kerb stays free for walkers
 const EVE=['lassi','roll','momo','sausage','lolly','fulki','chiya'],BUSY=[.7,.5,.9,.7,1,.8,.45],TARP=[[.1,.25,.6],[.08,.4,.25],[.55,.35,.08],[.12,.3,.62]];
 EVE.forEach((k,i)=>{const z=-15.5+i*3.7,q=stand(EAST,z,4.9,k,V,BUSY[i],[[.1,.32,.7],[.8,.12,.1],[.75,.1,.1],[.1,.42,.25],[.85,.3,.06],[.9,.62,.1],[.35,.2,.1]][i]);put(EAST,z+1.85,4.6,'wire',V|K);if(i%2===0)put(EAST,z+1.75,3.1,'two',V,{t:[.7,.1,.1]});
   if(i<6)put(EAST,z,5.1,'shut',K,{t:TARP[i%4]});if(i%3===0)who(q,.8,1.4,2.2,'sweep',K,COOK,{gear:[['broom',[1,1,1]]]});else if(i%3===1)who(q,0,1.2,.2,'push',K,COOK)});
 // somebody takes a picture of the plate, friends beside him
-{const q=items.find(q=>q.sell==='lolly');who(q,.2,3.1,0,'film',V,YOUNG,{gear:[['phone',[.05,.05,.06]]]});who(q,.85,3.2,-.3,'laugh',V,YOUNG)}
+{const q=items.find(q=>q.sell==='lolly');who(q,.2,3.1,0,'film',V,YOUNG,{gear:[['phone',[.05,.05,.06]]]});who(q,.85,3.2,aim(.85,3.2,.2,2.7),'laugh',V,YOUNG)}
 // Morning: coffee and tea on both sides, benches, the papers; people who wait for the first buses with a glass in the hand
 {const a=stand(WEST,-9.5,4.6,'coffee',M,.7,[.35,.2,.1]),b=stand(WEST,3.6,4.6,'kettle',M,.6,[.5,.12,.1]),c=stand(EAST,-46.5,4.4,'kettle',M,.6,[.1,.3,.5]),d=stand(EAST,-12,5.4,'coffee',M,.45,[.12,.35,.2]);for(const[L,z,o]of[[WEST,-12.2,3.2],[WEST,6.3,3],[EAST,-43.8,3.2],[EAST,-9.6,3.6]])put(L,z,o,'two',M,{t:[.75,.1,.08]});
  const p=put(WEST,-16.6,4,'papers',M);who(p,-.5,1.05,.2,'squat',M,MEN);who(p,.6,-1.05,S,'iSquat',M,['uncle','kurta']);who(p,.35,1.5,0,'look',M,MEN,{gear:[['bag',[.5,.42,.3]]]});
