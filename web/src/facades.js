@@ -42,6 +42,8 @@ const put=(kind,x,y,z,s=1,yaw=ang)=>inst.push([kind,X(x,z),oy+y,Z(x,z),yaw,s]);
 // for climbing (src/moves/holds.js): kind 0 rim of a roof, 1 balcony, 2 drainpipe, 3 shed; from a to b, n = into the house, depth of the floor behind, top, floor
 let GR=[];const grip=(k,x0,x1,z,d,t,f)=>GR.push([k,X(x0,z),Z(x0,z),X(x1,z),Z(x1,z),-nx,-nz,d,t,f]);
 const CON=[158,154,146],SHADE=[70,68,64],IRON=[64,74,84];
+const HOME=[[214,196,160],[176,196,188],[216,178,154],[200,188,204],[222,208,150],[186,200,168]];   // homes in a long row that were painted
+const DOORC=[[120,72,42],[86,124,120],[104,60,36],[70,96,130],[150,96,56],[92,116,78]];   // front doors of long houses
 const RAILC=[[58,70,84],[222,222,214],[52,92,74],[104,54,42],[176,180,182],[38,40,44],[196,150,60]];
 
 // the outline pushed out by d[e] on each wall -> pieces {ax,az,bx,bz,e}; e = -1 for the short returns at the ends
@@ -61,6 +63,9 @@ function house(H,V,y0,hh,ears,ground){
   for(let e=0;e<n;e++)if(front(e)&&st>1){const L=H.lim[e];if((a===1||a===4&&R()<.5)&&L>=.35)anyJ=jet[e]=Math.min(jw,L);if(wb&&L>=.55)anyB=bal[e]=Math.min(bw,L)}
   let U=anyJ?push(V,jet):null;if(!U){jet.fill(0);U=push(V,jet)}let Q=anyB?push(V,bal):null;if(!Q)bal.fill(0);if(!U)return;
   const vtx=i=>[V[i*2],V[i*2+1]],E=e=>{const p=vtx(e),q=vtx((e+1)%n);return wall(p[0],p[1],q[0],q[1],y0)};
+  // a long front is several homes side by side: a door for each four windows, walls painted in other years, small bathroom windows. Same choice on every floor, short houses keep theirs
+  const many=(l,e)=>!com&&l>13?(i,k)=>{const s=Math.sin(H.seed*12.9898+e*7.7+i*78.233+k*37.719)*43758.5453;return s-Math.floor(s)}:null;
+  const homes=(l,lg,f)=>{if(!lg)return f(0,l,fc);const nb=Math.max(1,Math.round(l/3)),m=Math.max(1,Math.round(nb/4));for(let g=0;g<m;g++)f(l*g/m,l*(g+1)/m,lg(g,6)<.45&&fl!==7?HOME[lg(g,7)*HOME.length|0]:mul(fc,.80+.30*lg(g,5)))};
   // ---- ground floor
   for(let e=0;e<n;e++){const l=E(e);if(l<.05)continue;const c=H.cls[e],F1=front(e),k1=jet[e]||bal[e]?.62:1;
     if(!F1){const up=top,bare=c===0&&sl0===0&&R()<.7;if(bare){const q=R();face(B,0,l,-1.6,up,0,q<.62?[150,146,138]:q<.85?[170,164,152]:[158,108,88],q<.85?1:7)}else if(sl0!==1||l<3||c===0){face(B,0,l,-1.6,up,0,sc,c===3?sL:sB);side(l,c,e,sl0)}
@@ -82,14 +87,14 @@ function house(H,V,y0,hh,ears,ground){
       if(!over&&R()<.4){const c=pick([[60,104,170],[186,58,48],[70,128,88],[176,180,182],[206,196,170],[208,120,50]]),d=.9+R()*.4,la=R()<.55?9:0,x=x0+.05,w=(R()<.5?x1-x0:Math.min(x1-x0,bay))-.1;busy(x,x+w,2.2,2.8);for(const s of[1,-1])s>0?quad(F,x,2.36,d,x+w,2.36,d,x+w,2.74,.02,x,2.74,.02,0,.94,.33,c,la):quad(F,x+w,2.36,d,x,2.36,d,x,2.74,.02,x+w,2.74,.02,0,-.94,-.33,mul(c,.6),la);quad(F,x,2.22,d,x+w,2.22,d,x+w,2.36,d,x,2.36,d,0,0,1,c,la);for(const q of[x+.05,x+w-.05])box(F,q-.02,q+.02,2.3,2.72,.02,.05,FR|LT|RT,IRON,1)}
       if(R()<.5)hang('meter',R()<.5?.0:l-.3,1.5,.3,.42,.02,[210,210,205]);
     }else{ // somebody's front door, windows beside it
-      face(B,0,l,-1.6,3,0,fc,fL&~(bal[e]||jet[e]?128:0),1,k1);const nb=Math.max(1,Math.round(l/3)),bay=l/nb,dr=nb>1?R()*nb|0:0;let done=0;
-      for(let i=0;i<nb;i++){const c=(i+.5)*bay;if(i===dr&&l>1.2){const g=ground(X(c,.4),Z(c,.4))-y0,w=Math.min(1.05,l-.2),kd=R()<.5?'sdoor':R()<.6?'wdoor':'gdoor',xd=l>3&&nb===1?.4:c-w/2;hole(kd,xd,.03,w,2.15,.01,kd==='sdoor'?pick(RAILC):dtint,seed(),surC,sur);put(kd==='sdoor'?2:3,xd,.03,0,w);if(g<-.12){const ns=Math.min(5,Math.ceil(-g/.19));for(let q=0;q<ns;q++)box(F,xd-.25,xd+w+.25,-1.6,-q*-g/ns,0,.3+q*.26,FR|TP|LT|RT,CON,1);/* a place to sit, one step up: see people.js (climbing passes over rows below 0) */if(ns>1){const x=xd+w*.3,z=.16+(ns-2)*.26;GR.push([-2,X(x,z),Z(x,z),X(x,z),Z(x,z),nx,nz,0,oy-(ns-2)*-g/ns,oy+g])}}if(!k1||k1===1)box(F,xd-.3,xd+w+.3,2.42,2.5,0,.6,ALL&~BK,tr,1);if(l>3&&nb===1&&l-xd-w>1.7)win(xd+w+.35,.9,Math.min(DIM[0],l-xd-w-.7),0,1,3);if(R()<.4)hang('meter',xd+w+.12,1.5,.5,.5,.01,[200,200,196]);done=1}else if(bay>1.5)win(c-Math.min(DIM[0],bay-.7)/2,.9,Math.min(DIM[0],bay-.7),0,1,3)}
+      const nb=Math.max(1,Math.round(l/3)),bay=l/nb,dr=nb>1?R()*nb|0:0,lg=many(l,e);homes(l,lg,(p,q,c)=>face(B,p,q,-1.6,3,0,c,fL&~(bal[e]||jet[e]?128:0),1,k1));let done=0;
+      for(let i=0;i<nb;i++){const c=(i+.5)*bay,b1=lg?lg(i,1):1;if((lg?i%4===(lg(0,9)*4|0):i===dr)&&l>1.2){const g=ground(X(c,.4),Z(c,.4))-y0,w=Math.min(1.05,l-.2),kd=R()<.5?'sdoor':R()<.6?'wdoor':'gdoor',xd=l>3&&nb===1?.4:c-w/2;hole(kd,xd,.03,w,2.15,.01,kd==='sdoor'?pick(RAILC):lg?DOORC[lg(i,3)*DOORC.length|0]:dtint,seed(),surC,sur);put(kd==='sdoor'?2:3,xd,.03,0,w);if(g<-.12){const ns=Math.min(5,Math.ceil(-g/.19));for(let q=0;q<ns;q++)box(F,xd-.25,xd+w+.25,-1.6,-q*-g/ns,0,.3+q*.26,FR|TP|LT|RT,CON,1);/* a place to sit, one step up: see people.js (climbing passes over rows below 0) */if(ns>1){const x=xd+w*.3,z=.16+(ns-2)*.26;GR.push([-2,X(x,z),Z(x,z),X(x,z),Z(x,z),nx,nz,0,oy-(ns-2)*-g/ns,oy+g])}}if(!k1||k1===1)box(F,xd-.3,xd+w+.3,2.42,2.5,0,.6,ALL&~BK,tr,1);if(l>3&&nb===1&&l-xd-w>1.7)win(xd+w+.35,.9,Math.min(DIM[0],l-xd-w-.7),0,1,3);if(R()<.4)hang('meter',xd+w+.12,1.5,.5,.5,.01,[200,200,196]);done=1}else if(b1<.06);else if(b1<.24)hole('vent',c-.33,1.75,.66,.55,.01,[205,205,200],seed(),surC,0);else if(bay>1.5){const w=Math.min(DIM[0]*(b1<.6?.74:1),bay-.7);win(c-w/2,.9,w,0,1,3)}}
       foot(l)}}
   // ---- upper floors
   if(st>1){for(const u of U){const l=wall(u.ax,u.az,u.bx,u.bz,y0),e=u.e;if(l<.05)continue;if(e<0){face(B,0,l,3,top,0,fc,fl,.92);continue}if(!front(e))continue;
       const nb=Math.max(1,Math.round(l/(WT==='ribbon'?3.2:3.05))),bay=l/nb,b=bal[e],dj=jet[e];if(a===4&&l>4){glass(l,nb,bay);continue}
-      const boxed=a===5&&H.lim[e]>.45?Math.min(.8,H.lim[e]):0,odd=R()*2|0,vary=R();
-      for(let k=1;k<st;k++){const y=k*3;face(B,0,l,y,y+3,0,fc,fL,b?.86:1,b||k<st-1&&b?.6:.97);
+      const boxed=a===5&&H.lim[e]>.45?Math.min(.8,H.lim[e]):0,odd=R()*2|0,vary=R(),lg=many(l,e);
+      for(let k=1;k<st;k++){const y=k*3;homes(l,lg,(p,q,c)=>face(B,p,q,y,y+3,0,c,fL,b?.86:1,b||k<st-1&&b?.6:.97));
         if(!b)box(B,0,l,y-.11,y+.13,0,.055,FR|TP|BT,H.ff===2?CON:tr,1);
         for(let i=0;i<nb;i++){const c=(i+.5)*bay,x0=i*bay;
           if(b){ // the door onto the balcony, a window next to it
@@ -98,7 +103,7 @@ function house(H,V,y0,hh,ears,ground){
           if(boxed&&bay>2.3){if((i+odd)&1){if(k===1)built(x0+.15,x0+bay-.15,boxed)}else balcony(x0+.12,x0+bay-.12,y,Math.min(boxed+.1,H.lim[e]));
             if((i+odd)&1){oy=y0;const w=Math.min(DIM[0],bay-.8);shift(boxed,()=>win(c-w/2,y+.85,w,k,0,2))}else hole(vary<.5?'gdoor':'wdoor',c-.5,y+.08,.95,2.15,.01,dtint,seed(),surC,sur);continue}
           if(a===2&&(k>1||!com)&&vary<.6&&bay>2.6&&H.lim[e]>.6&&(i+odd)%3===0){balcony(x0+.2,x0+bay-.2,y,Math.min(.95,H.lim[e]));hole('gdoor',c-.48,y+.08,.95,2.15,.01,dtint,seed(),surC,sur);continue}
-          if(bay<1.35)continue;const w=Math.min(DIM[0],bay-(WT==='ribbon'?.35:.75));win(c-w/2,y+.85,w,k,!dj,1);if(com&&k>1&&R()<.25)acu(x0+.05,y+.3)}}
+          if(bay<1.35)continue;const b2=lg?lg(i,2):1;if(b2<.05)continue;if(b2<.20){hole('vent',c-.33,y+1.7,.66,.55,.01,[205,205,200],seed(),surC,0);continue}const w=Math.min(DIM[0]*(b2<.48?.74:1),bay-(WT==='ribbon'?.35:.75));win(c-w/2,y+.85,w,k,!dj,1);if(com&&k>1&&R()<.25)acu(x0+.05,y+.3)}}
       // columns that show: brick frames, or painted piers on built-out fronts
       if(H.ff===2||a===3||a===1&&vary<.65||a===0&&vary<.25){const pc=H.ff===2||a===3?CON:tr,z=.07;for(let i=0;i<=nb;i++){const x=Math.min(l-.15,Math.max(.15,i*bay));box(B,x-.15,x+.15,3.12,top,0,z,FR|LT|RT,pc,1)}}
       if(a===1&&vary<.28&&!low)for(let k=1;k<st;k++)for(let i=0;i<nb;i++){const c=(i+.5)*bay,y=k*3+2.62,q=Math.min(1.1,bay*.36);quad(F,c-q,y-.24,.03,c,y+.06,.03,c,y+.17,.03,c-q,y-.13,.03,0,0,1,mul(tr,.8),1);quad(F,c,y+.06,.03,c+q,y-.24,.03,c+q,y-.13,.03,c,y+.17,.03,0,0,1,mul(tr,.8),1)}

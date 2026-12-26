@@ -87,7 +87,7 @@ const vec3 DUST=vec3(.40,.325,.235),SOIL=vec3(.30,.235,.165),SAND=vec3(.42,.36,.
           vec4 m=texture(mp,muv);m.g=texture(mp,muv+.6656*ar.zw).g;float wd=m.r*8.2,td=(m.g*255.-128.)/15.5,fine=texture(surf,vec3(uvw*.31,2.)).g*2.5-1.,mid=big-1.,mac=vn(vP.xz*.045)*.6+vn(vP.xz*.013+5.)*.4;ao=mix(.48,1.,smoothstep(-.1,1.7,wd))*mix(.9,1.,smoothstep(1.,5.,wd));
           if(L==2||L==3||(L==4&&td<0.)){
             vec3 t=TX(L,uvw);nm=NX(L,uvw);if(vd<26.){float k=1.-smoothstep(9.,26.,vd);vec3 d=texture(surf,vec3(uvw*1.13+.2,float(L))).rgb*2.5;t*=mix(vec3(1.),d,.85*k);nm=mix(nm,(nm+texture(surfn,vec3(uvw*1.13+.2,float(L))).xyz)*.5,k*.8);}base=mix(base,vec3(dot(base,vec3(.33))),.4);base*=mix(vec3(1.),t,.9)*mix(.80,1.16,var);base=base*(L==3?1.3:1.12)+(L==3?.026:.010);
-            float e=smoothstep(-1.35,.1,td+mid*2.2+fine*.9);base=mix(base,DUST*(.8+.4*t.g),e*.72);
+            float e=smoothstep(-1.15,.35,td+mid*3.2+fine*1.5+(vn(vP.xz*.8)-.5)*.7);base=mix(base,DUST*(.56+.40*t.g),e*.70);
             float rep=smoothstep(.13,.17,texture(surf,vec3(uvw*.017+.71,2.)).g*2.5-1.+mid*.25);base*=1.-.20*rep*(1.-e);{float cm=smoothstep(.50,.72,vn(vP.xz*.16+3.)*.65+vn(vP.xz*.6)*.35)*(1.-smoothstep(18.,42.,vd));if(cm>.01){float cr=texture(surf,vec3(uvw*.31,12.)).g*2.5;base*=1.-.62*cm*smoothstep(.80,.45,cr);}float oil=smoothstep(.80,.93,vn(vP.xz*1.7+9.));base*=1.-.38*oil*(1.-e);}
             wet=smoothstep(.12,.2,texture(surf,vec3(uvw*.023+.13,0.)).g*2.5-1.+mid*.7-fine*.2)*smoothstep(-3.4,-1.,td)*(1.-smoothstep(-.6,-.1,td))*smoothstep(1.2,2.4,wd)*(1.-smoothstep(25.,60.,vd))*.8;base*=1.-.5*wet;
             ${this.weather?.road||''}
@@ -97,6 +97,19 @@ const vec3 DUST=vec3(.40,.325,.235),SOIL=vec3(.30,.235,.165),SAND=vec3(.42,.36,.
             vec3 dry=TX(13,uvw),gr=TX(6,uvw);vec3 soil=mix(SOIL,DUST,clamp(near+m.a+smoothstep(-.1,.15,mid)*.5,0.,1.))*dry*mix(.70,.98,var);nm=NX(13,uvw);soil*=mix(vec3(1.),mix(vec3(.50,.45,.41),vec3(1.0,.93,.85),smoothstep(-.16,.14,mid+(mac-.5)*.3+fine*.1)),smoothstep(.1,.5,m.a)*(1.-smoothstep(.76,.9,m.a)));   // dust in patches: grey trodden earth and pale sand
             if(wd<1.5&&bd<.5){float ap=apronAt(vP.xz,wd,mid);vec3 pc=vec3(.36,.33,.285)*TX(1,uvw);soil=mix(soil,pc,ap*.8);grow*=1.-ap;}
             if(hill>.01){soil=mix(soil,vec3(.150,.128,.074)*mix(vec3(1.),TX(14,uvw),.8)*mix(.75,1.2,mac),hill);grow=mix(grow,smoothstep(.30,.62,mac+mid*.5)*.75,hill);}   // a wooded slope: leaves and undergrowth in place of trodden paths
+            float bare=(1.-bd)*(1.-hill)*smoothstep(.5,1.6,wd)*(1.-smoothstep(38.,75.,vd));
+            if(bare>.02){   // bare ground as people and wheels leave it: grit at the tarmac, two pressed tracks beside it, loose stones
+              float ed=smoothstep(1.7,.05,td+mid*2.4+fine*.8);vec3 grit=vec3(.255,.238,.212)*mix(vec3(1.),TX(10,uvw*1.7),.75);soil=mix(soil,grit,ed*.72*bare);
+              soil*=mix(1.,mix(.60,.90,smoothstep(.30,.68,vn(vP.xz*.11+3.)*.55+mac*.45+mid*.35)),bare*smoothstep(-.2,2.6,td+mid*3.+fine*1.2))*mix(1.,.80,bare);grow=max(grow,.50*bare*smoothstep(.52,.70,vn(vP.xz*.19+61.)*.7+mac*.3+mid*.3)*smoothstep(1.8,4.5,td));
+              float wv=(vn(vP.xz*.09+17.)-.5)*1.5,ru=min(abs(td-1.35+wv),abs(td-2.75+wv)),on=smoothstep(.28,.46,vn(vP.xz*.045+40.));
+              float rut=(1.-smoothstep(.13,.36+fine*.14,ru))*on*bare,rim=smoothstep(.28,.42,ru)*(1.-smoothstep(.42,.62,ru))*on*bare;
+              soil*=1.-.42*rut;soil*=1.+.20*rim;grow*=1.-.85*rut;
+              float sn=bare*(1.-smoothstep(12.,26.,vd));
+              if(sn>.02)for(int k=0;k<2;k++){float s=k==0?2.3:6.1;vec2 c=vP.xz*s+float(k)*7.3,id=floor(c),f=fract(c)-.5;float a=h1(id),b=h1(id+19.7),dn=vn(vP.xz*.35+float(k)*9.);
+                vec2 o=f-(vec2(b,h1(id+5.1))-.5)*.5;o=mat2(cos(a*6.),sin(a*6.),-sin(a*6.),cos(a*6.))*o*vec2(1.,1.35);float ra=mix(.07,.23,b)*step(.80-.45*dn-.2*ed,a),d=length(o)+(fine*.05),aa=max(.03,fwidth(c.x)*.7);
+                float sd=(1.-smoothstep(ra,ra+.13,length(o+vec2(.04,.05))))*step(.01,ra),ins=(1.-smoothstep(ra-aa,ra+aa,d))*step(.01,ra);
+                soil*=1.-.38*sd*sn;soil=mix(soil,mix(vec3(.27,.255,.235),vec3(.44,.41,.36),h1(id+2.2))*(.86+.5*(o.x+o.y)/max(ra,.05)*.3),ins*sn);}
+            }
             base=mix(soil,grassAt(mac,vn(vP.xz*.31))*mix(vec3(1.),gr,.8)*mix(.85,1.25,var),grow*.95);nm=mix(nm,NX(6,uvw),grow);
             if(bd>.01){vec2 uw=uvw;if(dw>.02&&vd<60.)uw+=rvBend(vP,dw);vec2 pu=mat2(.8,-.6,.6,.8)*uw*.47+11.;vec3 pb=mix(TX(10,uw),TX(10,pu),.35+.4*far),sn=SAND*dry;float st=smoothstep(-.10,.10,(mac-.45)*.5+mid+.05);vec3 rb=mix(sn*.82,vec3(.30,.285,.262)*mix(pb,vec3(dot(pb,vec3(.33))),.25),mix(.2,1.,st));rb*=mix(.66,1.16,mac)*mix(.8,1.15,vn(vP.xz*.35));rb*=vec3(1.30,1.13,.93);float gb=smoothstep(.42,.56,vn(vP.xz*.03+11.)*.55+vn(vP.xz*.21)*.35+fine*.25+.22*smoothstep(-.35,-1.1,dw))*bd*smoothstep(-.24,-.55,dw);rb=mix(rb,grassAt(mac,vn(vP.xz*.31))*mix(vec3(1.),gr,.8)*mix(.85,1.15,var),gb*.9);base=mix(base,rb,bd);nm=mix(nm,NX(10,uw),bd*st);ao=mix(ao,1.,bd);if(dw>-.4){float ro=1.;rvWet(vP,fine*2.+.5,vd,base,ro);wet=max(wet,(1.-ro)*.55);}}
             ${this.tracks?.soft||''}

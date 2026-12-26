@@ -7,6 +7,7 @@ import {Showers,N as GRID} from './showers.js';
 import {Curtain} from './curtain.js';
 import {Mist} from './mist.js';
 import {Covers} from './covers.js';
+import {Roofs,ROOF} from './roofs.js';
 
 const smooth=x=>x*x*(3-2*x);
 const random=(a,b)=>a+Math.random()*(b-a);
@@ -15,7 +16,7 @@ uniform sampler2D squall, glints;
 uniform vec4 wx; // water, rain, cloud cover, seconds
 uniform vec3 overcast;
 uniform vec2 gust;
-uniform float bolt;
+uniform float bolt,roofB;
 `;
 // How wet the ground is there (a window of 16 x 16 squares of the wet map), and how much a cloud shades it. Per corner, so it needs no picture
 const local=`
@@ -51,6 +52,10 @@ if(vWx.x>0.){
   float basin=.57*r.r+.29*texture(squall,pt*.013).g+.14*texture(squall,pt*.041).r;
   basin+=.16*wet+.10*(nm.z-.7)-.17*fine+.11*smoothstep(-3.5,0.,td);
   float wt=smoothstep(.12,.70,vWx.x+(vn(pt*.045)*.6+vn(pt*.16)*.4-.5)*.8*(1.-abs(2.*vWx.x-1.)))*max(vWx.x,.72);
+  // under a roof the road stays dry; rain comes in slantwise, a metre or two on the windy side. Heights of the roofs: alpha of the lamp picture
+  float under=0.;
+  for(int i=0;i<4;i++){vec2 q=.5+(pt+(texture(squall,pt*.11+float(i)*.3).gb-.5)*.9-vec2(.85,.5)*.7*float(i)-cameraPosition.xz)/64.;if(max(abs(q.x-.5),abs(q.y-.5))<.48)under+=step(vP.y+1.7,textureLod(glints,q,0.).a*64.+roofB);}
+  float open=1.-under/4.;wt*=open;
   float pool=smoothstep(.70,1.02,basin+wt*.29)*(1.-smoothstep(.10,.28,length(wn.xz)));
   float film=wt*(.62+.14*r.b+.24*pool);
   base*=1.-film*.80;
@@ -70,7 +75,7 @@ if(vWx.x>0.){
     float age=fract(wx.w*(1.3+.7*seed.b)+seed.w);
     float d=length(off)-(.17+.16*seed.z)*age;
     float edge=1.-smoothstep(.42,.5,max(abs(fract(cell).x-.5),abs(fract(cell).y-.5)));
-    wave=(1.-smoothstep(.0,.031,abs(d)))*edge*(1.-age)*smoothstep(.08,.75,seed.y)*wx.y*(1.-smoothstep(7.,16.,vd));
+    wave=(1.-smoothstep(.0,.031,abs(d)))*edge*(1.-age)*smoothstep(.08,.75,seed.y)*wx.y*open*(1.-smoothstep(7.,16.,vd));
     bend+=off*wave*.76;
   }
   vec2 uv=.5+(pt-cameraPosition.xz+bend*(1.+.04*vd))/64.;
@@ -103,7 +108,7 @@ function batch(count,attributes,uniforms,vertexShader,fragmentShader,opts={}){
 
 function particles(count,u,vert,frag,opts){
   const mesh=batch(count,{seed:4},u,
-    uniformsGLSL+`attribute vec4 seed;varying vec2 v;varying float alpha;uniform float shelter,aspect;uniform vec3 motion;
+    uniformsGLSL+ROOF+`attribute vec4 seed;varying vec2 v;varying float alpha;uniform float shelter,aspect,cabin;uniform vec3 motion;
     void main(){v=position.xy;`+vert+'}',
     `varying vec2 v;varying float alpha;uniform float bolt,dark;
     void main(){`+frag+`
@@ -129,8 +134,8 @@ function rainVolume(n,u){
     p-=velocity*v.y*(.0038+.008*seed.y);
     p.xy+=perp*v.x*(.003+.006*seed.x+.00048*abs(p.z));
     float dist=length(local);
-    alpha=wx.y*(.18+.36*seed.z)*smoothstep(.9,2.45,dist)*(1.-smoothstep(.24,.5,dist/size));
-    alpha*=mix(shelter,1.,smoothstep(2.,10.,dist));
+    alpha=wx.y*(.18+.36*seed.z)*smoothstep(.9+cabin,2.45+cabin,dist)*(1.-smoothstep(.24,.5,dist/size));
+    vec3 at=cameraPosition+local;if(at.y<roofY(at.xz)-.1)alpha=0.;
     gl_Position=projectionMatrix*vec4(p,1.);
   `,`float opacity=(1.-abs(v.x))*(1.-v.y*v.y);
     #ifndef TONE_MAPPING
@@ -146,7 +151,7 @@ function lens(u){
     vec2 p=seed.xy*2.-1.;
     p.y+=.19-glide*(.24+.45*seed.x);
     p.x+=.004*sin(55.*p.y);
-    alpha=wx.y*shelter*smoothstep(.0,.13,age)*(1.-smoothstep(.63,1.,age))*.23;
+    alpha=wx.y*smoothstep(.4,1.,shelter)*smoothstep(.0,.13,age)*(1.-smoothstep(.63,1.,age))*.23;
     alpha*=smoothstep(.21,.77,length(p));
     p+=v*vec2(1./aspect,1.+glide*.65)*(.008+.019*seed.w);
     gl_Position=vec4(p,0.,1.);
@@ -166,7 +171,7 @@ function spray(n,u){
     v.x*=sign(seed.z-.5);
     v.y+=(.12+.31*seed.w)*v.x;
     v.x+=.34*v.y*(seed.y-.5);
-    alpha=wx.y*shelter*(1.-age)*(.27+.36*seed.z);
+    alpha=wx.y*step(roofY(hit.xz),hit.y+1.3)*(1.-age)*(.27+.36*seed.z);
     gl_Position=projectionMatrix*p;
   `,`
     float opacity=1.-smoothstep(.04,.19,length(v-vec2(.18,.66)));
@@ -184,8 +189,11 @@ function reflections(n,u){
   const mesh=batch(n,{source:4,tint:3},u,`
     attribute vec4 source;attribute vec3 tint;
     uniform sampler2D signs;uniform float altitude,night;
-    varying vec2 v;varying vec3 light;
+    varying vec2 v,w;varying vec3 light;varying float lid;
     void main(){
+      // the first card covers the whole picture and brings the heights of the roofs into its alpha: the road has no place for one more picture
+      lid=step(90.,source.w);w=cameraPosition.xz+position.xy*32.;
+      if(lid>.5){v=vec2(0.);light=vec3(0.);gl_Position=vec4(position.xy,0.,1.);return;}
       vec2 delta=source.xz-cameraPosition.xz;
       float d=max(length(delta),.001);
       vec2 dir=delta/d;
@@ -201,18 +209,19 @@ function reflections(n,u){
       light*=1.-smoothstep(40.,120.,d);
       gl_Position=vec4(p/32.,0.,1.);
     }`,`
-    varying vec2 v;varying vec3 light;
+    varying vec2 v,w;varying vec3 light;varying float lid;uniform float roofB;${ROOF}
     void main(){
+      if(lid>.5){gl_FragColor=vec4(0.,0.,0.,clamp((roofY(w)-roofB)/64.,0.,1.));return;}
       float x=1.-abs(v.x);
-      gl_FragColor=vec4(light*(.42*x*x+2.3*pow(x,5.))*(1.-v.y*v.y),1.);
-    }`,{toneMapped:false,depthTest:false,blending:T.AdditiveBlending});
+      gl_FragColor=vec4(light*(.42*x*x+2.3*pow(x,5.))*(1.-v.y*v.y),0.);
+    }`,{toneMapped:false,depthTest:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneFactor,blendSrcAlpha:T.OneFactor,blendDstAlpha:T.OneFactor});
   for(const k of ['source','tint'])mesh.geometry.attributes[k].setUsage(T.DynamicDrawUsage);
   return mesh;
 }
 
 export class Weather {
   constructor(G,lamps){
-    this.G=G;this.lamps=lamps;
+    this.G=G;this.lamps=lamps;this.overhead=[];
     this.mode='clear';this.rain=this.wet=this.storm=this.cover=0;
     this.age=8;this.next=Infinity;
     // auto: the weather changes by itself, from place to place. Else somebody chose it, and it is the same everywhere
@@ -227,7 +236,7 @@ export class Weather {
     this.uniformsGLSL=uniformsGLSL+(G.q.low?'':'uniform sampler2D streetView;uniform mat4 streetProjection;');
     const u=this.u={
       wx:{value:new T.Vector4(0,0,0,0)},overcast:{value:new T.Color()},
-      gust:{value:new T.Vector2()},bolt:{value:0},squall:{value:null},glints:{value:null},
+      gust:{value:new T.Vector2()},bolt:{value:0},squall:{value:null},glints:{value:null},roofB:{value:0},cabin:{value:0},
       signs:w.signMap,night:w.U.night,altitude:{value:1},dark:{value:0},
       shelter:{value:1},aspect:{value:1},motion:{value:new T.Vector3()}
     };
@@ -313,6 +322,7 @@ export class Weather {
     const side=q.low?256:768;
     this.rt=new T.WebGLRenderTarget(side,side,{depthBuffer:false});
     u.glints.value=this.rt.texture;
+    this.roofs=new Roofs(this.G,u);
     const map=this.map=reflections(q.low?200:512,u);
     const group=this.group=new T.Group();
     this.streaks=rainVolume(q.low?8450:14200,u);
@@ -324,17 +334,18 @@ export class Weather {
     this.far=new Curtain(q.low,u,this.G.light);
     this.mist=new Mist(this.G,u);this.covers=new Covers(this.G);const more=[this.far.mesh,this.mist.mesh,this.covers.mesh];
     await world.warm(this.mirror?[group,map,...more,this.mirror.scene]:[group,map,...more]);
-    R.initTexture(t);
+    R.initTexture(t);this.roofs.warm();
     this.project(); // warm the offscreen target and its linear output variant too
     scene.add(group,...more);
     this.ready=true;
   }
 
   project(){
+    this.u.roofB.value=Math.floor(this.G.cam.position.y)-30;
     const {cam,R,world:w}=this.G,p=cam.position,l=this.lamps,u=this.u;
     const g=this.map.geometry,a=g.attributes.source,b=g.attributes.tint;
     u.altitude.value=Math.max(.5,p.y-(w.height(p.x,p.z,p.y)??p.y-2));
-    let n=0;
+    a.setXYZW(0,0,0,0,99);let n=1;
     if(l.glow.visible){
       const pos=l.ga.array,col=l.gc.array;
       for(let i=0;i<l.gi;i++){
@@ -354,14 +365,14 @@ export class Weather {
         b.setXYZ(n++,s[j+2],s[j+3],Math.min(1,dot/Math.sqrt(d)*1.6));
       }
     }
-    g.instanceCount=n;
+    g.instanceCount=Math.min(n,a.count);
     a.needsUpdate=b.needsUpdate=true;
-    const old=R.getRenderTarget();
-    R.setRenderTarget(this.rt);
+    const old=R.getRenderTarget(),alpha=R.getClearAlpha();
+    R.setRenderTarget(this.rt);R.setClearAlpha(0);
     try{
       R.render(this.map,cam);
       this.mirror?.render(this.G,u);
-    }finally{R.setRenderTarget(old)}
+    }finally{R.setRenderTarget(old);R.setClearAlpha(alpha)}
   }
 
   // by hand (menu, jobs, tests): the same everywhere, until somebody lets it go again
@@ -384,6 +395,11 @@ export class Weather {
   }
   // the setting: true or 'auto', false or 'clear', 'rain', 'storm'
   choose(v){if(v===false)v='clear';if(v==='clear'||v==='rain'||v==='storm'){this.set(v);this.next=Infinity}else this.free()}
+  // A roof that is neither part of a town tile nor a landmark (a petrol station, say) must be named here, or it rains through it:
+  //   G.weather.roof(mesh)     once, when the mesh stands in the scene;     G.weather.unroof(mesh)     before its geometry is disposed
+  // mesh: a plain Mesh (no InstancedMesh) with its matrixWorld up to date. Its top side is what counts; a big one costs one draw each time the picture is taken.
+  roof(m){if(!this.overhead.includes(m))this.overhead.push(m)}
+  unroof(m){const i=this.overhead.indexOf(m);if(i>=0)this.overhead.splice(i,1)}
   // how hard it rains at a place, 0..1
   rainAt(x,z){const r=this.hand.rain;return this.part>0?Math.max(r,this.part*this.cells.rain(x,z)):r}
 
@@ -485,12 +501,15 @@ export class Weather {
     if((this.probe-=dt)<=0){
       this.probe=.16;
       const at=camera.focus;
-      this.open=((w.height(p.x,p.z)??-Infinity)>p.y+.55||(w.height(at.x,at.z)??-Infinity)>at.y+1.6||w.inside(p.x,p.y,p.z) || pit.in(p.x,p.y,p.z) || mall.in(p.x,p.y,p.z)) ? .08 : 1;
+      const top=(q,k)=>(this.roofs.at(q.x,q.z)??-Infinity)>q.y+k;
+      this.open=(top(p,.4)||top(at,1.2)||(w.height(p.x,p.z)??-Infinity)>p.y+.55||(w.height(at.x,at.z)??-Infinity)>at.y+1.6||w.inside(p.x,p.y,p.z) || pit.in(p.x,p.y,p.z) || mall.in(p.x,p.y,p.z)) ? pit.deep(p.x,p.y,p.z)>.5||mall.in(p.x,p.y,p.z) ? .08 : .3 : 1;
+      const s=camera.view==='first'&&camera.mode!=='free'&&player.spec;u.cabin.value=s&&!s.two?1:0;if(u.cabin.value)this.open=Math.min(this.open,.3);   // own eyes in a car, bus or rickshaw: its roof is above
     }
     this.shelter+=(this.open-this.shelter)*Math.min(1,dt*9);
     this.velocity.subVectors(p,this.previous);
     if(dt>0&&this.velocity.lengthSq()<2500*dt*dt)this.velocity.multiplyScalar(1/dt).clampLength(0,17);
     else this.velocity.setScalar(0);
+    this.roofs.frame(dt,p);
     u.motion.value.lerp(this.velocity,Math.min(1,dt*15));
     this.previous.copy(p);
     u.shelter.value=this.shelter;u.aspect.value=cam.aspect;
