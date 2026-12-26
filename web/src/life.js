@@ -16,7 +16,7 @@ import {greater} from './greater.js';
 import {stuff,park} from './yards.js';
 import {market,swept,floor as inMarket} from './market.js';
 import {food} from './food.js';
-import {indoors} from './mall_plan.js';
+import {indoors} from './mall_plan.js';import {inWear} from './wear_plan.js';
 import {Shopfronts,CTR,STAND} from './shopfronts.js';
 import LMS from './landmark_shops.json';import {inside as mouthAt} from './junction.js';
 const S=200,NAMES=Object.keys(PROPS);
@@ -34,7 +34,7 @@ const WEAR=`float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.54
 export class Life{
   constructor(G){this.G=G;this.list=[];this.stalls=[];this.dry=[];/* places under the awnings, for people when it rains */this.ready=false;const low=G.q.low;this.R=low?[66,210]:G.tier==='mid'?[105,340]:[140,520];this.u={T:{value:0},glow:{value:.35},sun:{value:G.world.sunDir||new THREE.Vector3(0,1,0)},room:{value:.8},wash:{value:new THREE.Vector4(0,0,0,0)}};
     this.done=new Map();this.seen=new WeakSet;this.pools=[new Map,new Map];this.job=null;this.build=null;this.kites=[];this.roofs=[];this.puffs=new Puffs(G);this.animals=new Animals(this);this.birds=new Birds(this)}
-  puff(x,y,z,kind='dust',n){this.puffs.puff(x,y,z,kind,n)}
+  puff(x,y,z,kind='dust',n,dim){this.puffs.puff(x,y,z,kind,n,dim)}
   async load(){const G=this.G,D='data/l/',J=u=>get(D+u).then(r=>r.json()),tex=async u=>{const t=new THREE.Texture(await bits(D+u));t.colorSpace=THREE.SRGBColorSpace;t.flipY=false;t.anisotropy=G.q.low?4:8;t.needsUpdate=true;return t};
     const[c,aj,shops,keep,goods,ani,ab]=await Promise.all([J('cells.json'),J('animals.json'),tex('shops.webp').then(lend),tex('keepers.webp').then(lend),tex('goods.webp').then(lend),tex('animals.webp').then(lend),gun('l/animals.bin')]);setCells(c);this.goods=goods;
     this.G.world.sunDir&&(this.u.sun.value=this.G.world.sunDir);this.geo=[];for(const n of NAMES){if(this.geo.length%6===0)await breathe(8);const b=new B;PROPS[n][2](b);const g=b.bake();g.big=PROPS[n][0];g.half=PROPS[n][1];this.geo.push(g)}await breathe(8);this.id=Object.fromEntries(NAMES.map((n,i)=>[n,i]));
@@ -79,7 +79,7 @@ export class Life{
     if(this.G.landmarks)for(const[x,y,z,a,kind,w,H]of LMS)if(inT(x,z))shops.push({x,y,z,a,s:1,n:'own',w,H,pic:kind,cx:x+Math.sin(a)*w/2,cz:z-Math.cos(a)*w/2});
     for(const o of[...shops,...doors]){if(o.H)continue;const c=Math.cos(o.a),s=Math.sin(o.a),w=(o.n==='shopglass'||o.n==='shutter30'?3:o.n==='shutter27'?2.7:1)*o.s;o.w=w;o.cx=o.x+s*w/2;o.cz=o.z-c*w/2}
     for(const o of doors)mark(o.cx+Math.cos(o.a)*.8,o.cz+Math.sin(o.a)*.8,.55,.8,o.a);
-    const shown=this.shown??=[],shut=[];let k=0;for(const o of shops){if(++k%4===0)yield;const c=Math.cos(o.a),s=Math.sin(o.a),X=o.cx+c*.6,Z=o.cz+s*.6,gy=W.height(X,Z,o.y+.5);if(gy===null||Math.abs(o.y-gy)>1.5)continue;const h=q=>hash(o.x,o.z,q),P=(x,z)=>[o.cx+s*x+c*z,o.cz-c*x+s*z];o.gy=gy;
+    const shown=this.shown??=[],shut=[];let k=0;for(const o of shops){if(++k%4===0)yield;if(inWear(o.cx,o.cz))continue;/* the shop one walks into has its own front (wear_plan.js) */const c=Math.cos(o.a),s=Math.sin(o.a),X=o.cx+c*.6,Z=o.cz+s*.6,gy=W.height(X,Z,o.y+.5);if(gy===null||Math.abs(o.y-gy)>1.5)continue;const h=q=>hash(o.x,o.z,q),P=(x,z)=>[o.cx+s*x+c*z,o.cz-c*x+s*z];o.gy=gy;
       // the board over the door hangs on the floor above, which may reach out over the pavement: it has to cover the middle of the shop, whatever its distance in front of it
       let kind=-3,bd=1.7,real=0;for(const q of signs){if(q[3]===-2||Math.abs(q[0]-o.cx)>12||Math.abs(q[2]-o.cz)>12||q[1]<o.y+2.2||q[1]>o.y+4.2)continue;const x=q[0]-o.cx,z=q[2]-o.cz,f=x*c+z*s,f2=f+q[4]*c+q[5]*s,l=x*s-z*c,l2=l+q[4]*s-q[5]*c,tiny=Math.abs(l2-l)<.1;if(Math.min(f,f2)<-.4||Math.max(f,f2)>2.1||Math.min(l,l2)>(tiny?1:.35)||Math.max(l,l2)<(tiny?-1:-.35))continue;const d=Math.abs((f+f2)/2)*.3+Math.abs((l+l2)/2)*.2;if(d<bd){bd=d;real=q[3]<-900;kind=real?q[3]+1000:q[3]-500}}
       if(o.H){kind=o.pic;bd=0;real=1}if(kind===-3)kind=h(1)<.12?-1:pick([0,1,6,2,9,15,8,5,3,11,14,7,4,13,10,12,0,1,16,17,18,19,20,21,22,23,24,25,26,27],h(2));if(kind<0||h(3)>.9&&!real){if(o.n!=='shopglass'&&h(4)<.6){const b=BD.shop(h(5),0);if(b)shut.push([o,b,SHUT|(h(6)*4&3)<<6])}continue}

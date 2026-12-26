@@ -1,3 +1,4 @@
+import {chill} from './hours.js';
 // Who looks how. Every person gets a face, skin, hair, beard, age, build, cloth with its pattern, shoes and what is worn or carried, picked by rule from
 // where he is and what time it is, and compared with everybody met lately so that nobody walks past twice. The numbers are read by the shader in actors.js.
 const pick=a=>a[Math.random()*a.length|0],R=Math.random,rnd=(a,b)=>a+R()*(b-a),clamp=(x,a,b)=>x<a?a:x>b?b:x,lin=v=>Math.pow(clamp(v,0,1),2.2);
@@ -35,7 +36,7 @@ export function nature(who,o={}){const kid=KIDS.test(who),man=MAN.test(who),age=
   L.size=kid?rnd(.74,1.0):man?rnd(.86,1.02)-(age==='o'?.02:0):rnd(.83,.97)-(age==='o'?.02:0);L.beat=rnd(.95,1.06);
   L.shoe=some(man?[[5,0],[4,1],[age==='o'?1:3,2]]:[[4,1],[3,0],[2,3]]);L.shoeC=R()*8|0;return L}
 // clothes for a body, in a kind of place, at an hour. gives {top,low,gear,look}
-export function outfit(who,z='street',hour=10,o={}){const kid=KIDS.test(who),man=MAN.test(who),g=man?'m':'f',L=nature(who,o),cold=(hour<8.5||hour>18.5)&&R()<.55,out={top:some(CLOTH[g])(),low:some(PANTS[g])(),gear:[],look:L},wear=(k,c=[1,1,1])=>out.gear.push([k,c]);
+export function outfit(who,z='street',hour=10,o={}){const kid=KIDS.test(who),man=MAN.test(who),g=man?'m':'f',L=nature(who,o),cold=R()<chill(hour,o.misty),out={top:some(CLOTH[g])(),low:some(PANTS[g])(),gear:[],look:L},wear=(k,c=[1,1,1])=>out.gear.push([k,c]);
   L.pat=0;const role=o.role||'';L.role=role;
   if(role==='school'||!role&&(who==='student'||kid&&R()<.6)){const s=SCHOOL[o.school??(R()*SCHOOL.length|0)];out.top=s.t;out.low=s.l;L.pat=s.p||0;L.a1=s.a||L.a1;L.glasses=R()<.15?1:0;L.beard=0;L.shoe=0;L.shoeC=0;L.mask=R()<.05?1:0;if(R()<.88)wear('pack',pick(PACK));if(cold&&!kid)wear('scarf',some(CLOTH.f)());return done(out)}
   if(who==='kurta'){out.top=some([[5,[.60,.58,.52]],[3,[.5,.46,.36]],[2,[.33,.35,.38]],[2,[.48,.34,.14]],[1,[.2,.26,.36]]]).map(v=>v*rnd(.85,1.1));out.low=R()<.75?out.top.map(v=>v*.97):[.6,.58,.53]}

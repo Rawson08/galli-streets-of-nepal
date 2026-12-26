@@ -5,7 +5,7 @@ import {folk as marketFolk,turn,floor} from './market.js';
 import {inBays,halfRoad} from './bays.js';
 // nobody waits in the middle of a road: vehicles would queue behind him
 const road=new Map,onRoad=(G,x,z,i)=>{let r=road.get(i);if(r===undefined){const n=inBays(x,z)?null:G.graph?.nearest(x,z);road.set(i,r=!!n&&n.d<halfRoad(n.e)-.3)}return r};
-import {PLACE,trod} from './food.js';
+import {PLACES,trod} from './food.js';
 const S=Math.PI,E=Math.PI/2,W=-E,CARS=[
  ...[57.6,61,64.4,67.8,71.2,74.6,81.2].map((x,i)=>['IndianBus',x,757.9,i%3===1?S:0]),...[58,61.4,64.8,68.2,71.6].map((x,i)=>['IndianBus',x,770.9,i%4===2?0:S]),
  ['IndianBus',76.4,784.4,E],['IndianBus',33.6,770,.38],['IndianBus',37.4,779.6,.4],['IndianBus',74,736,E],['IndianBus',59,726.7,E],['IndianBus',73,745.8,W],['IndianBus',60.6,736,E],
@@ -35,7 +35,7 @@ const FOLK=[...[46,49.4,54.2,58.6,62.8,66.2,70.4,74.6,78.8].map((x,i)=>[x+(i%2)*
  [431.6,897,.8,'talk'],[432.4,898,-2.3,'talk'],[431.8,900.6,E,'wait'],[430.4,895.2,E,'text'],[432.8,903.8,1.2,'idle2'],[431.4,891.6,2.2,'look'],[442.6,886.6,E,'look'],[442.2,880.4,2,'idle'],[446,889.4,E,'wait'],[445.8,896.2,1.2,'text'],[446.1,904.6,2.4,'talk'],[446.4,905.8,-.8,'talk'],[445.6,862.8,W,'talk'],[446.2,858.4,W,'look'],[446,855.6,2.6,'idle2'],[445.8,848.6,.3,'talk'],[445.7,849.8,3.1,'talk'],[446,837,W,'text'],[442.9,879.3,E,'idle',1],[446.2,829.6,W,'look'],[445.9,826.4,E,'wait']];
 // ground trodden and driven bare: no grass there
 export const bare=(x,z)=>floor(x,z)||trod(x,z)||x>30&&x<46&&z>-518&&z<-439&&x<37.6+(z+517)*.111||x>3&&x<30&&z>-486&&z<-476||z<-531&&z>-569&&x>16&&x<41||x>42&&x<118&&z>700&&z<818&&(x<92||z<800)||x<-640&&x>-694&&z>-500&&z<-420&&(u=>u>1.5&&u<18)((x+676.4)*.905+(z+456.8)*.425)||x>270&&x<342&&z>-1160&&z<-1100;
-export const YARDS=[{id:'yard_bus',x:72,z:742},{id:'yard_hospital',x:100,z:518},{id:'yard_hat',x:22,z:-543},{id:'yard_tel',x:33,z:-482},{id:'yard_gol',x:306,z:-1130},{id:'yard_cam',x:395,z:-985},{id:'yard_ful',x:-668,z:-456},{id:'yard_shop',x:437,z:872},{id:'yard_market',x:-58,z:48,folk:marketFolk,turn},PLACE];
+export const YARDS=[{id:'yard_bus',x:72,z:742},{id:'yard_hospital',x:100,z:518},{id:'yard_hat',x:22,z:-543},{id:'yard_tel',x:33,z:-482},{id:'yard_gol',x:306,z:-1130},{id:'yard_cam',x:395,z:-985},{id:'yard_ful',x:-668,z:-456},{id:'yard_shop',x:437,z:872},{id:'yard_market',x:-58,z:48,folk:marketFolk,turn},...PLACES];
 const MADE={
  bags:b=>{const o=(c,r=.85)=>({col:c,rough:r,kind:CLOTH});b.box(-.42,0,-.16,.46,.34,.3,o(0x23395d),null,'fklrt');b.box(-.36,.34,-.03,.34,.05,.04,o(0x16233a),null,'fklrt');b.box(.1,0,-.2,.34,.56,.24,{col:0x8a1f2b,rough:.4},null,'fklrt');b.box(.17,.56,-.1,.2,.16,.03,{col:0x222222,rough:.4},null,'fklr');b.box(-.12,0,.2,.4,.3,.26,{cell:'dhaka',rough:.95},null,'fklrt')},
  oil:b=>blot(b,1.25,.75,{col:0x1b1916,rough:.38},.014),puddle:b=>blot(b,1.9,1.05,{col:0x4a4336,rough:.3},.012),

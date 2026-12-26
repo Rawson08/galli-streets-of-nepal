@@ -10,6 +10,8 @@ const css=`#map,#spd,#top,#money,#bKeys,#pads .pad,#stick{transition:opacity .45
 .s-btn #pads .pad,.s-btn #stick:not(.on){opacity:.13}.s-btn #pads .pad.on{opacity:.42}.s-btn #pads .pad span{opacity:0}.s-gone #pads .pad,.s-gone #stick:not(.on){opacity:0}.s-gone #pads .pad.on{opacity:.2}.s-btn #stick.on{opacity:.4!important}.s-gone.touch #top>button{opacity:.1}
 /* the way to go: a small quiet sign instead of a big blue one */
 .s-soft #way{opacity:.72;font-size:12px}.s-soft #way i{left:-9px;top:-9px;width:18px;height:18px;background:#1a153699;box-shadow:0 0 0 1px #fffdf6b0;font-size:8px}.s-soft #way span{top:12px}
+/* the bike he fell off: this one has to be seen at once */
+#way.mine{opacity:1;font-size:14px}#way.mine i{left:-16px;top:-16px;width:32px;height:32px;background:#f2b632;color:#1a1536;box-shadow:0 0 0 2px #fffdf6;font-size:16px}#way.mine span{top:20px}
 @media(orientation:portrait){.s-map #info{top:calc(var(--t) + 62px)}}`;
 export class Screen{
   constructor(ui){this.ui=ui;this.G=ui.G;this.peekT=0;this.lin={map:0,spd:0,cash:0};this.t=0;this.know=ui.set.know??={};this.kind='';this.sinceSave=0;

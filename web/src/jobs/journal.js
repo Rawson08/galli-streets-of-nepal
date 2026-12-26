@@ -4,8 +4,8 @@ const KEEP=15000;   // ms
 const copy=d=>JSON.parse(JSON.stringify(d)),counts=['money','xp','done','fares','momo','near','hi'];
 function delta(a,b){const p={};
   for(const k of counts)if(b[k]!==a[k])p[k]=b[k]-a[k];
-  for(const k of ['kites','found','paints','gear','sp','pads']){const l=b[k].filter(v=>!a[k].includes(v));if(l.length)p[k]=l}
-  for(const k of ['best','stars','photos','up','paint','fits','wear','dmg','rec','n'])for(const id in b[k])if(b[k][id]!==a[k][id])(p[k]??={})[id]=b[k][id];
+  for(const k of ['kites','found','paints','gear','sp','pads','cloth']){const l=b[k].filter(v=>!a[k].includes(v));if(l.length)p[k]=l}
+  for(const k of ['best','stars','photos','up','paint','fits','wear','look','dmg','rec','n'])for(const id in b[k])if(b[k][id]!==a[k][id])(p[k]??={})[id]=b[k][id];
   if(b.day!==a.day){p.day=b.day;p.streak=b.streak}
   if(b.first&&!a.first)p.first=1;
   if(b.mine&&!a.mine)p.mine=b.mine;
@@ -13,8 +13,8 @@ function delta(a,b){const p={};
   return p}
 function apply(d,p){
   for(const k of counts)if(p[k])d[k]+=p[k];
-  for(const k of ['kites','found','paints','gear','sp','pads'])if(p[k])for(const v of p[k])if(!d[k].includes(v))d[k].push(v);
-  for(const k of ['best','stars','photos','up','paint','fits','wear','dmg','rec','n'])for(const id in p[k]){const v=p[k][id],old=d[k][id];d[k][id]=k==='paint'||k==='fits'||k==='wear'||k==='dmg'||old==null?v:k==='best'?Math.min(old,v):Math.max(old,v)}
+  for(const k of ['kites','found','paints','gear','sp','pads','cloth'])if(p[k])for(const v of p[k])if(!d[k].includes(v))d[k].push(v);
+  for(const k of ['best','stars','photos','up','paint','fits','wear','look','dmg','rec','n'])for(const id in p[k]){const v=p[k][id],old=d[k][id];d[k][id]=k==='paint'||k==='fits'||k==='wear'||k==='look'||k==='dmg'||old==null?v:k==='best'?Math.min(old,v):Math.max(old,v)}
   if(p.day>d.day){d.day=p.day;d.streak=p.streak}
   if(p.first)d.first=1;
   if(p.mine&&!d.mine)d.mine=p.mine;

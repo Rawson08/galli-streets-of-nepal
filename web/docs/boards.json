@@ -1,5 +1,5 @@
 {
- "about": "Boards of the made-up shops, billboards and painted adverts of Galli. One board = one name + one trade (or one brand + one product). Names are common words, places, rivers, mountains and gods, no real firms or persons. Phone numbers on boards are 071-0xxxxx: no number in Nepal starts like that after the area code. The rule for placing them is in src/boards.js.",
+ "about": "Boards of the made-up shops, billboards and painted adverts of Galli. One board = one name + one trade (or one brand + one product). Names are common words, places, rivers, mountains and gods, no real firms or persons. No telephone numbers anywhere, not even made-up ones: somebody could own them (tools/phone_check.mjs). Where a number would stand there is a short line from small. The rule for placing them is in src/boards.js.",
  "names": [
   {"ne": "लक्ष्मी", "en": "Laxmi"},
   {"ne": "गणेश", "en": "Ganesh"},
@@ -608,7 +608,10 @@
   "clean print"
  ],
  "small": {
-  "phone": "फोन",
-  "town": "बुटवल, रुपन्देही"
+  "about": "Four short lines each. shutter: painted under the name on a closed shutter. top and under: the two lines of the panel at the end of a long shop board, one pair each. foot: on the foot of a billboard, beside the name of the firm.",
+  "shutter": ["घरभाडामा", "सटर भाडामा", "भोलि आउनुहोस्", "आज नगद, भोलि उधारो"],
+  "top": ["भित्र", "सधैँ", "घरघरमा", "सस्तो"],
+  "under": ["आउनुहोस्", "ताजा", "पुर्‍याइन्छ", "र राम्रो"],
+  "foot":["बुटवल, रुपन्देही","सधैँ तपाईंको साथ","राम्रो र भरपर्दो","एक पटक आउनुहोस्"]
  }
 }

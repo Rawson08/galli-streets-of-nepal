@@ -28,9 +28,16 @@ export const SEATS={
   Compact:{...CAR,at:[0.071, 0.034]},Hatch:{...CAR,at:[0.055, 0.083]},Hatch80:{...CAR,at:[-0.095, -0.016]},Sedan:{...CAR,at:[0.019, 0.039]},Wagon:{...CAR,at:[0.011, 0.055]},OldTaxi:{...CAR,at:[0.019, 0.039]},WagonTaxi:{...CAR,at:[0.011, 0.055]},EHatch:{...CAR,at:[0.071, 0.034]},ECar:{...CAR,at:[0.055, 0.083]},VanHire:{...CAR,at:[0.467, 0.297],cut:[4,-.7,-9]},SchoolVan:{...CAR,at:[0.467, 0.297],cut:[4,-.7,-9]},Ambulance:{...CAR,at:[0.467, 0.297],cut:[4,-.7,-9]},PoliceVan:{...CAR,at:[0.467, 0.297],cut:[4,-.7,-9]},PickupD:{...CAR,at:[0.311, 0.355],cut:[1.42,-1,-9]},Suv:{...CAR,at:[0.023, 0.342]},Jeep:{...CAR,at:[-0.473, 0.362]},EMicro:{...CAR,at:[1.06,.40],cut:[4,-.2,-9]},Hatch2:{...CAR,at:[-.39,.10],cut:[.7,-1,-9]},BusLong:{...BIG,kit:'bus',at:[.10,.08],cut:[5.50,3.4,-9]},TruckNose:{...BIG,kit:'truck',at:[-3.00,.42],cut:[2.30,1.22,-9]},HighAmbulance:{...CAR,at:[1.62,0.48],cut:[2.56,-1,-9]},JeepPolice:{...CAR,at:[-0.22,0.27],cut:[0.78,-1,-9]},JeepLong:{...CAR,at:[-0.22,0.27],cut:[0.78,-1,-9]},Micro2:{...CAR,at:[1.28,0.48],cut:[2.22,-1,-9]},PickupS:{...CAR,at:[0.66,0.27],cut:[1.66,-1,-9]},SchoolBus:{...BIG,kit:'bus',at:[-1.40,.17],cut:[3.98,1.9,-9]},Coach:{...BIG,kit:'bus',at:[.55,.27],cut:[5.97,3.85,-9]}};
 const HEAD=`attribute vec4 _c,_m;varying vec4 vC,vM;varying vec3 vO,vP,vNo;varying vec2 vK;uniform mat4 kInv;uniform vec3 sway;
 #ifdef ARM
-attribute vec4 _x;uniform mat4 bH,bF,bU;uniform float tB;varying float vG;
+attribute vec4 _x;uniform mat4 bH,bF,bU;uniform float tB;uniform vec4 slv;varying float vG;
+// a bare arm in place of the sleeve: how thick it is x metres from the wrist towards the shoulder. A short sleeve begins above the elbow
+float kn(float x,float a,float b,float p,float q){return mix(p,q,smoothstep(a,b,x));}
+float limb(float x){float r=x<.17?kn(x,.03,.17,.0236,.0390):x<.27?kn(x,.17,.27,.0390,.0365):kn(x,.27,.50,.0365,.0480);return r+.013*smoothstep(.384,.388,x);}
 #endif
-`,FRAG=`varying vec4 vC,vM;varying vec3 vO,vP,vNo;varying vec2 vK;uniform sampler2D kit,wearT,scr,mir;uniform vec3 sunL,tint,sunC;uniform vec4 bA,bB;uniform vec2 bD;uniform float nightK,mirOn,glove,roll;
+`,FRAG=`varying vec4 vC,vM;varying vec3 vO,vP,vNo;varying vec2 vK;uniform sampler2D kit,wearT,scr,mir;uniform vec3 sunL,tint,sunC;uniform vec4 bA,bB;uniform vec2 bD;uniform float nightK,mirOn,glove,roll;uniform vec4 leg;
+#ifdef ARM
+uniform vec4 slv;uniform vec3 skn;
+#endif
+
 #ifdef ARM
 varying float vG;
 #endif
@@ -49,11 +56,14 @@ const patch=m=>{m.onBeforeCompile=s=>{Object.assign(s.uniforms,m.userData.u);
    .replace('#include <beginnormal_vertex>',`#include <beginnormal_vertex>
 #ifdef ARM
 float wH=1.-_x.x-_x.y;mat4 bM=bH*wH+bF*_x.x+bU*_x.y;objectNormal=mat3(bM)*objectNormal;vG=_x.w;
+bool bare=slv.w>1.5&&int(_m.w*15.+.5)==5&&_m.x>.8;vec2 ro=bare?normalize(position.yz):vec2(1.,0.);if(bare)objectNormal=mat3(bM)*normalize(vec3(position.x<.37?-(limb(position.x+.006)-limb(position.x-.006))/.012:0.,ro));
 #endif`)
    .replace('#include <begin_vertex>',`#include <begin_vertex>
 vC=_c;vM=_m;vK=uv;vO=position;vNo=normal;
 #ifdef ARM
 vec3 pt=position;if(tB>0.&&wH>.9)pt+=vec3(-.031,.013,.002)*tB*step(pt.z,.003)*smoothstep(.032,-.012,pt.y)*smoothstep(-.004,-.016,pt.x);   // the left thumb reaches for the button
+if(slv.w>1.5&&_x.x+_x.y>.5){/* wrist and arm run into each other: no shadow edge between them */vC.a=max(vC.a,.95*smoothstep(-.005,.035,position.x));if(!bare&&int(_m.w*15.+.5)==4&&position.x>.044)pt.yz*=.82;}
+if(bare){float a=limb(position.x);pt.yz=ro*vec2(a*mix(1.24,1.06,smoothstep(.04,.2,position.x)),a);}
 transformed=(bM*vec4(pt,1.)).xyz;
 #else
 if(abs(_m.w*15.-3.)<.4)transformed+=sway*_m.z*(.8+.4*sin(position.x*9.+position.z*13.));
@@ -68,12 +78,21 @@ vP=(kInv*modelMatrix*vec4(transformed,1.)).xyz;
 int kd=int(vM.w*15.+.5);if(kd==2||kd==9)tx=vec4(1.);if(tx.a<.42)discard;tx.rgb/=max(tx.a,.42);
 vec3 an=abs(vNo);vec2 du=(an.x>an.y&&an.x>an.z?vO.zy:an.y>an.z?vO.xz:vO.xy)*4.;vec3 d=texture2D(wearT,du).rgb;vec3 c=vC.rgb*vC.rgb*tx.rgb;float r=vM.x,mt=vM.y,w=vM.z;kitE=vec3(0.);kitAO=vC.a;kitS=sunIn(vP);
 if(kd==1)c*=tint;
+#ifdef ARM
+/* bare up to the sleeve of a T-shirt: the skin of the hand, not cloth */if(slv.w>1.5&&kd==5&&vM.x>.8&&vO.x<.385){kd=4;c=skn;r=.52;w=0.;}
+#endif
 if(kd==0||kd==1){float ch=smoothstep(1.02-w*.78,1.07-w*.78,d.r+w*.12)*step(.02,w);vec3 bare=mt>.5?vec3(.17,.12,.085):kd==1?mix(vec3(.30,.29,.28),vec3(.16,.085,.05),smoothstep(.35,.7,d.b)):c*1.7+.05;c=mix(c,bare,ch*(mt>.5?.55:.9));mt=mix(mt,kd==1?.6:mt,ch);r=mix(r,kd==1?.42:.6,ch);
  float ds=smoothstep(.35,.95,d.b)*max(vNo.y*.75+.25,.12)*(w>.01?1.:.3);c=mix(c,vec3(.33,.27,.20),ds*(.06+.2*min(1.,dot(c,vec3(1.5)))));r=mix(r,.9,ds*.5);r=clamp(r+(d.g-.5)*.22,.05,1.);}
-else if(kd==3||kd==5){c*=.72+.56*d.g;if(kd==5)c=mix(c,c*1.2+vec3(.008,.007,.006),smoothstep(.1,1.4,d.b));}
+else if(kd==3||kd==5){
+#ifdef ARM
+/* sleeves as the clothes he has on: slv.w 0 = today's look, .3 = his own jacket on other skin, 1 = long sleeves, 2 = short ones. The threads on the wrist (rougher than .5, smoother than .8) stay */if(slv.w>.5&&kd==5&&vM.x>.8)c=slv.rgb;
+#else
+/* his knees are the only cloth of roughness .93 */if(leg.w>.5&&kd==5&&abs(vM.x-.93)<.008)c=leg.rgb;
+#endif
+c*=.72+.56*d.g;if(kd==5)c=mix(c,c*1.2+vec3(.008,.007,.006),smoothstep(.1,1.4,d.b));}
 else if(kd==6||kd==7){c*=.8+.4*d.g;float ds=smoothstep(.15,1.35,d.b)*max(vNo.y*.7+.3,.15);c=mix(c,vec3(.30,.25,.19),ds*.07);r=clamp(r+(d.g-.5)*.3,.1,1.);if(kd==7)c=mix(c,c*1.5+.012,smoothstep(.75,.95,d.r)*w);}
 #ifdef ARM
-else if(kd==4){c*=.90+.2*d.g;c=mix(c,c*vec3(1.05,.80,.70),smoothstep(.3,.9,d.b)*.25);float g=glove*smoothstep(.35,.5,vG);c=mix(c,vec3(.022,.021,.021)*(.6+.8*d.g)+w*g*vec3(.05,.03,.01),g);r=mix(r,.62,g);}
+else if(kd==4){if(slv.w>.2&&vM.x>.5&&vM.x<.54&&vC.r>.7)c*=skn/vec3(.54,.25,.095);c*=.90+.2*d.g;c=mix(c,c*vec3(1.05,.80,.70),smoothstep(.3,.9,d.b)*.25);float g=glove*smoothstep(.35,.5,vG);c=mix(c,vec3(.022,.021,.021)*(.6+.8*d.g)+w*g*vec3(.05,.03,.01),g);r=mix(r,.62,g);}
 #endif
 if(kd==2){kitE=texture2D(scr,vK).rgb;c=vec3(.004);r=.85;kitS=0.;}
 if(kd==8)kitE=c*(.25+nightK*1.2);
@@ -94,7 +113,7 @@ const TURN=M4().set(1,0,0,0, 0,0,1,0, 0,-1,0,0, 0,0,0,1);   // the arms were bui
 export class Cockpit{
   constructor(G){this.G=G;this.kits=new Map;this.on=false;this.cur=null;this.root=G.player.cars.wrap();this.root.visible=false;this.swing=V();this.swingV=V();this.t=0;this.head=V();this.headV=V();this.f=0;this.rpm=0;this.clips=new Map;this.planes=[0,1,2,3,4,5].map(()=>new THREE.Plane);
     this.live=!G.q.low;   // live mirrors on computers; phones get a drawn street that rolls away
-    const u=this.u={kit:{value:null},wearT:{value:null},scr:{value:null},mir:{value:null},kInv:{value:M4()},sway:{value:V()},sunL:{value:V()},sunC:{value:new THREE.Color},tint:{value:new THREE.Color},bA:{value:new THREE.Vector4},bB:{value:new THREE.Vector4},bD:{value:new THREE.Vector2},nightK:{value:0},mirOn:{value:this.live?1:0},glove:{value:0},roll:{value:0}};
+    const u=this.u={kit:{value:null},wearT:{value:null},scr:{value:null},mir:{value:null},kInv:{value:M4()},sway:{value:V()},sunL:{value:V()},sunC:{value:new THREE.Color},tint:{value:new THREE.Color},bA:{value:new THREE.Vector4},bB:{value:new THREE.Vector4},bD:{value:new THREE.Vector2},nightK:{value:0},mirOn:{value:this.live?1:0},glove:{value:0},roll:{value:0},slv:{value:new THREE.Vector4},leg:{value:new THREE.Vector4},skn:{value:new THREE.Vector3}};G.on('dressed',()=>{const o=G.player.body.now,s=o&&/tshirt|halfshirt|kurti|sari|blouse/.test(o.who);u.slv.value.set(...o?o.top:[0,0,0],o?o.who==='track'?.3:s?2:1:0);u.leg.value.set(...o?o.low:[0,0,0],o?1:0);if(o)u.skn.value.set(...o.skin.map(v=>Math.pow(v,2.2)))});
     const mk=(defs,x={},o={})=>{const m=new THREE.MeshStandardMaterial({roughness:1,metalness:1,side:THREE.DoubleSide,envMapIntensity:.9,...o});m.defines={...m.defines,...defs};m.userData.u={...u,...x};return patch(m)};
     this.mat=mk({});this.glass=mk({GLASS:1},{},{transparent:true,depthWrite:false,forceSinglePass:!!G.q.low});this.armM={};this.bones={};for(const s of'LR'){const b=this.bones[s]={bH:{value:M4()},bF:{value:M4()},bU:{value:M4()},tB:{value:0}};this.armM[s]=mk({ARM:1},b)}
     const c=this.cv=document.createElement('canvas');c.width=c.height=512;this.g=c.getContext('2d');const t=this.scr=new THREE.CanvasTexture(c);t.flipY=false;t.colorSpace=THREE.SRGBColorSpace;t.generateMipmaps=false;t.minFilter=THREE.LinearFilter;t.anisotropy=4;u.scr.value=t;this.dt=0;

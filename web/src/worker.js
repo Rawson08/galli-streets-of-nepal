@@ -7,7 +7,7 @@ import {unzip} from './unzip.js';
 // Downloads, unpacks and expands one city tile off the main thread.
 import {open as openPit} from './pit.js';
 import {unpack,cut as cutRiver,relevel} from './river_data.js';
-import {sortCells,ROW} from './cells.js';
+import {door} from './wear_door.js';import {sortCells,ROW} from './cells.js';
 let cfg;const pieces={};let rivers=null;
 // the river comes in pieces of 512 m; tz = row of tiles. A tile that touches a piece waits for it
 const river=tz=>{const i=Math.floor(tz/4);return rivers?pieces[i]??=gun(rivers+i+'.bin').then(unpack).catch(()=>null):null};
@@ -94,7 +94,7 @@ onmessage=async e=>{const m=e.data;
     lift(out.build,H);lift(out.detail,H);lift(f.base,H);lift(out.fine,H);if(out.ground)for(let i=3;i<out.ground.nor.length;i+=4)out.ground.nor[i]=-100;
     out.solidFrom=out.ground?out.ground.ix.length:0;out.base=join([out.ground,out.build,f.base]);out.near=out.detail;delete out.ground;delete out.build;delete out.detail;
     // squares and wall directions, so that the game can leave out what cannot be seen (cells.js). Not for out.near: life.js takes pieces out of it
-    for(const[k,size,g]of[['base',32,out.solidFrom],['open',32,0],['fine',16,0],['stain',16,0],['cut',16,0]])if(out[k])out[k].cells=sortCells(out[k].pos,3,out[k].ix,size*S,g,k!=='cut');
+    for(const[k,size,g]of[['base',32,out.solidFrom],['open',32,0],['fine',16,0],['stain',16,0],['cut',16,0]])if(out[k])out[k].cells=sortCells(out[k].pos,3,out[k].ix,size*S,g,k!=='cut');door(out,m.key,m.yb);
     const tr=new Set();for(const k in out){const v=out[k];if(v&&v.pos&&k!=='inst')v.ball=ball(v.pos);if(v&&v.pos)for(const a of[v.pos,v.nor,v.col,v.uv,v.ix,v.kind,v.trim,v.cells])a&&tr.add(a.buffer)}out.ms=performance.now()-t0;postMessage(out,[...tr]);b.buffer.transfer?.(0);
   }catch(err){postMessage({key:m.key,error:String(err)})}
 };

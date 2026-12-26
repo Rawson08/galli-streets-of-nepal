@@ -6,10 +6,11 @@ import * as THREE from 'three';
 import {Vehicles} from './vehicles.js';
 import {Rider} from './rider.js';
 import {Chute} from './chute.js';
-import {Outfit} from './outfit.js';
+import {Outfit} from './outfit.js';import {Body} from './body.js';
 import {SPECS} from './specs.js';
 import {LEAF} from './world.js';
 import {Fell} from './fell.js';
+import {Smash} from './smash.js';
 import {Nearby} from './nearby.js';
 import {Sky} from './sky.js';
 import {Marks} from './marks.js';
@@ -40,8 +41,8 @@ export class Player{
     this.mode='walk';this.type=null;this.spec=null;this.veh=null;this.bumpT=0;this.stuck=0;this.hits=0;this.tumble=0;this.stun=0;this.airT=0;this.wasJump=false;this.roof=false;this.air=false;this.alt=0;this.swing=0;this.bank=0;this.dive=0;
     // box: where the player's vehicle or body is, for traffic and people (same shape as world.movers, never in that set)
     this.box={x:0,y:0,z:0,c:1,n:0,hx:.3,hz:.3,skip:true};
-    this.cars=new Vehicles(G);this.rider=new Rider(M.rider,this.susp);this.outfit=new Outfit(this.rider);this.rider.fading();this.chute=new Chute;
-    this.near=new Nearby(world,9);this.air_=new Sky(scene,G);this.marks=new Marks(scene,G.q.low);this.tricks=new Tricks(this);this.wet=new Wet(this);this.mud=new Mud(this);this.spinT=0;this.crash=G.crash=new Crash(this);this.dmg=G.damage=new Damage(this);this.tow=G.tow=new Tow(this);this.fell=G.fell=new Fell(this);this.extras=G.extras=new Extras(this);this.haul=G.haul=new Haul(this);G.replay=new Replay(G);this.wreck=null;this.hands=G.hands=new Hands(this);this.heave=this.heaveV=this.rough=0;G.on('loaded',()=>this.air_.warm(world));
+    this.cars=new Vehicles(G);this.rider=new Rider(M.rider,this.susp);this.outfit=new Outfit(this.rider);this.rider.fading();this.body=new Body(this.rider,G.q.low);this.chute=new Chute;
+    this.near=new Nearby(world,9);this.air_=new Sky(scene,G);this.marks=new Marks(scene,G.q.low);this.tricks=new Tricks(this);this.wet=new Wet(this);this.mud=new Mud(this);this.spinT=0;this.crash=G.crash=new Crash(this);this.dmg=G.damage=new Damage(this);this.tow=G.tow=new Tow(this);this.fell=G.fell=new Fell(this);this.smash=G.smash=new Smash(this);this.extras=G.extras=new Extras(this);this.haul=G.haul=new Haul(this);G.replay=new Replay(G);this.wreck=null;this.hands=G.hands=new Hands(this);this.heave=this.heaveV=this.rough=0;G.on('loaded',()=>this.air_.warm(world));
     this.bicycle(M);this.setMode('bike')}
   // the bicycle's own moving parts
   bicycle(M){const v={type:'bike',body:this.cars.wrap(),wheels:this.cars.wrap(),spin:[],steer:null,ready:true},g=v.body;g.add(this.cars.dress(M.bike));this.cars.tintedBike(M.bike,v);wearOn(v,M.bike);g.updateWorldMatrix(true,true);

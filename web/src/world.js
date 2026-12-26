@@ -27,7 +27,7 @@ export const steps=j=>j.d?j.d.map(r=>{let x=0,z=0;const p=[];for(let i=0;i<r.p.l
 export const LEAF=new Set(['bush','tree_a','tree_b','grown']);
 const TURNED=new Set(['Pulsar135','TVS_Apache','IndianBus']);   // built with the nose along -x
 import {pit} from './pit.js';
-import {mall} from './mall_plan.js';
+import {mall} from './mall_plan.js';import {wear} from './wear_plan.js';
 export class World{
   constructor(scene,q,R){this.scene=scene;this.R=R;this.alt=0;this.look=0;this.sunDir=new THREE.Vector3(-.9,.36,.19);
     // numbers every material of the world can read
@@ -246,7 +246,7 @@ const vec3 DUST=vec3(.40,.325,.235),SOIL=vec3(.30,.235,.165),SAND=vec3(.42,.36,.
   add(d){this.pending.delete(d.key);if(this.again.delete(d.key))return;   // asked for before some of its houses were taken away
     if(d.error){const n=Math.min(6,(this.failed.get(d.key)?.n||0)+1);this.failed.set(d.key,{n,at:performance.now()+125*2**n});console.warn('tile',d.key,d.error);return}
     this.failed.delete(d.key);const[tx,tz]=d.key.split('_').map(Number),T=this.w.tile,yb=this.w.tiles[d.key][1],g=new THREE.Group();g.position.set((tx+.5)*T,yb,(tz+.5)*T);g.scale.setScalar(.005);const t={key:d.key,ms:d.ms,tx,tz,g,yb,height:d.height,under:d.under,paved:d.paved,polys:d.polys.map(p=>{let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(let i=0;i<p.v.length;i+=2){x0=Math.min(x0,p.v[i]);x1=Math.max(x1,p.v[i]);z0=Math.min(z0,p.v[i+1]);z1=Math.max(z1,p.v[i+1])}return{...p,x0,x1,z0,z1}}),near:[],mid:[],far:[],inst:d.inst,holds:d.holds};
-    const mk=(m,mat,list,uv,cast)=>{if(!m)return;const o=new THREE.Mesh(this.geo(m,uv,mat!==this.sign&&(mat!==this.solid||list===t.far)),mat);o.castShadow=cast;o.receiveShadow=true;if(m.cells){o.cells=m.cells;if(list===t.near)o.reach=this.q.near+12}list.push(o);g.add(o)};
+    const mk=(m,mat,list,uv,cast)=>{if(!m)return;const o=new THREE.Mesh(this.geo(m,uv,mat!==this.sign&&(mat!==this.solid||list===t.far)),mat);o.castShadow=cast;o.receiveShadow=true;if(m.cells){o.cells=m.cells;if(m.door){o.door=m.door;o.off=new Uint8Array(m.cells.length/13);o.off[m.door[1]]=2}/* the clothes shop: wear_door.js */if(list===t.near)o.reach=this.q.near+12}list.push(o);g.add(o)};
     const H=this.house;mk(d.base,this.solid,t.far,0,true);t.base=t.far[0];mk(d.open,H.open,t.mid,2);mk(d.signs,this.sign,t.mid,1);if(d.signs)this.weather?.signs(t,d.signs);mk(d.near,this.solid,t.near,0,true);mk(d.fine,this.fine,t.near,0,true);mk(d.cut,H.cut,t.near,2,!this.q.low);if(d.cut)t.near[t.near.length-1].customDepthMaterial=H.cutDepth;mk(d.stain,H.dirt,t.near,3);
     if(d.cable){const c=new THREE.BufferGeometry();c.setAttribute('position',new THREE.BufferAttribute(d.cable.pos,3));{const b=d.cable.ball;c.boundingSphere=new THREE.Sphere(new THREE.Vector3(b[0],b[1],b[2]),b[3])}const l=new THREE.LineSegments(c,this.wire);t.near.push(l);g.add(l)}
     g.updateMatrixWorld(true);t.obj=[];for(let i=0;i<d.objects.length;i+=6){const o=d.objects,y=o[i+4],h=Math.PI/2-y;const nm=this.obj[o[i]].name,al=instead(nm,g.position.x+o[i+1],g.position.z+o[i+3]),k0=/* a kind that comes and goes: a jeep stands there until its model is here */this.obj[o[i]].fleet?this.kOf('Scorpio'):o[i];t.obj.push({id:d.key+':'+i,k:k0,k0,k1:al?this.kOf(al):undefined,x:g.position.x+o[i+1],y:yb+o[i+2],z:g.position.z+o[i+3],r:h,s:o[i+5],c:Math.cos(h),n:Math.sin(h)})}
@@ -294,7 +294,7 @@ const vec3 DUST=vec3(.40,.325,.235),SOIL=vec3(.30,.235,.165),SAND=vec3(.42,.36,.
   tileAt(x,z){const T=this.w.tile;return this.tiles.get(Math.floor(x/T)+'_'+Math.floor(z/T))}
   // ground height; under a bridge, y (where you are now) decides between the deck and the bank below it
   // dip: how far the open drains beside some lanes let a foot or wheel down (drains.js)
-  height(x,z,y){let h=this.level(x,z,y);if(h===null)return h;h=pit.height(x,z,y,h);if(mall.open)h=mall.height(x,z,y,h);if(!this.dip)return h;const r=this.rise(x,z);return r>h&&r<h+1.2?r:h-this.dip(x,z)}
+  height(x,z,y){let h=this.level(x,z,y);if(h===null)return h;h=pit.height(x,z,y,h);if(mall.open)h=mall.height(x,z,y,h);if(wear.open)h=wear.height(x,z,y,h);if(!this.dip)return h;const r=this.rise(x,z);return r>h&&r<h+1.2?r:h-this.dip(x,z)}
   level(x,z,y){const T=this.w.tile,t=this.tileAt(x,z);if(!t)return null;const a=x-t.tx*T,b=z-t.tz*T,i=Math.min(127,a|0),j=Math.min(127,b|0),f=a-i,g=b-j,h=t.height,k=j*129+i,top=t.yb+((h[k]*(1-f)+h[k+1]*f)*(1-g)+(h[k+129]*(1-f)+h[k+130]*f)*g)/50,u=t.under;if(y===undefined||!u||!(u[k]|u[k+1]|u[k+129]|u[k+130]))return top;let dk=0;for(const c of[k,k+1,k+129,k+130])if(u[c])dk=Math.max(dk,h[c]);if(y>t.yb+dk/50-1.6)return top;return top-((u[k]*(1-f)+u[k+1]*f)*(1-g)+(u[k+129]*(1-f)+u[k+130]*f)*g)/50}
   // is there a drop within reach (bridge edge, retaining wall)?
   // how steep the ground is over some metres: 0 flat, 1 = 45 degrees

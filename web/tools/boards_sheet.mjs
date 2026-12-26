@@ -1,9 +1,9 @@
-// A sheet of made-up boards as the game draws them. usage: PORT=8420 node tools/boards_sheet.mjs out.png [shops|ads|tall] [first] [night]
-import {chromium} from 'playwright-core';import sharp from 'sharp';import {Boards,look,PRINT,PAINT,OLD} from '../src/boards.js';
+// A sheet of made-up boards as the game draws them. usage: PORT=8420 node tools/boards_sheet.mjs out.png [shops|ads|tall|shutters] [first] [night]
+import {chromium} from 'playwright-core';import sharp from 'sharp';import {Boards,look,PRINT,PAINT,OLD,SHUT} from '../src/boards.js';
 const [out,what='shops',first='0',night]=process.argv.slice(2),b=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist']});
 const p=await b.newPage({viewport:{width:1500,height:1500}});p.on('pageerror',e=>console.log('ERR',e.message.slice(0,900)));
 await p.goto(`http://localhost:${process.env.PORT||8420}/?check${night?'&time=night':''}`);await p.waitForFunction(()=>window.__people&&window.__loaded,null,{timeout:90000});await p.addStyleTag({content:'body>*:not(canvas){display:none!important}'});
-const ids=[];{const h=q=>{const v=Math.sin(q*91.7+3)*4375.5;return v-Math.floor(v)};for(let t=0;ids.length<700&&t<60;t++){const D=new Boards(t%4,t>>2,1),H=new Boards(t%4,t>>2,0);for(let i=0;i<24;i++){const q=t*24+i,id=what==='ads'?D.ad():i%4?H.shop(h(q),i&1):D.upper(h(q));if(id)ids.push([...id,what==='ads'?(h(q+.3)<.6?PRINT:h(q+.4)<.5?PAINT:OLD)|(h(q+.1)*8&7)<<3|(h(q+.2)*4&3)<<6:look(h(q+.3),h(q+.1),h(q+.2))])}}}
+const ids=[];{const h=q=>{const v=Math.sin(q*91.7+3)*4375.5;return v-Math.floor(v)};for(let t=0;ids.length<700&&t<60;t++){const D=new Boards(t%4,t>>2,1),H=new Boards(t%4,t>>2,0);for(let i=0;i<24;i++){const q=t*24+i,id=what==='ads'?D.ad():i%4?H.shop(h(q),i&1):D.upper(h(q));if(id)ids.push([...id,what==='ads'?(h(q+.3)<.6?PRINT:h(q+.4)<.5?PAINT:OLD)|(h(q+.1)*8&7)<<3|(h(q+.2)*4&3)<<6:what==='shutters'?SHUT:look(h(q+.3),h(q+.1),h(q+.2))])}}}
 await p.evaluate(async({what,first,ids})=>{const g=__galli,W=g.world;g.begin();g.stop();for(let i=0;i<400&&!W.bd.bdOn.value;i++)await new Promise(r=>setTimeout(r,30));
   const T=g.scene.constructor,M=W.tiles.values().next().value.g.children.find(m=>m.isMesh),Me=M.constructor,Ge=M.geometry.constructor,At=M.geometry.attributes.position.constructor,S=200,P=[],N=[],U=[],C=[],I=[];
   const cols=what==='shops'?4:what==='tall'?16:6,rows=what==='shops'?22:what==='tall'?5:8,X=24;let n=+first;

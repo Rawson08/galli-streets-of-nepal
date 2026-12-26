@@ -103,7 +103,7 @@ b=ao*vPt;paint_=1.;}else if(abs(cd-240.)<.5){b=ao*vB;paint_=1.;}else if(abs(cd-2
   else{b=ao*t.rgb;paint_=0.;}}
  vec3 P=vP3,sq=vec3(sd*31.,sd*17.,sd*9.);float w1=vn(P*1.7+sq),w2=vn(P*8.+sq),nz=(w1*.65+w2*.35)*2.-1.;
  if(paint_>.4){
-  if(vMis>.5&&abs(vN3.z)>.5&&(vN3.z>0.)==(fract(sd*17.)>.5)){float a=vMis<1.5?-.33:1.15,z=vMis<1.5?.64:2.15,y0=vMis<1.5?.22:.4,y1=vMis<1.5?1.02:1.1;if(P.x>a&&P.x<z&&P.y>y0&&P.y<y1){vec3 q=fract(sd*23.)<.45?vec3(.23,.235,.24):fract(sd*23.)<.75?vD:vB;b=mix(b,q,.95);rg=max(rg,150.);}}
+  if(vMis>.5&&abs(vN3.z)>.5&&(vN3.z>0.)==(fract(sd*17.)>.5)){float a=vMis<1.5?-.33:1.15,z=vMis<1.5?.64:2.15,y0=vMis<1.5?.22:.4,y1=vMis<1.5?1.02:1.1;if(P.x>a&&P.x<z&&P.y>y0&&P.y<y1){vec3 q=fract(sd*23.)<.45?vec3(.23,.235,.24):fract(sd*23.)<.75?vD:vB;/* round corners and the gap round the door, not a bare rectangle */vec2 oh=vec2(z-a,y1-y0)*.5,od=abs(P.xy-vec2(a+z,y0+y1)*.5)-oh+.11;float of=length(max(od,0.))+min(max(od.x,od.y),0.)-.11,ow=max(fwidth(P.y),.004);b=mix(b,q,.95*smoothstep(ow,-ow,of+.012));b*=1.-.6*smoothstep(.012+ow,.003,abs(of+.012));rg=max(rg,150.*step(of,-.012));}}
   float fd=smoothstep(.38,.95,age),l=dot(b,vec3(.3,.6,.1));b=mix(b,mix(vec3(l),b,.62)*.86+.03,fd*clamp(.78+.35*nz,0.,1.));rg=mix(rg*(age<.18?.55:1.),150.,fd);mt*=1.-fd;
   float ru=smoothstep(.60,1.,age),lo=smoothstep(1.0,.15,P.y);float rn=(w1*.45+w2*.35+.20*vn(P*31.+sq))*(.72+.55*lo)+.10*ru*lo,rk=ru*smoothstep(.62,.80,rn);b=mix(b,b*vec3(.80,.60,.44),ru*smoothstep(.46,.70,rn)*.75);b=mix(b,mix(vec3(.115,.034,.012),vec3(.045,.018,.010),smoothstep(.5,.62,w2)),rk);rg=mix(rg,235.,rk);mt*=1.-rk;dent_=smoothstep(.55,1.,age)*(1.-rk*.5);}
  if(abs(vC.a-.996)<.0015&&dot(vNormal,vViewPosition)<-.02)b=vec3(.035,.034,.032);   // the inside of the metal is not painted

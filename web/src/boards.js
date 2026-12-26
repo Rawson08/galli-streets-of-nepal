@@ -39,9 +39,7 @@ float bdn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(bdq(
 vec2 bdr(vec2 p,vec2 gx,vec2 gy,int a,int b,vec2 c,float h,float w){vec4 A=a<0?vec4(0):bdt(a),B=b<0?vec4(0):bdt(b);float H=max(max(A.w,B.w),1.),g=A.z>0.&&B.z>0.?-2.:0.,L=max(A.z+B.z+g,1.),s=h/H,k=min(1.,w/(L*s));vec2 z=vec2(s*k,s*min(1.,k/.68)),q=(p-c)/z+vec2(L,H)*.5;
  if(q.y<.5||q.y>H-.5||q.x<.5||q.x>L-.5)return vec2(-9.,1.);if(A.z>0.&&q.x>A.z+g*.5){q.x-=A.z+g;A=B;}else if(A.z<=0.)A=B;q.x=clamp(q.x,.5,A.z-.5);
  vec2 X=gx/z,Y=gy/z,S=vec2(2048.,4096.);return vec2((textureGrad(bdW,(A.xy+q)/S,X/S,Y/S).r-.5)*10.,max(length(X),length(Y)));}
-// a telephone number. 071-0xxxxx: made up, nobody has one like that
-vec2 bdd(vec2 p,vec2 gx,vec2 gy,vec3 k,vec2 c,float h,float w){vec4 A=bdt(1280);float s=h/max(A.w,1.),m=min(1.,w/(200.*s));vec2 z=vec2(s*m,s*min(1.,m/.7)),q=(p-c)/z+vec2(100.,A.w*.5);if(q.x<0.||q.x>=200.||q.y<.5||q.y>A.w-.5)return vec2(-9.,1.);float j=floor(q.x/20.),n=j==1.?7.:j==2.?1.:j==3.?10.:j<5.?0.:floor(bdh(k,j+20.)*9.99);
- vec2 X=gx/z,Y=gy/z,S=vec2(2048.,4096.);return vec2((textureGrad(bdW,(A.xy+vec2(6.+n*20.+q.x-j*20.,q.y))/S,X/S,Y/S).r-.5)*10.,max(length(X),length(Y)));}
+// short lines (small in docs/boards.json), four each: 1280 on a shutter, 1284 and 1288 the panel of a long board, 1292 the foot of a billboard. Never a telephone number: tools/phone_check.mjs
 float bdc(vec2 d,float b){return clamp((d.x+b)/max(d.y,.55)+.5,0.,1.);}
 vec4 bdi(vec2 p,vec2 gx,vec2 gy,int n,vec2 c,float s){vec2 q=(p-c)/s+.5;if(q.x<.01||q.x>.99||q.y<.01||q.y>.99)return vec4(0);vec2 S=s*vec2(8.,9.);return textureGrad(bdP,(vec2(n&7,n>>3)+q)/vec2(8.,9.),gx/S,gy/S);}
 vec4 bdMake(vec3 id,float asp,vec2 uv,vec2 ux,vec2 uy){
@@ -54,7 +52,7 @@ vec4 bdMake(vec3 id,float asp,vec2 uv,vec2 ux,vec2 uy){
  float h1=bdh(id,1.),h2=bdh(id,2.),h3=bdh(id,3.),h4=bdh(id,4.),h5=bdh(id,5.),fw=max(length(gx),length(gy)),al=1.;vec2 T,U=vec2(-9.,1.);
  if(st==6){ // written on a shutter with a brush
   vec3 ink=h1<.45?vec3(.78,.76,.68):h1<.75?vec3(.80,.56,.08):h1<.9?vec3(.80,.66,.30):vec3(.62,.78,.80);   // pale paint with a dark edge: can be read on a shutter of any colour
-  p.y+=.012*sin(p.x*7.+h2*6.);T=bdr(p,gx,gy,a,b,vec2(asp*.5,.36),.62,asp*.94);U=bdd(p,gx,gy,id,vec2(asp*.5,.78),.36,asp*.7);float in1=max(bdc(T,-.1),bdc(U,-.1)),rim=max(bdc(T,1.5),bdc(U,1.1));al=max(in1,rim*.72)*(.68+.32*smoothstep(.25,.55,bdn(p*9.+id.xy)));bdLi=.12;bdGl=0.;return vec4(mix(ink*.05,ink,in1),al);}
+  p.y+=.012*sin(p.x*7.+h2*6.);T=bdr(p,gx,gy,a,b,vec2(asp*.5,.36),.62,asp*.94);U=bdr(p,gx,gy,h3<.4?1280+int(h3*9.99):su,-1,vec2(asp*.5,.78),.40,asp*.8);float in1=max(bdc(T,-.1),bdc(U,-.1)),rim=max(bdc(T,1.5),bdc(U,1.1));al=max(in1,rim*.72)*(.68+.32*smoothstep(.25,.55,bdn(p*9.+id.xy)));bdLi=.12;bdGl=0.;return vec4(mix(ink*.05,ink,in1),al);}
  if(ty==0){
   int ly=int(h1*7.);bool wide=asp>4.2,ic=wide&&(ly==2||ly==3||ly==5),ir=wide&&ly==5,tel=ly==4&&asp>5.4;float l=ic?1.06:.12,r=asp-(ir?1.06:tel?2.15:.12),x=(l+r)*.5,w=r-l;
   col=st==0||st==3?mix(c0,c1,h2<.6?p.y:uv.x):c0;if(st==4){col=c0*.3+.006;col*=.86+.14*step(.03,fract(p.x*.8));}
@@ -64,7 +62,7 @@ vec4 bdMake(vec3 id,float asp,vec2 uv,vec2 ux,vec2 uy){
   if(ly==1){T=bdr(p,gx,gy,e,be,vec2(x,.34),.74,w);U=bdr(p,gx,gy,a,b,vec2(x,.76),.54,w*.8);}
   else if(ly==6)T=bdr(p,gx,gy,a,b,vec2(x,.47),1.06,w);
   else{T=bdr(p,gx,gy,a,b,vec2(x,.38),.84,w);U=two>=0?bdr(p,gx,gy,two,-1,vec2(x,.81),.46,w*.86):bdr(p,gx,gy,e,be,vec2(x,.82),.42,w*.9);}
-  if(tel){float q=smoothstep(0.,fw,p.x-asp+2.03);col=mix(col,c2,q);vec2 V=bdr(p,gx,gy,1281,-1,vec2(asp-1.02,.28),.46,1.8),D=bdd(p,gx,gy,id,vec2(asp-1.02,.68),.52,1.86);col=mix(col,c0,q*max(bdc(V,.2),bdc(D,.2)));}
+  if(tel){float q=smoothstep(0.,fw,p.x-asp+2.03);col=mix(col,c2,q);int q4=h2<.34?0:h2<.67?1:3;/* pairs that suit every trade: come in, come always, cheap and good */vec2 V=bdr(p,gx,gy,1284+q4,-1,vec2(asp-1.02,.29),.52,1.8),D=bdr(p,gx,gy,q4==3?1291:1288,-1,vec2(asp-1.02,.70),.52,1.8);col=mix(col,c0,q*max(bdc(V,.2),bdc(D,.2)));}
   if(st==4){if(dot(c2,vec3(.33))<.3)c2=h5<.5?vec3(.80,.52,.13):vec3(.82);if(dot(c3,vec3(.33))<.25)c3=vec3(.62);vec2 o=vec2(.022,.035),S=bdr(p-o,gx,gy,ly==1?e:a,ly==1?be:b,vec2(x,ly==1?.34:ly==6?.47:.38),ly==1?.74:ly==6?1.06:.84,w);col*=1.-.75*bdc(S,1.);c2=mix(c2,vec3(1.),.25)*(.72+.5*smoothstep(.75,.1,p.y));}
   if(st==0&&h3<.45&&dot(c2,vec3(.33))>.3)col=mix(col,c1*.2,bdc(T,2.1));
   col=mix(col,c3,bdc(U,.1));col=mix(col,c2,bdc(T,B));
@@ -81,7 +79,7 @@ vec4 bdMake(vec3 id,float asp,vec2 uv,vec2 ux,vec2 uy){
   I=bdi(p,gx,gy,pc,c,s);if(st>2||h3<.5){col=mix(col,mix(col,vec3(1.),.72),.9*smoothstep(s*.62,s*.42,length(p-c)));}col=mix(col,I.rgb,I.a);
   if(st>2&&h4<.5)col=mix(col,c1*.2,bdc(T,2.1)*step(.3,dot(c2,vec3(.33))));
   col=mix(col,c3,bdc(U,.2));col=mix(col,c3,bdc(E,.1));col=mix(col,c2,bdc(T,.3));
-  if(sb>0.){float q=smoothstep(0.,fw,p.y-1.+sb);col=mix(col,c2,q);bool n=asp>1.5&&ty==1&&h5<.5;float w=n?asp*.6:asp*.94;vec2 D=bdr(p,gx,gy,e,be,vec2(n?.05+w*.5:asp*.5,1.005-sb*.5),sb*1.75,w);col=mix(col,c0,q*bdc(D,.2));if(n){D=bdd(p,gx,gy,id,vec2(asp*.82,1.-sb*.5),sb*1.5,asp*.32);col=mix(col,c0,q*bdc(D,.2));}}
+  if(sb>0.){float q=smoothstep(0.,fw,p.y-1.+sb);col=mix(col,c2,q);bool n=asp>1.5&&ty==1&&h5<.5;float w=n?asp*.6:asp*.94;vec2 D=bdr(p,gx,gy,e,be,vec2(n?.05+w*.5:asp*.5,1.005-sb*.5),sb*1.75,w);col=mix(col,c0,q*bdc(D,.2));if(n){D=bdr(p,gx,gy,1292+int(h2*3.99),-1,vec2(asp*.81,1.005-sb*.5),sb*1.5,asp*.34);col=mix(col,c0,q*bdc(D,.2));}}
  }
  // sun, dust, rain and years
  float old=st==2?.62:st==1?.28*h2:st==3||st==4?.08:.34*h2*h2,n=bdn(p*vec2(2.2,3.)+id.xy),n2=bdn(p*13.+id.yz),lum=dot(col,vec3(.3,.55,.15));

@@ -62,7 +62,7 @@ export function look(type,id,kind){let h=id|0;for(const q of type)h=Math.imul(h^
   const age=ages(r,R.age),L=p[0]*.3+p[1]*.6+p[2]*.1,pn=P_.map((n,i)=>near(PAL[i],p)?i:-1).filter(i=>i>=0),b=R.b??(R.bs&&R.bs[r()*R.bs.length|0])??pick2(r,[...pn,...far(L),15]),c=R.cc??(R.cs&&R.cs[r()*R.cs.length|0])??pick2(r,[...pn,b,...(L>.4?[0,12]:[1])]),d=R.liv?+W(r,R.liv):0,route=R.by?W(r,by(R.by)):15,name=r()*16|0;let bits=0;for(const k in OPT)if(r()<(R.o?.[k]??0))bits|=1<<OPT[k];
   const has=k=>bits&(1<<OPT[k]);for(const k of R.on||[])bits|=1<<OPT[k];if((has('board')||R.on)&&R.on)bits&=~((1<<OPT.rack)|(1<<OPT.loadA)|(1<<OPT.loadB));if((has('loadA')||has('loadB'))&&!/Tipper|Tractor/.test(type))bits|=1<<OPT.rack;
   if(bits&(1<<OPT.loadA)&&bits&(1<<OPT.loadB))bits&=~(1<<(r()<.5?OPT.loadA:OPT.loadB));
-  if(age>.68&&r()<.45&&!/^(BusLong|MidiBus)$/.test(type)/* the panel would cut their wheel arch */)bits+=65536*(kind==='car'||kind==='van'||/Hatch|Suv|Sedan|Wagon|Pickup|ECar|Compact|OldTaxi|SwiftA|TallA/.test(type)?1:2);
+  if(age>.68&&r()<.45&&!/^(BusLong|MidiBus)$/.test(type)/* the panel would cut their wheel arch */)/* a door from another car, only where it sits on the real door (tools/odd_door.mjs) */bits+=65536*(/^(Maruti800|WagonR|Swift|Hatch|Hatch80|Hatch2|Sedan|Wagon|OldTaxi|WagonTaxi)$/.test(type)?1:kind==='car'||kind==='van'||/Hatch|Suv|Sedan|Wagon|Pickup|ECar|Compact|OldTaxi|SwiftA|TallA/.test(type)?0:2);
   const o={id,paint:p,/* which of its colours: to keep two equal ones apart */ci:type==='MidiBus'?(id>>2)%6:type==='CoachA'?(id>>2)%5:hue,age,seed:r(),b,c,d,route,name,bits,hire:!!R.hire,gov:!!R.gov,ev:!!R.ev};o.z=pack(o);return o}
 // the mesh a kind stands on
 export const meshOf=t=>RULE[t]?.m||t;

@@ -1,5 +1,8 @@
 // Things to do on foot without a job: chiya, momo, a bench, a bell, pigeons, namaste. And places that count as found when you get there.
 import * as THREE from 'three';
+import {season} from '../hours.js';
+// what the seller has besides apples and bananas: winter, spring, monsoon, autumn
+const FRUIT=[['जाडोको सुन्तला! A winter orange, sun included.'],['Litchi season. Your fingers are sticky and you are happy.','Sweet mango. The seller was not lying this time.'],['The last mangoes of the year. Hurry, says the seller. Every day.','A crisp pear, washed by the rain.'],['अम्बा, नुन र खुर्सानी! Guava with salt and chilli.']];
 const pick=a=>a[Math.random()*a.length|0],wrap=a=>((a+Math.PI)%6.28319+6.28319)%6.28319-Math.PI,V=new THREE.Vector3;
 // cost in rupees, pose, seconds, effect, what is said after
 const EAT={
@@ -9,13 +12,14 @@ const EAT={
   chatpate:{cost:30,pose:'eat',fx:'strong',say:['Chatpate in a paper cone. Lemon, chilli, no mercy.','Your nose is running and you want another one.']},
   juice:{cost:40,pose:'drink',fx:'strong',say:['Cold sugarcane. The Tarai heat gives up.','With lemon. Always with lemon.']},
   sweets:{cost:30,pose:'eat',fx:'strong',say:['Hot jeri. Your fingers are sticky until Friday.','One for now, one for the road. Both gone.']},
-  fruitcart:{cost:30,pose:'eat',fx:'strong',say:['A banana and free advice about life.','Sweet mango. The seller was not lying this time.']},
+  fruitcart:{cost:30,pose:'eat',fx:'strong',get say(){return[...FRUIT[season()],'A banana and free advice about life.']}},
   vegcart:{cost:25,pose:'greet',fx:null,say:['Saag for dinner. Somebody at home will be proud.','You got one free chilli. You are a regular now.']},
   flowers:{cost:20,pose:'greet',fx:'lucky',say:['A marigold garland. Now you smell like Tihar.','Orange suits you, says the seller.']},
   newsstand:{cost:10,pose:'read',fx:null,say:['Headline: GOAT STILL MISSING. You know nothing about this.','Headline: BUTWAL HOT. Also yesterday.','The crossword is half done already. In pen.','Page two: “Road will be ready soon.” The same page as last year.']},
   shrine:{cost:0,pose:'bell',fx:'lucky',say:['Tinnng! That one went all the way to the hills.','You wish for green lights. Butwal has none. So it worked.','A quiet moment. Even the horns waited.']}};
 // from the carts of the morning and the evening (food.js)
 Object.assign(EAT,{
+  corn:{cost:30,pose:'eat',fx:'strong',say:['पोलेको मकै, झरीमा! Rain on the umbrella, corn in the hand.','Salt, chili, lemon. Your teeth will remember it.','आगो पनि, मकै पनि! Warm hands are included.']},
   coffee:{cost:30,pose:'drink',fx:'calm',say:['पहिले कफी, अनि कुरा। First coffee, then talk.','More milk than coffee, more sugar than milk. Perfect.','आँखा खुल्यो! Your eyes are open now. Both of them.']},
   lassi:{cost:60,pose:'drink',fx:'calm',say:['बाक्लो लस्सी! So thick the straw gave up.','You have a white moustache now. Nobody will tell you.','मटकाको लस्सी, घरको याद। Clay cup, cold curd, no worries.']},
   lollipop:{cost:80,pose:'eat',fx:'strong',say:['चिकेन ललिपप! The only lollipop that needs a napkin.','पिरो भयो? फेरि एउटा! Too hot? One more, then.','Two for you. The dog under the cart is still hoping.']},
@@ -23,7 +27,7 @@ Object.assign(EAT,{
   springroll:{cost:50,pose:'eat',fx:'strong',say:['कुरुम कुरुम! The whole street heard that bite.','It is rolled, it is fried, it is gone.','भित्र के छ? बन्दा र विश्वास। Inside: cabbage and trust.']}});
 EAT.teashop=EAT.tea;EAT.momoshop=EAT.momo;EAT.fruitshop={...EAT.fruitcart,cost:15,say:['A banana. The best snack that comes with its own wrapper.','Sweet and small, the local kind. You could eat six.']};
 // where money changes hands: the seller answers (town_sound.js), G.emit('buy',{what,rs,x,z,o})
-const BUY=new Set(['tea','teashop','momo','momoshop','sweets','fruitcart','fruitshop','panipuri','juice','coffee','lassi','lollipop','sausage','springroll']);
+const BUY=new Set(['tea','teashop','momo','momoshop','sweets','fruitcart','fruitshop','panipuri','juice','coffee','corn','lassi','lollipop','sausage','springroll']);
 const FX={calm:'Calm hands: passengers forgive more for 4 minutes.',strong:'Strong legs: faster cycling for 4 minutes.',lucky:'Lucky: 20% more pay for 4 minutes.'};
 const SIT=['Nothing to do. Perfect.','You count nine scooters and one cow.','Bistarai. The town is not going anywhere.','A breeze from the Tinau. Free of charge.'],WAIT=['The bus comes in five minutes. It always comes in five minutes.','Two buses passed. Both were “full, but there is room”.'],
  HELLO=['Namaste, namaste!','Namaste! Sanchai?','Namaste bhai! Khana khayo?','Oho, namaste!','Namaste! Hot today, hai?','Namaste. Drive slowly!'],BIRDS=['They like you. They like anyone with corn.','One of them brought its whole family.','A pigeon looks at you with respect.'];

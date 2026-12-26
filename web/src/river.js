@@ -3,6 +3,7 @@
 //
 // For the other parts: depth(x,z) metres of water there (0 or less = dry) · level(x,z) height of the water, null where there is none · flow(x,z,out) current in m/s
 // splash(x,z,size) a splash of any size, 0.1 a step .. 3 a fall from the sky · wading = water round the player's legs in metres · G.weather.rain (0..1) brings rings, and higher, browner water
+import {RU,ROOF} from './roofs.js';
 import {Swim,DEEP} from './swim.js';
 import * as THREE from 'three';
 // X0..X1 = the strip that holds the river; the tables for the shaders have room for all five pieces, ZT = their north end
@@ -130,10 +131,10 @@ void main(){vec2 g;vec3 H;wave(u,26,g,H);vec2 sl=clamp(g*.055,-.5,.5)+.5;
     const g=new THREE.BufferGeometry;g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(P),3));g.setIndex(I);const m=p.water=new THREE.Mesh(g,this.wm??=this.waterMat());m.frustumCulled=false;m.matrixAutoUpdate=false;m.receiveShadow=true;m.renderOrder=-.5;p.group.add(m);this.w.water=m.material;if(this.high)m.onBeforeRender=(R,sc,cam)=>this.grab(R,cam)}
   waterMat(){const M=new THREE.MeshStandardMaterial({transparent:true,depthWrite:false,color:0xffffff,roughness:.1,envMapIntensity:1.15,normalMap:null});const high=this.high,n=this.u.rvE.value.length;if(high)M.defines={...M.defines,REFR:1};
     this.rf={rfC:{value:null},rfD:{value:null},rfV:{value:new THREE.Vector4},rfP:{value:new THREE.Matrix4},rfI:{value:new THREE.Matrix4}};
-    M.onBeforeCompile=s=>{Object.assign(s.uniforms,this.u,this.rf);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform vec4 rvK;varying vec3 vP;').replace('#include <beginnormal_vertex>','vec3 objectNormal=vec3(0.,1.,0.);').replace('#include <begin_vertex>','vec3 transformed=position;transformed.y+=rvK.y;vP=transformed;');
+    M.onBeforeCompile=s=>{Object.assign(s.uniforms,this.u,this.rf,RU);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform vec4 rvK;varying vec3 vP;').replace('#include <beginnormal_vertex>','vec3 objectNormal=vec3(0.,1.,0.);').replace('#include <begin_vertex>','vec3 transformed=position;transformed.y+=rvK.y;vP=transformed;');
       s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
 ${WET}
-uniform sampler2D rvM;uniform vec4 rvE[${n}];varying vec3 vP;float dp,foam,aS,fr;vec3 wN;
+${ROOF}uniform sampler2D rvM;uniform vec4 rvE[${n}];varying vec3 vP;float dp,foam,aS,fr;vec3 wN;
 #ifdef REFR
 uniform sampler2D rfC,rfD;uniform vec4 rfV;uniform mat4 rfP,rfI;
 float eyeZ(vec2 u){float z=textureLod(rfD,u,0.).r*2.-1.;return rfP[3][2]/(z+rfP[2][2]);}   // distance in front of the camera
@@ -148,7 +149,7 @@ float rh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}`)
       g+=fm*.55*vec2(.30,.95)*cos(p.y*2.5+p.x*.8+n1.r*9.+t*.7);foam=0.;
       // rings from splashes: a packet of waves runs outwards, longer waves faster (Sierra Water, simplified), and froth stays for a moment
       for(int i=0;i<${n};i++){vec4 e=rvE[i];if(e.z>4.)continue;vec2 d=p-e.xy;float q=dot(d,d),R=e.w*(.35+2.6*e.z)+.4;if(q>R*R)continue;float r=sqrt(q)+1e-3,c=r-e.w*(.15+1.45*e.z),k=9./(.35+.65*e.w);float env=exp(-c*c*k*k*.055)*exp(-e.z*1.5)*smoothstep(4.,2.6,e.z);g+=d/r*sin(c*k*2.2)*env*.55*min(1.,.5+e.w);foam+=exp(-q/(e.w*e.w*(.12+.5*e.z)))*exp(-e.z*1.35)*min(1.2,e.w)*(.35+n2.a);}
-      if(rvK.w>.01){for(int i=0;i<2;i++){vec2 q=p*(2.1+1.3*float(i))+float(i)*7.3,c=floor(q),f=q-c;float h=rh(c),tt=fract(t*(.9+.5*h)+h*17.),r;vec2 d=f-.5-(vec2(h,rh(c+9.))-.5)*.5;r=length(d);float z=(r-tt*.42)*34.;if(h<rvK.w*.9)g+=d/(r+.01)*sin(z)*exp(-z*z*.09)*(1.-tt)*.55*(1.-smoothstep(12.,38.,vd));}}
+      if(rvK.w>.01&&roofY(p)<vP.y+1.5){/* no drops under a bridge */for(int i=0;i<2;i++){vec2 q=p*(2.1+1.3*float(i))+float(i)*7.3,c=floor(q),f=q-c;float h=rh(c),tt=fract(t*(.9+.5*h)+h*17.),r;vec2 d=f-.5-(vec2(h,rh(c+9.))-.5)*.5;r=length(d);float z=(r-tt*.42)*34.;if(h<rvK.w*.9)g+=d/(r+.01)*sin(z)*exp(-z*z*.09)*(1.-tt)*.55*(1.-smoothstep(12.,38.,vd));}}
       float fade=1./(1.+vd*.012);g*=fade;wN=normalize(vec3(-g.x,1.,-g.y));
       // white water: only where the current breaks, torn into threads and bubbles
       float fr0=n2.a*.62+n1.a*.42,lace=(1.-smoothstep(.0,.055,dp))*smoothstep(.05,.7,sp)*.42;fm=clamp(fm+lace,0.,1.);foam=clamp(foam+smoothstep(.80-fm*.74,1.08-fm*.62,fr0+.06+.10*fm)*smoothstep(.10,.32,fm),0.,1.);
@@ -245,8 +246,8 @@ float rh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}`)
     // squares that will be needed soon, one per picture, so that riding along never waits for them
     if(X<X1+50){const i=Math.floor((X-X0)/16),j=Math.floor((Z+512)/16),n=Math.ceil(this.R1/16)+2,q=this.nq=((this.nq||0)+1)%((2*n+1)**2);let a=q;for(let t=0;t<24;t++,a++){const x=i-n+a%(2*n+1),y=j-n+(a/(2*n+1)|0);if(x>=0&&x<WX/16&&!this.cells.has(y*64+x)&&this.pieces.has(Math.floor(y/32)-1)){this.nq=this.cell(x,y,this.low?.35:.8)?a:q-1;break}this.nq=a%((2*n+1)**2)}}
     // only the rows in front of the camera
-    const ce=G.cam.matrixWorld.elements,h=Math.atan2(-ce[8],-ce[10]),cz=Math.cos(h),z=cam.z,wide=alt>60||Math.abs(cz)<.8;for(const p of this.pieces.values()){if(!p.group.visible||!p.water)continue;const R=p.rowW,n=R.length-1,a=clamp(((wide||cz<0?-1e5:z-24)-p.z0)/4|0,0,n),b=clamp(Math.ceil(((wide||cz>0?1e5:z+24)-p.z0)/4),0,n);const off=this.low&&alt<14&&p.rd>380;p.bedM.visible=p.any&&!off;p.water.visible=R[b]>R[a]&&!off;   // far off on a phone the town hides it anyway
-     p.water.geometry.setDrawRange(R[a],R[b]-R[a])}const q=this.pk??=[1e9,0,0,0];if(Math.abs(cam.x-q[0])+Math.abs(cam.z-q[1])>6||Math.abs(((h-q[2]+Math.PI)%6.28319+6.28319)%6.28319-Math.PI)>.2||(alt>60)!==q[3]){q[0]=cam.x;q[1]=cam.z;q[2]=h;q[3]=alt>60;for(const p of this.pieces.values())if(p.group.visible)this.pick(p,cam,h,alt>60)}
+    const ce=G.cam.matrixWorld.elements,h=Math.atan2(-ce[8],-ce[10]),cz=Math.cos(h),z=cam.z,wide=alt>60||Math.abs(cz)<.8;/* first choose the squares, then show the bed: the other way round it was missing for one picture after a cut */const q=this.pk??=[1e9,0,0,0];if(Math.abs(cam.x-q[0])+Math.abs(cam.z-q[1])>6||Math.abs(((h-q[2]+Math.PI)%6.28319+6.28319)%6.28319-Math.PI)>.2||(alt>60)!==q[3]){q[0]=cam.x;q[1]=cam.z;q[2]=h;q[3]=alt>60;for(const p of this.pieces.values())if(p.group.visible)this.pick(p,cam,h,alt>60)}for(const p of this.pieces.values()){if(!p.group.visible||!p.water)continue;const R=p.rowW,n=R.length-1,a=clamp(((wide||cz<0?-1e5:z-24)-p.z0)/4|0,0,n),b=clamp(Math.ceil(((wide||cz>0?1e5:z+24)-p.z0)/4),0,n);const off=this.low&&alt<14&&p.rd>380;p.bedM.visible=p.any&&!off;p.water.visible=R[b]>R[a]&&!off;   // far off on a phone the town hides it anyway
+     p.water.geometry.setDrawRange(R[a],R[b]-R[a])}
     // drops
     const v=this.dv;if(v.length){const A=this.dp;let k=0;for(let i=0;i<v.length;i++){const q=v[i];q[7]-=dt;if(q[7]<=0){v[i]=v[v.length-1];v.pop();i--;continue}const big=q[6]>.08;q[4]-=(big?3:9.8)*dt;q[0]+=q[3]*dt;q[1]+=q[4]*dt;q[2]+=q[5]*dt;if(big){q[6]+=dt*.35;q[3]*=1-2*dt;q[5]*=1-2*dt}else if(q[4]<0){const y=this.level(q[0],q[2]);if(y!==null&&q[1]<y){q[7]=0;continue}}A.set([q[0],q[1],q[2],q[6],q[3],q[4],q[5],Math.min(1,q[7]/q[8]*2.2)],k*8);k++}this.dm.geometry.instanceCount=k;this.dm.visible=k>0;this.db.clearUpdateRanges();this.db.addUpdateRange(0,k*8);this.db.needsUpdate=true;this.dl.value.copy(L.haze).multiplyScalar(.75).add(this.sunC??=new THREE.Color);this.sunC.copy(L.color).multiplyScalar(L.sun.intensity*.10)}else this.dm.visible=false}
 }

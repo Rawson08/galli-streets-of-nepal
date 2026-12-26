@@ -24,7 +24,7 @@ function planes(c){const a=c.projectionMatrix.elements,b=c.matrixWorldInverse.el
 function pick(o,c,side,shadow,reach,gap){const e=o.matrixWorld.elements,s=e[0],tx=e[12],ty=e[13],tz=e[14],R=o.cells,hid=o.off,C=c.matrixWorld.elements,flat=c.isOrthographicCamera;
   for(let q=0;q<24;q+=4){const a=P[q],b=P[q+1],d=P[q+2];L[q]=a*s;L[q+1]=b*s;L[q+2]=d*s;L[q+3]=a*tx+b*ty+d*tz+P[q+3]}
   const cx=flat?C[8]:(C[12]-tx)/s,cy=flat?C[9]:(C[13]-ty)/s,cz=flat?C[10]:(C[14]-tz)/s,far=reach/s,turn=side===0?1:side===1?-1:0;let n=0,end=-1;
-  next:for(let r=0;r<R.length;r+=ROW){const k=R[r+8];if(shadow&&k===7||hid&&hid[r/ROW])continue;const x0=R[r+2],y0=R[r+3],z0=R[r+4],x1=R[r+5],y1=R[r+6],z1=R[r+7];
+  next:for(let r=0;r<R.length;r+=ROW){const k=R[r+8];if(shadow&&k===7||hid&&hid[r/ROW]){if(hid&&hid[r/ROW]===2)end=-1e9;/* a door's other state: never drawn along with its neighbours */continue}const x0=R[r+2],y0=R[r+3],z0=R[r+4],x1=R[r+5],y1=R[r+6],z1=R[r+7];
     if(reach&&!flat){const dx=Math.max(x0-cx,0,cx-x1),dz=Math.max(z0-cz,0,cz-z1);if(dx*dx+dz*dz>far*far)continue}
     if(turn){if(k===1){if(flat?cy*turn<=0:turn>0?cy<=y0:cy>=y1)continue}else if(k===2){if(flat?cy*turn>=0:turn>0?cy>=y1:cy<=y0)continue}
       else if(k>2&&k<7){let seen=false;for(let q=9;q<13&&!seen;q+=2){const a=R[r+q]*turn,b=R[r+q+1]*turn;seen=flat?a*cx+b*cz>0:a*(cx-(a>0?x0:x1))+b*(cz-(b>0?z0:z1))>0}if(!seen)continue}}

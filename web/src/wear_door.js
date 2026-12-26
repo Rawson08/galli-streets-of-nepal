@@ -1,0 +1,18 @@
+// Runs in the map's worker: the front of the house with the clothes shop (wear_plan.js) in two states. What hangs in the openings is cut out of the meshes; the closed front
+// and the open one each become a stretch of their own at the end (cells.js), and the game shows one of them. Later it could not be done: the game keeps no copy of what the graphics card has got.
+import {SHOP,into} from './wear_plan.js';import {ROW} from './cells.js';
+// [x0,x1,y0,y1,z0,z1] in the measures of the shop: each opening with all that hangs in it. The board over it is a thing of its own (wear_plan.js)
+export const BOX=SHOP.open.map(([a,b])=>[a,b,0,SHOP.top,-.5,.45]);
+const S=200,W={nor:4,col:4,uv:2,kind:4,trim:4};
+const mix=(A,B,t)=>A.map((x,k)=>x+(B[k]-x)*t),part=(M,a,s,lim)=>{const r=[];for(let k=0;k<M.length;k++){const A=M[k],B=M[(k+1)%M.length],d=(A[a]-lim)*s,e=(B[a]-lim)*s;if(d>=0)r.push(A);if(d*e<0)r.push(mix(A,B,d/(d-e)))}return r};
+// a point: x y z in the shop, then its shares of the three corners. What is outside of a side is kept, the rest goes on to the next side
+const cut=(poly,b)=>{for(let a=0;a<3;a++)if(poly.every(p=>p[a]<=b[a*2]+1e-3)||poly.every(p=>p[a]>=b[a*2+1]-1e-3))return null;const o=[];for(let a=0;a<3;a++)for(const s of[-1,1]){const lim=b[a*2+(s>0?1:0)],q=part(poly,a,s,lim);if(q.length>2)o.push(q);poly=part(poly,a,-s,lim);if(poly.length<3)return o}return o};
+export function split(m,ox,yb,oz){const P=m.pos,n=P.length/3,I=m.ix,R=8,cx=(SHOP.x-ox)*S,cz=(SHOP.z-oz)*S,r=R*S,at=i=>{const[a,b]=into(P[i*3]/S+ox,P[i*3+2]/S+oz);return[a,P[i*3+1]/S+yb-SHOP.y,b]},shut=[],open=[];
+  for(let i=0;i<I.length;i+=3){const t=[I[i],I[i+1],I[i+2]];if(t[0]===t[1]&&t[1]===t[2])continue;let far=false;for(const[k,c]of[[0,cx],[2,cz]])if(t.every(v=>P[v*3+k]<c-r)||t.every(v=>P[v*3+k]>c+r)){far=true;break}if(far)continue;
+    let L=[t.map((v,k)=>[...at(v),+(k===0),+(k===1),+(k===2)])],hit=false;for(const B of BOX)L=L.flatMap(p=>{const q=cut(p,B);if(!q)return[p];hit=true;return q});if(!hit)continue;shut.push(...t);I[i+1]=I[i+2]=t[0];/* emptied, not taken out: all others keep their place in the list */for(const p of L)open.push([t,p])}
+  if(!shut.length)return false;const N=n+open.reduce((s,q)=>s+q[1].length,0),big=N>65535,X=new(big?Uint32Array:I.constructor)(I.length+shut.length+open.reduce((s,q)=>s+(q[1].length-2)*3,0));X.set(I);X.set(shut,I.length);let k=I.length+shut.length,v=n;const grow=(A,w)=>{const o=new A.constructor(N*w);o.set(A);return o};
+  const A={pos:[grow(P,3),3]};for(const c in W)if(m[c])A[c]=[grow(m[c],m[c].length/n),m[c].length/n];
+  for(const[t,p]of open){for(const c of p){for(const q in A){const[a,w]=A[q],int=!(a instanceof Float32Array);for(let j=0;j<w;j++){const x=a[t[0]*w+j]*c[3]+a[t[1]*w+j]*c[4]+a[t[2]*w+j]*c[5];a[v*w+j]=int?Math.round(x):x}}v++}for(let j=1;j+1<p.length;j++){X[k++]=v-p.length;X[k++]=v-p.length+j;X[k++]=v-p.length+j+1}}
+  const box=(a,b)=>{const q=[1e9,1e9,1e9,-1e9,-1e9,-1e9];for(let i=a;i<b;i++)for(let c=0;c<3;c++){const x=A.pos[0][X[i]*3+c];q[c]=Math.min(q[c],x);q[c+3]=Math.max(q[c+3],x)}return q},rows=m.cells?Array.from(m.cells):[0,I.length,...box(0,I.length),0,0,0,0,0],s0=I.length,s1=s0+shut.length;
+  m.door=[rows.length/ROW,rows.length/ROW+1];rows.push(s0,shut.length,...box(s0,s1),0,0,0,0,0,s1,k-s1,...(k>s1?box(s1,k):box(s0,s1)),0,0,0,0,0);m.cells=Float32Array.from(rows);m.ix=X;for(const q in A)m[q]=A[q][0];return true}
+export function door(out,key,yb){const[a,b]=key.split('_').map(Number);if(Math.floor(SHOP.x/128)!==a||Math.floor(SHOP.z/128)!==b)return;for(const k of['base','open','signs','fine','stain','cut'])if(out[k])split(out[k],(a+.5)*128,yb,(b+.5)*128)}

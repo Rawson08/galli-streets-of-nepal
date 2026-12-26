@@ -36,9 +36,9 @@ export class Wreck{
     this.w+=(this.side*4-this.w*1.5)*dt*3;this.roll=clamp(this.roll+this.w*dt,-1.38,1.38);if(Math.abs(this.roll)>=1.38)this.w*=-.22;this.nose=damp(this.nose,0,5,dt);this.draw()}
   draw(){const o=this.o,k=Math.min(1,Math.abs(this.roll)/1.38);o.position.set(this.x,this.y+this.s.wid*.33*k*k+Math.abs(Math.sin(this.nose))*this.s.base*.5,this.z);o.rotation.set(-this.nose,this.h,this.roll)}
   // what the walker does by himself: returns the controls, or null once he is on the bike again
-  fetch(c,dt){const p=this.p;const U=p.G.ui;if(p.tumble>0||p.stun>0||p.air||this.left&&!this.job)return c;const m=Math.hypot(c.x,c.y),D=Math.hypot(this.x-p.pos.x,this.z-p.pos.z);
+  fetch(c,dt){const p=this.p;const U=p.G.ui;/* before the first job is paid he is back on it 3 s after the fall at the latest, whatever is pressed */const easy=!!p.G.traffic?.novice;if(easy&&this.t>2.8&&!p.air){p.remount();return null}if(p.tumble>0||p.stun>0||p.air||this.left&&!this.job)return c;const m=Math.hypot(c.x,c.y),D=Math.hypot(this.x-p.pos.x,this.z-p.pos.z);
     // push the stick and he goes where you want; let go for two seconds, or tap the board, and he fetches his bike
-    if(m>.3||c.jump){this.idle=0;this.go=false;this.free=true;this.up=0}else this.idle=(this.idle||0)+dt;U?.action?.('_bike',this.free&&D>2.2?'Back to the '+this.s.label:null,()=>{this.go=true;if(Math.hypot(this.x-p.pos.x,this.z-p.pos.z)>30)p.remount()},this.s.kind==='cycle'?'cycle':'in');
+    if(m<=.3)this.sent=false;/* a stick or key still held from before does not call him back from his bike */if(!easy&&(m>.3&&!this.sent||c.jump)){this.idle=0;this.go=false;this.free=true;this.up=0}else this.idle=(this.idle||0)+dt;U?.action?.('_bike',D>2?'Get on: '+this.s.label:null,()=>{this.go=this.sent=true;if(Math.hypot(this.x-p.pos.x,this.z-p.pos.z)>30)p.remount()},this.s.kind==='cycle'?'cycle':'in');
     if(this.free&&!this.go&&(this.idle<2||D>14))return c;this.up+=dt;
     const dx=this.x-p.pos.x,dz=this.z-p.pos.z,d=Math.hypot(dx,dz);if(d<1.05||this.up>(this.go?9:4)){p.remount();return null}
     const q=this.c||={x:0,y:0,gas:0,brake:0,hand:false,jump:false,run:false,up:0,cam:0};q.cam=Math.atan2(dx,dz);q.y=d>2.5?.95:.7;return q}

@@ -24,7 +24,7 @@ const j_air=J=>J.air();
 export class Jobs{
   constructor(G){this.G=G;this.save=new Save(G);this.nav=new Nav(G.graph,G.world);this.draw=new Draw(G,this);this.hud=new Hud(G);this.active=null;this.markers=[];this.route=null;this.offers=[];this.goal=null;this.path=null;this.t=0;this.hold=0;this.feel={v:0,dv:0,h:0,lat:0,brake:0,turn:0,near:null};this.slow=0;this.stuck=0;this.givers=[];this.nearG=null;this.shops=[];this.quiet=0;this.dirty=true;
     this.finds=new Finds(this);this.events=new Events(this);this.friend=new Friend(this);this.fit=new Fit(this);this.gasShop=new GasShop(this);this.lean=new Lean(this);this.panel=new Panel(this);this.street=new Street(this);this.fun=new Fun(this);this.gear=new Gear(this);this.caller=new Caller(this);tune(this.save.d.up,this.save.d);
-    this.save.log.changed=()=>{tune(this.save.d.up,this.save.d);this.painted=null;this.finds.sync();this.gear.wear()};
+    this.save.log.changed=()=>{tune(this.save.d.up,this.save.d);this.painted=null;this.finds.sync();this.gear.wear();G.wardrobe?.sync()};
     G.on('bump',v=>{this.feel.bump=v;this.active?.bump?.(v)});G.on('land',i=>this.active?.land?.(i));G.on('begin',()=>{this.quiet=0;const go=()=>{this.quiet=0;this.began=performance.now();this.t0=this.t};G.film?G.film.then(go):go()});G.on('mode',()=>{this.dirty=true;this.painted=null});
     this.setGivers()}
   get money(){return this.save.d.money}
@@ -46,7 +46,7 @@ export class Jobs{
   // sit on something that fits: keep what the player has if it is one of kinds
   ride(kinds,type,force){const p=this.G.player,k=this.kind();if(!force&&kinds.includes(k))return true;this.chase();
     // a job taken inside the store starts on the road before its doors, never between the shelves
-    if(this.G.mall?.plan.in(p.pos.x,p.pos.y+.3,p.pos.z))p.place(434,895.9,1.57);
+    if(this.G.mall?.plan.in(p.pos.x,p.pos.y+.3,p.pos.z))p.place(434,895.9,1.57);if(this.G.wearshop?.in(p.pos))p.place(71.5,-163,1.51);
     try{if(typeof p.enter==='function'){return p.enter(type)&&(kinds.includes(this.kind())||force)}else if(type==='bike'||type==='scooter'){if(this.G.ui)this.G.ui.ride=type;p.setMode(type);p.v=0;return true}}catch(e){console.warn('enter',type,e)}
     if(this.kind()==='walk'){p.setMode('scooter');if(this.G.ui)this.G.ui.ride='scooter'}return kinds.includes(this.kind())}
   // put the player somewhere far away: dark for a moment while the streets there load

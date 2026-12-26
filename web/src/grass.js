@@ -1,7 +1,7 @@
 // Dry grass and weeds on open ground round the camera. The graphics chip decides everything: each tuft stands on a fixed point of the world, asks the same maps and noise
 // as the ground shader whether grass grows there, and takes the colour of the ground under it, so blades and ground run into each other. The processor only keeps a small height picture.
 import {bare} from './yards.js';
-import {pit} from './pit.js';
+import {onFloor} from './wear_plan.js';import {pit} from './pit.js';
 import * as THREE from 'three';
 import {LEAFLIGHT} from './trees.js';
 // Where grass grows, for the ground (world.js) and for the blades alike: thick on open ground, thinner beside walls and tarmac, worn away in patches and along the ways people take.
@@ -57,7 +57,7 @@ vec2 hg(ivec2 c){return texelFetch(hT,((c%${N})+${N})%${N},0).rg;}`)
        .replace('#include <beginnormal_vertex>','vec3 objectNormal=normalize(vec3(sin(bl.x*3.)*.35,1.,cos(bl.x*3.)*.35));');
       u.fragmentShader=u.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vG;').replace('#include <color_fragment>','diffuseColor.rgb=vG;gLeaf=.7;').replace('#include <lights_physical_pars_fragment>',LEAFLIGHT).replace('#include <lights_fragment_end>','#include <lights_fragment_end>\nreflectedLight.indirectDiffuse*=1.35;').replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;')};
     const o=new THREE.Mesh(g,m);o.frustumCulled=false;o.receiveShadow=true;o.name=wide?'grass far':'grass';o.onBeforeRender=(r,s,c)=>{if(c.isPerspectiveCamera)trees.cam=c};scene.add(o);return{o,at,r:n*S/2}}
-  point(i,j){const w=this.w,N=this.N,k=((j%N+N)%N*N+(i%N+N)%N)*2,h=w.height(i,j),d=this.d;if(h===null){d[k]=-999;d[k+1]=0;return false}const key=i+','+j,f=w.laid?.get(key),f2=w.laid2?.get(key);d[k]=h;d[k+1]=f!==undefined&&f>h-.15&&f<h+.6||f2!==undefined&&f2>h-.15&&f2<h+.6||w.isPaved(i,j)||w.river.has(i,j)||w.bare?.(i,j)||bare(i,j)||pit.near(i,j)<1?0:1;return true}
+  point(i,j){const w=this.w,N=this.N,k=((j%N+N)%N*N+(i%N+N)%N)*2,h=w.height(i,j),d=this.d;if(h===null){d[k]=-999;d[k+1]=0;return false}const key=i+','+j,f=w.laid?.get(key),f2=w.laid2?.get(key);d[k]=h;d[k+1]=f!==undefined&&f>h-.15&&f<h+.6||f2!==undefined&&f2>h-.15&&f2<h+.6||w.isPaved(i,j)||w.river.has(i,j)||w.bare?.(i,j)||bare(i,j)||pit.near(i,j)<1||onFloor(i,j)?0:1;return true}
   // a tile has come: ask again for the points that lie in it
   fresh(){this.again=true}
   update(alt){const c=this.trees.cam;if(!c)return;const on=alt<40;for(const l of this.layers)l.o.visible=on;if(!on)return;c.getWorldDirection(this.v);const v=this.v,l=Math.hypot(v.x,v.z)||1,X=c.position.x,Z=c.position.z,ux=v.x/l,uz=v.z/l,f=this.layers[0].r*.8;for(const L of this.layers)L.at.value.set(X+ux*L.r*.8,Z+uz*L.r*.8);this.near.value.set(this.layers[0].at.value.x,this.layers[0].at.value.y,1/this.layers[0].r);

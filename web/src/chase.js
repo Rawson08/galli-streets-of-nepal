@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import {Nearby} from './nearby.js';
 import {SEE,solid} from './see.js';
 import {pit as PIT} from './pit.js';
-import {mall} from './mall_plan.js';
+import {mall} from './mall_plan.js';import {wear} from './wear_plan.js';
 const P2=Math.PI*2,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),wrap=a=>((a+Math.PI)%P2+P2)%P2-Math.PI,damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt)),TURN=[0,.2,-.2,.42,-.42,.68,-.68,.98,-.98,1.35,-1.35,1.75,-1.75],v=new THREE.Vector3,q=new THREE.Quaternion;
 export class Chase{
   constructor(G,C){this.G=G;this.C=C;const w=G.world;this.near=new Nearby(w,14);this.slide=0;this.want=0;this.d=0;this.lift=0;this.roll=0;this.down=0;for(const m of[w.solid,w.water,w.skyMat,w.farMat])solid(m)}
@@ -33,7 +33,7 @@ export class Chase{
       this.d=this.boxes(a,pit,s?half:1);C.d=this.d}
     const a=a0+this.slide,c=Math.cos(pit);dir.set(-Math.sin(a)*c,Math.sin(pit),-Math.cos(a)*c);cam.position.copy(tgt).addScaledVector(dir,this.d);
     const g=world.height(cam.position.x,cam.position.z,p.y+.5);if(g!==null){const y=Math.max(g,pl.roof?p.y:-1e4)+(walk?.32:.45);if(cam.position.y<y)cam.position.y=y}
-    PIT.eye(cam.position,tgt);mall.eye(cam.position,tgt);const j=C.shake*C.shake*.16;if(j)cam.position.y+=Math.sin(C.t*61)*j;
+    PIT.eye(cam.position,tgt);mall.eye(cam.position,tgt);wear.eye(cam.position,tgt);const j=C.shake*C.shake*.16;if(j)cam.position.y+=Math.sin(C.t*61)*j;
     cam.up.set(0,1,0);
     if(m==='fall'){// the wind shakes the camera, the ground stays in the picture
       const t=C.t,n=.012+.05*rush*rush;cam.position.x+=(Math.sin(t*23)+Math.sin(t*37+1))*n*.5;cam.position.y+=(Math.sin(t*29+2)+Math.sin(t*41))*n*.5;cam.lookAt(tgt);this.roll=damp(this.roll,-pl.bank*.2,3,dt);cam.rotateZ(this.roll+(Math.sin(t*19)+Math.sin(t*31+.7))*.0035*rush);cam.rotateX(Math.sin(t*27)*.004*rush)}

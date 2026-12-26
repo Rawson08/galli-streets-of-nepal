@@ -15,7 +15,7 @@ const GEAR={topi:B.head,topi2:B.head,helmet:B.head,pack:B.s2,umbrella:B.Rhand,ba
 const HAT={topi:1,topi2:1,beanie:1,turban:1,hat:1,skull:1,cap:1,helmet:1};
 // (hats are one mesh of rings that takes the shape of any hat: the shapes stand in a small table, see hats())
 const GROUP={head:['topi','topi2','beanie','turban','hat','skull','bundle'],neck:['scarf','beard'],hand:['phone','stick','broom','cup','bite'],umbrella:['umbrella'],bag:['bag'],pack:['pack'],load:['doko','baby'],helmet:['helmet'],police:['cap','cop']};
-const SKIN=`attribute vec4 bi,bw,iA,iT,iB,iC,iD;uniform vec4 hc[4];uniform highp sampler2D bones,hats;vec3 P_,N_;vec2 U_;
+export const SKIN=`attribute vec4 bi,bw,iA,iT,iB,iC,iD;uniform vec4 hc[4];uniform highp sampler2D bones,hats;vec3 P_,N_;vec2 U_;
 void shape(){P_=position;N_=normal;U_=uv;if(iB.w>0.&&bi.y>98.5){int k=int(iC.x+.5)*2;vec4 a=texelFetch(hats,ivec2(gl_VertexID,k),0),b=texelFetch(hats,ivec2(gl_VertexID,k+1),0);P_=a.xyz;N_=b.xyz;U_=vec2(a.w,b.w);}}
 uniform float rows;
 mat4 pose(float b,float r){float x=(iA.w*${NB*3}.+b*3.+.5)/${W}.,y=(r+.5)/rows;const float s=1./${W}.;vec4 a=textureLod(bones,vec2(x,y),0.),c=textureLod(bones,vec2(x+s,y),0.),d=textureLod(bones,vec2(x+2.*s,y),0.);return mat4(a.x,c.x,d.x,0.,a.y,c.y,d.y,0.,a.z,c.z,d.z,0.,a.w,c.w,d.w,1.);}
@@ -30,7 +30,7 @@ return p;}
 mat4 body(){if(iB.w>0.&&bi.y<98.5&&abs(bi.y-iC.x)>.5)return mat4(0.);mat4 m=bent(iA.x);if(iA.z<.999)m=bent(iA.y)*(1.-iA.z)+m*iA.z;return m;}
 `;
 // what each person looks like: his skin, a face from the sheet, beard, glasses, tika, mask, hair, shoes, and the weave or print of his clothes
-const LOOKS=`varying vec2 vU,vG;varying vec4 vT;varying vec3 vL,vP;flat varying vec4 vC,vD;uniform float gl,gk;uniform vec3 tn[20];
+export const LOOKS=`varying vec2 vU,vG;varying vec4 vT;varying vec3 vL,vP;flat varying vec4 vC,vD;uniform float gl,gk;uniform vec3 tn[20];
 float bt(float v,float a,float n){return mod(floor(v/a+.001),n);}
 vec3 un(float v){return vec3(floor(v/65536.),mod(floor(v/256.),256.),mod(v,256.))/255.;}
 float ln(float x,float w,float f){return 1.-smoothstep(w-f,w+f,abs(fract(x)-.5));}
