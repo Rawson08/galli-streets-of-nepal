@@ -1,6 +1,7 @@
 // The player: on foot, on or in any vehicle, falling through the air, or under a parachute.
 import {pit} from './pit.js';
 import {parkNo} from './fleet.js';
+import {look} from './fleetlooks.js';
 import * as THREE from 'three';
 import {Vehicles} from './vehicles.js';
 import {Rider} from './rider.js';
@@ -22,6 +23,8 @@ import {Mud} from './mud.js';
 import {Tow} from './tow.js';
 import {Extras} from './extras.js';
 import {Haul} from './haul.js';
+import {readFit,paintOf} from './fits.js';
+import {wearOn} from './wear.js';
 const NOMARKS={add(){},lift(){}};
 const G=9.81,P2=Math.PI*2,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt)),wrap=a=>((a+Math.PI)%P2+P2)%P2-Math.PI,smooth=k=>k*k*(3-2*k),v1=new THREE.Vector3,m1=new THREE.Vector3;
 const ray=new THREE.Raycaster,NONE={x:0,y:0,gas:0,brake:0,hand:false,jump:false,run:false,up:0,cam:0};
@@ -41,12 +44,12 @@ export class Player{
     this.near=new Nearby(world,9);this.air_=new Sky(scene,G);this.marks=new Marks(scene,G.q.low);this.tricks=new Tricks(this);this.wet=new Wet(this);this.mud=new Mud(this);this.spinT=0;this.crash=G.crash=new Crash(this);this.dmg=G.damage=new Damage(this);this.tow=G.tow=new Tow(this);this.fell=G.fell=new Fell(this);this.extras=G.extras=new Extras(this);this.haul=G.haul=new Haul(this);G.replay=new Replay(G);this.wreck=null;this.hands=G.hands=new Hands(this);this.heave=this.heaveV=this.rough=0;G.on('loaded',()=>this.air_.warm(world));
     this.bicycle(M);this.setMode('bike')}
   // the bicycle's own moving parts
-  bicycle(M){const v={type:'bike',body:this.cars.wrap(),wheels:this.cars.wrap(),spin:[],steer:null,ready:true},g=v.body;g.add(this.cars.dress(M.bike));g.updateWorldMatrix(true,true);
+  bicycle(M){const v={type:'bike',body:this.cars.wrap(),wheels:this.cars.wrap(),spin:[],steer:null,ready:true},g=v.body;g.add(this.cars.dress(M.bike));this.cars.tintedBike(M.bike,v);wearOn(v,M.bike);g.updateWorldMatrix(true,true);
     const piv=(par,x,y,z)=>{const o=new THREE.Group;par.add(o);par.updateWorldMatrix(true,false);o.position.copy(par.worldToLocal(g.localToWorld(new THREE.Vector3(x,y,z))));o.updateWorldMatrix(true,false);return o},B=n=>M.bike.getObjectByName(n),b=this.b={};
     b.steer=piv(g,.36,.8,0);b.steer.attach(B('steer'));b.wf=piv(b.steer,.551,.331,0);b.wf.attach(B('wheel_f'));b.wr=piv(g,-.551,.324,0);b.wr.attach(B('wheel_r'));b.crank=piv(g,-.0855,.289,0);b.crank.attach(B('crank'));b.pL=piv(b.crank,-.015,.425,-.11);b.pL.attach(B('pedal_L'));b.pR=piv(b.crank,-.155,.155,.11);b.pR.attach(B('pedal_R'));b.gL=piv(b.steer,.15,.92,-.19);b.gR=piv(b.steer,.15,.92,.19);for(const o of[b.crank,b.pL,b.pR])o.traverse(m=>{if(m.isMesh)m.castShadow=false});if(this.G.q.low)b.pL.children[0].visible=b.pR.children[0].visible=false;   /* the shoes hide them; two draws less on phones */
     this.cars.made.set('bike',v)}
   // ---- changing between vehicles, feet and air
-  show(type){if(type&&this.wreck?.type===type)this.leave();let K=this.kept;this.resume=!!K&&!!type&&K.o===this.into;if(K&&type&&(this.resume||K.v===this.cars.get(type)||this.G.q.low))this.unkeep(this.resume);K=this.kept;const stay=!!K&&!!this.veh&&K.v===this.veh;this.dmg.off(stay);this.tricks.clear();this.wet.clear();this.over=0;const v=this.veh;if(v&&!stay){v.body.removeFromParent();v.wheels.removeFromParent()}this.veh=type?this.cars.get(type):null;if(this.veh){this.susp.add(this.veh.body);this.tilt.add(this.veh.wheels)}
+  show(type){if(type&&this.wreck?.type===type)this.leave();let K=this.kept;this.resume=!!K&&!!type&&K.o===this.into;if(K&&type&&(this.resume||K.v===this.cars.get(type)||this.G.q.low))this.unkeep(this.resume);K=this.kept;const stay=!!K&&!!this.veh&&K.v===this.veh;this.dmg.off(stay);this.tricks.clear();this.wet.clear();this.over=0;const v=this.veh;if(v&&!stay){v.body.removeFromParent();v.wheels.removeFromParent()}this.veh=type?this.cars.get(type):null;this.fit=type?readFit(this.G,type,this.into):null;if(this.veh){this.veh.chosen=paintOf(this.fit);this.susp.add(this.veh.body);this.tilt.add(this.veh.wheels)}
     this.type=type;const s=this.spec=type?SPECS[type]:null,R=this.rider;this.spinT=0;this.crash.clear();R.o.visible=!s?.seat?.hide;if(this.G.q.low){/* phones: nobody sees the driver's shadow inside a car's */const on=!s||s.two||s.kind==='auto';if(this.shade!==on){this.shade=on;R.o.traverse(o=>{if(o.isMesh){o.userData.cs??=o.castShadow;o.castShadow=on&&o.userData.cs}/* nor his eyelashes and the end of the scarf */if(o.material?.name==='opacity'||o===this.outfit.tail)o.layers.mask=on?1:0})}}R.o.scale.setScalar(s?.seat?.s||1);this.steer=this.input=this.lean=this.leanV=this.u=this.r=this.sp=this.spV=this.sr=this.srV=this.stuck=this.heave=this.heaveV=this.roadV=0;
     if(s){const r=this.R=s.two?.28:s.wid/2*.94,L=s.len/2-r,n=s.two?2:Math.max(3,Math.ceil(2*L/(r*1.5))+1);this.circles=s.two?[.45,-.35]:Array.from({length:n},(_,i)=>L-2*L*i/(n-1));this.k2=s.two?.5:s.len*s.len/9;this.axle=s.two?.5:s.base/2}}
   // the plain switch, without parking anything: 'walk', 'bike', 'scooter', or any type
@@ -61,17 +64,19 @@ export class Player{
         if(!ok&&G.graph){const n=G.graph.nearest(x,z,false),q={};if(n)for(let k=0;k<24&&!ok;k++){const S=n.s+(k%2?-1:1)*(k>>1)*2.5;if(S<0||S>n.e.len)continue;for(const d of[1,-1]){const D=d>0?S:n.e.len-S;for(const off of[n.e.w*.22,0]){G.graph.at(n.e,D,d,off,q);if(this.fits(q.x,q.z,q.h,s)){x=q.x;z=q.z;h=q.h;ok=true;break}}if(ok)break}}}if(!ok)return false}}
     else if(t.o||t.k!==undefined&&t.r!==undefined){const o=t.o||t,s=SPECS[type=Vehicles.type(w.obj[o.k].name)];if(!s)return false;const i=w.extra.indexOf(o);if(i>=0)w.extra.splice(i,1);else w.taken.add(o.id);w.dirty=true;x=o.x;z=o.z;h=o.r+Math.PI/2+(s.flip&&!o.nose?Math.PI:0);p.y=o.y}
     else{type=t.type;if(!SPECS[type])return false;G.traffic?.take?.(t);x=t.x;z=t.z;h=t.h;v=t.v||0;if(t.y!==undefined)p.y=t.y}
-    if(this.spec)this.setMode('walk');p.x=x;p.z=z;p.y=w.height(x,z,p.y+.6)??p.y;this.h=h;this.v=v;this.vy=0;this.lastG=p.y;const rec=typeof t==='string'?null:t.o||t;this.into=rec;this.setMode(type);this.into=null;this.plate(rec?(rec.r!==undefined?parkNo(rec):rec.no??rec.id*4+2):this.mine()*4+2+type.length*8);this.dmg.take(typeof t==='string'?null:t.o||t,typeof t==='string');this.haul.take(rec);G.emit('enter',type);return true}
+    if(this.spec)this.setMode('walk');p.x=x;p.z=z;p.y=w.height(x,z,p.y+.6)??p.y;this.h=h;this.v=v;this.vy=0;this.lastG=p.y;const rec=typeof t==='string'?null:t.o||t;this.into=rec;this.setMode(type);this.into=null;this.plate(rec?(rec.r!==undefined?parkNo(rec):rec.no??rec.id*4+2):this.mine()*4+2+type.length*8);this.dmg.take(typeof t==='string'?null:t.o||t,typeof t==='string');this.haul.take(rec);G.emit('enter',type);this.refit();return true}
   // vehicles from the list are his own: one number for all of them, kept in the save, so each comes back in the same colour with the same plate
   mine(){const S=this.G.jobs?.save;if(S?.d.mine)return this.mine_=S.d.mine;this.mine_??=1+Math.random()*4e5|0;if(S){S.d.mine=this.mine_;S.put()}return this.mine_}
   // the number on the plate belongs to the vehicle, not to the model
   plate(n){this.no=Math.abs(Math.round(Number(n)||0));this.veh?.body.children.find(o=>o.name==='plates')?.set.renumber(this.type,this.no);if(this.veh)this.cars.number(this.veh,this.no)}
+  // shows this.fit (fits.js) at once, not a few pictures later
+  refit(){if(this.veh){this.veh.chosen=paintOf(this.fit);this.cars.number(this.veh,this.no??0)}const J=this.G.jobs;if(J?.panel&&this.veh?.ready){J.painted=this.veh;J.panel.paint()}}
   // off the bike by accident: he flies, it slides (tricks.js). kind: 'back' or 'over' the bars
   throwOff(kind,sx=0,sz=0){const s=this.spec,p=this.pos,W=this.w;if(!s?.two||this.wreck)return false;const back=kind==='back',v=this.v,f=Math.sin(this.h),e=Math.cos(this.h),b=new Wreck(this,kind),over=this.crash.over,x=p.x,z=p.z,k=back?-.75:.9;this.G.emit('spill',{kind,x,y:p.y,z,v,type:this.type});this.G.emit('bump',4);
     this.setMode('walk');b.take();this.wreck=b;const q={x:x+f*k,z:z+e*k},g=W.height(q.x,q.z,p.y+.4),wall=W.collide(q,.3,p.y+.5);if(!wall&&g!==null&&Math.abs(g-p.y)<.6&&!W.inside(q.x,p.y+.6,q.z)&&!W.inside(x+f*k*.5,p.y+.6,z+e*k*.5)&&!W.cliff(q.x,q.z,p.y)){p.x=q.x;p.z=q.z;p.y=g}
     const u=back?v*.45:Math.min(9,v*.8+1);this.vx=f*u;this.vz=e*u;if(kind==='side'){const l=Math.hypot(sx,sz)||1,k=Math.min(8,l)/l;this.vx=sx*k;this.vz=sz*k}this.vy=back?1.6:2.7;this.v=u;this.crash.over=false;this.held=!over;this.air=true;this.airT=1;this.tumble=back?.75:.9;this.stun=this.tumble+(back?.7:.8);this.lastG=p.y;this.rider.blend(.12);this.G.camera?.jolt?.(.9);return true}
   // back on the bike that lies there
-  remount(){const b=this.wreck,p=this.pos;if(!b)return false;this.wreck=null;b.gone();p.x=b.x;p.z=b.z;p.y=this.lastG=this.w.height(b.x,b.z,b.y+.5)??b.y;this.h=b.h;this.v=this.vx=this.vz=this.vy=this.tumble=this.stun=0;this.setMode(b.type);this.dmg.take(b.dmg);this.lean=b.roll*.5;this.rider.blend(.35);this.G.emit('enter',b.type);return true}
+  remount(){const b=this.wreck,p=this.pos;if(!b)return false;this.wreck=null;b.gone();p.x=b.x;p.z=b.z;p.y=this.lastG=this.w.height(b.x,b.z,b.y+.5)??b.y;this.h=b.h;this.v=this.vx=this.vz=this.vy=this.tumble=this.stun=0;this.setMode(b.type);this.fit=b.fit;this.veh.chosen=paintOf(b.fit);this.plate(this.no);this.dmg.take(b.dmg);this.lean=b.roll*.5;this.rider.blend(.35);this.G.emit('enter',b.type);return true}
   // walked away from it: it becomes a parked bike like all others
   leave(){const b=this.wreck;if(!b)return;this.wreck=null;b.gone();this.park(b.type,b,b.h)}
   // the vehicle he gets off stays there as it is, with its dents, paint, plate and extras, until he is far away or needs the model for another one
@@ -79,7 +84,7 @@ export class Player{
   unkeep(same){const K=this.kept;if(!K)return;this.kept=null;K.g.removeFromParent();K.v.body.removeFromParent();K.v.wheels.removeFromParent();K.o.kept=false;this.w.dirty=true;if(!same)this.dmg.wipe(K.v)}
   standing(dt=0){const K=this.kept;if(!K)return;const o=K.o,g=K.g,s=SPECS[K.v.type],b=o.body;if((K.t+=dt)>.5){K.t=0;if(!this.w.extra.includes(o)||Math.hypot(o.x-this.pos.x,o.z-this.pos.z)>(this.G.q.low?45:110))return this.unkeep()}g.position.set(o.x,o.y+(b?b.roll.rise:0),o.z);g.rotation.set(0,o.r+Math.PI/2+(s.flip?Math.PI:0),(o.tip||(s.two?-STAND:0))*(s.flip?-1:1))}
   // park it where it stands
-  park(type=this.type,p=this.pos,h=this.h){if(type==='Heli')return this.G.heli.park();if(p===this.pos&&type==='Tractor')this.haul.put();const w=this.w,s=SPECS[type],k=w.obj.findIndex(o=>o.name===Vehicles.model(type));if(k<0)return;const r=h-Math.PI/2+(s.flip?Math.PI:0);w.extra.push({k,id:'left'+(this.nl=(this.nl||0)+1),type,x:p.x,y:w.height(p.x,p.z,p.y+.4)??p.y,z:p.z,r,s:1,c:Math.cos(r),n:Math.sin(r)});this.dmg.give(w.extra[w.extra.length-1],p.dmg);const o=w.extra[w.extra.length-1];o.no=this.no;if(w.extra.length>40)w.extra.shift();w.dirty=true;if(p===this.pos&&type===this.type)this.keep(o,this.veh);else if(p.veh)this.keep(o,p.veh)}
+  park(type=this.type,p=this.pos,h=this.h){if(type==='Heli')return this.G.heli.park();if(p===this.pos&&type==='Tractor')this.haul.put();const w=this.w,s=SPECS[type],k=w.obj.findIndex(o=>o.name===Vehicles.model(type));if(k<0)return;const r=h-Math.PI/2+(s.flip?Math.PI:0);w.extra.push({k,id:'left'+(this.nl=(this.nl||0)+1),type,x:p.x,y:w.height(p.x,p.z,p.y+.4)??p.y,z:p.z,r,s:1,c:Math.cos(r),n:Math.sin(r)});this.dmg.give(w.extra[w.extra.length-1],p.dmg);const o=w.extra[w.extra.length-1];o.no=this.no;{const f=p===this.pos?this.fit:p.fit;if(f)o.fit=f}if(w.extra.length>40)w.extra.shift();w.dirty=true;if(p===this.pos&&type===this.type)this.keep(o,this.veh);else if(p.veh)this.keep(o,p.veh)}
   get specs(){return SPECS}
   exit(){if(!this.spec)return false;if(this.spec.kind==='heli')return this.G.heli.exit();const w=this.w,s=this.spec,p=this.pos,t=this.type,h=this.h,sn=Math.sin(h),c=Math.cos(h),side=s.wid/2+.42,y=p.y;let best=null;
     for(const[a,o]of[...(s.two?[]:[[side+.24,s.seat?.h?.[0]??0]]),[side,s.seat?.h?.[0]??0],[-side,s.seat?.h?.[0]??0],[side,-s.len*.35],[-side,-s.len*.35],[0,-s.len/2-.5],[0,s.len/2+.5]]){const X=p.x-c*a+sn*o,Z=p.z+sn*a+c*o,q={x:X,z:Z};const g=w.height(X,Z,y+.6);if(!Number.isFinite(g)||Math.abs(g-y)>.8||!w.within(X,Z,6)||w.cliff(X,Z,g)||w.inside(X,g+.8,Z)||w.collide(q,.3,g+.5))continue;const m=Math.abs(g-y)*2;if(!best||m<best.m-.05)best={m,x:q.x,z:q.z,g};if(m<.25)break}

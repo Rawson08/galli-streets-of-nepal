@@ -11,10 +11,10 @@ const pic=async(u,srgb,ani)=>{const r=await fetch(D+u);if(!r.ok)throw Error(u);c
 // ---- light on leaves: soft round the crown, and shining through when the sun is behind. G = how much of this point is leaf
 export const LEAFLIGHT=`#include <lights_physical_pars_fragment>
 float gLeaf=1.;
-void RE_Direct_Leaf(const in IncidentLight L,const in vec3 P,const in vec3 N,const in vec3 V,const in vec3 cN,const in PhysicalMaterial m,inout ReflectedLight r){
+void RE_Direct_Leaf(const in IncidentLight L,const in vec3 P,const in vec3 N,const in vec3 V,const in vec3 cN,const in PhysicalMaterial m,inout ReflectedLight r){ vec3 lc=L.color;lc.g=mix(lc.g,max(lc.g,lc.r*.86),gLeaf);   // a low orange sun keeps leaves green
  float nl=dot(N,L.direction),wrap=.38*gLeaf,front=max(0.,(nl+wrap)/(1.+wrap)),back=max(0.,dot(-V,L.direction));back*=back;
  vec3 through=m.diffuseColor*vec3(1.40,1.50,.50);
- r.directDiffuse+=L.color*RECIPROCAL_PI*(m.diffuseColor*front*(1.-.12*gLeaf)+through*gLeaf*(.20*(1.-front)+(.30+.70*(1.-front))*(.45*back+1.1*back*back*back)));}
+ r.directDiffuse+=lc*RECIPROCAL_PI*(m.diffuseColor*front*(1.-.12*gLeaf)+through*gLeaf*(.20*(1.-front)+(.30+.70*(1.-front))*(.45*back+1.1*back*back*back)));}
 #undef RE_Direct
 #define RE_Direct RE_Direct_Leaf`;
 // every tree a little different, and dusty as in a plains town in the dry months

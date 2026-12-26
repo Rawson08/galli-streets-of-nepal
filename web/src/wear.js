@@ -1,0 +1,22 @@
+// Age on the vehicle the player drives: faded paint, rust from below, road dust. The very same sums as for traffic (suit.js, "fd", "ru", "mud"), so that a dusty old car
+// stays dusty when he takes it. For the models without a skin of their own from suit.js; every one has its own materials, the numbers are set in Vehicles.number().
+import * as THREE from 'three';
+const GL=`
+uniform vec4 uWe;uniform vec3 uWp,uWb,uWd;varying vec4 vWe;
+float wh3(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float wvn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(wh3(i),wh3(i+vec3(1,0,0)),f.x),mix(wh3(i+vec3(0,1,0)),wh3(i+vec3(1,1,0)),f.x),f.y),mix(mix(wh3(i+vec3(0,0,1)),wh3(i+vec3(1,0,1)),f.x),mix(wh3(i+vec3(0,1,1)),wh3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+void wear(inout vec3 b,inout float rg,inout float mt,float paint){float age=uWe.x,sd=uWe.y;vec3 P=vWe.xyz,sq=vec3(sd*31.,sd*17.,sd*9.);float w1=wvn(P*1.7+sq),w2=wvn(P*8.+sq),nz=(w1*.65+w2*.35)*2.-1.;
+ if(paint>.4){/* a door from another car (bits 16 and 17) */if(uWe.z>.5){float a=uWe.z<1.5?-.33:1.15,z=uWe.z<1.5?.64:2.15,y0=uWe.z<1.5?.22:.4,y1=uWe.z<1.5?1.02:1.1;if((P.z>0.)==(fract(sd*17.)>.5)&&P.x>a&&P.x<z&&P.y>y0&&P.y<y1&&abs(normalize(cross(dFdx(P),dFdy(P))).z)>.5){vec3 q=fract(sd*23.)<.45?vec3(.23,.235,.24):fract(sd*23.)<.75?uWd:uWb;b=mix(b,q,.95);rg=max(rg,150.);}}
+  float fd=smoothstep(.38,.95,age),l=dot(b,vec3(.3,.6,.1));b=mix(b,mix(vec3(l),b,.62)*.86+.03,fd*clamp(.78+.35*nz,0.,1.));rg=mix(rg*(age<.18?.55:1.),150.,fd);mt*=1.-fd;
+  float ru=smoothstep(.60,1.,age),lo=smoothstep(1.0,.15,P.y);if(ru>0.){float rn=(w1*.45+w2*.35+.20*wvn(P*31.+sq))*(.72+.55*lo)+.10*ru*lo,rk=ru*smoothstep(.62,.80,rn);b=mix(b,b*vec3(.80,.60,.44),ru*smoothstep(.46,.70,rn)*.75);b=mix(b,mix(vec3(.115,.034,.012),vec3(.045,.018,.010),smoothstep(.5,.62,w2)),rk);rg=mix(rg,235.,rk);mt*=1.-rk;}}
+ vec3 mud=vec3(.27,.22,.165)*mix(.42,1.,smoothstep(.0,.14,dot(b,vec3(.3,.6,.1))));if(rg<30.&&mt>50.)b=mix(b,mud,.07*age);else{b=mix(b,mud,(.05+.52*age)*smoothstep(.55+.75*age,.08,P.y+.14*nz));b=mix(b,mud,.27*smoothstep(.18,.9,age)*(.6+.5*nz)*smoothstep(-.2,.9,vWe.w+.35));rg=mix(rg,215.,.55*age*smoothstep(.9,.2,P.y));}}
+`;
+const v=new THREE.Vector3,M=new THREE.Matrix4,N=new THREE.Matrix3;
+// root: the model as loaded, nose towards +x, standing on y = 0
+export function wearOn(car,root,low){const u=car.we={uWe:{value:new THREE.Vector4(0,.3,0,0)},uWp:{value:new THREE.Vector3(-1,-1,-1)},uWb:{value:new THREE.Vector3},uWd:{value:new THREE.Vector3}},D=new Map;root.updateMatrixWorld(true);const inv=root.matrixWorld.clone().invert();
+  root.traverse(o=>{if(!o.isMesh||o.material.transparent||!o.material.isMeshStandardMaterial)return;const g=o.geometry,p=g.attributes.position,n=g.attributes.normal;if(!g.attributes.we){M.multiplyMatrices(inv,o.matrixWorld);N.getNormalMatrix(M);const a=new Int16Array(p.count*4);for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(M);a[i*4]=v.x*512;a[i*4+1]=v.y*512;a[i*4+2]=v.z*512;if(n){v.fromBufferAttribute(n,i).applyMatrix3(N).normalize();a[i*4+3]=v.y*512}}g.setAttribute('we',new THREE.BufferAttribute(a,4))}
+    let m=D.get(o.material);if(!m){const was=o.material,f=was.onBeforeCompile,k=was.customProgramCacheKey?.()||'',data=was.userData;was.userData={};m=was.clone();was.userData=data;m.userData=data;const crm=!!g.attributes._crm;
+      m.onBeforeCompile=(s,r)=>{f?.call(m,s,r);Object.assign(s.uniforms,u);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 we;varying vec4 vWe;').replace('#include <begin_vertex>','#include <begin_vertex>\nvWe=we/512.;');
+        s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>'+GL).replace('#include <metalnessmap_fragment>',q=>q+'\nWEAR').replace(/(float metalnessFactor=metalness\*vRM\.y;)/,'$1\nWEAR').replace('WEAR',`{float rg_=roughnessFactor*255.,mt_=metalnessFactor*255.,pa_=${crm?"distance(sqrt(vCo),sqrt(max(uWp,vec3(0.))))<.03?1.:0.":'tintK_'};${was.map&&!low?'/* with a picture: in the order of suit.js, age first and the picture over it. On phones traffic has no pictures: there the age lies on top */vec3 w_=vec3(1.);wear(w_,rg_,mt_,pa_);diffuseColor.rgb*=w_;':'wear(diffuseColor.rgb,rg_,mt_,pa_);'}roughnessFactor=clamp(rg_/255.,.04,1.);metalnessFactor=clamp(mt_/255.,0.,1.);}`)
+          .replace('void main() {','float tintK_=0.;\nvoid main() {')};
+      m.customProgramCacheKey=()=>'we'+(crm?1:0)+(was.map&&!low?1:0)+k;D.set(was,m)}o.material=m})}

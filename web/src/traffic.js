@@ -1,6 +1,7 @@
 // Moving vehicles on the roads. Each one follows a smoothed line along the road graph, shifted sideways ("off", metres to the left of the
 // middle of the road), looks ahead along its own path for anything in the way, and keeps left like everybody else in Butwal.
 import {SPECS} from './specs.js';
+import {hour,wheels} from './hours.js';
 import {Lanes,wrap,sat} from './lanes.js';
 import {TrafficDraw} from './traffic_draw.js';
 import {MIX} from './fleet.js';
@@ -85,7 +86,7 @@ export class Traffic{
   // how rural a piece of road is (tractors keep to the edges of the town) and how near the river, where the tippers fetch sand and stones
   lie(e,k){const x=e.X[k],z=e.Z[k],d=Math.min(Math.hypot(x-232,z+22),Math.hypot(x-151,z-368)),R=this.G.river;let q=1;if(R?.has)for(const[a,b]of[[70,0],[-70,0],[0,70],[0,-70],[130,0],[-130,0]])if(R.has(x+a,z+b)&&R.depth(x+a,z+b)>.05){q=2.6;break}return[clamp((d-260)/300,.06,1.6),q]}
   // how many vehicles the roads around here should have
-  target(){this.around();let q=0;for(const v of this.list)if(v.still>3&&!v.stop||v.wait>4)q++;return Math.round(Math.min(this.max,this.room)*clamp(this.density,0,1)-Math.max(0,q-3)*1.1)}
+  target(){this.around();let q=0;for(const v of this.list)if(v.still>3&&!v.stop||v.wait>4)q++;return Math.round(Math.min(this.max,this.room)*clamp(this.density,0,1)*wheels(hour(this.G))-Math.max(0,q-3)*1.1)}
   seed(){this.view();this.meNow();const n=this.want=this.target();for(let i=0;i<n*5&&this.list.length<n;i++)this.one(true);this.seeded=true;this.t0=this.t;const f=this.G.camera.focus;this.last.x=f.x;this.last.z=f.z}
   drop(v){if(this.take(v))this.stats.gone++}
   // the first minute: vehicles nobody can see change into the kinds whose models have come since

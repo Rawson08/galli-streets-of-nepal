@@ -2,17 +2,18 @@
 // Each file is fetched only when its place, hour or weather comes near, one at a time, never before the first sounds are in; what was not needed for a while is let go again.
 import MAP from './snd_map.js';
 import SAY from './voice_text.js';
+import {heard} from './food.js';
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,rnd=(a,b)=>a+Math.random()*(b-a),near=(d,r)=>Math.exp(-d*d/(r*r)),ramp=(h,a,b,c,d)=>clamp((h-a)/(b-a),0,1)*clamp((d-h)/(d-c),0,1);
 // [x, z, how far it reaches, buying and selling, buses and waiting people]
 const SPOTS=[[-14,-538,85,1,.1],[78,775,95,.45,1],[232,-22,75,.35,.6],[126,-24,75,.75,.35],[73,-96,80,.85,.15],[182,-76,65,.6,.1],[151,368,80,.5,.55],[221,462,70,.45,.2],[285,-1142,75,.4,.4]];
 export const TIN_ROOFS=[[-14,-538,45],[78,760,60]];
 const TIN=TIN_ROOFS,CART={panipuri:1,momo:1,juice:1,tea:1,chatpate:1};
-const SELL={momo:'vendor_momo',tea:'vendor_chiya',fruitcart:'vendor_fruit',teashop:'vendor_chiya',momoshop:'vendor_momo',fruitshop:'vendor_fruit'},WOMAN=/sari|kurti|blouse/,BUS=/HiAce|IndianBus/;
+const SELL={momo:'vendor_momo',tea:'vendor_chiya',coffee:'vendor_chiya',fruitcart:'vendor_fruit',teashop:'vendor_chiya',momoshop:'vendor_momo',fruitshop:'vendor_fruit'},WOMAN=/sari|kurti|blouse/,BUS=/HiAce|IndianBus/;
 // sellers without a recorded voice answer in a speech bubble only
-const THANKS={sweets:['Tato jeri, hajur!','Aunus hai, feri!'],panipuri:['Piro chha hai!','Ajhai ek?'],chatpate:['Piro chha hai!','Mitho chha, hajur!'],juice:['Chiso chha, hajur!','Kagati haldinchhu hai!']};
+const THANKS={sweets:['Tato jeri, hajur!','Aunus hai, feri!'],panipuri:['Piro chha hai!','Ajhai ek?'],chatpate:['Piro chha hai!','Mitho chha, hajur!'],lassi:['Chiso chha, hajur!','Matka pani lanus, hajur!'],lollipop:['Piro chha hai!','Tato chha, bistari!'],sausage:['Sauce haldiu, hajur?','Tato chha hai!'],springroll:['Mitho chha, hajur!','Achar thapau?'],coffee:['Chini pugyo, hajur?','Tato chha hai!'],juice:['Chiso chha, hajur!','Kagati haldinchhu hai!']};
 export const TEMPLES=[[164,-184],[196,107]];
 export class Town{
-  constructor(S){this.S=S;this.G=S.G;this.g={};this.src={};this.idle={};this.busy=false;this.fail={};this.call=6;this.croak=3;this.caw=2;this.last=-1;this.look=1;this.quietT=3;this.said=new WeakMap;this.moo=5;this.G.on?.('buy',e=>setTimeout(()=>this.answer(e),650));this.v={market:0,station:0,tin:0,night:0,dawn:0,bells:0}}
+  constructor(S){this.S=S;this.G=S.G;this.g={};this.src={};this.idle={};this.busy=false;this.fail={};this.call=6;this.croak=3;this.caw=2;this.last=-1;this.look=1;this.quietT=3;this.said=new WeakMap;this.moo=5;this.G.on?.('buy',e=>e?.o&&setTimeout(()=>this.answer(e),650))/* the garage buys too, there is no seller */;this.v={market:0,station:0,tin:0,night:0,dawn:0,bells:0}}
   // a file: wanted now? then fetch, and start its loops silently
   need(f,on,dt){const S=this.S;if(on){this.idle[f]=0;if(!S.buf[f]&&!this.busy&&S.get&&S.buf.amb&&!(this.fail[f]>2)){this.busy=true;S.get(f).then(()=>{this.busy=false;if(!S.buf[f])this.fail[f]=(this.fail[f]||0)+1})}}
     else if(S.buf[f]&&(this.idle[f]=(this.idle[f]||0)+dt)>90){for(const n of this.src[f]||[]){try{n.stop()}catch(e){}n.disconnect()}for(const k in MAP[f])if(this.g[k]){this.g[k].disconnect();delete this.g[k]}delete this.src[f];delete S.buf[f]}
@@ -30,7 +31,7 @@ export class Town{
       if(this.one('voice',q[0],p.x,p.z,.85,5,32,this.pitch(p)))G.emit('greet',{who:{get x(){return p.x},get y(){return p.y+top},get z(){return p.z}},x:p.x,y:p.y+top,z:p.z,text:q[2]})}}
   // somebody bought a bite: the one who sold it says a word, whether the calling is quiet at the moment or not
   answer({o,x,z}){const G=this.G,k=SELL[o.kind];let p=null,f,at;if(o.shop){const[a,y,b,w]=o.shop;f=[1,3,4,7].includes(w)?'f':'m';at={x:a,y:y+1.85,z:b}}
-    else{let d=2.6;for(const[s,q]of G.crowd?.posted||[]){const e=Math.hypot(s.x-x,s.z-z);if(q.on&&e<d){d=e;p=q}}if(!p)return;f=WOMAN.test(p.who)?'f':'m';const top=(p.stool!==undefined?1.3:1.8)*p.scale;at={get x(){return p.x},get y(){return p.y+top},get z(){return p.z}};this.said.set(o,(G.time||0)+40)}
+    else{let d=2.6;for(const[s,q]of G.crowd?.posted||[]){if(o.at&&!s.cook)continue;const e=Math.hypot(s.x-x,s.z-z);if(q.on&&e<d){d=e;p=q}}if(!p)return;f=WOMAN.test(p.who)?'f':'m';const top=(p.stool!==undefined?1.3:1.8)*p.scale;at={get x(){return p.x},get y(){return p.y+top},get z(){return p.z}};this.said.set(o,(G.time||0)+40)}
     let text;if(k){const l=SAY[k].filter(q=>q[1]===f),L=l.length?l:SAY[k],q=L[this.other(o.kind+f,Math.random()*L.length|0,L.length)];text=q[2];this.one('voice',q[0],at.x,at.z,.95,5,32,this.pitch(p||o))}else{const l=THANKS[o.kind];if(!l)return;text=l[this.other(o.kind,Math.random()*l.length|0,l.length)]}
     this.quietT=Math.max(this.quietT,6);G.emit('greet',{who:at,x:at.x,y:at.y,z:at.z,text})}
   other(k,i,n){const L=this.before??={};if(n>1&&L[k]===i)i=(i+1)%n;return L[k]=i}
@@ -42,7 +43,7 @@ export class Town{
     for(const p of SPOTS){const k=near(Math.hypot(e.x-p[0],e.z-p[1]),p[2]);m=Math.max(m,k*p[3]);s=Math.max(s,k*p[4])}
     // people really standing and walking here make the voices
     let n=0;for(const w of G.crowd?.list||[]){const dx=w.x-e.x,dz=w.z-e.z,d=dx*dx+dz*dz;if(d<900)n+=1-d/900}this.cr=(this.cr||0)+(clamp(n/7,0,1)-(this.cr||0))*.2;
-    const p=day*(1-.45*rain)*(.5+.5*this.cr);this.m=m*day;v.market=(m*.62+.12*this.cr*b)*p*down*q;v.station=s*.5*(.35+.65*day)*down*q;
+    const p=day*(1-.45*rain)*(.5+.5*this.cr);this.m=m*day;v.market=Math.max((m*.62+.12*this.cr*b)*p,.5*heard(G,e.x,e.z)*(1-.4*rain))*down*q;v.station=s*.5*(.35+.65*day)*down*q;
     let k=0;if(rain>.03){for(const a of TIN)k=Math.max(k,near(Math.max(0,Math.hypot(e.x-a[0],e.z-a[1])-a[2]*.6),22));for(const a of G.life?.stalls||[])if(CART[a.kind]){const d=Math.abs(a.x-e.x)+Math.abs(a.z-e.z);if(d<14)k=Math.max(k,.55*(1-d/14))}}
     v.tin=rain>.03?Math.sqrt(rain)*(.1*b+.75*k)*(S.under&&k>.4?1.25:1)*down*q:0;
     const quiet=1-.8*Math.max(c,b);this.quiet=quiet*Math.max(.35,r);v.night=nt*(.16+.5*Math.max(r,.55*quiet))*quiet*(1-.5*rain)*(1-hi)*q;

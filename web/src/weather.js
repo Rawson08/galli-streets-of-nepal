@@ -51,9 +51,9 @@ if(vWx.x>0.){
   float basin=.57*r.r+.29*texture(squall,pt*.013).g+.14*texture(squall,pt*.041).r;
   basin+=.16*wet+.10*(nm.z-.7)-.17*fine+.11*smoothstep(-3.5,0.,td);
   float wt=smoothstep(.12,.70,vWx.x+(vn(pt*.045)*.6+vn(pt*.16)*.4-.5)*.8*(1.-abs(2.*vWx.x-1.)))*max(vWx.x,.72);
-  float pool=smoothstep(.83,1.01,basin+wt*.29)*(1.-smoothstep(.10,.28,length(wn.xz)));
+  float pool=smoothstep(.82,.93,basin+wt*.29)*(1.-smoothstep(.10,.28,length(wn.xz)));
   float film=wt*(.62+.14*r.b+.24*pool);
-  base*=1.-film*.74;
+  base*=1.-film*.80;
   wet=mix(wet,1.,film);
   nm.z=mix(nm.z,.38,film);
 
@@ -75,13 +75,14 @@ if(vWx.x>0.){
   }
   vec2 uv=.5+(pt-cameraPosition.xz+bend*(1.+.04*vd))/64.;
   vec3 streak=texture(glints,uv).rgb*(1.-smoothstep(.41,.5,max(abs(uv.x-.5),abs(uv.y-.5))));
+  streak/=1.+1.3*dot(streak,vec3(.3333));   // phones: near lamps stay coloured instead of burning out
   // Project the cloud field back along the reflected eye ray.
   vec2 cloudUV=-eye.xz*.009/max(.1,eye.y+.085*vd)-wx.w*vec2(.00076,.00028);
   float cloud=texture(squall,cloudUV+bend*.004).r;
   vec3 sky=overcast*(.44+.34*r.b+.51*cloud)+vec3(.64,.8,1.)*bolt;
   sky=mix(sky,fogColor,.55*smoothstep(.70,.985,grazing));   // far down the street the wet tarmac shows the bright sky over the horizon
   // mirror
-  fx+=film*(sky*shine*(.5+.5*ao)+streak*(.22+.56*pool)*(.8+.76*grain.x)+wave*(.012+.096*pool)*vec3(.6,.8,1.));
+  fx+=film*(sky*shine*(.5+.5*ao)+streak*(.36+.74*pool)*(.8+.76*grain.x)+wave*(.012+.096*pool)*vec3(.6,.8,1.));
 }`;
 
 // Shared quad layout for the three visible batches and the projected lights.
@@ -190,18 +191,18 @@ function reflections(n,u){
       bool board=source.w<0.;
       float h=abs(source.w);
       float t=altitude/(altitude+h);
-      float span=min(d*.45,(.7+.38*d)*(.73+.27*t));
+      float span=min(d*.5,(1.1+.55*d)*(.73+.27*t));
       float width=board?.72:mix(.48,1.04,step(2.,h));
       vec2 p=dir*(t*d+span*v.y)+vec2(dir.y,-dir.x)*width*v.x;
       light=tint*night;
       if(board){float q=-1.-tint.x;light=(tint.x<0.?pow(vec3(floor(q/65536.),mod(floor(q/256.),256.),mod(q,256.))/255.,vec3(2.2)):textureLod(signs,tint.xy,3.).rgb)*(.07+night*.21)*tint.z;}
-      light*=1.-smoothstep(24.,68.,d);
+      light*=1.-smoothstep(40.,120.,d);
       gl_Position=vec4(p/32.,0.,1.);
     }`,`
     varying vec2 v;varying vec3 light;
     void main(){
       float x=1.-abs(v.x);
-      gl_FragColor=vec4(light*(.21*x*x+1.3*pow(x,5.))*(1.-v.y*v.y),1.);
+      gl_FragColor=vec4(light*(.42*x*x+2.3*pow(x,5.))*(1.-v.y*v.y),1.);
     }`,{toneMapped:false,depthTest:false,blending:T.AdditiveBlending});
   for(const k of ['source','tint'])mesh.geometry.attributes[k].setUsage(T.DynamicDrawUsage);
   return mesh;
@@ -217,10 +218,10 @@ export class Weather {
     this.murk=this.gale=this.fresh=this.near=0;this.at=[0,0];this.calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
     this.clock=0;this.power=0;this.strike=Infinity;this.stroke=this.flash=0;this.flashAge=10;this.delay=Infinity;
     this.previous=new T.Vector3();this.velocity=new T.Vector3();
-    this.fogColor=new T.Color();this.shelter=1;this.probe=0;this.open=1;this.hits=this.cursor=0;
+    this.shelter=1;this.probe=0;this.open=1;this.hits=this.cursor=0;
     const w=G.world,L=G.light;
     w.weather=this;
-    this.road=G.q.low?road:road.replace('// mirror',mirrorSample);
+    this.road=G.q.low?road:road.replace('// mirror',mirrorSample).replace(/  streak\/=.*\n/,'');
     this.uniformsGLSL=uniformsGLSL+(G.q.low?'':'uniform sampler2D streetView;uniform mat4 streetProjection;');
     const u=this.u={
       wx:{value:new T.Vector4(0,0,0,0)},overcast:{value:new T.Color()},
@@ -259,11 +260,7 @@ export class Weather {
     l.u.sc.value.copy(b.sc).multiplyScalar(1-smooth(Math.min(1,c*1.55)));
     l.glow.copy(b.glow).multiplyScalar(1-c);
     l.haze.copy(b.haze).lerp(tint,m);l.haze.r+=f*.07;l.haze.g+=f*.085;l.haze.b+=f*.12;
-    // Direct-to-canvas Three sends fog as sRGB, but the shared haze shader
-    // blends before tone mapping. Ease this correction out with the storm.
-    if(this.G.tier!=='high'&&m>0)
-      scene.fog.color=this.fogColor.copy(l.haze).convertSRGBToLinear().lerp(l.haze,1-m);
-    else scene.fog.color=l.haze;
+    l.tint();
     scene.fog.far=b.far*(1+.35*this.fresh)+(255-b.far)*m;
     scene.environmentIntensity=(l.env1??b.env)*(1-.56*c);
     l.hemi.intensity=(l.hi1??b.hemi)*(1+c*(.35+.63*u.dark.value))+f*1.9;

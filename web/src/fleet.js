@@ -1,5 +1,6 @@
 // The changing set of vehicle models in memory. Every quarter of the town and every time of day has its own mix (roster); models are fetched when they are
 // first needed and given back when they have not been seen for a while. All of them share one shader and two pictures (suit.js).
+import {paintOf} from './fits.js';
 import * as THREE from 'three';
 import {SPECS} from './specs.js';
 import {look,dice,apart} from './fleetlooks.js';
@@ -36,13 +37,14 @@ export class Fleet{
     L.add(['HiAce','VanHire','EMicro','Micro2'][r()*4|0]);if(!low){L.add('HiAce');L.add('VanHire');L.add('EMicro');L.add('Micro2')}if(school){const b=r()<.5;if(!low||b)L.add('SchoolBus');if(!low||!b)L.add('SchoolVan')}if(r()<(night?.5:.22))L.add(r()<.5?'PoliceVan':'JeepPolice');if(r()<.2)L.add(r()<.5?'Ambulance':'HighAmbulance');
     L.add('Tractor');const big=['IndianBus','Coach','CoachA','BusLong','Tata2515','TruckNose','Tipper','MidiBus'];if(low)for(let i=0;i<5;i++)big.splice(r()*big.length|0,1);for(const t of big)L.add(t);this.list=L;if(this.G.started)for(const t of L)if(SPECS[t].car)this.need(t);return L}
   // ---- models
-  need(t){const n=SPECS[t]?.car;if(!n)return true;const e=this.got.get(n);if(e){e.used=this.now;return!!e.set}if(this.now<this.calm)return false;/* only passing through */if(this.got.size>=this.top&&!this.room())return false;const q={n,used:this.now,set:null};this.got.set(n,q);this.queue.push(q);this.pump();return false}
+  // must: somebody left one of these near here, it has to be seen whatever drives about (a few places more than usual)
+  need(t,must=false){const n=SPECS[t]?.car;if(!n)return true;const e=this.got.get(n);if(e){e.used=this.now;return!!e.set}if(this.now<this.calm&&!must)return false;/* only passing through */if(this.got.size>=this.top&&!this.room()&&!(must&&this.got.size<this.top+3))return false;const q={n,used:this.now,set:null};this.got.set(n,q);this.queue.push(q);this.pump();return false}
   // the one that was not seen for the longest time goes
   room(){let b=null;const want=new Set([...this.list].map(t=>SPECS[t].car)),on=new Set((this.G.traffic?.list||[]).map(v=>SPECS[v.type].car));for(const e of this.got.values())if(e.set&&!on.has(e.n)&&this.now-e.used>(want.has(e.n)?60:15)&&(!b||e.used<b.used))b=e;if(!b)return false;this.drop(b);return true}
   drop(e){this.got.delete(e.n);for(const l of e.set.lod)for(const m of[l.m,l.gl])if(m){m.removeFromParent();freeGeo(m.geometry);m.dispose?.()}for(const o of this.w.obj)if(o.fleet&&SPECS[o.name].car===e.n){for(const m of o.own||[]){m.removeFromParent();m.geometry.dispose();m.dispose?.()}o.near=o.mid=o.low=o.own=null}for(const t of NEW)if(SPECS[t].car===e.n)delete this.D.sets[t];this.w.dirty=true}
   async pump(){if(this.busy)return;this.busy=true;try{while(this.queue.length){const e=this.queue.shift();try{await this.pictures(e.n);await this.load(e)}catch(x){console.warn('vehicle',e.n,x);this.got.delete(e.n);await new Promise(r=>setTimeout(r,3000))}}}finally{this.busy=false}}
   async load(e){const D=this.D,w=this.w,low=this.low,I=SPECS[NEW.find(t=>SPECS[t].car===e.n)],a=(await w.gl.loadAsync(`data/car/${e.n}_m.glb`)).scene,b=low?null:(await w.gl.loadAsync(`data/car/${e.n}.glb`)).scene,X=a.userData;for(const r of[a,b])if(r){allMetres(r,e.n);r.updateMatrixWorld(true)}
-    const part=(r,f)=>{const L=[];r.traverse(o=>{if(o.isMesh&&f(o))L.push(o)});return L},lev=n=>part(a,o=>(o.name+o.parent.name).includes(n)),G=[];
+    const part=(r,f)=>{const L=[];r.traverse(o=>{if(o.isMesh&&f(o))L.push(o)});return L},lev=n=>{const L=part(a,o=>(o.name+o.parent.name).includes(n));if(L.length&&e.n==='JeepLong')L.push(stripe());return L},G=[];
     if(low)G.push([this.geo(lev('mid'),X,I)],[this.geo(lev('low'),X,I)]);else G.push([this.geo(part(b,o=>!o.material.transparent),X,I),this.geo(part(b,o=>o.material.transparent),X,I)],[this.geo(lev('mid'),X,I)]);
     const cab=cabin(I);if(!low&&cab&&G[0][0])sitter(G[0][0],I.seat.h,I);const set={lod:[],n:e.n},cap=low?[6,12]:[14,24],to=low?[14,1e9]:[this.G.q.objNear*1.5,1e9];G.forEach(([g,p],i)=>D.level(set,g,p,cap[i],to[i],e.n+i));D.lampsOf(set,I,X.R||X.wr||.3,G[1][0]);await w.warm(set.lod.flatMap(l=>l.gl?[l.m,l.gl]:[l.m]));e.set=set;e.used=this.now;for(const t of NEW)if(SPECS[t].car===e.n)D.sets[t]=set;
     for(const o of w.obj)if(o.fleet&&SPECS[o.name].car===e.n)D.parked(o,set);
@@ -55,7 +57,9 @@ export class Fleet{
       for(let i=0;i<x.count;i++)J[q++]=o+x.getX(i);o+=n}
     const g=new THREE.BufferGeometry;g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(N,4,true));g.setAttribute('uv',new THREE.BufferAttribute(U,2));g.setAttribute('vcol',new THREE.BufferAttribute(C,4,true));g.setAttribute('vt',new THREE.BufferAttribute(T,4));g.setAttribute('wh',new THREE.BufferAttribute(H,2));g.setIndex(new THREE.BufferAttribute(J,1));return g}
   // once a frame
-  tick(dt){this.now+=dt;if((this.t=(this.t||0)-dt)<0){this.t=1;this.roster();if(this.G.started&&(this.go=(this.go||0)+1)>2)for(const t of this.list)if(SPECS[t].car)this.need(t)}}
+  tick(dt){this.now+=dt;if((this.t=(this.t||0)-dt)<0){this.t=1;this.roster();const f=this.G.camera.focus,far=this.G.q.objFar*1.2;for(const o of this.w.extra){const n=this.w.obj[o.k]?.name;if(SPECS[n]?.car&&Math.hypot(o.x-f.x,o.z-f.z)<far)this.need(n,true)}if(this.G.started&&(this.go=(this.go||0)+1)>2)for(const t of this.list)if(SPECS[t].car)this.need(t)}}
 }
+// the long jeep's stripe along both sides: the simpler models have lost it (second colour, 12 triangles)
+function stripe(){const S=[[-1.84,.864],[-.86,.871],[1,.869],[1.83,.86]],P=[],N=[],J=[];for(const s of[1,-1]){const o=P.length/3;for(const[x,z]of S)for(const y of[.8,.9]){P.push(x,y,s*(z+.012));N.push(0,0,s)}for(let i=0;i<3;i++){const a=o+i*2;J.push(...(s>0?[a,a+2,a+1,a+1,a+2,a+3]:[a,a+1,a+2,a+1,a+3,a+2]))}}const n=P.length/3,g=new THREE.BufferGeometry,put=(k,A,c,q)=>g.setAttribute(k,new THREE.BufferAttribute(A,c,q));put('position',new Float32Array(P),3);put('normal',new Float32Array(N),3);put('uv',new Float32Array(n*2),2);const C=new Uint8Array(n*4).fill(255),T=new Uint8Array(n*4);for(let i=0;i<n;i++){C[i*4+3]=80;T[i*4+1]=240}put('_crm',C,4,true);put('_vt',T,4);g.setIndex(J);return new THREE.Mesh(g,new THREE.MeshStandardMaterial)}
 // how a parked or left vehicle looks: the same as in traffic with the same number
-export const parkLook=(name,p)=>{const t=kindOf(name);return p.lk?.t===t&&p.lk.no===p.no?p.lk:(parkNo(p),p.lk=Object.assign(look(t,p.no,SPECS[t]?.kind),{t,no:p.no}))};
+export const parkLook=(name,p)=>{const t=kindOf(name);if(p.lk?.t===t&&p.lk.no===p.no&&p.lk.fit===p.fit)return p.lk;parkNo(p);p.lk=Object.assign(look(t,p.no,SPECS[t]?.kind),{t,no:p.no,fit:p.fit});const c=paintOf(p.fit);if(c)p.lk.paint=c;return p.lk};

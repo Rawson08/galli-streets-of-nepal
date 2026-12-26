@@ -15,6 +15,7 @@ import {Puffs} from './life_puffs.js';
 import {greater} from './greater.js';
 import {stuff,park} from './yards.js';
 import {market,swept,floor as inMarket} from './market.js';
+import {food} from './food.js';
 import {indoors} from './mall_plan.js';
 import {Shopfronts,CTR,STAND} from './shopfronts.js';
 import LMS from './landmark_shops.json';import {inside as mouthAt} from './junction.js';
@@ -193,7 +194,7 @@ export class Life{
   tick(dt){if(!this.ready)return;this.animals.tick(dt);this.birds.tick(dt);this.puffs.tick(dt)}
   frame(dt){if(!this.ready)return;const G=this.G,T=G.time,n=Math.max(0,Math.min(1,+(G.night?.value??G.night)||0));this.u.T.value=T;this.u.glow.value=.3+1.1*n;this.u.room.value=.82+.04*n;this.fronts.frame(dt);
     this.job??=this.work();const e=performance.now()+(!G.started?9:this.late?4.5:G.q.low?1.2:2);let k=0;do{if(this.job.next().value===1)break}while(performance.now()<e&&++k<4000);
-    this.vt=(this.vt||0)-dt;if(this.vt<0){this.vt=.25;this.vis();market(this);const c=G.world.tiles.size;if(this.shopDirty||c!==this.tc){this.tc=c;this.shopDirty=false;this.shopsPlace()}this.cook()}
+    this.vt=(this.vt||0)-dt;if(this.vt<0){this.vt=.25;this.vis();market(this);food(this);const c=G.world.tiles.size;if(this.shopDirty||c!==this.tc){this.tc=c;this.shopDirty=false;this.shopsPlace()}this.cook()}
     this.dust(dt);this.animals.frame(dt);this.birds.frame(dt);this.puffs.frame(dt);
     for(const[i,g]of this.glide.entries()){const a=T*.045+i*2.6,r=160+i*70;g.position.set(-160+i*260+Math.cos(a)*r,265+i*40+Math.sin(T*.11+i)*18,-780+Math.sin(a)*r*.6);g.rotation.set(0,-a-(0),-.22)}
     const p=(T%170)-60;this.plane.visible=p>0&&p<70;if(this.plane.visible){const x=-2100+p*62;this.plane.position.set(x,520+p*1.5,-900+x*.22);this.plane.rotation.set(-.03,1.35,0)}}

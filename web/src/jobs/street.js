@@ -14,9 +14,16 @@ const EAT={
   flowers:{cost:20,pose:'greet',fx:'lucky',say:['A marigold garland. Now you smell like Tihar.','Orange suits you, says the seller.']},
   newsstand:{cost:10,pose:'read',fx:null,say:['Headline: GOAT STILL MISSING. You know nothing about this.','Headline: BUTWAL HOT. Also yesterday.','The crossword is half done already. In pen.','Page two: “Road will be ready soon.” The same page as last year.']},
   shrine:{cost:0,pose:'bell',fx:'lucky',say:['Tinnng! That one went all the way to the hills.','You wish for green lights. Butwal has none. So it worked.','A quiet moment. Even the horns waited.']}};
+// from the carts of the morning and the evening (food.js)
+Object.assign(EAT,{
+  coffee:{cost:30,pose:'drink',fx:'calm',say:['पहिले कफी, अनि कुरा। First coffee, then talk.','More milk than coffee, more sugar than milk. Perfect.','आँखा खुल्यो! Your eyes are open now. Both of them.']},
+  lassi:{cost:60,pose:'drink',fx:'calm',say:['बाक्लो लस्सी! So thick the straw gave up.','You have a white moustache now. Nobody will tell you.','मटकाको लस्सी, घरको याद। Clay cup, cold curd, no worries.']},
+  lollipop:{cost:80,pose:'eat',fx:'strong',say:['चिकेन ललिपप! The only lollipop that needs a napkin.','पिरो भयो? फेरि एउटा! Too hot? One more, then.','Two for you. The dog under the cart is still hoping.']},
+  sausage:{cost:50,pose:'eat',fx:'strong',say:['तातो ससेज! You burned your tongue and said "mitho".','One stick, two sauces, three drops on the shirt.','फु फु गर, अनि खाऊ। Blow first, then bite. Too late.']},
+  springroll:{cost:50,pose:'eat',fx:'strong',say:['कुरुम कुरुम! The whole street heard that bite.','It is rolled, it is fried, it is gone.','भित्र के छ? बन्दा र विश्वास। Inside: cabbage and trust.']}});
 EAT.teashop=EAT.tea;EAT.momoshop=EAT.momo;EAT.fruitshop={...EAT.fruitcart,cost:15,say:['A banana. The best snack that comes with its own wrapper.','Sweet and small, the local kind. You could eat six.']};
 // where money changes hands: the seller answers (town_sound.js), G.emit('buy',{what,rs,x,z,o})
-const BUY=new Set(['tea','teashop','momo','momoshop','sweets','fruitcart','fruitshop','panipuri','juice']);
+const BUY=new Set(['tea','teashop','momo','momoshop','sweets','fruitcart','fruitshop','panipuri','juice','coffee','lassi','lollipop','sausage','springroll']);
 const FX={calm:'Calm hands: passengers forgive more for 4 minutes.',strong:'Strong legs: faster cycling for 4 minutes.',lucky:'Lucky: 20% more pay for 4 minutes.'};
 const SIT=['Nothing to do. Perfect.','You count nine scooters and one cow.','Bistarai. The town is not going anywhere.','A breeze from the Tinau. Free of charge.'],WAIT=['The bus comes in five minutes. It always comes in five minutes.','Two buses passed. Both were “full, but there is room”.'],
  HELLO=['Namaste, namaste!','Namaste! Sanchai?','Namaste bhai! Khana khayo?','Oho, namaste!','Namaste! Hot today, hai?','Namaste. Drive slowly!'],BIRDS=['They like you. They like anyone with corn.','One of them brought its whole family.','A pigeon looks at you with respect.'];
@@ -42,7 +49,7 @@ export class Street{
   start(b){this.end();this.J.hud.action('talk',null);this.near=null;const p=this.G.player;p.v=p.vx=p.vz=0;p.rider?.blend?.(.3);this.busy={t:0,...b};if(p.rider)p.posing=(q,dt)=>this.pose(q,dt)}
   end(){const p=this.G.player;if(!this.busy)return;this.busy=null;p.posing=null;p.rider?.blend?.(.3);this.cup.visible=this.bite.visible=this.paper.visible=false;this.oT=.5}
   face(x,z){const p=this.G.player.pos;return Math.atan2(x-p.x,z-p.z)}
-  eat(o){const J=this.J,e=EAT[o.kind],G=this.G;let f=G.player.h,d=2.2;for(const s of G.life?.stalls||[]){const q=Math.hypot(s.x-o.x,s.z-o.z);if(q<d){d=q;f=this.face(s.x,s.z)}}const rs=e.cost&&J.money>=e.cost?e.cost:0;if(rs)J.pay(-rs);if(o.shop)f=this.face(o.shop[0],o.shop[2]);if(BUY.has(o.kind))G.emit('buy',{what:o.kind,rs,x:o.x,z:o.z,o});const key=o.kind==='shrine'?o.x+','+o.z:0;
+  eat(o){const J=this.J,e=EAT[o.kind],G=this.G;let f=G.player.h,d=2.2;for(const s of G.life?.stalls||[]){const q=Math.hypot(s.x-o.x,s.z-o.z);if(q<d){d=q;f=this.face(s.x,s.z)}}const rs=e.cost&&J.money>=e.cost?e.cost:0;if(rs)J.pay(-rs);if(o.shop)f=this.face(o.shop[0],o.shop[2]);if(o.at)f=this.face(o.at[0],o.at[1]);if(BUY.has(o.kind))G.emit('buy',{what:o.kind,rs,x:o.x,z:o.z,o});const key=o.kind==='shrine'?o.x+','+o.z:0;
     this.start({pose:e.pose,T:{drink:5.5,eat:3.6,read:5,bell:3,greet:1.8}[e.pose],h:f,done:()=>{const n=this.used.get(o)||0;this.used.set(o,n+1);J.hud.say(pick(e.say)+(e.fx?' '+FX[e.fx]:''),5);if(e.fx)this.boost(e.fx);if(!n){J.save.d.xp+=4;J.save.put();J.refresh()}if(key&&!n&&Math.random()<.5){const c=pick([5,10,20]);setTimeout(()=>{J.pay(c);J.hud.say(`A coin on the step. Rs ${c}. Finders keepers.`,3)},2600)}}});
     if(o.kind==='shrine'){this.busy.ring=.7;G.emit('ring',{x:o.x,z:o.z})}else G.emit(e.pose==='drink'?'sip':'eat',{x:o.x,z:o.z,kind:o.kind})}
   boost(k){this.fx[k]=this.J.t+240;if(k==='strong')this.J.legs(true)}

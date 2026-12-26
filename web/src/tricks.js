@@ -28,7 +28,7 @@ export class Tricks{
 }
 // The bike after its rider has left it: it slides, lies there, and he goes and picks it up by himself unless you walk away.
 export class Wreck{
-  constructor(p,kind){const s=p.spec,G=p.G;this.p=p;this.type=p.type;this.s=s;this.dmg={dmg:p.dmg.s,own:p.dmg.own};this.x=p.pos.x;this.y=p.pos.y;this.z=p.pos.z;this.h=p.h;this.v=kind==='back'?p.v*.9:p.v*(kind==='side'?.7:.45);this.roll=p.lean||0;this.side=this.roll<0?-1:this.roll>0?1:Math.random()<.5?1:-1;this.nose=p.wheel||0;this.spin=(Math.random()-.5)*2;this.w=0;this.t=0;this.up=0;this.left=false;
+  constructor(p,kind){const s=p.spec,G=p.G;this.p=p;this.type=p.type;this.fit=p.fit;this.s=s;this.dmg={dmg:p.dmg.s,own:p.dmg.own};this.x=p.pos.x;this.y=p.pos.y;this.z=p.pos.z;this.h=p.h;this.v=kind==='back'?p.v*.9:p.v*(kind==='side'?.7:.45);this.roll=p.lean||0;this.side=this.roll<0?-1:this.roll>0?1:Math.random()<.5?1:-1;this.nose=p.wheel||0;this.spin=(Math.random()-.5)*2;this.w=0;this.t=0;this.up=0;this.left=false;
     const o=this.o=new THREE.Group;o.rotation.order='YXZ';this.veh=p.veh;p.scene.add(o)}
   take(){this.o.add(this.veh.body,this.veh.wheels);this.draw()}
   step(dt){const p=this.p,W=p.w;this.t+=dt;if(this.v){this.v-=Math.sign(this.v)*Math.min(Math.abs(this.v),(this.t<.25?2:7)*dt);this.h+=this.spin*Math.min(1,Math.abs(this.v)/4)*dt;const x=this.x,z=this.z,q={x:x+Math.sin(this.h0??=this.h)*this.v*dt,z:z+Math.cos(this.h0)*this.v*dt},g=W.height(q.x,q.z,this.y+.4);

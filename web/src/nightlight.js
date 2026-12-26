@@ -30,6 +30,7 @@ function drop(x,z,r,R,G,B,y){const c=(x-ox)/M+N/2-.5,d=(z-oz)/M+N/2-.5,e=Math.ce
 export function paint(x,z,lamps,life,y0=0){ox=Math.round(x/M)*M;oz=Math.round(z/M)*M;A.fill(0);Hw.fill(1e-6);Hy.fill(0);for(const l of lamps)l.white?drop(l.x,l.z,7,.38,.46,.54,l.y-y0):drop(l.x,l.z,7,.60,.37,.15,l.y-y0);
   // tubes under the eaves of the market halls, bulbs at its gate: [x, ground, z, r, g, b, reach]
   for(const l of YARD||[])if(Math.abs(l[0]-ox)<120&&Math.abs(l[2]-oz)<120)drop(l[0],l[2],l[6],l[3],l[4],l[5],l[1]-y0);
+  for(const l of life?.hot||[])if(Math.abs(l[0]-ox)<120&&Math.abs(l[2]-oz)<120)drop(l[0],l[2],l[6],l[3],l[4],l[5],l[1]-y0);   // bulbs over the food carts (food.js)
   // open shops: the light falls out over pavement and road. S: middle of the front, open: [2.. when open, direction out, width]
   const F=life?.fronts;if(F?.S)for(let i=0;i<F.n;i++){const x=F.S[i*3],z=F.S[i*3+2],o=F.open,k=i*4;if(o[k]<1||Math.abs(x-ox)>120||Math.abs(z-oz)>120)continue;const w=Math.min(1.5,o[k+3]/3),y=F.S[i*3+1]-y0;drop(x+o[k+1]*2,z+o[k+2]*2,5,.20*w,.175*w,.135*w,y)}
   for(let i=0,o=0;i<N*N;i++){for(let k=0;k<3;k++){const v=A[i*3+k];D[o++]=255*v/(1+v*.9)}D[o++]=Math.max(0,Math.min(255,128+4*Hy[i]/Hw[i]))}t.needsUpdate=true;SL.slO.value.x=ox;SL.slO.value.y=oz;SL.slO.value.z=y0}

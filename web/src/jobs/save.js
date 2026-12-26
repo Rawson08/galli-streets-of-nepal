@@ -1,7 +1,7 @@
 // Everything the player has earned. Stays on this phone or computer; no account, no real money.
 import {Journal} from './journal.js';
 const K='galli.jobs.1',day=()=>{const d=new Date;return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
-const FRESH=()=>({money:0,xp:0,best:{},stars:{},kites:[],photos:{},up:{},paint:{},dmg:{},paints:['plain'],done:0,fares:0,momo:0,day:0,streak:0,near:0,found:[],hi:0,first:0,gear:[],wear:{helmet:'std',top:'',tail:''},sp:[],pads:[],rec:{},n:{},mine:0,kiteReward:false});
+const FRESH=()=>({money:0,xp:0,best:{},stars:{},kites:[],photos:{},up:{},paint:{},fits:{},dmg:{},paints:['plain'],done:0,fares:0,momo:0,day:0,streak:0,near:0,found:[],hi:0,first:0,gear:[],wear:{helmet:'std',top:'',tail:''},sp:[],pads:[],rec:{},n:{},mine:0,kiteReward:false});
 export const LEVELS=[['New in town',0],['Known face',120],['Galli regular',320],['Tole hero',650],['Chowk star',1150],['Pride of Butwal',1900],['Butwal legend',3000]];
 export class Save{
   constructor(G){this.d=FRESH();this.log=new Journal(K,this.d,G)}

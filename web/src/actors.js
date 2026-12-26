@@ -4,16 +4,16 @@ import {get} from './pause.js';
 import {lend,bits} from './slim.js';
 import * as THREE from 'three';
 import {gun} from './world.js';
-import {poses,walks} from './poses.js';
+import {poses,walks,sariStep} from './poses.js';
 import {nature,code} from './looks.js';
 const SK=['m','f','cm','cf'],NB=24,W=SK.length*NB*3,V=THREE.Vector3,Q=THREE.Quaternion;
 export const B={pelvis:0,s0:1,s1:2,s2:3,neck:4,head:5,Lclav:6,Lua:7,Lfa:8,Lhand:9,Lfing:10,Lth:11,Lsh:12,Lfoot:13,Ltoe:14,Rclav:15,Rua:16,Rfa:17,Rhand:18,Rfing:19,Rth:20,Rsh:21,Rfoot:22,Rtoe:23};
 const PAR=[-1,0,1,2,3,4,3,6,7,8,9,0,11,12,13,3,15,16,17,18,0,20,21,22];
-const GEAR={topi:B.head,topi2:B.head,helmet:B.head,pack:B.s2,umbrella:B.Rhand,bag:B.Lhand,phone:B.Rhand,doko:B.s2,cap:B.head,cop:B.s2,beanie:B.head,turban:B.head,hat:B.head,skull:B.head,beard:B.head,bundle:B.head,scarf:B.s2,stick:B.Rhand,broom:B.Rhand,baby:B.s2};
+const GEAR={topi:B.head,topi2:B.head,helmet:B.head,pack:B.s2,umbrella:B.Rhand,bag:B.Lhand,phone:B.Rhand,doko:B.s2,cap:B.head,cop:B.s2,beanie:B.head,turban:B.head,hat:B.head,skull:B.head,beard:B.head,bundle:B.head,scarf:B.s2,stick:B.Rhand,broom:B.Rhand,cup:B.Rhand,bite:B.Rhand,baby:B.s2};
 // things worn at the same place share one mesh and one draw; each person shows only his own part of it
 const HAT={topi:1,topi2:1,beanie:1,turban:1,hat:1,skull:1,cap:1,helmet:1};
 // (hats are one mesh of rings that takes the shape of any hat: the shapes stand in a small table, see hats())
-const GROUP={head:['topi','topi2','beanie','turban','hat','skull','bundle'],neck:['scarf','beard'],hand:['phone','stick','broom'],umbrella:['umbrella'],bag:['bag'],pack:['pack'],load:['doko','baby'],helmet:['helmet'],police:['cap','cop']};
+const GROUP={head:['topi','topi2','beanie','turban','hat','skull','bundle'],neck:['scarf','beard'],hand:['phone','stick','broom','cup','bite'],umbrella:['umbrella'],bag:['bag'],pack:['pack'],load:['doko','baby'],helmet:['helmet'],police:['cap','cop']};
 const SKIN=`attribute vec4 bi,bw,iA,iT,iB,iC,iD;uniform vec4 hc[4];uniform highp sampler2D bones,hats;vec3 P_,N_;vec2 U_;
 void shape(){P_=position;N_=normal;U_=uv;if(iB.w>0.&&bi.y>98.5){int k=int(iC.x+.5)*2;vec4 a=texelFetch(hats,ivec2(gl_VertexID,k),0),b=texelFetch(hats,ivec2(gl_VertexID,k+1),0);P_=a.xyz;N_=b.xyz;U_=vec2(a.w,b.w);}}
 uniform float rows;
@@ -98,10 +98,10 @@ export class Actors{
     this.clips=SK.map(()=>({}));this.H=0;this.plan=SK.map((k,s)=>{const g=/m$/.test(k)?'m':'f',C=J.clips[g],pl=[],add=(name,n,fps,f)=>{this.clips[s][name]={s:pl.length,n,fps,speed:0};for(let i=0;i<=n;i++)pl.push(f(i%n))};
       for(const[name,[a,n,fps]]of Object.entries(C))add(name,n,fps,i=>({a:a+i}));
       const arm=(name,base,over,bones)=>{const x=C[base],o=C[over];if(x&&o)add(name,x[1],x[2],i=>({a:x[0]+i,o:o[0]+(i*.5|0)%o[1],b:bones}))},R=[B.Rclav,B.Rua,B.Rfa,B.Rhand,B.Rfing];arm('walkPhone','walk','phone',R);arm('walkUmbrella','walk2','umbrella',R);arm('walkText','slow','text',[...R,B.Lclav,B.Lua,B.Lfa,B.Lhand,B.Lfing,B.head]);arm('walkLoad','slow','idle',[B.neck,B.head]);arm('sitPhone','sit','phone',[...R,B.head]);
-      for(const[name,base,f]of walks()){const x=C[base];add(name,x[1],x[2],i=>({a:x[0]+i,g:f,t:i/x[1]}))}for(const[name,n,f,fps,base]of poses())add(name,n,fps||n,i=>({f,i,n,sit:C[base||'sit'][0]}));this.H=Math.max(this.H,pl.length);return pl});
+      for(const[name,base,f]of walks()){const x=C[base];add(name,x[1],x[2],i=>({a:x[0]+i,g:f,t:i/x[1]}))}/* women in a sari take these instead (Actor.play) */if(g==='f'&&k.length===1){const x=C.walk,o=C.umbrella,h=C.phone,head=walks().find(w=>w[0]==='walkHead')[2];add('sariWalk',x[1],x[2],i=>({a:x[0]+i,g:sariStep}));if(o)add('sariUmbrella',x[1],x[2],i=>({a:x[0]+i,o:o[0]+(i*.5|0)%o[1],b:R,g:sariStep}));if(h)add('sariPhone',x[1],x[2],i=>({a:x[0]+i,o:h[0]+(i*.5|0)%h[1],b:[...R,B.head],g:sariStep}));add('sariHead',x[1],x[2],i=>({a:x[0]+i,g:(A,s,t)=>{sariStep(A,s);head(A,s,t)},t:i/x[1]}))}for(const[name,n,f,fps,base]of poses())add(name,n,fps||n,i=>({f,i,n,sit:C[base||'sit'][0]}));this.H=Math.max(this.H,pl.length);return pl});
     this.q=Array.from({length:NB},()=>new Q);this.p=Array.from({length:NB},()=>new V);
     // how fast the feet push back while they are on the ground = how fast this walk goes
-    for(let s=0;s<SK.length;s++)for(const k of['walk','walk2','slow','fast','run','walkPhone','walkUmbrella','walkText','walkLoad','walkBehind','walkStick','walkHead']){const c=this.clips[s][k];if(!c)continue;const v=[];let o=null;for(let i=0;i<=c.n;i++){this.solve(s,this.plan[s][c.s+i]);const S=this.soles(s),f=[S[1],S[4]].map(a=>a.clone());if(o){const j=f[0].y+o[0].y<f[1].y+o[1].y?0:1;v.push((o[j].z-f[j].z)*c.fps)}o=f}v.sort((a,b)=>a-b);c.speed=v[v.length*.5|0]}
+    for(let s=0;s<SK.length;s++)for(const k of['walk','walk2','slow','fast','run','walkPhone','walkUmbrella','walkText','walkLoad','walkBehind','walkStick','walkHead','walkCart','sariWalk','sariUmbrella','sariPhone','sariHead']){const c=this.clips[s][k];if(!c)continue;const v=[];let o=null;for(let i=0;i<=c.n;i++){this.solve(s,this.plan[s][c.s+i]);const S=this.soles(s),f=[S[1],S[4]].map(a=>a.clone());if(o){const j=f[0].y+o[0].y<f[1].y+o[1].y?0:1;v.push((o[j].z-f[j].z)*c.fps)}o=f}v.sort((a,b)=>a-b);c.speed=v[v.length*.5|0]}
     // a clip may bring its own walking speed (4th number, m/s for the grown man or woman it was made for); children: by the length of the leg
     SK.forEach((k,s)=>{const m=/m$/.test(k),C=J.clips[m?'m':'f'],g=SK.indexOf(m?'m':'f');for(const n in C)if(C[n][3]&&this.clips[s][n])this.clips[s][n].speed=C[n][3]*this.leg[s]/this.leg[g]})}
   soles(s){return this.sole[s].map(o=>o.p.clone().applyQuaternion(this.q[o.i]).add(this.p[o.i]))}
@@ -167,6 +167,9 @@ export class Actors{
     {const rod=(o,a,b,r0,r1,u,v)=>{const d=b.clone().sub(a).normalize(),x=new V(1,0,0).cross(d).normalize(),y=d.clone().cross(x),k=o.P.length/3;for(const[p,r]of[[a,r0],[b,r1]])for(let i=0;i<=5;i++){const c=i/5*6.28319;const q=p.clone().addScaledVector(x,Math.cos(c)*r).addScaledVector(y,Math.sin(c)*r);o.P.push(q.x,q.y,q.z);o.U.push(u+.02*i,v)}for(let i=0;i<5;i++){const z=k+i;o.I.push(z,z+1,z+6,z+1,z+7,z+6)}};
       let o=G.stick=mk('stick');hung(o,'walkStick',B.Rhand,(h,at)=>{const f=at(B.Rfing),x=(h.x+f.x)/2,z=(h.z+f.z)/2;rod(o,new V(x,.01,z+.02),new V(x,h.y+.07,z),.011,.014,.62,.57);rod(o,new V(x,h.y+.07,z-.03),new V(x,h.y+.075,z+.06),.014,.014,.62,.57)});
       o=G.broom=mk('broom');hung(o,'sweep',B.Rhand,(h,at)=>{const f=at(B.Rfing).clone().lerp(h,.4),e=new V(f.x+.02,.03,f.z+.42),m=f.clone().lerp(e,.38);rod(o,f.clone().lerp(e,-.12),m,.014,.02,.6,.55);rod(o,m,e,.022,.085,.6,.6)});
+      // a glass or a clay cup; a bite on a stick (food.js)
+      o=G.cup=mk('cup');hung(o,'sip',B.Rhand,(h,at)=>{const f=at(B.Rfing).clone().lerp(h,.25);lathe(o,f.x+.012,f.y-.035,f.z+.03,[[.001,0],[.028,0],[.036,.1],[.031,.1],[.004,.085]],8,.54,.03,.4,.18)});
+      o=G.bite=mk('bite');hung(o,'sip',B.Rhand,(h,at)=>{const f=at(B.Rfing).clone().lerp(h,.2);lathe(o,f.x+.01,f.y-.05,f.z+.03,[[.005,0],[.005,.08],[.02,.09],[.025,.13],[.021,.18],[.002,.2]],7,.54,.03,.4,.18)});
       o=G.baby=mk('baby');const p=rest[B.s2].p,z=p.z-.2;soft(o,p.x,p.y-.08,z,.135,.19,.1,.02,.52,.46,.44,.75,low?8:10,low?4:6);soft(o,p.x+.015,p.y+.17,z+.03,.078,.085,.08,.52,.02,.44,.2,.95,low?7:9,low?4:5);strip(o,[[p.x+.09,p.y+.0,z+.06],[p.x+.13,p.y+.17,p.z-.02],[p.x+.1,p.y+.16,p.z+.09],[p.x-.02,p.y+.03,p.z+.135],[p.x-.13,p.y-.1,p.z+.09],[p.x-.13,p.y-.16,p.z-.05]],.035,.1,.6)}
     {const o=G.cap=mk('cap'),y=hd.y+.122,z=hd.z+.002,u=[.55,.3],w=[.55,.05];lathe(o,hd.x,y,z,[[.105,-.004],[.108,.04]],16,u[0],u[1],.3,.05,.98,1.23);lathe(o,hd.x,y,z,[[.108,.04],[.13,.068],[.135,.077],[.122,.09],[.06,.1],[.001,.101]],16,w[0],w[1],.3,.1,1,1.2);const b=o.P.length/3;for(let j=0;j<3;j++)for(let i=0;i<=8;i++){const a=-.95+i/8*1.9,r=[.104,.13,.147][j];o.P.push(hd.x+Math.sin(a)*r*.96,y+[.008,.0,-.014][j],z+Math.cos(a)*r*1.24);o.U.push(u[0]+.02*i,u[1]+.02*j)}for(let j=0;j<2;j++)for(let i=0;i<8;i++){const a=b+j*9+i;o.I.push(a,a+9,a+1,a+1,a+9,a+10)}}
     // traffic police: white gloves and cuffs, white belt and shoulder strap, shoulder boards, badge, whistle at the mouth
@@ -198,8 +201,9 @@ class Actor{
   set(x,y,z,h,s=1){const m=this.m;if(this.sx===x&&this.sy===y&&this.sz===z&&this.sh===h&&this.ss===s)return this;this.sx=x;this.sy=y;this.sz=z;this.sh=h;this.ss=s;const c=Math.cos(h)*s,n=Math.sin(h)*s;m[0]=c;m[1]=0;m[2]=-n;m[4]=0;m[5]=s;m[6]=0;m[8]=n;m[9]=0;m[10]=c;m[12]=x;m[13]=y;m[14]=z;return this}
   matrix(M){this.sx=NaN;this.m.set(M.elements||M);return this}
   // clip by name; speed 1 = as recorded. For walks give the walking speed in m/s with pace() instead
-  play(n,sp=1){const c=this.A.clips[this.p.sk][n];if(!c)return this;this.sp=sp;if(n===this.name)return this;this.old=this.row;this.mix=0;this.c=c;this.name=n;this.t=Math.random()*c.n;this.row=c.s+this.t;return this}
-  pace(n,v,scale=1){const c=this.A.clips[this.p.sk][n];return this.play(n,c?.speed?v/c.speed/scale:1)}
+  name1(n){return this.sari??=/^sari/.test(this.p.name),this.sari&&/^(walk|w[A-Z]|slow|fast)/.test(n)?/Umbrella/.test(n)?'sariUmbrella':/Phone|Text/.test(n)?'sariPhone':/Head/.test(n)?'sariHead':'sariWalk':n}
+  play(n,sp=1){n=this.name1(n);const c=this.A.clips[this.p.sk][n];if(!c)return this;this.sp=sp;if(n===this.name)return this;this.old=this.row;this.mix=0;this.c=c;this.name=n;this.t=Math.random()*c.n;this.row=c.s+this.t;return this}
+  pace(n,v,scale=1){n=this.name1(n);const c=this.A.clips[this.p.sk][n];return this.play(n,c?.speed?v/c.speed/scale:1)}
   time(dt){const c=this.c;if(c.n>1){this.t+=dt*c.fps*this.sp*(c.speed?1:this.beat);if(this.t>=c.n||this.t<0)this.t-=Math.floor(this.t/c.n)*c.n;this.row=c.s+this.t}if(this.mix<1)this.mix=Math.min(1,this.mix+dt*4)}
   free(){const l=this.A.all,i=l.indexOf(this);if(i>=0){l[i]=l[l.length-1];l.pop()}}
 }

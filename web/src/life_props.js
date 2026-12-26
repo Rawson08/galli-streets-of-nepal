@@ -46,6 +46,7 @@ const stool=(b,x,z,o=TINT)=>b.lathe(x,0,z,[[.17,0],[.13,.38],[.15,.41]],6,o);
 // a hand bag with its handle (y = its foot), and a ball
 const bag=(b,x,y,z,w,h,c,up)=>{const o={col:c,rough:.5},d={col:(c>>1)&0x7f7f7f,rough:.5};b.box(x-w/2,y,z-.05,w,h,.1,o);b.box(x-w/2-.003,y+h*.55,z+.046,w+.006,h*.45,.012,d);b.box(x-.018,y+h*.5,z+.058,.036,.03,.008,{col:0xd9a441,rough:.25,kind:METAL});for(let k=0;k<5;k++){const a=k/5*3.1416,e=(k+1)/5*3.1416;b.tube([x+Math.cos(a)*w*.32,y+h+Math.sin(a)*up,z],[x+Math.cos(e)*w*.32,y+h+Math.sin(e)*up,z],.009,d,3)}};
 const ball=(b,x,y,z,r,c)=>b.lathe(x,y,z,[[.01,0],[r*.7,r*.29],[r,r],[r*.7,r*1.71],[.01,r*2]],8,{col:c,rough:.35});
+export {STEEL,DARK,WOOD,TERRA,TINT,umbrella,barrow,foodcart,stool};   // for food.js
 // name: [draw far away too?, half size on the ground for a solid thing or null, how to build it]
 export const PROPS={cyclefix:CYCLEFIX,
  // ---- in front of shops
