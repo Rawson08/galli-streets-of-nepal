@@ -4,6 +4,7 @@
 import {lend} from './slim.js';
 import * as THREE from 'three';
 import {KINDS,SMALL,GRID,SPREAD,TALL,TRUNK} from './trees_kinds.js';
+import {indoors} from './mall_plan.js';
 import {gun} from './world.js';import {taken} from './landmarks_cut.js';
 const D='data/',ALL=[...KINDS,...SMALL],ID=Object.fromEntries(ALL.map((k,i)=>[k,i])),TAU=6.283185;
 const pic=async(u,srgb,ani)=>{const r=await fetch(D+u);if(!r.ok)throw Error(u);const b=await r.blob(),im=await createImageBitmap(b,{premultiplyAlpha:'none',colorSpaceConversion:'none'}),t=new THREE.Texture(im);t.flipY=false;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=ani;t.needsUpdate=true;return lend(t)};
@@ -27,7 +28,7 @@ void axes(vec3 d,out vec3 r,out vec3 u){float l=length(d.xz);r=l<1e-4?vec3(1.,0.
 void frames(vec3 v,out vec2 a,out vec2 b,out vec2 c,out vec3 w){vec3 o=v/(abs(v.x)+abs(v.y)+abs(v.z));vec2 g=(vec2(o.x+o.z,o.x-o.z)*.5+.5)*${(GRID-1).toFixed(1)};a=min(floor(g),${(GRID-2).toFixed(1)});vec2 f=g-a;c=a+1.;if(f.x>f.y){b=a+vec2(1.,0.);w=vec3(1.-f.x,f.x-f.y,f.y);}else{b=a+vec2(0.,1.);w=vec3(1.-f.y,f.y-f.x,f.x);}}
 vec2 sheetAt(float k,vec2 g){float n=k*${(GRID*GRID).toFixed(1)}+g.y*${GRID.toFixed(1)}+g.x;return vec2(mod(n,16.),floor(n/16.+.001));}`;
 // sorting all the trees takes a slow phone seconds: after some milliseconds of it the next picture gets its turn
-let since=0;const tired=()=>performance.now()-since>7,rest=()=>new Promise(r=>setTimeout(r)).then(()=>{since=performance.now()});
+let since=0;const tired=()=>performance.now()-since>(globalThis.__load&&!globalThis.__shown?45:7)/* nobody rides yet: bigger bites */,rest=()=>new Promise(r=>setTimeout(r)).then(()=>{since=performance.now()});
 export class Trees{
   constructor(world,scene,q){this.world=world;this.scene=scene;this.q=q;this.names={KINDS,SMALL,SPREAD};this.ready=false;this.list=[];this.cells=new Map;this.own=new Map;this.bush=[];
     // strength of the wind: 0 still, .3 a usual afternoon, 1 storm. Others may set `wind`; the rain adds its own
@@ -73,8 +74,9 @@ ${HEAD}varying vec4 vUa;varying vec3 vUb;flat varying vec4 vTa,vKa;flat varying 
        .replace('#include <begin_vertex>',`int k=int(iQ.y+.5);vec2 yaw=vec2(cos(iQ.x*.0245437),sin(iQ.x*.0245437)),back=vec2(yaw.x,-yaw.y);vec3 ext=K[k].yzy*vec3(iP.w,iP.w*iQ.w*.01,iP.w),ctr=iP.xyz+vec3(0.,K[k].x*iP.w*iQ.w*.01,0.);
         vec3 toE=cameraPosition-ctr;float dist=length(toE);vec3 v=turn(toE,back)/ext;v.y=max(v.y,.0);v=normalize(v+vec3(1e-5,0.,0.));vec3 rt,up;axes(v,rt,up);vec3 q=rt*position.x+up*position.y;vec3 transformed=ctr+turn(q*ext,yaw);
         float hh=max(0.,position.y*.5+.5);transformed.xz+=gustAt(iP.xyz,iP.x)*hh*hh*ext.y*.05;
-        // a card seen from above would cut into the ground: slide its foot along the line of sight up to the ground
-        float base=iP.y+.02-.25*ext.y*0.;if(transformed.y<base&&cameraPosition.y>base+.5){float e=(base-transformed.y)/(cameraPosition.y-transformed.y);transformed=mix(transformed,cameraPosition,clamp(e,0.,.9));}
+        // a card seen from above would cut into the ground: slide its foot along the line of sight up to the ground. Only a little way when
+        // the eye is low: from the street it would slide through the wall of the house before the tree
+        float base=iP.y+.02-.25*ext.y*0.;if(transformed.y<base&&cameraPosition.y>base+.5){float e=(base-transformed.y)/(cameraPosition.y-transformed.y);float far=distance(transformed,cameraPosition);transformed=mix(transformed,cameraPosition,clamp(min(e,(1.+2.*ext.y*toE.y/dist)/far),0.,min(.9,3.*ext.x/dist)));/* not further than its own size: seen level from far, the foot would hang in the air before the eye */}
         vec2 fa,fb,fc;vec3 wt;frames(v,fa,fb,fc,wt);vec2 U0,U1,U2,k0,k1,k2;{vec3 d,r,u;
         #define ONE(f,U_,k_) d=fDir(f);axes(d,r,u);{float dv=max(.3,dot(v,d));vec3 e=q-v*(dot(q,d)/dv);U_=vec2(dot(e,r),dot(e,u));k_=vec2(dot(v,r),dot(v,u))/dv;}
         ONE(fa,U0,k0) ONE(fb,U1,k1) ONE(fc,U2,k2)}
@@ -92,7 +94,7 @@ void look(vec2 u,vec2 tl,vec2 k,float w){if(w<${low?'.12':'.02'}||max(abs(u.x),a
         cS=vec4(0.);nS=vec3(0.);look(u0,vTa.xy,vKa.xy,vWt.x);look(u1,vTa.zw,vKa.zw,vWt.y);look(u2,vTb.xy,vTb.zw,vWt.z);
         if(cS.a*(1.+.22*lodT)<.36)discard;vec3 base=cS.rgb/cS.a;gLeaf=smoothstep(.0,.16,(max(base.g,base.r*.9)-base.b)/max(base.g,.01)-.28);diffuseColor.rgb=treeTint(base,vI.z,gLeaf,vC>.75?0.:vC*2.);if(vC>.75){diffuseColor.rgb=mix(vec3(.085,.108,.038),diffuseColor.rgb,smoothstep(.98,1.10,base.g/max(base.r,.004)))*vec3(.60,.70,.72);gLeaf*=.45;}   // forest on the hills: dull and dark, less sun shines through than in a single tree`)
        .replace('#include <normal_fragment_begin>',`vec3 nW=normalize(nS+vec3(0.,1e-4,0.));nW=vec3(vI.x*nW.x+vI.y*nW.z,nW.y,vI.x*nW.z-vI.y*nW.x);vec3 normal=normalize(mat3(viewMatrix)*nW),nonPerturbedNormal=normal;`)
-       .replace('#include <opaque_fragment>','diffuseColor.a=1.;\n#include <opaque_fragment>')};
+       .replace('#include <opaque_fragment>','diffuseColor.a=1.;\n#include <opaque_fragment>');this.world.weather?.shade(s,'iP.xz')};
     const o=this.mesh=new THREE.Mesh(g,m);o.frustumCulled=false;o.receiveShadow=true;o.castShadow=false;o.renderOrder=1;o.onBeforeRender=(r,s,c)=>{if(c.isPerspectiveCamera)this.cam=c};
     // their shade on the town: the picture of every tree as the sun sees it, drawn once with the town's shadow
     const gs=new THREE.InstancedBufferGeometry;for(const k of['position','normal'])gs.setAttribute(k,g.attributes[k]);gs.setIndex(g.index);gs.setAttribute('iP',this.aP);gs.setAttribute('iQ',this.aQ);this.gS=gs;
@@ -126,7 +128,7 @@ float clearView(vec3 p){vec3 w=(viewMatrix*vec4(who.xyz,1.)).xyz;float t=dot(p,w
   fill(t){const w=this.world,L=this.own.get(t.key),obj=this.kindOf??=w.obj.findIndex(o=>o.name==='grown');if(t.trees===this.ready)return;t.trees=this.ready;if(!this.ready)return;let ch=false;
     // a tree of the map that is not planted (it stood in a house) leaves no invisible trunk behind
     {const lf=this.leafy??=new Set(w.obj.map((o,i)=>o.name==='tree_a'||o.name==='tree_b'?i:-1)),O=(L||[]).filter(p=>p.old);t.obj=t.obj.filter(o=>!lf.has(o.k)||(o.tree=O.find(p=>Math.abs(p.x-o.x)<.25&&Math.abs(p.z-o.z)<.25)))}
-    for(const p of L||[]){if(p.gone)continue;const y=w.height(p.x,p.z);if(y===null)continue;const bad=p.k<KINDS.length&&w.isPaved(p.x,p.z)||w.river.has(p.x,p.z)||w.inside(p.x,y+.6,p.z)||this.cut?.some(c=>Math.hypot(c[0]-p.x,c[1]-p.z)<c[2]);if(bad){p.gone=true;ch=true}else if(Math.abs(y-p.y)>.06){p.y=y-.04;ch=true}if(ch&&p.f!==undefined)this.put(this.aP.array,this.aQ.array,p.f,p);
+    for(const p of L||[]){if(p.gone)continue;const y=w.height(p.x,p.z);if(y===null)continue;const bad=p.k<KINDS.length&&w.isPaved(p.x,p.z)||w.river.has(p.x,p.z)||w.inside(p.x,y+.6,p.z)||indoors(p.x,p.z)||this.cut?.some(c=>Math.hypot(c[0]-p.x,c[1]-p.z)<c[2]);if(bad){p.gone=true;ch=true}else if(Math.abs(y-p.y)>.06){p.y=y-.04;ch=true}if(ch&&p.f!==undefined)this.put(this.aP.array,this.aQ.array,p.f,p);
       if(!p.gone&&!p.old&&p.k<8&&obj>=0)t.obj.push({id:'g'+p.i,k:obj,x:p.x,y:p.y,z:p.z,r:0,s:p.k===ID.peepal?2*p.s:p.s*.8,c:1,n:0,grown:1,tree:p})}
     if(ch){this.aP.needsUpdate=true;this.world.townNew=true}this.dirty=true}
   // does this bush of the map stand in the way of people walking into a shop or a door? (planted ones: tools/trees_above.js)
@@ -136,7 +138,7 @@ float clearView(vec3 p){vec3 w=(viewMatrix*vec4(who.xyz,1.)).xyz;float t=dot(p,w
   // once per picture. Models are chosen again after a few metres
   update(dt){{const h=this.world.hero?.(),w=this.who?.value;if(w)h?w.set(h.x,h.y+1.05,h.z,1):w.w=0}if(this.ready){   // cards and models come together or not at all: one without the other would make trees jump up close by. Then they fade in, however slow the pictures come
       const n=performance.now(),s=this.soft.value;if(!this.world.playing?.())s.x=1;else for(const o of this.kinds3)if(!this.world.shown(o))s.x=0;if(s.x<1){s.x=Math.min(1,s.x+Math.min(.12,(n-(this.born||n))/2500+.002));}this.born=n}
-    const w=this.world,rain=w.weather?.rain||0,k=Math.max(this.wind,.3+.85*rain),u=this.uw.value;u.x+=(k-u.x)*Math.min(1,(dt||.016)*.6);u.y=Math.max(0,Math.min(1,(u.x-.3)*1.5));if(!this.ready||!this.cam)return;const c=this.cam.position,e=this.eye;if(!this.dirty&&Math.abs(c.x-e.x)<2&&Math.abs(c.z-e.z)<2&&Math.abs(c.y-e.y)<4)return;e.copy(c);this.dirty=false;if(Math.abs(c.x-this.sf[0])+Math.abs(c.z-this.sf[1])>120)this.sift(c.x,c.z);this.place()}
+    const w=this.world,rain=w.weather?.rain||0,k=Math.max(this.wind,.3+.85*rain,.3+.7*(w.weather?.gale||0)),u=this.uw.value;u.x+=(k-u.x)*Math.min(1,(dt||.016)*.6);u.y=Math.max(0,Math.min(1,(u.x-.3)*1.5));if(!this.ready||!this.cam)return;const c=this.cam.position,e=this.eye;if(!this.dirty&&Math.abs(c.x-e.x)<2&&Math.abs(c.z-e.z)<2&&Math.abs(c.y-e.y)<4)return;e.copy(c);this.dirty=false;if(Math.abs(c.x-this.sf[0])+Math.abs(c.z-this.sf[1])>120)this.sift(c.x,c.z);this.place()}
   // where one plant stands and how it leans (fell.js: tl)
   mat(p,M){const t=p.tl,k=t?(1+.16*t.f)*(t.g??1):1,c=Math.cos(p.a)*p.s*k,s=Math.sin(p.a)*p.s*k;M.set(c,0,s,0,0,p.s*p.q*(t?(1-.6*t.f)*(t.g??1):1),0,0,-s,0,c,0,0,0,0,1);if(t)M.premultiply((this.M2??=new THREE.Matrix4).makeRotationAxis((this.V2??=new THREE.Vector3).set(t.dz,0,-t.dx).normalize(),t.a));const e=M.elements;e[12]=p.x+(t?t.ox:0);e[13]=p.y+(t?t.oy:0);e[14]=p.z+(t?t.oz:0);return M}
   // it moved: only its own line in the list is written again

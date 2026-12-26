@@ -55,7 +55,7 @@ export class Light{
 void main(){vec3 n=normalize(d);float el=asin(clamp(n.y,-1.,1.));vec2 u=vec2(atan(n.z,n.x)/6.2831853+.5+yaw,1.-(1.5707963-max(el,.01))/3.14159265/.537109);vec3 c=min(textureLod(m,u,0.).rgb,vec3(.86))*1.25;float l=dot(c,vec3(.3,.5,.2)),k=smoothstep(.0,.6,n.y);
 c*=mix(lo,hi,k);float s=max(dot(n,sd),0.);c+=sc*(.05*s*s*s+.16*pow(s,14.))*(1.-.5*nt);
 c=mix(hz+sc*(.05*s*s+.13*pow(s,9.)),c,smoothstep(-.02,.20,n.y));
-if(nt>.02){vec3 p=n*190.,q=floor(p),e=q+.5-p;float r=hs(q);if(r>.9968)c+=nt*1.7*vec3(.5,.55,.6)*smoothstep(.46,.12,length(e-n*dot(e,n)))*smoothstep(.05,.3,n.y)*(1.-smoothstep(.02,.09,l*.1))*(.25+.75*fract(r*7919.));}
+if(nt>.3){vec3 p=n*190.,q=floor(p),e=q+.5-p;float r=hs(q);if(r>.9968)c+=(nt-.3)*2.4*vec3(.5,.55,.6)*smoothstep(.46,.12,length(e-n*dot(e,n)))*smoothstep(.05,.3,n.y)*(1.-smoothstep(.02,.09,l*.1))*(.25+.75*fract(r*7919.));}
 c+=sc*(smoothstep(.99955,.99975,s)*9.+pow(s,900.)*1.6)*smoothstep(-.01,.03,n.y);gl_FragColor=vec4(c,1.);
 #include <tonemapping_fragment>
 #include <colorspace_fragment>

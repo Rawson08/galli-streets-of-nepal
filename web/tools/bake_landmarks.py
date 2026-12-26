@@ -6,7 +6,7 @@ import shapely.geometry as sg,numpy as np
 from kit import Kit,pack
 from PIL import Image
 W=os.environ.get('GALLI_WORK','build/landmarks').rstrip('/')+'/';O='public/data/h';os.makedirs(O,exist_ok=True);cells=json.load(open(W+'cells.json'))
-IDS={'tc':'chowk','bridge':'bridge','fort':'fort','obelisk':'obelisk','mandir':'mandir','masjid':'masjid','amar':'amar','temple':'temple','buddha':'buddha','hospital':'hospital','buspark':'buspark','mouth':'mouth'}
+IDS={'tc':'chowk','bridge':'bridge','fort':'fort','obelisk':'obelisk','mandir':'mandir','masjid':'masjid','amar':'amar','temple':'temple','buddha':'buddha','hospital':'hospital','buspark':'buspark','mouth':'mouth','school':'school'}
 if sys.argv[1:2]==['m']:O='public/data/m';os.makedirs(O,exist_ok=True);cells=json.load(open(W+'cells_m.json'));IDS={'hat':'hat','golpark':'golpark','campus':'campus','fulbari':'fulbari','telecom':'telecom','bhupi':'bhupi','works':'works','hw1':'hwy','hw2':'hwy','hw3':'hwy','hw4':'hwy'}   # second set with its own sheet
 ids=[a for a in sys.argv[1:] if a in IDS] or list(IDS)
 im=Image.open(W+('sheet_m.png' if O.endswith('/m') else 'sheet.png')).convert('RGBA');im.save(O+'/sheet.webp',quality=84,method=6);im.resize((1024,im.height//2),Image.LANCZOS).save(O+'/sheet_s.webp',quality=80,method=6)
@@ -14,7 +14,7 @@ D='src/landmarks_data.json';J=json.load(open(D)) if os.path.exists(D) else {'hid
 J.setdefault('gone',{})
 for i in ids:
     if not os.path.exists(f'tools/landmarks/{IDS[i]}.py'):continue
-    m=importlib.import_module(IDS[i]);k=Kit(f'build/site/{i}.json',cells,getattr(m,'CENTRE',None));k.hide=[];k.clear=[];k.lean=i in('tc','amar','mouth','hospital','buspark','hat','golpark','campus','fulbari','telecom','bhupi','works','hw1','hw2','hw3','hw4');m.build(k);mine=[sg.Polygon(np.array(w[2]).reshape(-1,2)).buffer(.3) for w in k.walls if w[1]>1.5 and len(w[2])>=8];H=[];G=[]
+    m=importlib.import_module(IDS[i]);k=Kit(f'build/site/{i}.json',cells,getattr(m,'CENTRE',None));k.hide=[];k.clear=[];k.lean=i in('tc','amar','mouth','school','hospital','buspark','hat','golpark','campus','fulbari','telecom','bhupi','works','hw1','hw2','hw3','hw4');m.build(k);mine=[sg.Polygon(np.array(w[2]).reshape(-1,2)).buffer(.3) for w in k.walls if w[1]>1.5 and len(w[2])>=8];H=[];G=[]
     for q in k.d['polys']:
         if q['h']<1.5:continue
         P=sg.Polygon(np.array(q['v']).reshape(-1,2)).buffer(0);a=sum(P.intersection(w).area for w in mine if w.intersects(P)) if getattr(m,'HIDE',True) else 0

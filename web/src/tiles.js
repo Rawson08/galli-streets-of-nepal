@@ -13,8 +13,10 @@ export class TileMap extends Map{
 }
 
 export function townReady(w){return new Promise((ok,no)=>{
-  const worker=w.worker,t=setTimeout(()=>fail(Error('Town timed out')),20000);
+  const worker=w.worker,t=setTimeout(()=>fail(Error('Town timed out')),45000);
   function fail(e){clearTimeout(t);w.workerError=e;no(e)}
   worker.onerror=worker.onmessageerror=e=>fail(Error(e.message||'Map worker failed'));
-  worker.onmessage=e=>{const m=e.data;try{if('river'in m)w.river.got(m.i,m.river);else if(m.town){w.addTown(m);if(!w.townWait){clearTimeout(t);ok()}}else if(m.townError)fail(Error(m.townError));else w.add(m)}catch(err){fail(err)}}
+  let wait=[];worker.ready=()=>{const l=wait;wait=null;l.forEach(take)};   // what comes before the materials exist is kept
+  worker.onmessage=e=>wait?wait.push(e):take(e);
+  function take(e){const m=e.data;try{if('river'in m)w.river.got(m.i,m.river);else if(m.town){w.addTown(m);if(!w.townWait){clearTimeout(t);ok()}}else if(m.townError)fail(Error(m.townError));else w.add(m)}catch(err){fail(err)}}
 })}

@@ -10,13 +10,13 @@ async function ready(c,url=URL){
   p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|photo test/.test(m.text()))errors.push(m.text().slice(0,160))});
   await p.addInitScript(()=>{localStorage.galli=JSON.stringify({toured:true,volume:0});window.polls=0;
     navigator.getGamepads=()=>{if(++polls===1)return [{axes:[0,0],buttons:[]}];throw new DOMException('Denied','SecurityError')}});
-  await p.goto(url,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.__ready||!document.querySelector('#go').disabled);
+  await p.goto(url,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.__ready);
   await p.evaluate(()=>{const g=window.__galli,{G}=g;g.stop();Object.assign(window,{g,G,P:G.player,W:G.world,J:G.jobs,T:G.traffic,U:G.ui})});
   return p}
 async function boot(){
   const c=await context(),p=await c.newPage();
   await p.route('**/worker.js',r=>r.fulfill({contentType:'text/javascript',body:'throw Error("worker test")'}));
-  await p.goto(URL,{waitUntil:'domcontentloaded'});await p.waitForSelector('#go:enabled');
+  await p.goto(URL,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>/try again/i.test(document.querySelector('#go')?.textContent),null,{timeout:60000}).catch(()=>{});
   pass('3 worker crash offers retry',/try again/i.test(await p.textContent('#go'))&&!await p.evaluate(()=>window.__ready));
   await c.close()}
 // Extra GPU round on its own so the main run stays short.
@@ -37,7 +37,7 @@ async function save(){
   await d.evaluate(()=>{J.save.d.stars.bridge=2;J.pay(3)});
   await Promise.all([a,d].map(p=>p.evaluate(()=>{for(let i=0;i<10;i++)J.pay(1)})));
   for(const p of [a,d])await p.waitForFunction(()=>J.money===823&&J.save.d.xp===150&&J.save.d.best.bridge===33&&J.save.d.stars.bridge===2&&J.save.d.found.includes('one'),null,{timeout:6000});
-  await a.waitForFunction(()=>JSON.parse(localStorage['galli.jobs.1']).money===823);
+  await a.waitForFunction(()=>JSON.parse(localStorage['galli.jobs.1']||'{}').money===823);
   pass('8 concurrent tabs keep earnings, XP, records and discoveries');
   // Close with a gain pending behind another tab's lock, before it can update the snapshot.
   await d.evaluate(()=>{navigator.locks.request('galli.jobs.1',()=>new Promise(r=>window.unlock=r))});

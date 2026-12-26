@@ -18,12 +18,12 @@ const road=`
   if(f>0.){
     vec4 a=textureLod(tracks,vP.xz/trail.z,0.)*f;
     float grit=clamp(1.+fine*1.65,.35,1.15);
-    float clearWater=min(1.,a.a*1.29)*smoothstep(.0,.6,wx.x)*(.6+.34*grit);
+    float clearWater=min(1.,a.a*1.29)*smoothstep(.0,.6,vWx.x)*(.6+.34*grit);
     fx*=1.-.91*clearWater;
     wet*=1.-.92*clearWater;
     nm.z=mix(nm.z,.8,clearWater);
     base*=1.+.18*clearWater;
-    base=mix(base,mix(DUST,SOIL*.21,wx.x),a.b*grit*.68);
+    base=mix(base,mix(DUST,SOIL*.21,vWx.x),a.b*grit*.68);
     base*=1.-.78*a.g*grit;
   }
 }
@@ -36,7 +36,7 @@ const soft=hq=>`
   if(f>0.){
     vec2 uv=vP.xz/trail.z;
     float h=textureLod(tracks,uv,0.).r;
-    float mud=wx.x*(1.-bd*.65),grass=grow*(1.-bd);
+    float mud=vWx.x*(1.-bd*.65),grass=grow*(1.-bd);
     float depth=(.018+.013*mud+.005*bd)*(1.-.77*grass);
     ${hq?`vec3 eye=cameraPosition-vP;
     vec2 ray=eye.xz/max(eye.y,vd*.38)*depth*f/trail.z;

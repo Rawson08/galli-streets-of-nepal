@@ -31,12 +31,12 @@ export class River{
     const one=(a,T=THREE.UnsignedByteType)=>{const t=new THREE.DataTexture(a,1,1);t.needsUpdate=true;return t};
     // rvK: time, rise of the water, how brown it is, rain. rvS: how the sun's rays lean in the water (x, z), strength
     this.u={rvT:{value:one(new Uint8Array([0,255,0,0]))},rvN:{value:null},rvK:{value:new THREE.Vector4(0,0,0,0)},rvG:{value:new THREE.Vector4(1/WX,1/(NZ*PZ),0,0)},rvS:{value:new THREE.Vector3(0,0,1)},rvE:{value:Array.from({length:this.weak?4:this.low?6:12},()=>new THREE.Vector4(0,0,99,0))},rvM:{value:one(new Uint8Array([0,0,0,0]))}};
-    this.u.rvN.value=this.bake(world.R);this.ev=0;this.pieces=new Map;this.asked=new Set;this.big=[];this.jobs=new Map;this.cells=new Map;this.group=new THREE.Group;world.scene.add(this.group);this.tmp={x:0,z:0}}
+    this.ev=0;this.pieces=new Map;this.asked=new Set;this.big=[];this.jobs=new Map;this.cells=new Map;this.group=new THREE.Group;world.scene.add(this.group);this.tmp={x:0,z:0}}
   // one square picture that repeats: r,g = slope of ripples, b = light they focus on the bed, a = froth. Drawn once by the graphics chip
-  bake(R){const n=this.weak?256:512,rt=new THREE.WebGLRenderTarget(n,n,{depthBuffer:false,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,wrapS:THREE.RepeatWrapping,wrapT:THREE.RepeatWrapping});rt.texture.anisotropy=this.low?2:8;
+  bake(R,only){const n=this.weak?256:512,rt=new THREE.WebGLRenderTarget(n,n,{depthBuffer:false,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,wrapS:THREE.RepeatWrapping,wrapT:THREE.RepeatWrapping});rt.texture.anisotropy=this.low?2:8;
     // waves that fit the square a whole number of times
     let s=5;const r=()=>(s=(s*16807)%2147483647)/2147483647,W=[];while(W.length<26){const i=W.length,m=i<8?1.5+r()*2:i<17?3.5+r()*3.5:7+r()*8,a=r()*6.283,x=Math.round(Math.cos(a)*m),z=Math.round(Math.sin(a)*m*1.15);if(!x&&!z)continue;const k=Math.hypot(x,z);W.push(`vec4(${x}.,${z}.,${(r()*6.283).toFixed(3)},${(1/k**1.55*(.6+.8*r())).toFixed(4)})`)}
-    const m=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.RawShaderMaterial({glslVersion:THREE.GLSL3,depthTest:false,depthWrite:false,vertexShader:'in vec3 position;out vec2 u;void main(){u=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`precision highp float;in vec2 u;out vec4 o;const vec4 W[26]=vec4[26](${W});
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(2,2),this.bakeM??=new THREE.RawShaderMaterial({glslVersion:THREE.GLSL3,depthTest:false,depthWrite:false,vertexShader:'in vec3 position;out vec2 u;void main(){u=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`precision highp float;in vec2 u;out vec4 o;const vec4 W[26]=vec4[26](${W});
 vec2 h2(vec2 p,float n){p=mod(p,n);return fract(sin(vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3))))*43758.5453);}
 // slope and curvature of the first n waves
 void wave(vec2 p,int n,out vec2 g,out vec3 H){g=vec2(0.);H=vec3(0.);for(int i=0;i<n;i++){vec2 k=W[i].xy*6.2831853;float a=dot(k,p)+W[i].z,A=W[i].w;g+=k*cos(a)*A;H-=vec3(k.x*k.x,k.x*k.y,k.y*k.y)*sin(a)*A;}}
@@ -46,7 +46,7 @@ void main(){vec2 g;vec3 H;wave(u,26,g,H);vec2 sl=clamp(g*.055,-.5,.5)+.5;
   float L=.0026;vec2 q=u;for(int i=0;i<5;i++){wave(q,17,g,H);q=u-L*g;}wave(q,17,g,H);vec3 J=vec3(1.+L*H.x,L*H.y,1.+L*H.z);float det=J.x*J.z-J.y*J.y,tr=J.x*J.x+2.*J.y*J.y+J.z*J.z,v=.012;float f=1./sqrt(det*det+v*(tr+v));
   float c=clamp(f*.17,0.,1.);
   float e=1.-smoothstep(.02,.34,cells(u,9.)),e2=1.-smoothstep(.02,.30,cells(u+.13,21.)),e3=1.-smoothstep(.0,.35,cells(u+.4,47.));o=vec4(sl,c,clamp(e*.45+e2*.38+e3*.27,0.,1.));}`}));m.frustumCulled=false;
-    const old=R.getRenderTarget();R.setRenderTarget(rt);R.render(m,new THREE.OrthographicCamera(-1,1,1,-1,0,1));R.setRenderTarget(old);m.geometry.dispose();m.material.dispose();return rt.texture}
+    const old=R.getRenderTarget();R.setRenderTarget(rt);R.render(m,new THREE.OrthographicCamera(-1,1,1,-1,0,1));R.setRenderTarget(old);m.geometry.dispose();if(only)rt.dispose();else{this.bakeM.dispose();this.bakeM=null}return rt.texture}
   // ---- questions
   at(A,x,z,s,w,z0){const a=clamp((x-X0)/s,0,w-1.001),b=clamp((z-z0)/s,0,A.length/w-1.001),i=a|0,j=b|0,f=a-i,g=b-j,k=j*w+i;return(A[k]*(1-f)+A[k+1]*f)*(1-g)+(A[k+w]*(1-f)+A[k+w+1]*f)*g}
   of(z){return this.pieces.get(Math.floor(z/PZ))?.D}
@@ -58,10 +58,12 @@ void main(){vec2 g;vec3 H;wave(u,26,g,H);vec2 sl=clamp(g*.055,-.5,.5)+.5;
   flow(x,z,o){const D=this.of(z);o.x=o.z=0;if(this.has(x,z)){o.x=this.at(D.fx,x,z,2,D.fw,D.z0)/40;o.z=this.at(D.fz,x,z,2,D.fw,D.z0)/40}return o}
   // ---- pieces. The world calls near() with the place that matters; load(i) asks for a piece, which arrives in got(); drop(i) says that it is not needed any more
   near(x,z,load,drop){const w=this.w.w,b=w.bounds,za=b?b[2]:-w.half,zb=b?b[3]:w.half,L=this.w.alt>25?1e5:this.low?600:900,dx=Math.max(0,x-X1);this.nx=x;this.nz=z;
-    for(let i=ZT/PZ;i<ZT/PZ+NZ;i++){if((i+1)*PZ<=za||i*PZ>=zb)continue;let d=Math.hypot(dx,Math.max(0,i*PZ-z,z-(i+1)*PZ));const to=this.w.destination;if(to)d=Math.min(d,Math.hypot(Math.max(0,to.x-X1),Math.max(0,i*PZ-to.z,to.z-(i+1)*PZ)));if(d<L){if(!this.asked.has(i)){this.asked.add(i);load(i)}else if(d<30){const p=this.pieces.get(i);if(p?.job)this.work(p,1e9)}}else if(d>L+300&&this.asked.has(i)){this.asked.delete(i);this.leave(i);drop?.(i)}}}
+    for(let i=ZT/PZ;i<ZT/PZ+NZ;i++){if((i+1)*PZ<=za||i*PZ>=zb)continue;let d=Math.hypot(dx,Math.max(0,i*PZ-z,z-(i+1)*PZ));const to=this.w.destination;if(to)d=Math.min(d,Math.hypot(Math.max(0,to.x-X1),Math.max(0,i*PZ-to.z,to.z-(i+1)*PZ)));if(d<L){if(!this.asked.has(i)){this.asked.add(i);load(i)}else if(d<30){const p=this.pieces.get(i);if(p?.job&&this.here())this.work(p,45)}}else if(d>L+300&&this.asked.has(i)){this.asked.delete(i);this.leave(i);drop?.(i)}}}
   got(i,D){if(!D){this.asked.delete(i);return}if(!this.asked.has(i)||this.pieces.has(i))return;const p={i,D,z0:D.z0,z1:D.z0+D.h-1,group:new THREE.Group,big:[]};this.pieces.set(i,p);this.data=D;p.group.visible=false;this.group.add(p.group);p.job=this.build(p);p.ms=0;
     // at once when he is there already; else a little in every picture
-    if(this.nx<X1+120&&this.nz>p.z0-60&&this.nz<p.z1+60)this.work(p,1e9)}
+    if(this.nx<X1+120&&this.nz>p.z0-60&&this.nz<p.z1+60&&this.here())this.work(p,45)}
+  // is the player himself where the picture is taken? Only then the ground of the river comes in big pieces of work; the camera of the title and of the opening flight can wait for it
+  here(){const G=this.G,p=G?.started&&G.player?.pos;return!!p&&Math.hypot(p.x-this.nx,p.z-this.nz)<90}
   work(p,ms){const t=performance.now();let d=0;while(d<ms&&p.job){if(p.job.next().done)p.job=null;d=performance.now()-t}p.ms+=d;p.built=Math.round(p.ms);return d}
   get busy(){if(this.pieces.size<this.asked.size)return true;for(const p of this.pieces.values())if(p.job)return true;return false}
   leave(i){const p=this.pieces.get(i);if(!p)return;this.pieces.delete(i);p.gone=true;this.group.remove(p.group);p.bedM?.geometry.dispose();p.water?.geometry.dispose();this.big=this.big.filter(b=>!p.big.includes(b));for(const k of this.cells.keys())if(Math.floor(k/64/32)-1===i)this.cells.delete(k)
@@ -75,7 +77,7 @@ void main(){vec2 g;vec3 H;wave(u,26,g,H);vec2 sl=clamp(g*.055,-.5,.5)+.5;
     const t=new THREE.DataTexture(A,W,H,THREE.RGBAFormat,THREE.HalfFloatType),m=new THREE.DataTexture(M,WX*F,NZ*PZ*F,THREE.RedFormat);for(const x of[t,m]){x.minFilter=x.magFilter=THREE.LinearFilter;x.unpackAlignment=1;x.needsUpdate=true;this.w.R.initTexture(x)}
     this.u.rvT.value=t;this.u.rvM.value=m;this.u.rvG.value.set(1/(W*S),1/(H*S),.5/W,.5/H);this.tab={S,F,W,A,M,t,m}}
   // ---- everything that is drawn of one piece, worked out in steps
-  *build(p){const D=p.D;if(!this.tab)this.tables();const{S,W,A:T}=this.tab,H=(D.h-1)/S,half=THREE.DataUtils.toHalfFloat,r0=(p.z0-ZT)/S;
+  *build(p){const D=p.D;if(!this.u.rvN.value){yield;this.u.rvN.value=this.bake(this.w.R);yield}if(!this.tab)this.tables();const{S,W,A:T}=this.tab,H=(D.h-1)/S,half=THREE.DataUtils.toHalfFloat,r0=(p.z0-ZT)/S;
     // level and ground for the shaders. The shape of the bed under the water decides where the shore is, so both come from the same grid as the ground
     for(let j=0;j<H;j++)for(let i=0;i<W;i++){if(!i&&!(j&7))yield;const x=X0+i*S,z=p.z0+j*S,k=((r0+j)*W+i)*4,q=BASE-TILT*z,u=D.use[j*S*D.w+i*S],l=u?this.at(D.l,x,z,4,D.lw,D.z0)/200:q-9,g=u?D.g[j*S*D.w+i*S]/100:q;T[k]=half(u?Math.max(l,g-1.4)-q:-9);T[k+1]=half(g-q);T[k+2]=half(u?this.at(D.fx,x,z,2,D.fw,D.z0)/40:0);T[k+3]=half(u?this.at(D.fz,x,z,2,D.fw,D.z0)/40:0)}if(p.gone)return;
     yield*this.boulders(p);yield*this.foamMap(p);if(p.gone)return;this.send(p);yield;yield*this.bedMesh(p,S);yield;yield*this.waterMesh(p);if(!this.stoneMat){this.stones();this.reeds();this.drops()}if(p.gone){p.bedM.geometry.dispose();p.water.geometry.dispose();return}
@@ -230,7 +232,7 @@ float rh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}`)
     // the others: a few at a time
     if((this.oT=(this.oT||0)-dt)<0){this.oT=.12;this.others(G.crowd?.list,.55,.14);this.others(G.traffic?.list,.9,.8);this.others(G.life?.animals?.live,.45,.12)}}
   others(L,step,k){if(!L)return;const f=this.focus,R=this.low?28:55;for(const o of L){if(!o||o.x===undefined||o.x>X1||f&&(Math.abs(o.x-f.x)>R||Math.abs(o.z-f.z)>R))continue;const s=this.seen??=new WeakMap,l=s.get(o);if(!l){s.set(o,{x:o.x,z:o.z});continue}const m=Math.hypot(o.x-l.x,o.z-l.z);if(m<step)continue;l.x=o.x;l.z=o.z;if(m<4&&this.depth(o.x,o.z)>.04&&(o.y===undefined||o.y<this.surf(o.x,o.z)))this.splash(o.x,o.z,k)}}
-  frame(dt){const D=this.data,G=this.G;{/* seen from the air a missing piece is a hole in the valley: then a third of each picture's time goes into it, whatever the pace */let q=this.low?2.5:4;if(this.w.alt>25)q=clamp(dt*330,q*1.6,40);for(const p of this.pieces.values())if(p.job){q-=this.work(p,q);if(q<=0)break}}if(!D||!G||!this.stoneMat)return;const u=this.u,K=u.rvK.value,L=G.light,f=this.focus=G.camera?.focus||G.player.pos,cam=G.cam.position,rain=clamp(+G.weather?.rain||0,0,1);
+  frame(dt){const D=this.data,G=this.G;{/* seen from the air a missing piece is a hole in the valley: then a third of each picture's time goes into it, whatever the pace */let q=G&&!G.started?9:this.low?2.5:4;if(this.w.alt>25)q=clamp(dt*330,q*1.6,40);for(const p of this.pieces.values())if(p.job){q-=this.work(p,q);if(q<=0)break}}if(!D||!G||!this.stoneMat)return;const u=this.u,K=u.rvK.value,L=G.light,f=this.focus=G.camera?.focus||G.player.pos,cam=G.cam.position,rain=clamp(+G.weather?.rain||0,0,1);
     // the camera stays above the water
     {const y=this.level(cam.x,cam.z);if(y!==null&&cam.y<y+.16&&G.cam.position.y>y-4){cam.y=y+.16;G.cam.updateMatrixWorld()}}
     // rain fills the river slowly, and it falls again slowly

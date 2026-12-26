@@ -7,6 +7,7 @@ import {unzip} from './unzip.js';
 import {LIST} from './landmarks_list.js';
 import {sortCells} from './cells.js';
 import {pit} from './pit.js';
+import {mall} from './mall_plan.js';
 import {free} from './junction.js';
 const D='data/h/',KEEP=[[300.5,-227.5,4.5,4,1,0],[302.6,-241.6,4.5,3.4,1,0],[34.6,-501,2.6,16,1,0],[37.5,-479,3,5,1,0],[40.5,-458,2.6,18,1,0],[14,-481,12,3.4,1,0],[25,-453,3.5,15,1,0],[-238.2,-241.1,128,8,.9953,.0968],[243.3,-36.7,6,6,1,0],[-432,-184,38,32,1,0],[155.7,365.9,12,12,1,0],[105.5,84.5,7,12,1,0],[197.5,108,6,12,1,0],[127,482,5,9,1,0],[126,504,4,10,1,0],[126,553.6,6,5,1,0],[124,605,4,14,1,0],[162.5,604,4,14,1,0],[44,535,14,22,1,0],[85,527,17,17,1,0],[110,703,11,5,1,0],[72,760,18,34,1,0],[106,808,13,11,1,0],[42,775,14,45,1,0],[18,-519,7.5,37,1,0],[12,-585,7,27,1,0],[34,-551,6,18,1,0],[334,-1147,9,8,1,0],[340,-1125,8,8,1,0],[376,-944.6,14,4,1,0],[389,-955.6,4,5,1,0],[392,-1019,3,4,1,0],[-672,-460,36,9,.425,-.905]];
 // light that falls on the ground after dark: [x,z,radius,r,g,b] per place. One mesh a place, no real lights
@@ -87,7 +88,7 @@ vec3 nmL;float rgL;${RETRO}${pit?SHADE:''}`)
     this.pm||=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{k:this.u.night},polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-24,vertexShader:'attribute vec3 c;varying vec2 u;varying vec3 vc;void main(){u=uv;vc=c;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',fragmentShader:'uniform float k;varying vec2 u;varying vec3 vc;void main(){float r=length(u);gl_FragColor=vec4(vc*pow(max(0.,1.-r),1.35)*k*.2,1.);}'});
     const m=p.pool=new THREE.Mesh(g,this.pm);m.matrixAutoUpdate=false;m.renderOrder=6;this.G.scene.add(m)}
   // which layers are near enough to be drawn
-  see(force){const c=this.G.cam.position,below=pit.near(c.x,c.z)<30,street=this.G.q.low&&this.G.world.alt<14;for(const p of this.all||[])if(p.m)for(const q of p.m){if(street&&p.id==='bridge'&&p.d>380){q.visible=false;continue}if(p.id==='r3'&&!below){q.visible=false;continue}   /* the car park only from close by; phones: hidden behind the town, like the river itself */const k=q.userData.c,d=Math.hypot(k.c[0]-c.x,k.c[1]-c.y,k.c[2]-c.z);q.visible=k.l===3?d+k.r>this.R[1]*.87:d-k.r<(k.l?this.R[k.l]:this.far+80)}}
+  see(force){const c=this.G.cam.position,below=pit.near(c.x,c.z)<30,street=this.G.q.low&&this.G.world.alt<14;for(const p of this.all||[])if(p.m)for(const q of p.m){if(street&&p.id==='bridge'&&p.d>380){q.visible=false;continue}if(p.id==='r3'&&!below||p.id==='r4'&&(mall.open||c.x<427&&!below)){q.visible=false;continue}   /* the car park only from close by; phones: hidden behind the town, like the river itself */const k=q.userData.c,d=Math.hypot(k.c[0]-c.x,k.c[1]-c.y,k.c[2]-c.z);q.visible=k.l===3?d+k.r>this.R[1]*.87:d-k.r<(k.l?this.R[k.l]:this.far+80)}}
   // places where street stalls must not be put: the bridge, the island, the grounds of the landmarks. [x,z,half length,half width,direction x,z]
   keep(x,z){for(const[a,b,l,w,c,n]of KEEP){const u=x-a,v=z-b;if(Math.abs(u*c+v*n)<l&&Math.abs(v*c-u*n)<w)return true}return false}
   tick(){}

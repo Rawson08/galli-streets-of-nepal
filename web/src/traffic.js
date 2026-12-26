@@ -63,7 +63,7 @@ export class Traffic{
     else if(e.one){const k=v.spec.kind;w=k==='cycle'?4.3+l:k==='auto'?(l<.35?4.2:2)+v.jit*.5:k==='moto'?[-2.5,-1.3,.1,1.5,2.7,3.5][l*6|0]+v.jit:v.kind===2?(l<.75?1.9:-1.8):(l<.55?1.9:-1.75)+v.jit*.5}
     else{const f=Math.min(hi,e.w/2);w=v.spec.kind==='cycle'?f-.55:v.spec.kind==='moto'?f*(.42+.3*l):f*.5;const c=v.hw+.12;if(w<c)w=c}
     v.shut=0;if(v.line!==undefined)return v.line;if(a>b){if(n>1){const q=this.base(v,i,1);v.shut=1;return q}return(hi+lo)/2}return clamp(w,a,b)}
-  wish(v){if(v.pace)return v.pace;const e=this.L.g.edges[v.ed[Math.floor(v.u)&K]];return Math.min(WISH[v.spec.kind],e.ring?6.5:CAP[ROAD(e)])*v.temper}
+  wish(v){if(v.pace)return v.pace;const e=this.L.g.edges[v.ed[Math.floor(v.u)&K]];return Math.min(WISH[v.spec.kind],e.ring?6.5:CAP[ROAD(e)])*v.temper*(1-.17*(this.G.weather?.rainAt?.(v.x,v.z)||0))}
   sit(v){const b=v.spec.base/2;v.x=v.px-v.fx*b;v.z=v.pz-v.fz*b;v.c=v.fx;v.n=-v.fz;if(v.tr)this.pull(v)}
   // its trolley comes after; put somewhere else at once: straight behind
   pull(v){const t=v.tr,h=Math.atan2(v.fx,v.fz);if((v.x-t.x)**2+(v.z-t.z)**2>30)lay(t,v.x,v.z,h);follow(t,v.x,v.z,h);t.box.y=v.y;box(t,t.box)}

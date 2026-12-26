@@ -23,9 +23,11 @@ def shop(s,x,w,pic,h=2.6,dep=1.7,y=.18,**o):
         a=s.k.world(x,y,s.z);b=s.k.world(x,y,s.z+1);L.append([round(v,2) for v in a]+[round(math.atan2(b[2]-a[2],b[0]-a[0]),4),pic,round(w,2),h])
     old(s,x,w,pic,h,dep,y,**o)
 parts.Face.shop=shop
-for i,n in {'tc':'chowk','mandir':'mandir','amar':'amar','temple':'temple','hospital':'hospital','buspark':'buspark','masjid':'masjid','hat':'hat','golpark':'golpark','campus':'campus','fulbari':'fulbari','telecom':'telecom','bhupi':'bhupi'}.items():
+for i,n in {'school':'school','tc':'chowk','mandir':'mandir','amar':'amar','temple':'temple','hospital':'hospital','buspark':'buspark','masjid':'masjid','hat':'hat','golpark':'golpark','campus':'campus','fulbari':'fulbari','telecom':'telecom','bhupi':'bhupi'}.items():
     if not os.path.exists(f'{S}/{i}.json'):print('no site',i);continue
     m=importlib.import_module(n);c=len(L);k=Kit(f'{S}/{i}.json',CM if i in SECOND else C,getattr(m,'CENTRE',None));k.hide=[];k.clear=[];k.lean=i in('tc','amar','hospital','buspark')+SECOND;m.build(k);print(i,len(L)-c)
+    if i=='school':   # its heights are real ones, so the boards are not found by height: food, books, sewing .. as the boards say, the workshop has motorbike parts
+        for q,v in zip(L[c:],(0,8,1,21,0,10,18,0,22)):q[4]=v
 n=0
 for q in L:
     x,y,z,a,kind,w=q[:6];c=(x+math.sin(a)*w/2,y,z-math.cos(a)*w/2);b=min(((seg(c,p,r),t) for p,r,t in B if abs(p[1]-y)<4.2),default=(9,None))

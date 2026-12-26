@@ -1,6 +1,6 @@
 """Butwal Multiple Campus as Street View shows it from the highway and from the lane in the north (May 2024, docs/streetview_butwal.json): the peach gate with a red tile roof and royal palms beside it, the little bank counter,
 two dark red notice cloths, the low brick wall with concrete posts and rusty rails, a grass strip and a black and white kerb; inside a wide lawn under big mango trees, a low blue house, and the long pink blocks of three
-storeys with dark red frames. The corridors to the yard are from the project's notes of an owner photo of 2022 (map_data/landmarks.json: bmc). A Greater Nepal mural stands on the inner side of the wall (owner's wish)."""
+storeys with dark red frames. The corridors to the yard are from the project's notes of a photo of 2022 (map_data/landmarks.json: bmc). A Greater Nepal mural stands on the inner side of the wall (owner's wish)."""
 from parts import *
 from hat import ground
 CENTRE=(418,-1010)

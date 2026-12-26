@@ -98,3 +98,16 @@ Open yards with few trees are listed in `tools/yards.json`; the exporter and `to
 - **Paint of parked vehicles**: a sixth value in the `park` list; other parked buses get one of six paints by position.
 - **`broad`** boxes: no palms there, broad-leaved trees instead.
 - **Boards** (`src/boards.js`): shop boards, billboards, painted adverts and posters are put together in the shader from a name, a trade or product, a style and a palette; nothing is a finished picture. All words, trades, brands, products and colours are in `docs/boards.json`; after a change run `node tools/bake_boards.mjs` (writes `words.webp`, `signs.webp`, `boards.bin`, `src/boards_data.js`). Each tile owns its share of the names (`new Boards(tx,tz,part)`), which keeps equal boards more than 300 m apart, so take every new board from it and only in the tile that owns the place. Boards of real shops stay in `shopsigns.webp`; `TWICE` in `src/facades.js` lists the numbers there that only say what a shop sells, look them up again when that picture is baked anew.
+
+## The department store one can walk into
+
+At Sukkhanagar the player walks through the front doors into five floors: groceries, home and beauty, clothes and shoes, electronics with toys and a food court, and a cinema with two halls. The car park below is joined by the lift and the stairs.
+
+**What is known and what is ours.** Known from public pages: a department store with goods on about four floors and a cinema with two screens in the same building. Known only from local memory: the escalators and the lift are on the left (south) side as one faces the building. Everything else inside (the plan, the shelves, signs, goods, brand names, prices, films on the posters) is made up for this game. No picture of the real inside was used. The names on the packets (list `PK` in `tools/mall/sheet.mjs`) were looked up on the web so that none is a brand we could find for such goods in Nepal or India; look up a new one before adding it.
+
+- `src/mall_plan.js` is always loaded and small: heights of the floors, stairs, escalators, the lift shaft, `mall.height(x,z,y,top)` (the one question "how high does one stand here", also for moving steps, the cabin and the rows of the cinema), `mall.belt` (what carries one along), `mall.eye` (keeps the camera under ceilings), `mall.walls` (thin walls in place of the solid block of the map while it is open). `Mall` fetches the inside at 42 m from the doors and frees it at 75 m.
+- `public/mall.js` is its own bundle, from `src/mall.js` (building, lift, doors, what is drawn), `mall_build.js` (shapes and the one material: picture times light worked out beforehand, no real lamps), `mall_goods.js` (what stands on the floors), `mall_cine.js` (top floor), `mall_folk.js` (people, hall sound). It uses the game's copy of three.js, never its own.
+- One picture sheet: `node tools/mall/sheet.mjs` paints `public/data/mall/sheet.webp`, the half-size one for phones and `src/mall_sheet.json`.
+- The film is `public/data/title/t1_wide.mp4` to `t4_wide.mp4`, the clips of the title. Without them the screen stays a soft blue.
+- While he is deep inside, the town is not drawn (`hide`, `show` round the draw call in `main.js`).
+- Tests: `tools/mall_walk.mjs` (no browser, walks hundreds of random ways with the game's own walking code) and `tools/mall_test.mjs` (browser).

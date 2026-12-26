@@ -71,7 +71,7 @@ export class Film{
   then(fn){this.on==='open'?this.after.push(fn):fn()}
   begin(){const G=this.G,e=window.event;let seen=false;try{seen=!!localStorage.galliFilm}catch(x){}
     // a script that starts the game (tests), a page that was thrown away, or somebody who does not want movement: straight to the player
-    if(!(e&&e.isTrusted||this.force)||G.ui?.saved?.()||calm()||/[?&]film=0/.test(location.search))return this.end();
+    if(globalThis.__title||!(e&&e.isTrusted||this.force)||G.ui?.saved?.()||calm()||/[?&]film=0/.test(location.search))return this.end();
     this.open(seen&&!this.force);try{localStorage.galliFilm=1}catch(x){}}
   open(short){const G=this.G,o=title(this.tt,this.o);this.F=from(this.tt);this.end_=this.F.time;this.short=short;const T=this.F.T;this.hold=T[OPEN.findIndex(p=>p[4]==='hold')+1];this.over=this.hold+.3;this.pass=T[OPEN.findIndex(p=>p[0]===PASS[0])+1];
     this.on='open';this.t=short?this.end_-SHORT:0;this.from=short?-9:1.7;this.lookQ(this.o,this.qa);this.rate=1;this.cast=null;this.done={};document.body.classList.add('film');G.input.lock(true);if(short)this.dip();else this.dom.querySelector('h2').classList.add('on');this.tip=setTimeout(()=>this.dom.querySelector('p').classList.add('on'),900)}

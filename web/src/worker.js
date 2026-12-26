@@ -1,5 +1,5 @@
 import {facades,record} from './facades.js';import {dress} from './realshops.js';
-import {open} from './road_open.js';import {ends} from './bridge_ends.js';import {mouth} from './junction.js';import {bikes} from './cycle_shop.js';
+import {open} from './road_open.js';import {ends} from './bridge_ends.js';import {mouth} from './junction.js';import {school} from './school.js';import {ground as owned,far as ownedFar} from './shaped_ground.js';import {bikes} from './cycle_shop.js';
 import {cut,HIDE,paint} from './landmarks_cut.js';
 import {real,rebuild,on,strip} from './realhouses.js';
 const mid=V=>{let x=0,z=0;for(let i=0;i<V.length;i+=2){x+=V[i];z+=V[i+1]}return[x*2/V.length,z*2/V.length]};   // middle of a house
@@ -38,7 +38,7 @@ function clear(m,Q,ox,oz,yb){if(!m)return;const p=m.pos,o=[];for(let i=0;i<m.ix.
 async function town(url,tiles){const b=await gun(url),dv=new DataView(b.buffer);let p=0;const u8=n=>{const r=b.subarray(p,p+n);p+=n;return r},i16=n=>{const o=new Int16Array(n);for(let i=0;i<n;i++)o[i]=b[p+i]|b[p+n+i]<<8;p+=2*n;return o},grid={},out=[];
   for(const[key,yb]of tiles){const nb=dv.getUint16(p,true),nv=dv.getUint16(p+2,true),nt=dv.getUint16(p+4,true);p+=6;const cnt=u8(nb),fy=i16(nb),hh=u8(nb),fl=u8(nb),wc=u8(nb*3),sc=u8(nb*3),rc=u8(nb*3),dx=i16(nv),dz=i16(nv),fe=u8(nv),tx=i16(nt),ty=i16(nt),tz=i16(nt),tw=u8(nt),tk=u8(nt),gh=(()=>{const o=new Uint16Array(289);for(let i=0;i<289;i++)o[i]=b[p+i]|b[p+289+i]<<8;p+=578;return o})();const nd=dv.getUint16(p,true);p+=2;const D=[i16(nd),i16(nd),i16(nd)];
     const P=[],N=[],C=[],I=[],v=(x,y,z,nx,ny,nz,h,r,g,bl,l)=>{P.push(x*S,(y-yb)*S,z*S);N.push(nx*127,ny*127,nz*127,Math.max(-10,Math.min(127,h*5)));C.push(r,g,bl,l);return P.length/3-1};const G=grid[key]=new Float32Array(289);
-    for(let i=0;i<289;i++)G[i]=gh[i]/50-60;
+    for(let i=0;i<289;i++)G[i]=gh[i]/50-60;{const[a,c]=key.split('_').map(Number);ownedFar(G,a,c)}
     // ground with a skirt all round, so that no gap shows between a plain tile and a detailed one
     for(let j=0;j<17;j++)for(let i=0;i<17;i++){const k=j*17+i,a=G[j*17+Math.max(0,i-1)]-G[j*17+Math.min(16,i+1)],c=G[Math.max(0,j-1)*17+i]-G[Math.min(16,j+1)*17+i],l=Math.hypot(a,16,c);v(i*8-64,G[k],j*8-64,a/l,16/l,c/l,0,128,128,128,15)}
     for(let j=0;j<16;j++)for(let i=0;i<16;i++){const a=j*17+i;I.push(a,a+17,a+1,a+1,a+17,a+18)}
@@ -66,11 +66,13 @@ function whole(list,ox,oz,TS){let n=0,t=0;for(const m of list){n+=m.pos.length/3
   for(const m of list){const c=(m.sorted??=sortCells(m.pos,3,m.ix,64*S)).slice(),[x,z]=m.key.split('_').map(k=>(+k+.5)*128),ax=x-ox,ay=m.yb,az=z-oz,at=[ax,ay,az],P=m.pos,k=TS/S;for(let i=0,j=a*3;i<P.length;i+=3,j+=3){o.pos[j]=Math.round(P[i]*k+ax*TS);o.pos[j+1]=Math.round(P[i+1]*k+ay*TS);o.pos[j+2]=Math.round(P[i+2]*k+az*TS)}o.nor.set(m.nor,a*4);o.col.set(m.col,a*4);for(let i=0;i<m.ix.length;i++)o.ix[b+i]=m.ix[i]+a;
     for(let i=0;i<c.length;i+=ROW){c[i]+=b;for(let k=0;k<3;k++){c[i+2+k]=Math.floor((c[i+2+k]/S+at[k])*TS)-1;c[i+5+k]=Math.ceil((c[i+5+k]/S+at[k])*TS)+1}}C.push(c);o.rows[m.key]=[r,r+=c.length/ROW];a+=P.length/3;b+=m.ix.length}
   o.cells=new Float32Array(r*ROW);let k=0;for(const c of C){o.cells.set(c,k);k+=c.length}return o}
+// the ball round a mesh, as three would work it out on the page
+const ball=p=>{let a=1e9,b=1e9,c=1e9,A=-1e9,B=-1e9,C=-1e9;for(let i=0;i<p.length;i+=3){const x=p[i],y=p[i+1],z=p[i+2];if(x<a)a=x;if(x>A)A=x;if(y<b)b=y;if(y>B)B=y;if(z<c)c=z;if(z>C)C=z}const x=(a+A)/2,y=(b+B)/2,z=(c+C)/2;let r=0;for(let i=0;i<p.length;i+=3){const d=(p[i]-x)**2+(p[i+1]-y)**2+(p[i+2]-z)**2;if(d>r)r=d}return[x,y,z,Math.sqrt(r)]};
 onmessage=async e=>{const m=e.data;
   if(m.cfg){cfg=m.cfg;rivers=m.river;return}
   if('bed'in m){const D=await river(m.bed*4);postMessage({river:D,i:m.bed});return}
   if(m.hide){hide=m.hide;TC=new Map;return}
-  if(m.town){try{const r=await townRound(m),t=r.town;postMessage(r,[t.pos.buffer,t.nor.buffer,t.col.buffer,t.ix.buffer,t.cells.buffer])}catch(err){postMessage({townError:String(err)})}return}
+  if(m.town){try{const r=await townRound(m),t=r.town;t.ball=ball(t.pos);postMessage(r,[t.pos.buffer,t.nor.buffer,t.col.buffer,t.ix.buffer,t.cells.buffer])}catch(err){postMessage({townError:String(err)})}return}
   try{const b=await gun(m.url),t0=performance.now(),dv=new DataView(b.buffer);let o=0;const sec=()=>{const n=dv.getUint32(o,true),p=o+4;o=p+n+((4-n%4)%4);return[p,n]};const out={key:m.key};
     for(const k of['ground','build','detail','signs']){const[p,n]=sec();out[k]=mesh(b,dv,p,n)}
     {const[a,c]=m.key.split('_').map(Number);strip(out.build,(a+.5)*128,(c+.5)*128)}
@@ -79,12 +81,12 @@ onmessage=async e=>{const m=e.data;
     {const st=n,pos=new Int16Array(n*3);for(let c=0;c<3;c++)for(let i=0;i<n;i++)pos[i*3+c]=b[p+c*2*st+i]|b[p+(c*2+1)*st+i]<<8;p+=6*n;inst.pos=pos;const y=new Uint16Array(n);for(let i=0;i<n;i++)y[i]=b[p+i]|b[p+n+i]<<8;p+=2*n;inst.yaw=y;inst.scale=b.slice(p,p+n)}
     out.inst=inst;[p]=sec();const M=129*129,H=new Uint16Array(M);{let r=0;for(let j=0;j<129;j++){let v=0;for(let i=0;i<129;i++){const q=j*129+i,d=(b[p+q]|b[p+M+q]<<8)<<16>>16;if(i==0){r=(r+d)&65535;v=r}else v=(v+d)&65535;H[q]=v}}}out.height=H;out.paved=b.slice(p+2*M,p+2*M+2048);p+=2*M+2048;if(b[p]){p+=4;const U=new Uint16Array(M);for(let j=0;j<129;j++){let v=0;for(let i=0;i<129;i++){const q=j*129+i;v=(v+(b[p+q]|b[p+M+q]<<8))&65535;U[q]=v}}out.under=U}
     {const[a,c]=m.key.split('_').map(Number),RD=await river(c);if(RD){relevel(H,out.under??=RD.decks.some(d=>Math.floor(d[1]/128)===c)?new Uint16Array(M):undefined,out.paved,RD,a,c,m.yb);if(out.ground)cutRiver(out.ground,RD,(a+.5)*128,(c+.5)*128,1e9,m.yb,H,out.under)}}
-    {const[a,c]=m.key.split('_').map(Number);openPit(out.ground,(a+.5)*128,(c+.5)*128)}   /* the ramp of the car park */
+    {const[a,c]=m.key.split('_').map(Number);owned(out,H,a,c);openPit(out.ground,(a+.5)*128,(c+.5)*128)}   /* the ramp of the car park */
     [p]=sec();const np=dv.getUint32(p,true);p+=4;out.polys=[];for(let i=0;i<np;i++){const c=dv.getUint32(p,true),y=dv.getFloat32(p+4,true),h=dv.getFloat32(p+8,true);p+=12;const v=new Float32Array(c*2);for(let j=0;j<c*2;j++)v[j]=dv.getFloat32(p+j*4,true);p+=c*8;out.polys.push({y,h,v})}
     const homes=[];{let[p]=sec(),nh=dv.getUint32(p,true);p+=4;const[a,b2]=m.key.split('_').map(Number),cx=(a+.5)*128,cz=(b2+.5)*128;for(let i=0;i<nh;i++){const r=record(b,dv,p);p=r.p;const q=out.polys[r.k];q.home=1;if(hide.length&&hide.some(h=>within(q.v,h[0],h[1])))continue;{const[mx,mz]=mid(q.v);r.rec.front=paint(mx,mz,r.rec.front);r.rec.side=paint(mx,mz,r.rec.side);rebuild(q,r.rec,inst,cx,cz,m.yb)}homes.push({V:Float64Array.from(q.v,(t,i)=>t-(i&1?cz:cx)),y:q.y-m.yb,h:q.h,rec:r.rec})}}
     if(hide.length){const Q=out.polys.filter(q=>q.h>=1.5&&hide.some(h=>within(q.v,h[0],h[1])));if(Q.length){out.polys=out.polys.filter(q=>!Q.includes(q));const[a,b]=m.key.split('_').map(Number),ox=(a+.5)*128,oz=(b+.5)*128,yb=m.yb;for(const q of Q){q.v=grown(q.v,1.1);const X=q.v.filter((_,i)=>!(i&1)),Z=q.v.filter((_,i)=>i&1);q.x0=Math.min(...X);q.x1=Math.max(...X);q.z0=Math.min(...Z);q.z1=Math.max(...Z)}for(const k of['build','detail','signs'])clear(out[k],Q,ox,oz,yb);
         const keep=[];for(let i=0;i<n;i++){const x=inst.pos[i*3]/S+ox,z=inst.pos[i*3+2]/S+oz;if(inst.kind[i]>=cfg.obj0||!Q.some(q=>within(q.v,x,z)))keep.push(i)}inst.n=keep.length;for(const k of['kind','yaw','scale'])inst[k]=inst[k].constructor.from(keep,i=>inst[k][i]);inst.pos=Int16Array.from({length:keep.length*3},(_,j)=>inst.pos[keep[j/3|0]*3+j%3])}}
-    cut(out,m.key,m.yb);mouth(out,m.key,m.yb);open(out,m.key,m.yb);ends(out,m.key,m.yb);bikes(out,m.key,m.yb);{const[a,b]=m.key.split('_').map(Number);dress(homes,(a+.5)*128,(b+.5)*128)}   // real shops from Street View
+    cut(out,m.key,m.yb);mouth(out,m.key,m.yb);school(out,m.key,m.yb);open(out,m.key,m.yb);ends(out,m.key,m.yb);bikes(out,m.key,m.yb);{const[a,b]=m.key.split('_').map(Number);dress(homes,(a+.5)*128,(b+.5)*128)}   // real shops from Street View
     const ob=[];for(let i=0;i<inst.n;i++)if(inst.kind[i]>=cfg.obj0)ob.push(inst.kind[i]-cfg.obj0,inst.pos[i*3]/S,inst.pos[i*3+1]/S,inst.pos[i*3+2]/S,inst.yaw[i]/65536*6.283185,inst.scale[i]/100);out.objects=new Float32Array(ob);
     // a strip of road that a fault in the map laid across the river bed
     if(m.key==='-3_-2'||m.key==='-2_-2')for(const k of['build','detail'])clear(out[k],[{x0:-352,x1:-238,z0:-212,z1:-184,y:0,v:[-352,-212,-238,-212,-238,-184,-352,-184]}],m.key[1]==='3'?-320:-192,-192,m.yb);
@@ -93,6 +95,6 @@ onmessage=async e=>{const m=e.data;
     out.solidFrom=out.ground?out.ground.ix.length:0;out.base=join([out.ground,out.build,f.base]);out.near=out.detail;delete out.ground;delete out.build;delete out.detail;
     // squares and wall directions, so that the game can leave out what cannot be seen (cells.js). Not for out.near: life.js takes pieces out of it
     for(const[k,size,g]of[['base',32,out.solidFrom],['open',32,0],['fine',16,0],['stain',16,0],['cut',16,0]])if(out[k])out[k].cells=sortCells(out[k].pos,3,out[k].ix,size*S,g,k!=='cut');
-    const tr=new Set();for(const k in out){const v=out[k];if(v&&v.pos)for(const a of[v.pos,v.nor,v.col,v.uv,v.ix,v.kind,v.trim,v.cells])a&&tr.add(a.buffer)}out.ms=performance.now()-t0;postMessage(out,[...tr]);b.buffer.transfer?.(0);
+    const tr=new Set();for(const k in out){const v=out[k];if(v&&v.pos&&k!=='inst')v.ball=ball(v.pos);if(v&&v.pos)for(const a of[v.pos,v.nor,v.col,v.uv,v.ix,v.kind,v.trim,v.cells])a&&tr.add(a.buffer)}out.ms=performance.now()-t0;postMessage(out,[...tr]);b.buffer.transfer?.(0);
   }catch(err){postMessage({key:m.key,error:String(err)})}
 };

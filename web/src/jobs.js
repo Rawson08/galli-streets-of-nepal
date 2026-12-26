@@ -45,6 +45,8 @@ export class Jobs{
   chase(){const c=this.G.camera;if(c.mode==='free'){if(typeof this.G.ui?.free==='function')this.G.ui.free(false);else c.free?.(false)}}
   // sit on something that fits: keep what the player has if it is one of kinds
   ride(kinds,type,force){const p=this.G.player,k=this.kind();if(!force&&kinds.includes(k))return true;this.chase();
+    // a job taken inside the store starts on the road before its doors, never between the shelves
+    if(this.G.mall?.plan.in(p.pos.x,p.pos.y+.3,p.pos.z))p.place(434,895.9,1.57);
     try{if(typeof p.enter==='function'){return p.enter(type)&&(kinds.includes(this.kind())||force)}else if(type==='bike'||type==='scooter'){if(this.G.ui)this.G.ui.ride=type;p.setMode(type);p.v=0;return true}}catch(e){console.warn('enter',type,e)}
     if(this.kind()==='walk'){p.setMode('scooter');if(this.G.ui)this.G.ui.ride='scooter'}return kinds.includes(this.kind())}
   // put the player somewhere far away: dark for a moment while the streets there load

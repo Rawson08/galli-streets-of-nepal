@@ -1,7 +1,12 @@
 // All lengths in metres. Rain is a moving volume. Only the beads on the lens follow the screen.
 import {pit} from './pit.js';
+import {mall} from './mall_plan.js';
 import {isBoard,tint} from './boards.js';
 import * as T from 'three';
+import {Showers,N as GRID} from './showers.js';
+import {Curtain} from './curtain.js';
+import {Mist} from './mist.js';
+import {Covers} from './covers.js';
 
 const smooth=x=>x*x*(3-2*x);
 const random=(a,b)=>a+Math.random()*(b-a);
@@ -12,6 +17,16 @@ uniform vec3 overcast;
 uniform vec2 gust;
 uniform float bolt;
 `;
+// How wet the ground is there (a window of 16 x 16 squares of the wet map), and how much a cloud shades it. Per corner, so it needs no picture
+const local=`
+uniform vec4 wetG[64],wetO,cells[4];varying vec2 vWx;
+float wetC(ivec2 c){c=min(c,ivec2(15));int i=c.y*16+c.x;return wetG[i>>2][i&3];}
+vec2 wetAt(vec2 p){
+  vec2 g=clamp((p-wetO.xy)*wetO.z,0.,15.),f=floor(g);ivec2 c=ivec2(f);f=g-f;
+  float w=mix(mix(wetC(c),wetC(c+ivec2(1,0)),f.x),mix(wetC(c+ivec2(0,1)),wetC(c+ivec2(1,1)),f.x),f.y),s=0.;
+  for(int i=0;i<4;i++){if(cells[i].w<=0.)continue;float d=length((p-cells[i].xy)/cells[i].z);s=max(s,cells[i].w*(1.-smoothstep(.6,1.9,d)));}
+  return vec2(w,s);
+}`;
 
 // Look through two layers of wind-driven cloud. The low edge uses the exact town haze.
 const clouds=`
@@ -30,20 +45,21 @@ if(wx.z>0.){
 // Inserted in the asphalt branch, before the world's normal, roughness and lighting code.
 // td = signed distance from the shoulder. Water gathers in ruts and at low edges.
 const road=`
-if(wx.x>0.){
+if(vWx.x>0.){
   vec2 pt=vP.xz;
   vec4 r=texture(squall,pt*vec2(.003,.004));
   float basin=.57*r.r+.29*texture(squall,pt*.013).g+.14*texture(squall,pt*.041).r;
   basin+=.16*wet+.10*(nm.z-.7)-.17*fine+.11*smoothstep(-3.5,0.,td);
-  float pool=smoothstep(.852,.98,basin+wx.x*.29)*(1.-smoothstep(.10,.28,length(wn.xz)));
-  float film=wx.x*(.48+.20*r.b+.32*pool);
-  base*=1.-film*.68;
+  float wt=smoothstep(.12,.70,vWx.x+(vn(pt*.045)*.6+vn(pt*.16)*.4-.5)*.8*(1.-abs(2.*vWx.x-1.)))*max(vWx.x,.72);
+  float pool=smoothstep(.83,1.01,basin+wt*.29)*(1.-smoothstep(.10,.28,length(wn.xz)));
+  float film=wt*(.62+.14*r.b+.24*pool);
+  base*=1.-film*.74;
   wet=mix(wet,1.,film);
   nm.z=mix(nm.z,.38,film);
 
   vec3 eye=cameraPosition-vP;
   float grazing=1.-clamp(eye.y/max(vd,.01),0.,1.);
-  float shine=.075+.52*pow(grazing,4.)+pool*.195;
+  float shine=.075+.62*pow(grazing,4.)+pool*.195;
   vec2 grain=texture(squall,pt*.148).gb-.5;
   vec2 bend=(nm.xy-.5)*(1.37-.98*pool)+(r.gb-.5)*.13+grain*(.26-.16*pool);
   float wave=0.;
@@ -63,6 +79,7 @@ if(wx.x>0.){
   vec2 cloudUV=-eye.xz*.009/max(.1,eye.y+.085*vd)-wx.w*vec2(.00076,.00028);
   float cloud=texture(squall,cloudUV+bend*.004).r;
   vec3 sky=overcast*(.44+.34*r.b+.51*cloud)+vec3(.64,.8,1.)*bolt;
+  sky=mix(sky,fogColor,.55*smoothstep(.70,.985,grazing));   // far down the street the wet tarmac shows the bright sky over the horizon
   // mirror
   fx+=film*(sky*shine*(.5+.5*ao)+streak*(.22+.56*pool)*(.8+.76*grain.x)+wave*(.012+.096*pool)*vec3(.6,.8,1.));
 }`;
@@ -194,8 +211,11 @@ export class Weather {
   constructor(G,lamps){
     this.G=G;this.lamps=lamps;
     this.mode='clear';this.rain=this.wet=this.storm=this.cover=0;
-    this.age=8;this.next=random(150,360);this.auto=false;
-    this.clock=0;this.power=0;this.strike=Infinity;this.flashAge=10;this.delay=Infinity;
+    this.age=8;this.next=Infinity;
+    // auto: the weather changes by itself, from place to place. Else somebody chose it, and it is the same everywhere
+    this.auto=true;this.part=1;this.hand={rain:0,wet:0,storm:0};this.here={rain:0,wet:0,storm:0,cover:0,gale:0};this.cells=new Showers(G.world.bounds);
+    this.murk=this.gale=this.fresh=this.near=0;this.at=[0,0];this.calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    this.clock=0;this.power=0;this.strike=Infinity;this.stroke=this.flash=0;this.flashAge=10;this.delay=Infinity;
     this.previous=new T.Vector3();this.velocity=new T.Vector3();
     this.fogColor=new T.Color();this.shelter=1;this.probe=0;this.open=1;this.hits=this.cursor=0;
     const w=G.world,L=G.light;
@@ -208,12 +228,16 @@ export class Weather {
       signs:w.signMap,night:w.U.night,altitude:{value:1},dark:{value:0},
       shelter:{value:1},aspect:{value:1},motion:{value:new T.Vector3()}
     };
+    u.wetG={value:new Float32Array(256)};u.wetO={value:new T.Vector4(0,0,1/this.cells.sx,0)};u.cells={value:[0,1,2,3].map(()=>new T.Vector4(0,0,1,0))};
+    this.vert=local;
     if(!G.q.low)this.mirror=new StreetView(G,u);
     Object.assign(w.U,u);
     const sky=L.sky.material;
     Object.assign(sky.uniforms,u);
     sky.fragmentShader=uniformsGLSL+sky.fragmentShader.replace('gl_FragColor=vec4(c,1.);',clouds+'gl_FragColor=vec4(c,1.);');
     this.daylight();
+    {const P=new URLSearchParams(location.search),m=P.get('weather')||(P.has('storm')?'storm':P.has('rain')?'rain':'');if(m)this.choose(m);else if(this.G.settings)this.choose(this.G.settings.weather);
+      this.asked=!!m;G.on('settings',(k,v)=>{if(!k&&!this.asked)this.choose(v?.weather);else if(k==='weather'){this.asked=false;this.choose(v)}})}
   }
 
   // Capture each freshly computed time of day before weather touches it. Never feed
@@ -228,24 +252,31 @@ export class Weather {
   }
 
   light(){
-    const {light:l,scene}=this.G,b=this.base,u=this.u,c=this.cover,f=u.bolt.value;
+    const {light:l,scene}=this.G,b=this.base,u=this.u,c=this.cover,m=this.murk,f=u.bolt.value;
     const tint=u.overcast.value;
     l.sun.intensity=b.sun*(1-smooth(Math.min(1,c*1.21)));
     l.sun.shadow.intensity=l.town.shadow.intensity=1-.90*c;
     l.u.sc.value.copy(b.sc).multiplyScalar(1-smooth(Math.min(1,c*1.55)));
     l.glow.copy(b.glow).multiplyScalar(1-c);
-    l.haze.copy(b.haze).lerp(tint,c).addScalar(f*.32);
+    l.haze.copy(b.haze).lerp(tint,m);l.haze.r+=f*.07;l.haze.g+=f*.085;l.haze.b+=f*.12;
     // Direct-to-canvas Three sends fog as sRGB, but the shared haze shader
     // blends before tone mapping. Ease this correction out with the storm.
-    if(this.G.tier!=='high'&&c>0)
-      scene.fog.color=this.fogColor.copy(l.haze).convertSRGBToLinear().lerp(l.haze,1-c);
+    if(this.G.tier!=='high'&&m>0)
+      scene.fog.color=this.fogColor.copy(l.haze).convertSRGBToLinear().lerp(l.haze,1-m);
     else scene.fog.color=l.haze;
-    scene.fog.far=b.far+(255-b.far)*c;
+    scene.fog.far=b.far*(1+.35*this.fresh)+(255-b.far)*m;
     scene.environmentIntensity=(l.env1??b.env)*(1-.56*c);
-    l.hemi.intensity=(l.hi1??b.hemi)*(1+c*(.35+.63*u.dark.value))+f*7;
+    l.hemi.intensity=(l.hi1??b.hemi)*(1+c*(.35+.63*u.dark.value))+f*1.9;
     l.hemi.color.copy(b.sky).lerp(tint,c*(.69-.39*u.dark.value));
+    if(f>.01){const k=Math.min(1,f*2);l.hemi.color.r+=(.66-l.hemi.color.r)*k;l.hemi.color.g+=(.78-l.hemi.color.g)*k;l.hemi.color.b+=(1-l.hemi.color.b)*k}   // lightning is cold light
     l.hemi.groundColor.copy(b.ground).lerp(tint,c*.38);
   }
+
+  // the shade of a cloud on what stands far away. at = where, in the vertex shader
+  shade(s,at){s.uniforms.cells=this.u.cells;s.uniforms.wx=this.u.wx;
+    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform vec4 cells[4],wx;varying float vCs;').replace('#include <project_vertex>',`#include <project_vertex>
+{float m=0.;for(int i=0;i<4;i++)if(cells[i].w>0.)m=max(m,cells[i].w*(1.-smoothstep(.6,1.9,length((${at}-cells[i].xy)/cells[i].z))));vCs=.62*max(0.,m-wx.z);}`);
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float vCs;').replace('#include <opaque_fragment>','outgoingLight*=1.-vCs;\n#include <opaque_fragment>')}
 
   wind(m){
     if(m.userData.sway)return;
@@ -291,10 +322,12 @@ export class Weather {
     this.streaks.renderOrder=8;this.spray.renderOrder=8;this.lens.renderOrder=9;
     group.add(this.streaks,this.spray,this.lens);
     group.visible=false;
-    await world.warm(this.mirror?[group,map,this.mirror.scene]:[group,map]);
+    this.far=new Curtain(q.low,u,this.G.light);
+    this.mist=new Mist(this.G,u);this.covers=new Covers(this.G);const more=[this.far.mesh,this.mist.mesh,this.covers.mesh];
+    await world.warm(this.mirror?[group,map,...more,this.mirror.scene]:[group,map,...more]);
     R.initTexture(t);
     this.project(); // warm the offscreen target and its linear output variant too
-    scene.add(group);
+    scene.add(group,...more);
     this.ready=true;
   }
 
@@ -332,62 +365,128 @@ export class Weather {
     }finally{R.setRenderTarget(old)}
   }
 
+  // by hand (menu, jobs, tests): the same everywhere, until somebody lets it go again
   set(mode){
     if(mode!=='rain'&&mode!=='storm'&&mode!=='clear')throw new RangeError('Unknown weather '+mode);
-    this.auto=false;
-    if(mode===this.mode)return;
-    this.mode=mode;this.age=0;
-    this.fromRain=this.rain;this.fromWet=this.wet;this.fromStorm=this.storm;
-    this.next=random(150,360);
+    // clear, asked for by a job, ends by itself after a while; the choice in Settings stays
+    this.next=mode==='clear'&&this.G.settings?.weather===true?random(150,360):Infinity;
+    if(!this.auto&&mode===this.mode)return;
+    const was=this.mode;
+    this.auto=false;this.mode=mode;this.age=0;this.fromPart=this.part;
+    const h=this.hand;this.fromRain=h.rain;this.fromWet=h.wet;this.fromStorm=h.storm;
     this.strike=mode==='storm'?random(8.6,12):Infinity;
-    this.G.emit('weather',mode);
+    if(was!==mode)this.G.emit('weather',mode);
   }
+  // back to weather that changes by itself
+  free(){
+    if(this.auto)return;
+    this.auto=true;this.next=Infinity;this.age=0;this.fromPart=this.part;this.strike=Infinity;
+    const h=this.hand;this.fromRain=h.rain;this.fromWet=h.wet;this.fromStorm=h.storm;
+  }
+  // the setting: true or 'auto', false or 'clear', 'rain', 'storm'
+  choose(v){if(v===false)v='clear';if(v==='clear'||v==='rain'||v==='storm'){this.set(v);this.next=Infinity}else this.free()}
+  // how hard it rains at a place, 0..1
+  rainAt(x,z){const r=this.hand.rain;return this.part>0?Math.max(r,this.part*this.cells.rain(x,z)):r}
 
   tick(dt){
-    const G=this.G;
-    if(G.started){
-      if(this.auto&&(G.settings?.weather===false||(this.next-=dt)<=0))this.set('clear');
-      else if(!this.auto&&this.mode==='clear'&&G.settings?.weather!==false&&(this.next-=dt)<=0){
-        this.set('rain');this.auto=true;this.next=random(26,52);
-      }
-    }
+    const G=this.G,h=this.hand,e=this.here,p=G.camera?.focus||G.player?.pos,S=this.cells;
+    if(this.auto&&G.settings?.weather===false)this.choose(false);
+    if(G.started&&!this.auto&&(this.next-=dt)<=0)this.free();
     this.clock+=dt;
-    if(this.age<8){
+    const fading=this.age<8;
+    if(fading){
       this.age=this.age+dt>8-1e-9?8:this.age+dt;
-      const t=smooth(this.age/8),storm=this.mode==='storm',rain=this.mode==='rain';
-      this.storm=this.fromStorm*(1-t)+(storm?t:0);
-      this.rain=this.fromRain*(1-t)+(storm?1:rain?.56:0)*t;
-      this.wet=this.fromWet*(1-t)+(storm?1:rain?.81:0)*t;
-      this.cover=this.wet;
+      const t=smooth(this.age/8),storm=!this.auto&&this.mode==='storm',rain=!this.auto&&this.mode==='rain';
+      h.storm=this.fromStorm*(1-t)+(storm?t:0);
+      h.rain=this.fromRain*(1-t)+(storm?1:rain?.56:0)*t;
+      h.wet=this.fromWet*(1-t)+(storm?1:rain?.81:0)*t;
+      this.part=this.fromPart*(1-t)+(this.auto?t:0);
     }
-    if((this.strike-=dt)<=0){
-      this.strike=random(12,29);
-      this.flashAge=0;
-      this.distance=random(310,1560);this.delay=this.distance/343;
-      this.power=1.15-this.distance*.00045;
-      G.emit('lightning',this.distance);
+    // the cells go on while the title is showing or somebody holds the weather, but nobody is rained on then
+    let busy=fading||this.busy;
+    if(this.part>0&&p&&G.started){
+      S.step(dt,p.x,p.z,G.light.time);
+      if(S.cells.length||S.damp||busy){
+        // after a jump to another place the sky changes in a second or two, not at once
+        const k=1-Math.exp(-dt*1.6),x=p.x,z=p.z,P=this.part;
+        for(const[n,v]of[['rain',S.rain(x,z)],['cover',S.cover(x,z)],['storm',S.storm(x,z)],['gale',S.gale(x,z)],['wet',S.wet(x,z)]]){e[n]+=(v*P-e[n])*k;if(v===0&&e[n]<.002)e[n]=0}
+        busy=true;
+      }
+    }else if(!this.part&&this.busy)for(const n in e)e[n]=0;
+    if(busy){
+      this.storm=Math.max(h.storm,e.storm);this.rain=Math.max(h.rain,e.rain);this.wet=Math.max(h.wet,e.wet);
+      this.cover=Math.max(h.wet,e.cover);this.murk=Math.max(h.wet,Math.min(1,e.rain*.95));this.gale=e.gale;
+      if(this.auto){const m=this.rain>(this.mode==='clear'?.12:.05)?this.storm>(this.mode==='storm'?.3:.45)?'storm':'rain':'clear';
+        if(m!==this.mode&&!fading){if(this.mode==='storm')this.wasStorm=true;this.mode=m;G.emit('weather',m);if(m==='clear'&&this.wasStorm){this.wasStorm=false;this.fresh=1}}}
+      this.busy=!!(S.cells.length&&this.part||S.damp&&this.part||this.rain||this.wet||this.cover||this.gale||fading);
     }
+    if(this.fresh)this.fresh=Math.max(0,this.fresh-dt/240);
+    this.sparks(dt,p);
     if((this.delay-=dt)<=0){
       this.delay=Infinity;
       G.emit('thunder',this.distance);
     }
     this.flashAge+=dt;
+    if(this.cut&&(this.cut.t-=dt)<0){this.cut=null;this.lamps.last[0]=1e9}
+    if(this.gale>.25&&this.rain<.35)this.blow(dt,p);
+  }
+
+  // lightning at a real place; never close to somebody, never two within some seconds
+  sparks(dt,p){
+    let c=null;if(this.part>.5&&!this.hand.storm){for(const q of this.cells.cells)if(q.storm&&q.e>.35&&(!c||q.e>c.e))c=q;if(!c)this.strike=Infinity;else if(this.strike===Infinity)this.strike=random(2,7)}
+    if((this.strike-=dt)>0)return;
+    this.flashAge=0;let x=0,z=0;const y=p||this.G.cam.position;
+    if(c){this.strike=random(7,20);for(let i=0;i<9;i++){const a=random(0,6.283),d=Math.sqrt(Math.random())*c.r*.85;x=c.x+Math.cos(a)*d;z=c.z+Math.sin(a)*d;if((x-y.x)**2+(z-y.z)**2>32400)break}
+      const dx=x-y.x,dz=z-y.z,d=Math.hypot(dx,dz)||1;if(d<180){x=y.x+dx/d*180;z=y.z+dz/d*180}this.distance=Math.max(180,d);
+      this.power=1.1/(1+(this.distance/900)**2)}
+    else{this.strike=random(12,29);this.distance=random(310,1560);const a=random(0,6.283);x=y.x+Math.cos(a)*this.distance;z=y.z+Math.sin(a)*this.distance;this.power=1.15-this.distance*.00045}
+    this.at[0]=x;this.at[1]=z;this.delay=this.distance/343;this.boltSeed=Math.random()*100;
+    // sometimes the current fails in the part of town it hit: the street lamps there go out for a while
+    if(c&&!this.cut&&this.distance<800&&this.G.light.night>.3&&Math.random()<.3){this.cut={x,z,r:random(180,300),t:random(25,70)};this.lamps.last[0]=1e9}
+    this.G.emit('lightning',this.distance);
+  }
+
+  // the wind before a storm takes dust and leaves along
+  blow(dt,p){
+    if((this.blowT=(this.blowT||0)-dt)>0||!p)return;this.blowT=(this.G.q.low?.16:.08)/this.gale;
+    const a=random(0,6.283),r=random(3,20),x=p.x+Math.cos(a)*r,z=p.z+Math.sin(a)*r,y=this.G.world.height(x,z);
+    if(y!==null&&y!==undefined&&Math.abs(y-p.y)<4)this.G.life?.puff?.(x,y+random(.1,1.6),z,Math.random()<.45?'leaf':'dust',1);
+  }
+
+  // the window of the wet map round the player, for the ground shader
+  ground(){
+    const S=this.cells,g=this.u.wetG.value,P=this.part,f=this.G.camera.focus,b=S.b,M=S.map;
+    const i0=Math.max(0,Math.min(GRID-16,Math.round((f.x-b.x0)/S.sx)-8)),j0=Math.max(0,Math.min(GRID-16,Math.round((f.z-b.z0)/S.sz)-8));
+    this.u.wetO.value.set(b.x0+(i0+.5)*S.sx,b.z0+(j0+.5)*S.sz,1/S.sx,0);
+    // what somebody chose lies over it everywhere
+    const all=Math.max(this.hand.wet,this.wet>this.here.wet?this.wet:0);let top=0;
+    for(let j=0;j<16;j++)for(let i=0;i<16;i++){const w=Math.max(all,P?P*M[(j0+j)*GRID+i0+i]:0);g[j*16+i]=w;if(w>top)top=w}
+    this.near=top;
+    const C=this.u.cells.value;for(let i=0;i<4;i++){const c=S.cells[i];if(c&&P)C[i].set(c.x,c.z,c.r,P*c.c*(c.storm?1:.8));else C[i].w=0}
   }
 
   frame(dt){
-    if(!this.ready||(!this.wet&&!this.group.visible))return;
+    if(this.ready){this.mist.frame(dt,this.G.cam.position);this.covers.frame(dt,this.G.cam.position)}
+    if(!this.ready||!this.busy&&!this.wet&&!this.shown&&!this.fresh)return;
+    this.shown=this.busy||this.wet>0||this.fresh>0;
     const {cam,world:w,player, camera}=this.G,p=cam.position,u=this.u;
     const age=this.flashAge;
-    u.bolt.value=age<1.6?this.storm*this.power*(Math.exp(-age*15)+(age>.16?.74*Math.exp(-8*(age-.16)):0)):0;
+    // two flashes and no more; one soft one for those who asked for less motion
+    const pulse=this.flash=age<1.6?this.calm?.5*Math.exp(-age*4):Math.exp(-age*15)+(age>.2?.74*Math.exp(-8*(age-.2)):0):0;
+    // the bolt itself flickers: three strokes down the same way, the town is lit by the first and the last
+    this.stroke=age<.7?this.calm?Math.exp(-age*6):Math.exp(-age*26)+(age>.09?.7*Math.exp(-26*(age-.09)):0)+(age>.2?.9*Math.exp(-9*(age-.2)):0):0;
+    u.bolt.value=pulse*this.power*(this.hand.storm||(this.part?this.calm?.35:1:0))||0;
     u.wx.value.set(this.wet,this.rain,this.cover,this.clock);
     this.light();
-    this.group.visible=this.wet>0;
-    if(!this.wet)return;
+    this.ground();
+    this.far.frame(this,cam.position);
+    this.group.visible=this.rain>.002&&!mall.in(p.x,p.y,p.z);
+    if(!this.rain&&!this.near)return;
 
     if((this.probe-=dt)<=0){
       this.probe=.16;
       const at=camera.focus;
-      this.open=((w.height(p.x,p.z)??-Infinity)>p.y+.55||(w.height(at.x,at.z)??-Infinity)>at.y+1.6||w.inside(p.x,p.y,p.z) || pit.in(p.x,p.y,p.z)) ? .08 : 1;
+      this.open=((w.height(p.x,p.z)??-Infinity)>p.y+.55||(w.height(at.x,at.z)??-Infinity)>at.y+1.6||w.inside(p.x,p.y,p.z) || pit.in(p.x,p.y,p.z) || mall.in(p.x,p.y,p.z)) ? .08 : 1;
     }
     this.shelter+=(this.open-this.shelter)*Math.min(1,dt*9);
     this.velocity.subVectors(p,this.previous);
