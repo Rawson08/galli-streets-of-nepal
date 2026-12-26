@@ -130,6 +130,10 @@ export const PROPS={cyclefix:CYCLEFIX,
  post2:[1,null,b=>{for(const x of[-1.9,1.9])b.tube([x,-.2,-.06],[x,4.9,-.06],.07,{col:0x6b7076,rough:.5},6);b.quad([2.3,2.8,-.05],[-2.3,2.8,-.05],[-2.3,5.1,-.05],[2.3,5.1,-.05],{col:0x7b7e82})}],
  flagpole:[1,null,b=>{b.tube([0,0,0],[0,3.4,0],.025,{col:0xb9a77c},4);b.quad([0,2.55,0],[.75,2.85,.05],[.02,3.38,0],[0,3.38,0],{col:0xffffff,tint:1,kind:CLOTH,rough:.9},undefined,[0,.8,0,0])}],
  roofline:[1,null,b=>{for(const x of[-2.2,2.2])b.tube([x,0,0],[x,1.75,0],.02,DARK,4);b.tube([-2.2,1.7,0],[2.2,1.7,0],.006,DARK,3);for(let i=0;i<7;i++){const h=.8+(i%3)*.2;b.card(-1.85+i*.62,1.68-h,0,.5,h,'cloth'+(i*3+1)%8,{kind:CLOTH,rough:.95},undefined,[.5,.5,0,0])}}],
+ // empty plots: a low wall left half built, washing on a line between bamboos, three stumps with a bat against them
+ lowwall:[1,[1.6,.13],b=>{for(let r=0;r<6;r++){const n=5-(r>2?r-2:0);for(let i=0;i<n;i++)b.box(-1.6+i*.64+(r%2)*.05,r*.115,-.115,.625,.103,.23,{col:[0x5e3a2e,0x6b4435,0x744f3f,0x553429][(i*3+r*5)%4],rough:.95},null,'fklrt')}b.box(-1.58,0,-.1,3.1,.33,.2,{col:0x8a8378,rough:1},null,'fk')}],
+ dryline:[1,null,b=>{for(const x of[-1.9,1.9])b.tube([x,0,0],[x*.985,1.95,0],.024,{col:0xb9a77c,rough:.8},4);b.tube([-1.9,1.86,0],[1.9,1.86,0],.008,STEEL,3);for(let i=0;i<6;i++){if(i===3)continue;const h=.62+(i*5%3)*.16;b.card(-1.4+i*.56,1.86-h,.01,.5,h,'cloth'+(i*5+1)%8,{kind:CLOTH,rough:.95},[0,1,.15,1],[.18,.18,0,0])}}],
+ stumps:[0,null,b=>{for(const x of[-.11,0,.11])b.tube([x,0,0],[x,.71,0],.018,{col:0xc9a468,rough:.7},4);b.box(-.11,.71,-.012,.22,.02,.024,{col:0xc9a468,rough:.7});b.box(.2,.02,.02,.1,.52,.035,{col:0xd8bc85,rough:.6});b.tube([.25,.54,.037],[.25,.84,.037],.016,{col:0x2b2b2e,rough:.8},4)}],
  raildry:[0,null,b=>{for(let i=0;i<4;i++){const h=.62+(i%2)*.2;b.card(.35+i*.55,1.0-h,.93,.46,h,'cloth'+(i*5+1)%8,{kind:CLOTH,rough:.95},[0,1,.15,1],[.2,.2,0,0])}}],
  railpots:[0,null,b=>{for(let i=0;i<3;i++){const x=.4+i*.78;b.lathe(x,.0,.7,[[.08,0],[.12,.18],[.13,.2]],7,TERRA);b.leaves(x,.15,.72,.5,.55,['leafC','leafA','leafB'][i],2,{sway:.12})}}]
 };

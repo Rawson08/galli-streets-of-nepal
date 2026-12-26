@@ -8,7 +8,10 @@ import {LEAFLIGHT} from './trees.js';
 // q = the map picture, wd / td = metres to the nearest wall / tarmac, mid and fine = noise about 0, mac = slow noise 0..1. And its colour: straw to dusty green
 export const GROW=`// block paving laid along the foot of some walls: nothing grows out of it
 float apronAt(vec2 p,float wd,float mid){return wd<1.5?smoothstep(1.35,1.15,wd+mid*.8)*step(.42,h1(floor(p/7.))):0.;}
-float growAt(vec4 q,float wd,float td,float mid,float fine,float mac,float worn){float o=.12*smoothstep(1.5,7.,min(wd,td)),g=smoothstep(-.17,.13,(mac-.44)*.62+mid*.55+fine*.35+o);g*=1.-.85*smoothstep(.035,.0,abs(worn-.5))*smoothstep(-.1,.1,mid+.06);
+float growAt(vec4 q,float wd,float td,float mid,float fine,float mac,float worn){
+ // bare ground known from the satellite (up to .75) is no even sand: dry grass stays in patches and along the foot of walls; yards worn by people (above) are bare
+ q.a*=mix(smoothstep(.60,.40,mac+mid*.6)*mix(.35,1.,smoothstep(.8,3.,wd)),1.,smoothstep(.76,.9,q.a));
+ float o=.12*smoothstep(1.5,7.,min(wd,td)),g=smoothstep(-.17,.13,(mac-.44)*.62+mid*.55+fine*.35+o);g*=1.-.85*smoothstep(.035,.0,abs(worn-.5))*smoothstep(-.1,.1,mid+.06);
  g*=smoothstep(.4,2.2,wd+mid*3.)*smoothstep(.3,2.6,td+mid*4.)*(1.-q.a)*mix(.6,1.,smoothstep(2.,6.,wd));
  // the narrow way between house and road is trodden bare: only a little in the cracks along the wall
  float way=smoothstep(6.5,4.,wd+td);g*=1.-way;return max(g,.8*smoothstep(mix(.9,.5,way),mix(.35,.28,way),wd)*smoothstep(mix(-.03,.06,way),mix(.13,.2,way),fine+mid)*step(1.2,td)*(1.-q.a));}

@@ -4,6 +4,7 @@ import {SPECS} from './specs.js';
 import {Lanes,wrap,sat} from './lanes.js';
 import {TrafficDraw} from './traffic_draw.js';
 import {MIX} from './fleet.js';
+import {breathe} from './pause.js';
 import {look,apart} from './fleetlooks.js';
 import {hang,follow,stand,box,lay} from './haul.js';
 const N=64,K=63,A=24,clamp=(x,a,b)=>x<a?a:x>b?b:x,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
@@ -29,9 +30,12 @@ class Vehicle{
 export class Traffic{
   constructor(G){this.G=G;this.list=[];this.spots=[];G.on('crash',o=>this.bang(o));this.specs=SPECS;this.density=1;this.on=false;this.tmp={x:0,z:0};this.nb=[];this.t=0;this.seeded=false;this.max={low:32,mid:44,high:62}[G.tier];this.R={low:140,mid:190,high:240}[G.tier];this.last={x:1e9,z:0};
     this.stats={spawn:0,gone:0,ghost:0};this.me={x:0,y:0,z:0,fx:0,fz:1,v:0,hl:.9,hw:.35,player:true,ax:new Float32Array(A),az:new Float32Array(A),ad:new Float32Array(A),J:0,id:-1};this.pool=[];this.np=0;this.foes=[]}
-  async load(){const G=this.G,L=this.L=new Lanes(G);const D=this.draw=new TrafficDraw(G);await G.world.warm(D.build(TYPES,SPECS));
+  async load(){const G=this.G,L=this.L=new Lanes(G);const D=this.draw=new TrafficDraw(G);await breathe(8);await G.world.warm(await D.build(TYPES,SPECS,()=>breathe(8)));
     const rest=()=>new Promise(r=>setTimeout(r,0));for(let i=0;i<400;i++){const f=G.camera.focus,t=performance.now();let ok=false;while(performance.now()-t<7&&!(ok=L.measure(f.x,f.z,20,this.R*1.2)));if(ok)break;await rest()}
     this.on=true;this.seed()}
+  // the first picture of the game: at least n vehicles on the move ahead of the player, 14 to 45 m away
+  greet(p,n){if(!this.on)return 0;const G=this.G,fx=Math.sin(p.h),fz=Math.cos(p.h),x=p.pos.x,z=p.pos.z,moving=()=>this.list.filter(v=>v.v>1&&(v.x-x)*fx+(v.z-z)*fz>8&&Math.hypot(v.x-x,v.z-z)<45).length,T=[...this.draw.fleet.list].filter(t=>this.draw.sets[t]?.lod.length&&SPECS[t].len<3.6);let k=0;if(!T.length)return 0;
+    for(const[a,d]of[[16,1],[27,-1],[38,1],[33,-1],[21,1],[43,-1],[24,-1],[30,1]]){if(moving()>=n)break;const q=G.graph.nearest(x+fx*a,z+fz*a);if(!q)continue;const e=this.L.g.edges[q.e.id]||q.e,m=G.graph.at(q.e,q.s,1,0),dir=(Math.cos(m.h-p.h)>0?1:-1)*d,v=new Vehicle(T[k++%T.length]);v.met(ROAD(q.e),this.list);if(!this.place(v,e,Math.round(q.s/e.step),dir,.9))continue;v.v=Math.max(v.v,3);this.list.push(v);G.world.movers.add(v)}return moving()}
   // ---- what the rest of the game uses
   take(v){const i=this.list.indexOf(v);if(i<0)return null;this.list.splice(i,1);this.G.world.movers.delete(v);if(v.tr)this.G.world.movers.delete(v.tr.box);v.gone=true;return v}
   nearest(x,z,R=4,ok){let b=null,m=R;for(const v of this.list){if(ok&&!ok(v))continue;const dx=x-v.x,dz=z-v.z,a=Math.max(0,Math.abs(dx*v.fx+dz*v.fz)-v.hl),c=Math.max(0,Math.abs(dx*v.fz-dz*v.fx)-v.hw),d=Math.hypot(a,c);if(d<m){m=d;b=v}}return b}

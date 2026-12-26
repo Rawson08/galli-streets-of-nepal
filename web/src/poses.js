@@ -40,6 +40,7 @@ const arms=(A,s,m,p,e,f)=>{const[ua,fa,ha,fi]=m>0?[7,8,9,10]:[16,17,18,19];limb(
 export const walks=()=>[
   ['walkBehind','slow',(A,s,t)=>{const k=A.leg[s]/.8;for(const m of[1,-1])arms(A,s,m,new V(-m*.02,A.p[0].y+(.05+.012*m)*k,A.p[0].z-.19*k),new V(m,.1,-.8),new V(-m,-.5,.05))}],
   ['walkStick','slow',(A,s,t)=>stickHand(A,s,.2+.11*Math.sin(t*6.28319))],
+  ['walkCart','slow',(A,s,t)=>{const k=A.leg[s]/.8;for(const m of[1,-1])arms(A,s,m,new V(m*.19,1.06,A.p[0].z+.30),new V(m,-.9,-.4),new V(-m*.25,-.2,1))}],
   ['walkHead','slow',(A,s,t)=>{const k=A.leg[s]/.8,h=A.p[5];arms(A,s,-1,new V(h.x-.17*k,h.y+.2*k,h.z+.05*k),new V(-1,.1,.3),new V(.5,.8,.1))}]];
 const FALLN=30;export const FALL=1.7,BACK=1.45,REC={at:null};
 export function poses(){const L=[];
@@ -71,6 +72,11 @@ export function poses(){const L=[];
   L.push(['sweep',30,(A,s,t)=>{const u=Math.sin(t*6.28319),k=A.leg[s]/.8;turn(A,0,q.setFromAxisAngle(X,.22).clone());turn(A,1,q.setFromAxisAngle(X,.38).clone());turn(A,2,q.setFromAxisAngle(X,.25).clone());turn(A,4,q.setFromAxisAngle(X,-.3).clone());A.chain(s);for(const[m,th,sh,ft]of[[1,11,12,13],[-1,20,21,22]])limb(A,s,th,sh,ft,new V(m*.13*k,.1*k,(m>0?.12:-.14)*k),new V(m*.2,.2,1));for(const i of[13,14,22,23])A.q[i].copy(A.rest[s][i].q);A.chain(s);
     stand(A,s,{hands:(m,c)=>m>0?{p:new V(.1*k,A.p[0].y+.2*k,A.p[0].z-.1*k),e:new V(1,.2,-.6),f:new V(-.8,.1,-.3).normalize()}:{p:new V((-.12+u*.2)*k,(.62+.02*u*u)*k,(.5+.03*u)*k),e:new V(-1,.2,-.2),f:new V(u*.15,-.75,.6).normalize()}})},22,'idle']);
   // sitting on a doorstep: hip .30 m up, arms on the knees, the feet on the ground in front
+  // in the store: a child that pulls at a hand, someone who tries a shoe on, someone who eats popcorn in the cinema
+  L.push(['tug',18,(A,s,t)=>{const u=.5+.5*Math.sin(t*6.28319*2),k=A.leg[s]/.8;turn(A,0,q.setFromAxisAngle(X,-.16-.12*u).clone());turn(A,4,q.setFromAxisAngle(X,-.12).clone());A.chain(s);stand(A,s,{hands:(m,c)=>({p:new V((m*.05+.03)*k,c.y+.10*k,c.z+(.40-.05*u)*k),e:new V(m,-.7,-.2),f:new V(-m*.1,.3,1).normalize()})})},10,'idle']);
+  L.push(['cart',30,(A,s,t)=>{const u=Math.sin(t*6.28319);turn(A,4,q.setFromAxisAngle(Y,u*.25).clone());A.chain(s);stand(A,s,{hands:m=>({p:new V(m*.19,1.06,A.p[0].z+.30),e:new V(m,-.9,-.4),f:new V(-m*.25,-.2,1).normalize()})})},7,'idle']);
+  L.push(['shoe',24,(A,s,t)=>{const u=Math.sin(t*6.28319),k=A.leg[s]/.8;sit(A,s,{hip:[0,.55,0],lean:.62+.03*u,look:.32,flat:1,hands:m=>[.1+m*.06,.27*k+.02*u*m,.47*k],fing:m=>[-m*.2,-.8,.5],knee:m=>[m*.28,.8,1],feet:m=>m>0?[.13,.13,.52*k]:[-.13,.05,.40]})},6]);
+  L.push(['munch',40,(A,s,t)=>{const u=Math.pow(.5-.5*Math.cos(t*6.28319),2),k=A.leg[s]/.8;sit(A,s,{hip:[0,.55,0],lean:.02,look:.02,flat:1,hands:m=>m>0?[.09,.80*k,.26*k]:[-.04+.02*u,(.89+.17*u)*k,(.27-.08*u)*k],fing:m=>m>0?[-.8,.1,.4]:[.55,.1+.2*u,.4-.5*u],elbow:m=>[m*.7,-1,-.2],knee:m=>[m*.2,.4,1],feet:m=>[m*.12,.05,.44]})},9]);
   L.push(['sitStep',24,(A,s,t)=>{const u=Math.sin(t*6.28319),k=A.leg[s]/.8;sit(A,s,{hip:[0,.395,0],lean:.32+.02*u,look:-.12+.07*u,flat:1,hands:m=>[m*.1,.47*k+.02,.40],fing:m=>[-m*.6,-.55,.6],knee:m=>[m*.3,.9,1],feet:m=>[m*.13,.095,.44+m*.03]})},5]);
   // leaning on a stick
   L.push(['stick',30,(A,s,t)=>{const u=Math.sin(t*6.28319);turn(A,1,q.setFromAxisAngle(X,.07+.01*u).clone());turn(A,4,q.setFromAxisAngle(Y,u*.25).clone());A.chain(s);stickHand(A,s,.17)},6,'idle']);

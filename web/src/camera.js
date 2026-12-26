@@ -35,7 +35,11 @@ export class Camera{
     if(!(walk&&started)||this.first&&!walk){const lead=started?clamp(pl.r*.16,-.2,.2)*(s?1:0):0,d=wrap(h+lead-this.camH);this.camH+=this.first?d:d*(1-Math.exp(-(started?this.view==='first'?14:sky?3.2:s?.two?4.6:4:9)*dt))}
     else if(this.first)this.camH=h-this.yaw;else if(!ctl.dragging&&this.idle>1.2&&v>1.2){const d=wrap(h-this.camH-this.yaw);if(Math.abs(d)<2.2)this.camH+=d*Math.min(1,.75*Math.min(v/4,1.2)*dt)}
     this.shake=Math.max(0,this.shake-dt*2.2);const wide=sky?m==='fall'?6+22*clamp(-pl.vy/75,0,1)**1.5:6:s?14*Math.min(1,(v/26)**1.3)+(pl.boost||0):v>4?3:0;
-    if(this.view==='first'&&started&&!(m==='fall'))return this.inside(dt,wide);this.G.cockpit?.hide();this.hideHead(false);if(this.view==='down'&&this.G.heli?.flying)return this.below(dt);this.chase.frame(dt,s,m,v,port,wide);this.first=false}
+    if(this.view==='first'&&started&&!(m==='fall'))return this.inside(dt,wide);this.G.cockpit?.hide();this.hideHead(false);if(this.show>0)this.arrive(dt);if(this.view==='down'&&this.G.heli?.flying)return this.below(dt);this.chase.frame(dt,s,m,v,port,wide);this.first=false}
+  // the first three seconds: from low at his side round behind him. Any key or touch ends it at once
+  come(){if(this.view==='first'||matchMedia('(prefers-reduced-motion:reduce)').matches)return;this.show=1;const end=()=>{for(const e of['pointerdown','keydown','touchstart','wheel'])removeEventListener(e,end,true);if(this.show>0)this.show=Math.min(this.show,.001)};this.ended=end;for(const e of['pointerdown','keydown','touchstart','wheel'])addEventListener(e,end,true)}
+  arrive(dt){const quick=this.show<=.001;if(quick){const k=Math.exp(-9*dt);this.yaw*=k;this.pit=.2+(this.pit-.2)*k;this.zoom=1+(this.zoom-1)*k;if(Math.abs(this.yaw)<.02){this.show=0;this.zoom=1}return}
+    this.show-=dt/3;if(this.show<=.001){this.ended();this.show=0;this.yaw=0;this.pit=.2;this.zoom=1;return}const k=this.show*this.show*(3-2*this.show);this.idle=0;this.yaw=1.3*k;this.pit=.2-.17*k;this.zoom=1-.22*k}
   // straight down over the rotor, for landing: ahead is up in the picture
   below(dt){const{player:p,cam}=this.G,h=p.visH,H=17+Math.min(9,this.G.heli.agl*.25),s=Math.sin(h),c=Math.cos(h);cam.position.set(p.vis.x-s*4.5,p.vis.y+H,p.vis.z-c*4.5);this.camH=h;this.at.set(p.vis.x+s*1.2,p.vis.y,p.vis.z+c*1.2);cam.up.set(s,0,c);cam.lookAt(this.at);cam.up.set(0,1,0);this.lens(2,dt);this.first=false}
   // from the driver's place, or over the bonnet

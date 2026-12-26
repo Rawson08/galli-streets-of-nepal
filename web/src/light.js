@@ -65,7 +65,7 @@ c+=sc*(smoothstep(.99955,.99975,s)*9.+pow(s,900.)*1.6)*smoothstep(-.01,.03,n.y);
     if(moon)this.dir.set(-.45,.62,.55).normalize();else{const az=(h-12)/6*.62,y=Math.max(.05,el),k=Math.sqrt(1-y*y);this.dir.set(-Math.sin(az)*k,y,Math.cos(az)*k)}   // a winter sun: low, over the south, so that it shines along the highways
     const sun=mix([1,.93,.82],[1,.62-.20*dusk,.30-.14*dusk],low);const S=this.sun,k=moon?.42*dark:5.6*sm(-.03,.2,el)*(1-.18*low);
     if(moon)S.color.setRGB(.55,.68,1);else S.color.setRGB(...sun);S.intensity=k;this.color.copy(S.color);
-    this.haze.setRGB(...geo(mix([.56,.66,.76],[.70,.60,.52],low),[.010,.016,.032],dark));this.scene.fog.far=3300-700*low;
+    this.haze.setRGB(...geo(mix([.56,.66,.76],[.70-.24*dusk,.60-.14*dusk,.52-.02*dusk],low),[.010,.016,.032],dark));this.scene.fog.far=3300-700*low+900*dusk;   /* with the sun on the horizon the hills stand dark and bluish, not in a pale veil */
     this.glow.copy(S.color).multiplyScalar(k*.13);this.u.sc.value.copy(S.color).multiplyScalar(k+1.5*dusk*(moon?0:1));this.u.nt.value=dark*dark;
     this.u.lo.value.set(...geo(mix([1,1,1],[1.12,.90-.15*dusk,.70-.1*dusk],low),[.022,.032,.065],dark));this.u.hi.value.set(...geo(mix([.92,.98,1.06],[.74,.80,.94],low),[.010,.016,.036],dark));
     this.hemi.color.setRGB(...geo(mix([.60,.76,1],[.66,.68,.84],low),[.17,.215,.335],dark));this.hemi.groundColor.setRGB(...geo(mix([.52,.45,.36],[.60,.42,.27],low),[.115,.105,.11],dark));this.hi0=(.8+.35*low)*(1-dark)+1.05*dark;this.dark=dark;   // the sky over a town is never black: roads, people and walls stay readable away from the lamps

@@ -16,7 +16,7 @@ import {unzip} from './unzip.js';
 import {townReady,TileMap} from './tiles.js';
 import {facadeMaterials} from './facade_mat.js';
 import {sortCells,ROW,wide} from './cells.js';
-import {get,pause,slow,chipwork} from './pause.js';
+import {get,pause,slow,tapped,chipwork} from './pause.js';
 const D='data/';
 export const gun=async u=>{const r=await get(D+u);if(!r.ok)throw Error(u);return unzip(r)};
 // Pictures are unpacked beside the game, not while it draws. flip: for textures that keep three's flipY, which has no effect on an ImageBitmap
@@ -93,7 +93,7 @@ const vec3 DUST=vec3(.40,.325,.235),SOIL=vec3(.30,.235,.165),SAND=vec3(.42,.36,.
             ${this.tracks?.road||''}
           }else{
             float dw=-9.;if(rvIn(vP.xz)){vec4 rv=rvAt(vP.xz);if(rv.x-rv.y>-1.2)dw=rv.x-vP.y;}float bd=max(smoothstep(.36,.62,m.b+mid*.28+fine*.16),smoothstep(-.85,-.45,dw+fine*.2)),near=smoothstep(3.2,.2,td+mid*3.),grow=growAt(m,wd,td,mid,fine,mac,vn(vP.xz*.075+31.)),hill=smoothstep(.965,.90,an.y)*smoothstep(3.,8.,td+mid*3.)*smoothstep(2.,6.,wd);
-            vec3 dry=TX(13,uvw),gr=TX(6,uvw);vec3 soil=mix(SOIL,DUST,clamp(near+m.a+smoothstep(-.1,.15,mid)*.5,0.,1.))*dry*mix(.70,.98,var);nm=NX(13,uvw);
+            vec3 dry=TX(13,uvw),gr=TX(6,uvw);vec3 soil=mix(SOIL,DUST,clamp(near+m.a+smoothstep(-.1,.15,mid)*.5,0.,1.))*dry*mix(.70,.98,var);nm=NX(13,uvw);soil*=mix(vec3(1.),mix(vec3(.50,.45,.41),vec3(1.0,.93,.85),smoothstep(-.16,.14,mid+(mac-.5)*.3+fine*.1)),smoothstep(.1,.5,m.a)*(1.-smoothstep(.76,.9,m.a)));   // dust in patches: grey trodden earth and pale sand
             if(wd<1.5&&bd<.5){float ap=apronAt(vP.xz,wd,mid);vec3 pc=vec3(.36,.33,.285)*TX(1,uvw);soil=mix(soil,pc,ap*.8);grow*=1.-ap;}
             if(hill>.01){soil=mix(soil,vec3(.150,.128,.074)*mix(vec3(1.),TX(14,uvw),.8)*mix(.75,1.2,mac),hill);grow=mix(grow,smoothstep(.30,.62,mac+mid*.5)*.75,hill);}   // a wooded slope: leaves and undergrowth in place of trodden paths
             base=mix(soil,grassAt(mac,vn(vP.xz*.31))*mix(vec3(1.),gr,.8)*mix(.85,1.25,var),grow*.95);nm=mix(nm,NX(6,uvw),grow);
@@ -194,7 +194,7 @@ const vec3 DUST=vec3(.40,.325,.235),SOIL=vec3(.30,.235,.165),SAND=vec3(.42,.36,.
     const add=(g,mat,cap)=>{const m=new THREE.InstancedMesh(g,mat,cap);m.userData.x=new THREE.Matrix4;m.count=0;m.frustumCulled=false;m.castShadow=m.receiveShadow=true;this.scene.add(m);const a=[m];a.cap=cap;return a};
     const pole=by('pole');pole.half=[.2,.2,8];pole.same=true;this.poles=g=>{pole.near=add(this.flat(g.getObjectByName('pole')),this.vc,700);this.dirty=true};
     const bikes=['Pulsar135','TVS_Apache','FZ16','RX100','Vino','Bicycle','Scooter2'];
-    this.later=async()=>{const G=u=>this.gl.loadAsync(D+u).then(g=>g.scene).catch(e=>(console.warn(u,e),null));
+    this.later=async()=>{let line=null;const now=u=>this.gl.loadAsync(D+u).then(g=>g.scene).catch(e=>(console.warn(u,e),null)),G=u=>slow()?line=Promise.race([line,tapped]).then(()=>pause(8)).then(()=>now(u)):now(u);/* one after the other while the title's film plays */
       const jobs=[];for(const o of this.obj){const n=o.name;if(n==='pole'||o.fleet)continue;if(LEAF.has(n))continue;   // drawn by trees.js
         const two=o.two=bikes.includes(n);if(two)jobs.push(G(`v/${n}_l.glb`).then(async g=>{if(!g)return;const P=this.pieces(g,two?260:60,false);await this.warm(P);o.low=P;o.half??=o.low.half;if(n==='TVS_Apache'&&Q.low&&Q.shadow){/* on phones every parked two-wheeler throws the shadow of this one light shape */const s=this.bikeSh=new THREE.InstancedMesh(P[0].geometry,P[0].material,90);s.userData.x=P[0].userData.x;s.count=0;s.frustumCulled=false;s.castShadow=true;s.only='shadow';this.scene.add(s)}this.dirty=true}));jobs.push(G(`v/${n}_m.glb`).then(async g=>{if(!g)return;const P=this.pieces(g,two?90:60,!!Q.shadow&&!(two&&Q.low));await this.warm(P);o.mid=P;o.half=o.mid.half;this.dirty=true}));if(Q.objNear)jobs.push(G(`v/${n}.glb`).then(async g=>{if(!g)return;const P=this.pieces(g,two?70:14,true);await this.warm(P);o.near=P;o.half=o.near.half;this.dirty=true}))}
       for(const r of await Promise.allSettled(jobs))if(r.status==='rejected')console.warn('scenery',r.reason);this.loaded=true};

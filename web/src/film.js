@@ -3,7 +3,9 @@
 import * as THREE from 'three';
 import {Vehicle} from './traffic.js';
 // ---- where the player waits: left edge of the highway just north of Traffic Chowk, facing the crossing and the low sun
-export const START={x:259.4,z:-66,h:-.183,y:16};
+const HIGHWAY={x:259.4,z:-66,h:-.183,y:16};   // where the opening flight ends
+// with the start page the ride begins in Amarpath: shops on both sides, bunting, the hills ahead. hour = its golden hour: the lane is narrow, half an hour earlier the sun still reaches the upper floors
+export const START=globalThis.__title?{x:71.5,z:-75,h:-3.05,y:16.8,hour:16}:HIGHWAY;
 // ---- title: a closed loop. p = camera, l = what it looks at. V = metres per second
 export const TITLE=[
   {p:[-98,62,-322],l:[-235,18,-640]},{p:[-142,56,-352],l:[-240,16,-640]},{p:[-190,48,-392],l:[-245,14,-640]},{p:[-222,42,-436],l:[-262,18,-650]},

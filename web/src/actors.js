@@ -1,5 +1,6 @@
 // Many animated people for little: every person's movements are worked out once into a texture (one row per moment, three texels per bone),
 // and the graphics chip bends the instanced bodies with it. Two rows are blended by the texture filter, two clips by the shader.
+import {get} from './pause.js';
 import {lend,bits} from './slim.js';
 import * as THREE from 'three';
 import {gun} from './world.js';
@@ -68,7 +69,7 @@ C=C*(1.-up-lo)+min(tx.rgb*4.2,vec3(1.6))*(T*up+W*lo);if(vG.x>.45)C=vec3(.62+.3*d
 export class Actors{
   constructor(G){this.G=G;this.all=[];this.people=[];this.count={m:0};this.ready=false;this.uni={bones:{value:null},rows:{value:1},ppl:{value:null},ppn:{value:null},hats:{value:null},gl:{value:0},tn:{value:Array.from({length:20},()=>new V(.4,.2,.1))},hc:{value:SK.map(()=>new THREE.Vector4)},off:{value:SK.map(()=>new THREE.Vector4(0,0,0,1))}};this.fr=new THREE.Frustum;this.pm=new THREE.Matrix4;this.sp=new THREE.Sphere(new V,1.25);this.stats={}}
   // names = who to load
-  async load(names){const G=this.G,D='data/c/',low=G.q.low,J=this.J=await fetch(D+'people.json').then(r=>r.json()),raw=await gun('c/clips.bin');const list=names.map(n=>J.cast.find(c=>c.name===n)).filter(Boolean);
+  async load(names){const G=this.G,D='data/c/',low=G.q.low,J=this.J=await get(D+'people.json').then(r=>r.json()),raw=await gun('c/clips.bin');const list=names.map(n=>J.cast.find(c=>c.name===n)).filter(Boolean);
     this.skeleton(J,raw);const rest=()=>new Promise(r=>setTimeout(r,0));let r=0;this.tex=new Uint16Array(W*this.H*4);for(let s=0;s<SK.length;s++)for(r=0;r<this.H;){const t=performance.now();while(r<this.H&&performance.now()-t<6)this.bake(s,r++);await rest()}
     const T=this.bt=new THREE.DataTexture(this.tex,W,this.H,THREE.RGBAFormat,THREE.HalfFloatType);T.minFilter=T.magFilter=THREE.LinearFilter;T.generateMipmaps=false;T.needsUpdate=true;this.uni.bones.value=T;this.uni.rows.value=this.H;
     const S=low?512:1024,n=list.length+2,px=new Uint8Array(S*S*4*n),pn=low?null:new Uint8Array(512*512*4*n),cv=document.createElement('canvas'),g=cv.getContext('2d',{willReadFrequently:true});

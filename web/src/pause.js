@@ -15,5 +15,7 @@ globalThis.__faster=go;
 // The film is drawn by the same graphics chip: big pictures on their way to it and first drawings hold the film up. While a film plays they wait for the button
 export const chipwork=()=>{const g=new URLSearchParams(location.search).get('gate');return g!=='no'&&slow()&&globalThis.__film?.runs?.()?tapped:null};
 export const pause=(cost=4)=>slow()?new Promise(r=>{W.push([r,cost]);if(!on){on=true;requestAnimationFrame(tick)}}):now();
+// between small pieces: behind the film like pause; later only when 30 ms have gone by, because every rest then costs a whole picture
+let rested=0;export const breathe=async cost=>{if(slow())return pause(cost);if(performance.now()-rested>30){await now();rested=performance.now()}};
 // A file that index.html already asked for while the game's own code was still on its way; anything else is asked for now
 export const get=async u=>{const E=globalThis.__early,p=E?.[u];if(p){delete E[u];try{const r=await p;if(r.ok)return r}catch{}}return fetch(u)};

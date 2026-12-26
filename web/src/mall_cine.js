@@ -1,11 +1,13 @@
 // The top floor: the foyer with tickets and popcorn, and two halls with rising rows. The film on the screen is made of clips from this game, nothing else.
 import {F,X0,X1,Z0,Z1,ST,HZ,HALLS,ROWS} from './mall_plan.js';
-import {surface,Kit,O} from './mall_build.js';
-import {tube,ball} from './mall_goods.js';
+import {surface,Kit,sheet,O} from './mall_build.js';
+import {tube,ball,plant,frame as framed} from './mall_goods.js';
 const Y=F[4],TOP=31.6,hex=h=>[(h>>16&255)/255,(h>>8&255)/255,(h&255)/255].map(v=>v**2.2),mul=(c,v)=>c.map(q=>q*v),DARK=[.05,.055,.065],STEEL=[.66,.68,.70],RED=hex(0xa01826),CLOTHS=[hex(0x5e1420),hex(0x3b1019)],BEAM=[.10,.10,.12],SEATW=.58;
 const {z0:TZ,p:P,n:N,r:R}=ROWS;
 export class Cine{
-  constructor(inside,map,THREE){this.I=inside;this.T=THREE;this.map=map;this.h=0;this.t=0;this.seats=[]}
+  constructor(inside,map,THREE){this.I=inside;this.T=THREE;this.map=map;this.h=0;this.t=0;this.seats=[];this.glow=[.3,.3,.33]}
+  // the mean colour of the film, eight times a second: it lights the hall and the faces of the guests (phones take a slow flicker instead)
+  look(dt){const v=this.v,g=this.glow,w=this.want??=[.3,.3,.33];if((this.lt=(this.lt||0)-dt)<0){this.lt=.12;if(this.tex&&v.readyState>1&&!v.paused&&!this.I.G.q.low){try{if(!this.cx){const c=document.createElement('canvas');c.width=8;c.height=4;this.cx=c.getContext('2d',{willReadFrequently:true})}this.cx.drawImage(v,0,0,8,4);const d=this.cx.getImageData(0,0,8,4).data;let r=0,q=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];q+=d[i+1];b+=d[i+2]}const k=1/(255*32),f=x=>Math.pow(x*k,1.7);w[0]=f(r);w[1]=f(q);w[2]=f(b)}catch(e){}}else{const t=this.t,f=.16+.09*Math.sin(t*1.7)+.07*Math.sin(t*4.1+1);w[0]=f;w[1]=f*1.02;w[2]=f*1.1}}for(let i=0;i<3;i++)g[i]+=(w[i]-g[i])*Math.min(1,dt*7)}
   // the foyer goes into the mesh of its floor
   foyer(k,S){const y=Y,z=HZ+.1,wall=[.135,.028,.045];
     // the wall to the halls, with two dark doorways
@@ -14,7 +16,7 @@ export class Cine{
       // a rope beside the way in
       const s=i?1:-1,x=i?b+.35:a-.35;for(const q of[.5,2]){tube(k,x,y,z+q,.14,.14,.02,10,STEEL);tube(k,x,y,z+q,.022,.022,.95,6,hex(0xe0b040),false);ball(k,x,y+.98,z+q,.045,hex(0xe0b040),6,4)}for(let j=0;j<6;j++){const u=j/6,v=(j+1)/6,h=t=>y+.88-.9*t*(1-t),za=z+.5+1.5*u,zb=z+.5+1.5*v;for(const o of[-.02,.02]){const V=[[x+o,h(u)-.03,za],[x+o,h(v)-.03,zb],[x+o,h(v)+.03,zb],[x+o,h(u)+.03,za]];k.q(...(o<0?V:[V[1],V[0],V[3],V[2]]),'white',RED)}}S(x-.08,z+.4,x+.08,z+2.1,1.6);void s});
     // the red carpet to the doors, posters in lit frames
-    k.gl=0;k.q([409.4,y+.012,900.6],[414.7,y+.012,900.6],[414.7,y+.012,z],[409.4,y+.012,z],'carpet',[1.5,1.3,1.3]);
+    k.gl=0;sheet(k,409.4,414.7,z,900.7,y+.012,[],'rug',1.325,1.325,true,[1.5,1.4,1.35]);for(const[a,b]of[[409.32,409.4],[414.7,414.78]])k.q([a,y+.013,900.78],[b,y+.013,900.78],[b,y+.013,z],[a,y+.013,z],'white',hex(0xb98a30));k.q([409.32,y+.013,900.78],[414.78,y+.013,900.78],[414.78,y+.013,900.7],[409.32,y+.013,900.7],'white',hex(0xb98a30));
     const frame=(n,x,zz,d)=>{const s=d==='s'?1:-1;k.box(x-.68,y+.78,Math.min(zz,zz+s*.06),x+.68,y+2.74,Math.max(zz,zz+s*.06),hex(0xe0b040),'steel','nsewtb',1);k.plate('film'+n,x,y+.84,zz+s*.065,1.24,1.84,d,[1.55,1.55,1.55])};
     [[399.2,2],[401.6,0],[404,3],[406.4,1]].forEach(([x,n])=>frame(n,x,z,'s'));[[417.2,4],[419.6,5],[422,0],[424.4,2]].forEach(([x,n])=>frame(n,x,Z1,'n'));k.plate('board',408.35,y+1.15,z+.02,1.7,1.25,'s',[1.6,1.6,1.6]);
     // popcorn: a counter against the wall to hall 2, with the machine
@@ -26,6 +28,11 @@ export class Cine{
     box(423.9,.08,896.8,424.6,1.05,901.8,hex(0x1b1d24),'nsew');box(423.85,1.05,896.75,424.65,1.1,901.85,hex(0xe0b040),'nsewtb','steel');S(423.9,896.8,424.6,901.8,1.8);for(const zz of[898,900.4]){box(424.2,1.1,zz-.16,424.5,1.18,zz+.16,DARK);k.q([424.5,y+1.18,zz-.2],[424.5,y+1.18,zz+.2],[424.54,y+1.5,zz+.2],[424.54,y+1.5,zz-.2],'white',DARK);k.q([424.55,y+1.18,zz+.2],[424.55,y+1.18,zz-.2],[424.55,y+1.5,zz-.2],[424.55,y+1.5,zz+.2],'white',[.5,.75,.95])}k.sign('ticket',424.2,y+3.0,899.3,3,1,2.5);
     // benches, a door to the toilets, plants
     for(const x of[418.4,421]){box(x-.9,.36,896.4,x+.9,.46,896.95,RED,'nsewtb');for(const a of[-.8,.7])box(x+a,0,896.5,x+a+.1,.36,896.85,STEEL,'nsew');for(const a of[-.45,.45])this.seats.push([x+a,896.95,y+.46,Math.PI],[x+a,896.4,y+.46,0])}
+    for(const[x,zz]of[[406.6,898.6],[406.6,894.6]]){box(x-.9,.36,zz-.28,x+.9,.46,zz+.28,RED,'nsewtb');for(const a of[-.8,.7])box(x+a,0,zz-.18,x+a+.1,.36,zz+.18,STEEL,'nsew');for(const a of[-.45,.45])this.seats.push([x+a,zz+.28,y+.46,Math.PI],[x+a,zz-.28,y+.46,0]);S(x-.9,zz-.28,x+.9,zz+.28,.46)}
+    // figures of card to stand beside, two machines to play on, plants, pictures by the lift
+    for(const[n,x,zz,d]of[[0,425.9,894.3,'w'],[1,402.9,892.6,'s'],[1,416,892,'s']]){const w=d==='w';k.box(x-(w?.02:.52),y,zz-(w?.52:.02),x+(w?.02:.52),y+2.1,zz+(w?.52:.02),[.55,.42,.28],'white','nsewt');k.plate('card'+n,x-(w?.024:0),y+.02,zz+(w?0:.024),1.03,2.07,d,[1.15,1.15,1.15]);k.box(x-(w?-.02:.2),y,zz-(w?.2:.4),x+(w?.4:.2),y+.03,zz-(w?-.2:.02),[.55,.42,.28],'white','nsewt');S(x-(w?.1:.52),zz-(w?.52:.1),x+(w?.35:.52),zz+(w?.52:.1),2)}
+    for(const zz of[902.6,904]){const x=426.2;box(x-.35,0,zz-.36,x+.6,1.0,zz+.36,hex(zz>903?0x17427c:0x7c1d2c),'nsewt');box(x-.05,1,zz-.36,x+.6,1.95,zz+.36,hex(zz>903?0x17427c:0x7c1d2c),'nsewt');k.plate('arc',x-.06,y+1.08,zz,.56,.52,'w',[2.1,2.1,2.1]);k.plate('film'+(zz>903?1:3),x-.355,y+.12,zz,.5,.74,'w',[1.1,1.1,1.1]);box(x-.07,1.68,zz-.33,x-.05,1.9,zz+.33,[2.2,1.8,.7],'w');for(const a of[-.14,.12]){tube(k,x-.2,y+1,zz+a,.012,.012,.1,5,DARK,false);ball(k,x-.2,y+1.11,zz+a,.03,hex(0xc4281d),6,4)}S(x-.36,zz-.37,x+.7,zz+.37,2)}
+    for(const[x,zz,h]of[[409,896.6,1.5],[415.2,896.6,1.5],[402.3,900.6,1.4],[417.3,905.9,1.3],[426.2,891.2,1.4]])plant(k,S,x,zz,y,h);for(let j=0;j<4;j++){const m=j===2;framed(k,m?'mirror':'pic'+(j+1)%4,407.6+j*2.6,y+(m?1:1.45),Z1-.045,m?.75:1.5,m?1.65:.945,'n')}framed(k,'mirror',401.19,y+.75,906.45,.6,1.6,'e');
     k.plate('doors',X0+.02,y,891.8,1.5,2.2,'e',[1.1,1.1,1.1]);k.plate('s_wc',X0+.03,y+2.3,891.8,1.5,.42,'e',[1.5,1.5,1.5]);k.sign('f5',412,y+3.6,900.8,3,0,1.9)}
   *hall(k,H,S){const y=Y,top=TOP,w=(x,z)=>Math.max(.5,1-(z-Z0)/34);let g=k;const a=H.x0,b=H.x1,s=H.s;
     // floor: the front and the way in; then the rows
@@ -56,6 +63,6 @@ export class Cine{
     if(v.paused&&!v.ended&&v.readyState>1)v.play().catch(()=>{})}
   frame(c,dt,show){const h=this.h=show?this.at(c.x,c.y,c.z):0;this.t+=dt||.016;for(const m of this.dim)m.visible=show;this.film(show&&c.z<893);
     // the light in the hall follows the film a little
-    const t=this.t,f=.5+.28*Math.sin(t*1.7)+.22*Math.sin(t*4.1+1),k=1.15+.45*f;this.mat.color.setRGB(k,k*1.02,k*1.1)}
+    this.look(dt||.016);const g=this.glow;this.mat.color.setRGB(1.15+2.4*g[0],1.15+2.4*g[1],1.18+2.5*g[2])}
   drop(){const v=this.v;if(v){v.onended=v.onerror=v.onplaying=null;v.pause();v.removeAttribute('src');v.load();this.v=null}this.tex?.dispose();this.scr?.dispose();this.mat?.dispose()}
 }

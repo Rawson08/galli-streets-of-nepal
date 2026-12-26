@@ -1,5 +1,6 @@
 // Landmarks: real places of Butwal built by hand (tools/bake_landmarks.py). Each is loaded when it comes near, in layers: far shapes, near things, small things.
 // Old map parts in their place are taken away by landmarks_cut.js. G.landmarks.list = place cards {id,name,ne,x,z,r,line,view:{x,y,z,yaw,pit}}
+import {get} from './pause.js';
 import {RETRO,lamps} from './retro.js';
 import {lend,bits} from './slim.js';
 import * as THREE from 'three';
@@ -26,12 +27,12 @@ export class Landmarks{
   constructor(G){this.G=G;this.list=LIST;this.places={};this.live=[];this.officer={x:243.1,z:-35.7,lift:.24};this.u={night:{value:0},T:{value:0}};
     // metres to which the layers are drawn: 1 = near things, 2 = small things. layer 3 = flat stand-ins shown beyond layer 1
     const Q=G.q,h=G.tier==='high',m=G.tier==='mid';this.R=h?[2000,150,52]:m?[1200,100,34]:[600,Q.near>50?42:36,Q.near>50?22:15];this.far=Q.low?Q.far+60:Q.far+120}
-  async load(){const G=this.G,W=G.world,I=await fetch(D+'index.json').then(r=>r.json());const im=await bits(D+(G.q.low?'sheet_s.webp':'sheet.webp'));
+  async load(){const G=this.G,W=G.world,I=await get(D+'index.json').then(r=>r.json());const im=await bits(D+(G.q.low?'sheet_s.webp':'sheet.webp'));
     const t=this.sheet=lend(new THREE.Texture(im));t.flipY=false;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=G.q.low?4:12;t.needsUpdate=true;
     const s={uniforms:{},vertexShader:'',fragmentShader:''};W.solid.onBeforeCompile(s);this.su={surf:s.uniforms.surf,surfn:s.uniforms.surfn,inv:s.uniforms.inv};   // the ground and wall pictures the town already has
     this.mat=[0,1,2,3].map(l=>this.stuff(l));this.dep=this.depth();
     // more places of the same make with a picture sheet of their own: the lanes built house by house
-    for(const dir of['data/n/','data/m/','data/r/']){const more=await fetch(dir+'index.json').then(r=>r.ok?r.json():null).catch(()=>null);if(more)try{const u=lend(new THREE.Texture(await bits(dir+(G.q.low?'sheet_s.webp':'sheet.webp'))));u.flipY=false;u.colorSpace=THREE.SRGBColorSpace;u.anisotropy=G.q.low?4:12;u.needsUpdate=true;const set={dir,mat:[0,1,2,3].map(l=>this.stuff(l,u,dir==='data/r/')),dep:this.depth(u)};for(const[id,p]of Object.entries(more.places))I.places[id]={...p,set}}catch(e){console.warn('lanes',e)}}
+    for(const dir of['data/n/','data/m/','data/r/']){const more=await get(dir+'index.json').then(r=>r.ok?r.json():null).catch(()=>null);if(more)try{const u=lend(new THREE.Texture(await bits(dir+(G.q.low?'sheet_s.webp':'sheet.webp'))));u.flipY=false;u.colorSpace=THREE.SRGBColorSpace;u.anisotropy=G.q.low?4:12;u.needsUpdate=true;const set={dir,mat:[0,1,2,3].map(l=>this.stuff(l,u,dir==='data/r/')),dep:this.depth(u)};for(const[id,p]of Object.entries(more.places))I.places[id]={...p,set}}catch(e){console.warn('lanes',e)}}
     for(const[id,p]of Object.entries(I.places))this.places[id]={...p,id,st:0,R:Math.max(...p.ch.map(c=>Math.hypot(c.c[0]-p.x,c.c[2]-p.z)+c.r))};
     this.ready=true;const near=this.sorted()[0];if(near&&near.d<this.far)await this.fetch(near)}
   stuff(l,sheet=this.sheet,pit){const own=sheet!==this.sheet,m=new THREE.MeshStandardMaterial({roughness:1,metalness:1}),u=this.u,G=this.G,f={value:this.R[l===3?1:l]};m.side=THREE.FrontSide;m.customProgramCacheKey=()=>'landmark'+l+G.tier+own+!!pit;const low=G.q.low;
@@ -61,7 +62,7 @@ vec3 nmL;float rgL;${RETRO}${pit?SHADE:''}`)
   // shadows know the holes in leaves and railings
   depth(sheet=this.sheet){const m=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});m.onBeforeCompile=s=>{s.uniforms.sheet={value:sheet};s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec2 aUV;attribute vec4 aC;varying vec3 vU;').replace('#include <begin_vertex>','#include <begin_vertex>\nvU=vec3(aUV/32000.,aC.a*255.);');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D sheet;varying vec3 vU;').replace('#include <clipping_planes_fragment>','if(vU.z>14.5&&texture2D(sheet,vU.xy).a<.5)discard;')};return m}
   sorted(){const p=this.G.camera?.focus||this.G.player.pos,o=this.all||=Object.values(this.places);for(const q of o){q.e=Math.hypot(q.x-p.x,q.z-p.z);q.d=Math.max(0,q.e-q.R)}return o.sort(BY)}
-  async fetch(p){if(p.st)return;p.st=1;try{const r=await fetch((p.set?.dir||D)+p.id+'.bin');if(!r.ok)throw Error(p.id);const b=await unzip(r);const W=this.G.world,g=p.g=new THREE.Group();g.position.set(p.x,p.y,p.z);g.scale.setScalar(.005);g.updateMatrixWorld(true);p.m=[];let t1=performance.now();
+  async fetch(p){if(p.st)return;p.st=1;try{const r=await get((p.set?.dir||D)+p.id+'.bin');if(!r.ok)throw Error(p.id);const b=await unzip(r);const W=this.G.world,g=p.g=new THREE.Group();g.position.set(p.x,p.y,p.z);g.scale.setScalar(.005);g.updateMatrixWorld(true);p.m=[];let t1=performance.now();
       const show=async L=>{const h=new THREE.Group();h.add(...L);await W.warm(h);if(p.g!==g){for(const q of L)q.geometry.dispose();return false}g.add(h);h.updateWorldMatrix(true,true);for(const q of L)q.matrixAutoUpdate=false;p.m.push(...L);
         if(W.casters)for(const q of L)if(q.userData.c.l===0&&!q.userData.c.n.startsWith('leaf')){const t=new THREE.Mesh(q.geometry,(p.set?.mat||this.mat)[0]);t.castShadow=true;t.matrixAutoUpdate=t.matrixWorldAutoUpdate=false;t.matrix.copy(q.matrixWorld);t.matrixWorld.copy(q.matrixWorld);W.casters.add(t);q.userData.twin=t;W.townNew=true}
         if(!g.parent)this.G.scene.add(g);p.st=2;W.grass?.fresh?.();this.see(true);return true};

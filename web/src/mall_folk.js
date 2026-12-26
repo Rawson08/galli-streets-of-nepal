@@ -13,16 +13,33 @@ const STAND=[
 const DINE=[[410.2,883.2,1],[410.2,883.2,0],[413.2,886.6,1],[413.2,886.6,3],[416.2,889.4,0],[416.2,883.2,2]],ROW=[[0,3,8],[0,3,9],[0,5,5],[0,6,12],[0,7,6],[0,7,7],[0,8,3],[1,4,6],[1,4,7],[1,6,10],[1,7,3],[1,8,12]];
 // to and fro along the free ways: x, z, x, z, with a trolley?
 const WALK=[[[405.3,890.3,405.3,872.6,1],[412.9,872.4,412.9,890.3,0],[403.2,899.6,420,899.6,0]],[[410.9,881.2,424.6,881.2,0],[404.4,889.8,404.4,900.6,0]],[[411.2,881.2,424.4,880.9,0],[404.1,890.6,404.1,900.6,0]],[[410.8,880.6,419.6,880.6,0],[405,892.4,420,892.4,0]],[[404,894.6,416,896,0]]];
+// more people in the busy hours, five to eight in the evening: a line at the tills, families, lookers. Not on phones
+const MORE=[
+ [[412,894.35,E,'wait',WOM,BAG],[411.1,894.3,E,'text',YOUNG,PH],[410.3,894.5,E,'idle2',MEN,BAG],[411.9,897.75,E,'fold',MEN,BAG],[411,897.8,E,'talk',WOM],[410.4,897.4,1.2,'listen',WOM],[406.95,891.9,-.4,'look',WOM,BAG],[404.9,897.3,N,'wait',YOUNG],[422.6,897.6,S,'look',WOM],[422.2,887.1,N,'look',WOM,BAG],[416.7,884.6,W,'look',MEN]],
+ [[404.5,886.9,2.6,'talk',WOM],[405.2,887.1,-2.6,'listen',MEN],[409.6,888.2,N,'look',YOUNG],[408,897.3,S,'look',WOM,BAG],[415.2,899.6,N,'fold',WOM],[420,889,N,'look',YOUNG],[419,889.1,N,'talk2',WOM]],
+ [[406.4,898.4,S,'look',WOM,BAG],[408.2,898.4,S,'talk',['sari','sari2']],[407.4,900.3,N,'idle2',['kurti'],[],STAFF],[403.6,882.4,W,'look',YOUNG],[412.4,883.4,S,'look',WOM],[420.6,895.1,S,'text',YOUNG,PH],[419.2,892.1,N,'idle2',YOUNG]],
+ [[409.4,874.7,E,'look',YOUNG],[409.5,875.6,E,'talk',YOUNG],[414.6,899.9,S,'look',['uncle']],[418.4,895.1,N,'look',WOM,BAG],[408,886.6,W,'wait',MEN],[408.8,887,W,'text',YOUNG,PH],[402.6,874.4,E,'look',WOM]],
+ [[420.4,893.6,N,'wait',YOUNG],[420.6,894.6,N,'laugh',YOUNG],[423,900.4,E,'wait',YOUNG],[422.1,900.5,E,'idle2',YOUNG],[422.2,898.1,E,'phone',MEN,PH],[411.4,893.8,N,'iTalk',YOUNG],[412.3,894.2,-2.2,'laugh',WOM],[414.3,893.2,2.6,'look',WOM]]];
+// a child that wants something: [floor, parent x z looking, child x z, what it says]
+const FAMILY=[[0,419.4,898.2,W,420,898.35,'Mummy, chocolate kinidinus na!'],[3,416.9,874.4,W,417.45,874.6,'Yo gaadi! Ek choti matra!'],[2,417.1,887.2,N,417.35,887.75,'Bhok lagyo, jaaun na!']];
+const QUEUE=['Chhito garnus na, dai.','Aja ta bhid cha hai.','Card chalcha, didi?'];
 export class Folk{
-  constructor(I,M,trolley){this.I=I;this.M=M;this.at=new Map;this.R=[];this.cart=trolley;this.t=0;this.chime=6}
+  constructor(I,M,trolley,pops){this.pops=pops;this.I=I;this.M=M;this.at=new Map;this.R=[];this.cart=trolley;this.t=0;this.chime=6}
   get C(){return this.I.G.crowd}
   put(i,x,z,h,clip,who,gear,top,y){const C=this.C,p=C.spawnAt(x,z,{y:y??F[i],h,clip,who:pick(who)});if(!p)return null;p.a.gear=gear?.length?gear.map(g=>[...g]):p.a.gear.filter(g=>/topi|scarf|beard/.test(g[0]));p.face=clip==='idle'?undefined:false;if(top)p.a.top=top;p.gy=p.y=y??F[i];p.mall=true;p.a.set(p.x,p.y,p.z,p.h,p.scale);return p}
   floor(i,on){if(!on){for(const p of this.at.get(i)||[])if(p.on)this.C.drop(p);this.at.delete(i);return}
     if(this.at.has(i)||!this.C?.on)return;const L=[],low=this.I.G.q.low;this.at.set(i,L);const add=p=>{if(p)L.push(p);return p};STAND[i].forEach((s,j)=>{if(low&&j>8)return;add(this.put(i,...s))});
-    WALK[i].forEach(([a,b,c,d,t],j)=>{if(low&&j>1)return;const p=add(this.put(i,a,b,0,'idle',t?WOM:ALL,t?[]:BAG));if(p){p.act=null;p.haul=[a,b,c,d,t?'cart':'shop'];p.leg=1;p.state='haul';p.t=Math.random()*3;p.gait=t?'walkText':'walk';p.push=!!t}});
+    WALK[i].forEach(([a,b,c,d,t],j)=>{if(low&&j>1)return;const p=add(this.put(i,a,b,0,'idle',t?WOM.filter(w=>!w.startsWith('sari')):ALL,t?[]:BAG));if(p){p.act=null;p.haul=[a,b,c,d,t?'cart':'shop'];p.leg=1;p.state='haul';p.t=Math.random()*3;p.gait=t?'walkCart':'walk';p.push=!!t;if(t)p.scale=Math.min(1.02,Math.max(.97,p.scale))}});
     const sit=(x,z,y,h,who)=>{const p=add(this.put(i,x,z,h,Math.random()<.5?'sit':'sit2',who,[],null,y));if(p)p.scale=Math.max(.95,p.scale);return p};
     if(i===3)DINE.forEach(([x,z,k],j)=>{if(low&&j>3)return;const a=[[.72,0],[-.72,0],[0,.72],[0,-.72]][k];sit(x+a[0],z+a[1],F[3],Math.atan2(-a[0],-a[1]),j===2?['boy']:ALL)});
-    if(i===4)ROW.forEach(([h,r,s],j)=>{if(low&&j%3===2)return;const H=HALLS[h];sit(H.r0+.04+(s+.5)*.58,T0+r*ROWS.p+ROWS.p-.4,F[4]+r*ROWS.r,N,YOUNG)})}
+    if(i===4)ROW.forEach(([h,r,s],j)=>{if(low&&j%3===2)return;const H=HALLS[h],p=sit(H.r0+.04+(s+.5)*.58,T0+r*ROWS.p+ROWS.p-.4,F[4]+r*ROWS.r,N,YOUNG);if(p&&j%4===1){p.act='munch';p.a.gear=p.a.gear.filter(g=>g[0]!=='bag');p.a.play('munch');p.pop=true}});
+    if(i===2){const p=sit(399.88,888.05,F[2],W,MEN);if(p){p.act='shoe';p.a.gear=p.a.gear.filter(g=>g[0]!=='bag');p.a.play('shoe')}}
+    for(const[f,x,z,h,X,Z,say]of FAMILY)if(f===i&&!low){const a=add(this.put(i,x,z,h,'idle2',WOM)),k=a&&add(this.put(i,X,Z,Math.atan2(x-X,z-Z),'tug',['boy','girl']));if(k)k.plea=say}
+    const t=this.I.G.light?.time??12;if(!low&&t>=17&&t<20)for(const s of MORE[i])add(this.put(i,...s))}
+  // now and then somebody near him says something
+  talk(dt,q){if((this.say_=(this.say_??5)-dt)>0)return;this.say_=1;const P=this.I.G.player,L=[];for(const[i,A]of this.at)for(const p of A)if(p.on&&p.state==='still'&&Math.abs(p.y-q.y)<1.6){const d=Math.hypot(p.x-q.x,p.z-q.z);if(d<9)L.push([d,p,i])}L.sort((a,b)=>a[0]-b[0]);const says=(p,text,top)=>{this.I.G.emit('greet',{who:{get x(){return p.x},get y(){return p.y+top},get z(){return p.z}},x:p.x,y:p.y+top,z:p.z,text});this.say_=14+Math.random()*16};
+    if(this.I.cine?.at(q.x,q.y,q.z)>.8){const o=L.find(o=>o[1].pop)||L[0];if(o&&P.mode==='walk'&&Math.abs(P.v)>.4&&!(this.hush>this.t_)){says(o[1],pick(['Psst! Film herna dinus na.','Psst! Basnus na, dekhindaina.','Psst! Popcorn khane?']),1.25);this.hush=this.t_+25}return}
+    const k=L.find(o=>o[1].plea&&o[0]<7);if(k&&Math.random()<.5)return says(k[1],k[1].plea,1.15);const w=L.find(o=>o[2]===0&&o[1].x<412.3&&o[1].x>410&&o[1].z>894&&o[1].z<898&&o[0]<6);if(w&&Math.random()<.4)says(w[1],pick(QUEUE),1.8*w[1].scale)}
   // on the escalators: up one, along the floor, down the other, and round again
   rider(s,k){const u=ESC.find(e=>e.s===s&&e.up),d=ESC.find(e=>e.s===s&&!e.up),zl=903,ux=[u.x-u.d*FLAT*1.4,u.X+u.d*FLAT*1.6],dx=[d.X+d.d*FLAT*1.4,d.x-d.d*FLAT*1.6],P=[[ux[0],u.z,u.b],[ux[1],u.z,u.b+u.r],[ux[1],zl,u.b+u.r],[dx[0],zl,u.b+u.r],[dx[0],d.z,u.b+u.r],[dx[1],d.z,u.b],[dx[1],zl,u.b],[ux[0],zl,u.b],[ux[0],u.z,u.b]],D=[0];for(let i=1;i<P.length;i++)D.push(D[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const p=this.put(s,P[0][0],P[0][1],0,'idle2',ALL,k?BAG:[]);if(!p)return;p.state='ride';this.R.push({p,s,P,D,q:D[D.length-1]*k,u,d})}
   ride(o,dt){const{p,P,D}=o;let i=0;while(i<D.length-2&&o.q>D[i+1])i++;const on=i===0||i===4,me=this.I.G.player.pos,a=P[i],b=P[i+1],L=D[i+1]-D[i],k=(o.q-D[i])/L,x=a[0]+(b[0]-a[0])*k,z=a[1]+(b[1]-a[1])*k,h=Math.atan2(b[0]-a[0],b[1]-a[1]);
@@ -31,9 +48,9 @@ export class Folk{
     p.x=x;p.z=z;p.y=p.gy=y;let dh=((h-p.h+9.4248)%6.2832+6.2832)%6.2832-3.1416;p.h+=dh*Math.min(1,dt*7);p.th=p.h;p.v=p.tv=0;p.state='ride';if(on||wait)p.a.play('idle2');else p.a.pace('walk',1.05,p.scale);p.a.set(x,y,z,p.h,p.scale)}
   tick(dt){const G=this.I.G,q=G.player.pos,ins=this.M.in(q.x,q.y+.2,q.z);if((this.w=(this.w||0)-dt)<0){this.w=.3;const out=!ins&&q.x>426&&q.x<446&&q.z>880&&q.z<912&&q.y<7;for(let i=0;i<5;i++){const near=ins?Math.abs(q.y-F[i])<(i&&q.y<F[i]?3.6:4.4):out&&i===0;if(near!==this.at.has(i)&&(near||this.at.has(i)))this.floor(i,near)}
       const s0=ins?Math.min(3,Math.max(0,this.M.level(q.y+.3))):-1,low=G.q.low,want=new Set(ins?[s0,s0-1,s0+1].filter(s=>s>=0&&s<4&&(!low||s===s0||s===s0-1)):[]);this.R=this.R.filter(o=>{if(want.has(o.s)&&o.p.on)return true;if(o.p.on)this.C.drop(o.p);return false});if(this.C?.on)for(const s of want)if(!this.R.some(o=>o.s===s)){this.rider(s,.06);this.rider(s,.56);if(!low)this.rider(s,.31)}
-      this.sound(ins,q)}
+      this.sound(ins,q)}if(ins){this.t_=(this.t_||0)+dt;this.talk(dt,q)}
     for(const o of this.R)if(o.p.on)this.ride(o,dt)}
-  frame(){const m=this.cart;if(!m)return;let n=0;const X=this.mx??=new this.I.G.THREE.Matrix4;for(const[,L]of this.at)for(const p of L)if(p.push&&p.on&&n<4){X.makeRotationY(p.h+N/2*-1);X.setPosition(p.x+Math.sin(p.h)*.86-m.position.x,p.y,p.z+Math.cos(p.h)*.86-m.position.z);m.setMatrixAt(n++,X)}if(m.count!==n||n){m.count=n;m.instanceMatrix.needsUpdate=true}m.visible=n>0}
+  frame(){const m=this.cart;if(!m)return;let n=0;const X=this.mx??=new this.I.G.THREE.Matrix4;for(const[,L]of this.at)for(const p of L)if(p.push&&p.on&&n<4){X.makeRotationY(p.h);X.setPosition(p.x+Math.sin(p.h)*.86-m.position.x,p.y,p.z+Math.cos(p.h)*.86-m.position.z);m.setMatrixAt(n++,X)}if(m.count!==n||n){m.count=n;m.instanceMatrix.needsUpdate=true}m.visible=n>0;const b=this.pops;if(b){let j=0;for(const[,L]of this.at)for(const p of L)if(p.pop&&p.on&&j<4){const s=p.scale;X.makeScale(s,s,s);X.setPosition(p.x+(Math.sin(p.h)*.27+Math.cos(p.h)*.035)*s-b.position.x,p.y+.74*s,p.z+(Math.cos(p.h)*.27-Math.sin(p.h)*.035)*s-b.position.z);b.setMatrixAt(j++,X)}b.count=j;b.visible=j>0;b.instanceMatrix.needsUpdate=true}}
   // ---- sound: the town is dull behind the walls, the hall hums, a chime of two or three tones; quiet in the cinema
   sound(ins,q){const S=this.I.G.sound,a=S?.ac;if(!a||!S.live||!S.g_)return;const t=a.currentTime,far=ins?Math.min(1,Math.max(0,(425-q.x)/8)):0,k=ins&&q.y>7?1:far,hall=this.I.cine?.at(q.x,q.y,q.z)||0;S.hall=k;
     if(k>.02&&!this.hum){const g=this.hum=S.g_(0,S.sfx),f=S.f_('bandpass',420,.35,g),n=this.ns=a.createBufferSource();n.buffer=S.noise;n.loop=true;n.connect(f);n.start();this.osc=[100,200.6].map((v,i)=>{const o=a.createOscillator(),e=S.g_(i?.012:.03,g);o.frequency.value=v;o.connect(e);o.start();return o})}

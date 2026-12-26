@@ -28,7 +28,10 @@
  "palms_seen": [
   {"where": "Telecom office on Amarpath, behind the blue wall: royal palms", "k": "royal", "x": 42, "z": -470, "n": 5, "at": [[43.3, -486.8, 1.0], [44.3, -477.6, 1.12], [44.8, -472.5, 1.08], [45.6, -466, 1.15], [46.8, -455, 1.12]]},
   {"where": "Campus gate at the highway, south side: three royal palms (1 to 2 m exact)", "k": "royal", "x": 399, "z": -938, "n": 3, "at": [[394, -940.0, 1.2], [393.5, -937.1, 1.38], [409.6, -936.8, 1.12]]},
-  {"where": "highway bus stop, west side, mast trees behind the low wall; x estimated (+-3 m)", "k": "ashoka", "x": 295, "z": -406, "n": 9, "at": [[295, -400.8, 1.05], [295, -402.1, 1.00], [295, -406.2, 1.10], [295, -407.1, 1.20], [295, -407.8, 1.10], [295, -409.7, 1.05], [295, -411.1, 0.95], [295, -404.5, 0.55], [295, -412.2, 0.50]]}
+  {"where": "highway bus stop, west side, mast trees behind the low wall; x estimated (+-3 m)", "k": "ashoka", "x": 295, "z": -406, "n": 9, "at": [[295, -400.8, 1.05], [295, -402.1, 1.00], [295, -406.2, 1.10], [295, -407.1, 1.20], [295, -407.8, 1.10], [295, -409.7, 1.05], [295, -411.1, 0.95], [295, -404.5, 0.55], [295, -412.2, 0.50]]},
+  {"where": "Highway z -528: three tall mast trees in one tight clump; seen at x 322, which is road in the game, so they stand beside it", "k": "ashoka", "x": 322, "z": -527, "n": 3, "at": [[315.1, -529.1, 1.15], [314.1, -527.4, 1.2], [315.1, -531.1, 1.1]]},
+  {"where": "Maitri Path: mast trees in front of a house; places estimated", "k": "ashoka", "x": 209.6, "z": 319.2, "n": 2, "at": [[207.1, 318.4, 0.9], [207.1, 321, 0.85]]},
+  {"where": "Campus lane garden: one mast tree; place estimated", "k": "ashoka", "x": 454, "z": -1072, "n": 1, "at": [[453.9, -1077.8, 1.0]]}
  ],
  "evidence":"After planting, tools/trees_evidence.mjs keeps in the town only trees with proof: a real crown within 3 m (High Resolution Canopy Height Maps, Meta and World Resources Institute, 1 m, CC BY 4.0), green in the dry spring (Copernicus Sentinel-2, 2025 and 2026), or seen in Street View (known, palms_seen). Mast trees (ashoka) stand only where they were seen.",
  "known":[

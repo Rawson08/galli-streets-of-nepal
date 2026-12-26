@@ -1,11 +1,11 @@
 // Inside the department store: fetched by mall_plan.js when he comes near the doors, thrown away when he has gone.
 import {F,LEVELS,ROOF,X0,X1,Z0,Z1,SLAB,DOOR,LIFT,ST,ESC,HOLES,HALF,FLAT,HZ} from './mall_plan.js';
-import {Kit,Shade,sheet,surface,O,cell,use} from './mall_build.js';
+import {Kit,Shade,sheet,surface,light,O,cell,use} from './mall_build.js';
 import {pit} from './pit.js';
 import {furnish} from './mall_goods.js';
 import {Cine} from './mall_cine.js';
 import {Folk} from './mall_folk.js';
-import {trolley} from './mall_goods.js';
+import {trolley,tub} from './mall_goods.js';
 let THREE;const cl=(v,a,b)=>v<a?a:v>b?b:v,ss=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)},wait=()=>new Promise(r=>setTimeout(r,0));
 const WALL=[.77,.745,.69],STEEL=[.72,.74,.77],DARK=[.055,.06,.068],LAMP=[3.4,3.45,3.4],GREY=[.46,.47,.48];
 const BAND=[[.014,.12,.065],[.21,.018,.04],[.013,.065,.235],[.115,.035,.24],[.55,.33,.05]];
@@ -15,7 +15,7 @@ export class Inside{
   // ---------------------------------------------------------------- building, a few milliseconds at a time
   async build(){const G=this.G,low=G.q.low,b=await fetch(`data/mall/sheet${low?'_s':''}.webp`).then(r=>{if(!r.ok)throw Error('mall sheet');return r.blob()}),map=this.map=new THREE.Texture(await createImageBitmap(b,{premultiplyAlpha:'none',colorSpaceConversion:'none'}));map.colorSpace=THREE.SRGBColorSpace;map.flipY=false;map.anisotropy=low?2:8;map.needsUpdate=true;await wait();G.R.initTexture(map);await wait();
     this.mat=surface(map);this.run=surface(map,{run:true});this.glass=surface(map,{transparent:true,opacity:.20,depthWrite:false,side:THREE.DoubleSide});
-    this.cine=new Cine(this,map,THREE);const S4=(x0,z0,x1,z1,h,o)=>this.sol.push([x0,z0,x1,z1,F[4],h,o]);this.dk_=new Shade;this.gk=new Kit;for(let i=-1;i<5;i++){const k=new Kit(i<0?4096:32768);await this.level(k,i);await this.rest();const m=k.mesh(this.mat);m.userData.i=i;this.fl[i+1]=m;this.g.add(m);await wait()}await this.cine.build(S4,this.g,()=>this.rest());await wait();{const k=new Kit;trolley(k,O[0],O[2],0,1);const m=k.mesh(this.mat),i=new THREE.InstancedMesh(m.geometry,this.mat,4);i.position.set(...O);i.updateMatrixWorld();i.matrixAutoUpdate=false;i.count=0;i.frustumCulled=false;this.g.add(i);this.folk=new Folk(this,this.M,i)}
+    this.cine=new Cine(this,map,THREE);const S4=(x0,z0,x1,z1,h,o)=>this.sol.push([x0,z0,x1,z1,F[4],h,o]);this.dk_=new Shade;this.gk=new Kit;for(let i=-1;i<5;i++){const k=new Kit(i<0?4096:32768,i<0?null:light(i,F[i],(i<4?F[i+1]-SLAB:ROOF-SLAB)));await this.level(k,i);await this.rest();const m=k.mesh(this.mat);m.userData.i=i;this.fl[i+1]=m;this.g.add(m);await wait()}await this.cine.build(S4,this.g,()=>this.rest());await wait();{const k=new Kit;trolley(k,O[0],O[2],0,1);const m=k.mesh(this.mat),i=new THREE.InstancedMesh(m.geometry,this.mat,4);i.position.set(...O);i.updateMatrixWorld();i.matrixAutoUpdate=false;i.count=0;i.frustumCulled=false;this.g.add(i);const t=new Kit;tub(t,O[0],0,O[2]);const u=new THREE.InstancedMesh(t.mesh(this.mat).geometry,this.cine.mat,4);u.position.set(...O);u.updateMatrixWorld();u.matrixAutoUpdate=false;u.count=0;u.frustumCulled=false;this.g.add(u);this.folk=new Folk(this,this.M,i,u)}
     this.sh=this.dk_.mesh();this.g.add(this.sh);const gl=this.gk.mesh(this.glass);gl.renderOrder=3;this.g.add(gl);this.steps();this.lift();this.doors();await wait();
     this.g.traverse(o=>{if(o.isMesh){o.userData.inside=true}});await G.world.warm(this.g);G.scene.add(this.g);this.g.visible=false}
   start(){this.M.cabin=this.y;this.key=e=>{if(!this.panel||e.repeat)return;const k=e.key.toUpperCase()==='B'||e.key==='0'?0:'12345'.indexOf(e.key)+1;if(k||e.key==='0'||e.key.toUpperCase()==='B'){e.stopImmediatePropagation();e.preventDefault();this.press(k)}};addEventListener('keydown',this.key,true);this.tm=()=>{this.base=null};this.G.on('time',this.tm)}
@@ -25,8 +25,8 @@ export class Inside{
   // a pause for the game whenever a few milliseconds are used up
   async rest(){if(performance.now()-(this.t0||0)>5){await wait();this.t0=performance.now()}}
   async level(k,i){if(i<0)return this.under(k);const y=F[i],top=i<4?F[i+1]-SLAB:ROOF-SLAB-.05,H=HOLES[i],up=i<4?HOLES[i+1]:[[ST.x0,ST.x1,ST.z0,ST.end]],L=LIFT,sh=this.shade(i),shaft=[L.x0-.3,L.x1+.15,L.z0-.12,Z1];
-    k.gl=.9;const zs=i===4?HZ:Z0;sheet(k,X0,i?X1:X1+.3,zs,Z1,y,[...H,shaft],'tile',2.4,2.4,true,[.80,.785,.755],sh);k.gl=0;
-    sheet(k,X0,X1,zs,Z1,top,[...up,shaft],'ceil',2.4,2.4,false,[.70,.69,.665],(x,z)=>.82+.18*ss(0,2,Math.min(x-X0,X1-x,z-Z0,Z1-z)));await this.rest();
+    k.gl=.9;const zs=i===4?HZ:Z0;sheet(k,X0,i?X1:X1+.3,zs,Z1,y,[...H,shaft],'tile',2.4,2.4,true,[1.16,1.13,1.08],sh);for(const[a,b,c,d]of[[],[[398.4,413,881.6,890]],[[X0+.4,403.9,881,890.6],[404.4,411,898.4,901.8]],[[403.2,418.9,881.6,890.4]],[]][i])sheet(k,a,b,c,d,y+.006,[],'wood',2.4,1.2,true,[1.0,.92,.86],sh);k.gl=0;
+    sheet(k,X0,X1,zs,Z1,top,[...up,shaft],'ceil',2.4,2.4,false,[.78,.77,.75],(x,z)=>.82+.18*ss(0,2,Math.min(x-X0,X1-x,z-Z0,Z1-z)));await this.rest();
     // lamps in the ceiling, in even rows
     const dx=2.97,dz=3.76;for(let a=0;a<10;a++)for(let b=0;b<10;b++){const x=X0+(a+.5)*dx,z=Z0+(b+.5)*dz;if(z<zs+.4||[...up,shaft].some(h=>x>h[0]-.7&&x<h[1]+.7&&z>h[2]-.4&&z<h[3]+.4))continue;k.q([x-.6,top-.02,z-.3],[x+.6,top-.02,z-.3],[x+.6,top-.02,z+.3],[x-.6,top-.02,z+.3],'white',LAMP)}
     // the edges of the openings: white, with a line
@@ -121,13 +121,18 @@ export class Inside{
     const inside=M.in(c.x,c.y,c.z),below=!inside&&pit.in(c.x,c.y,c.z)&&c.x<425,front=!inside&&!below&&c.x>427&&Math.hypot(c.x-427,c.z-895.9)<34&&c.y<12;this.g.visible=inside||below||front;if(!this.g.visible)return;
     const lv=inside?M.level(c.y):-1,dx=Math.max(405-c.x,0,c.x-419),dz=Math.max(0,903-c.z),hole=Math.hypot(dx,dz),st=Math.hypot(Math.max(0,c.x-ST.x1),Math.max(ST.front-c.z,0,c.z-ST.end));
     this.fl.forEach((m,j)=>{const i=j-1,d=Math.abs(i-lv);m.visible=front?i===0:below?i===-1||i===0&&st<7:i===lv||d===1&&(i>=0&&lv>=0&&hole<13||st<4.5)||d===2&&i>=0&&hole<3});
-    this.cine.frame(c,dt,inside&&lv===4);this.folk?.frame();this.belt.visible=inside;this.sh.visible=inside;for(const o of this.slide)o.visible=lv===0||front;this.leaf.visible=!front;this.cab.visible=!front&&this.door>0||this.in_(c);
+    this.cine.frame(c,dt,inside&&lv===4);this.folk?.frame();this.belt.visible=inside;this.blobs(inside,c);this.sh.visible=inside;for(const o of this.slide)o.visible=lv===0||front;this.leaf.visible=!front;this.cab.visible=!front&&this.door>0||this.in_(c);
     const far=X1-c.x,k=inside&&lv===0?ss(8,12.5,far):inside?1:0,v=this.veil;v.visible=k>0&&lv===0;v.material.opacity=k;const n=this.G.night;v.material.color.setRGB(1.1-1.05*n,1.18-1.1*n,1.25-1.12*n);this.hide_=inside&&(lv>0||k>=1)}
+  // a soft dark spot under everybody, where there is no sun to make a shadow (phones have one from actors.js)
+  blobs(on,c){if(this.G.q.low||!this.G.crowd?.list)return;let m=this.bl;if(!m){if(!on)return;m=this.bl=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),new THREE.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;void main(){float d=length(u);gl_FragColor=vec4(0.,0.,0.,.62*smoothstep(1.,.15,d)+.3*smoothstep(.45,.15,d));}'}),64);m.frustumCulled=false;m.userData.inside=true;m.renderOrder=1;this.g.add(m)}
+    m.visible=on;if(!on)return;let n=0;const S=m.instanceMatrix.array,put=(x,y,z,s)=>{if(n>63)return;const o=n++*16;S.fill(0,o,o+16);S[o]=S[o+10]=s;S[o+5]=S[o+15]=1;S[o+12]=x;S[o+13]=y+.016;S[o+14]=z};for(const p of this.G.crowd.list)if(p.mall&&p.y<c.y&&c.y-p.y<5&&p.state!=='ride'&&!/^sit/.test(p.act||'')){const f=p.act==="tug"?.26:0;put(p.x+Math.sin(p.h)*f,p.y,p.z+Math.cos(p.h)*f,1.15)}const P=this.G.player;if(P.mode==='walk'&&!P.air&&!this.M.belt(P.pos.x,P.pos.y,P.pos.z))put(P.pos.x,P.pos.y,P.pos.z,1.15);m.count=n;m.instanceMatrix.needsUpdate=true}
   in_(c){const b=this.box;return c.x>b[0]-.3&&c.x<b[1]+.3&&c.z>b[2]-.4&&c.z<b[3]+.3}
   // how far inside the eye is, 0..1; there the light of the town does not count
-  dark(k){const G=this.G,L=G.light,S=G.scene;if(!k){if(this.base){L.sun.intensity=this.base[0];L.hemi.color.copy(this.base[1]);L.hemi.groundColor.copy(this.base[2]);this.base=null}return}
-    this.base??=[L.sun.intensity,L.hemi.color.clone(),L.hemi.groundColor.clone()];L.sun.intensity=this.base[0]*(1-k);const h=this.cine.h;L.hemi.intensity+=(2.3-1.55*h-L.hemi.intensity)*k;L.hemi.color.copy(this.base[1]).lerp(this.w1??=new THREE.Color(1,1,.98),k);L.hemi.groundColor.copy(this.base[2]).lerp(this.w2??=new THREE.Color(.62,.61,.58),k);S.environmentIntensity+=(.45-.33*h-S.environmentIntensity)*k;G.R.toneMappingExposure+=(1.18-G.R.toneMappingExposure)*k}
-  light(c){const M=this.M,k=M.in(c.x,c.y,c.z)?M.level(c.y)?1:ss(427.4,423.5,c.x):0;this.dark(k);return k}
+  dark(k){const G=this.G,L=G.light,S=G.scene;if(!k){if(this.base){L.sun.intensity=this.base[0];L.sun.color.copy(this.base[3]);L.hemi.color.copy(this.base[1]);L.hemi.groundColor.copy(this.base[2]);this.base=null}return}
+    this.base??=[L.sun.intensity,L.hemi.color.clone(),L.hemi.groundColor.clone(),L.sun.color.clone()];L.sun.intensity=this.base[0]*(1-k);const h=this.cine.h;L.hemi.intensity+=(1.5-.85*h-L.hemi.intensity)*k;L.hemi.color.copy(this.base[1]).lerp(this.w1??=new THREE.Color(1,1,.98),k);L.hemi.groundColor.copy(this.base[2]).lerp(this.w2??=new THREE.Color(.46,.43,.39),k);S.environmentIntensity+=(.45-.33*h-S.environmentIntensity)*k;G.R.toneMappingExposure+=(1.08-G.R.toneMappingExposure)*k}
+  light(c){const M=this.M,G=this.G,k=M.in(c.x,c.y,c.z)?M.level(c.y)?1:ss(427.4,423.5,c.x):0;this.dark(k);
+    // people get one light with a direction: from the lamps above, or in the cinema from the film. Only where the town and its sun are out of the picture, and not on phones
+    const key=k===1&&!G.q.low?M.level(c.y)?1:ss(-414.4,-410,-c.x):0;if(key){const S=G.light.sun,h=this.cine.h,w=this.cine.glow,L=(w[0]+w[1]+w[2])/3;S.color.setRGB(1+(w[0]/(L+.05)-1)*h,.93+(w[1]/(L+.05)-.93)*h,.82+(w[2]/(L+.05)-.82)*h);S.intensity=key*(1.25*(1-h)+h*(.3+5*L));G.light.hemi.intensity-=key*.35*(1-h);this.kd??=new THREE.Vector3;this.kd.set(.28*(1-h),1-.62*h,.42*(1-h)-h).normalize();S.position.copy(S.target.position).addScaledVector(this.kd,170)}return k}
   // the town is left out of the picture while he cannot see it. Lamps stay in the scene, or every shader would have to be made anew
   hide(){if(!this.hide_)return;const S=this.saved,P=this.G.player.root;S.length=0;for(const o of this.G.scene.children)if(o.visible&&o!==P&&!o.isLight&&!o.userData.inside&&!o.userData.folk&&!this.lit(o)){o.visible=false;S.push(o)}}
   lit(o){const W=this.lw??=new WeakMap;let v=W.get(o);if(v===undefined){v=false;o.traverse(q=>{if(q.isLight)v=true});W.set(o,v)}return v}
