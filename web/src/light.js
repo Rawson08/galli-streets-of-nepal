@@ -45,6 +45,9 @@ float cv=length(fwidth(vNormal));if(cv>.002){float rv=1.-saturate(dot(geometryNo
 C.tonemapping_pars_fragment=C.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }',`vec3 CustomToneMapping(vec3 color){color=clamp(AgXToneMapping(color),0.,1.);vec3 c=pow(color,vec3(1./2.2));c=mix(c,c*c*(3.-2.*c),.72);float l=dot(c,vec3(.25,.6,.15));c=max(mix(vec3(l),c,1.28),0.)*mix(vec3(.955,1.,1.02),vec3(1.035,1.,.94),smoothstep(.08,.7,l));return pow(c,vec3(2.2));}`);
 
 const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),geo=(a,b,t)=>a.map((v,i)=>v**(1-t)*b[i]**t),sm=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
+// The shadow picture moves along with the player in whole dots of its own, to the side, upwards and in depth as seen from the sun: else every shadow's edge crawls while he drives.
+// (whole steps to the east and north are of no use, the picture is turned towards the sun)
+const still=(T,d,q)=>{const h=Math.hypot(d.x,d.z)||1e-6;for(const[x,y,z,s]of[[d.z/h,0,-d.x/h,q],[-d.x*d.y/h,h,-d.z*d.y/h,q],[d.x,d.y,d.z,1]]){const v=T.x*x+T.y*y+T.z*z,k=Math.round(v/s)*s-v;T.x+=x*k;T.y+=y*k;T.z+=z*k}return T};
 export class Light{
   constructor(scene,q,world){this.scene=scene;this.q=q;this.world=world;this.time=16.6;this.night=0;this.cx=this.cz=0;
     // read by other parts: dir = towards the sun (or moon), color, haze (THREE.Color), glow = colour of the haze around the sun, night 0..1
@@ -86,13 +89,13 @@ c+=sc*(smoothstep(.99955,.99975,s)*9.+pow(s,900.)*1.6)*smoothstep(-.01,.03,n.y);
   // alt: from high up the shade is deeper and the picture a little darker, or the town looks washed out
   frame(R,cam,p,heading,alt=0){this.scene.fog.near=this.mist>.01?Math.floor(this.world.height(p.x,p.z)??p.y)+this.mist:0;const up=sm(40,220,alt);R.toneMappingExposure=1.18-.14*up+(this.q.low?.42:.28)*(this.dark||0);/* the eye gets used to the dark; a phone in the open needs more */this.hemi.intensity=this.hi1=this.hi0*(1-.42*up);this.scene.environmentIntensity=this.env1=this.env0*(1-.3*up);
     const S=this.sun,d=this.dir;this.sky.position.copy(cam.position);
-    if(this.q.shadow){const H=this.half,px=2*H/this.q.shadow,f=H*.55,x=p.x+Math.sin(heading)*f,z=p.z+Math.cos(heading)*f;S.target.position.set(Math.round(x/px)*px,Math.round(p.y),Math.round(z/px)*px);S.position.copy(S.target.position).addScaledVector(d,170)}
+    if(this.q.shadow){const H=this.half,px=2*H/this.q.shadow,f=H*.55,x=p.x+Math.sin(heading)*f,z=p.z+Math.cos(heading)*f;still(S.target.position.set(x,p.y,z),d,px);S.position.copy(S.target.position).addScaledVector(d,170)}
     // the town's shadow lies round the player. New pieces of town and a player on the move: not more than once in four seconds
     const W=this.world,t=performance.now(),far=Math.abs(p.x-this.cx)+Math.abs(p.z-this.cz)>200;if((this.dirty||(W.townNew||far)&&t-(this.tst||-1e9)>4000)&&W.casters){this.dirty=W.townNew=false;this.tst=t;if(far){const g=2*740/this.big.shadow.mapSize.x;this.cx=Math.round(p.x/g)*g;this.cz=Math.round(p.z/g)*g}this.townShadow(R)}}
   // The town's shadow is drawn through R.render in a small scene of its own: outside R.render, three cannot compile the materials it needs.
   // That scene has a second light that only shares the big light's shadow, and a camera that sees nothing, so the game's scene is never touched.
   townShadow(R){const B=this.big,o=this.own??=(()=>{const scene=new THREE.Scene,l=new THREE.DirectionalLight(0xffffff,0),eye=new THREE.OrthographicCamera(-1,1,1,-1,.1,1);l.castShadow=true;l.shadow=B.shadow;scene.add(l,l.target);eye.position.y=1e5;eye.lookAt(0,2e5,0);return{scene,l,eye,rt:new THREE.WebGLRenderTarget(1,1)}})();
-    if(this.world.casters.parent!==o.scene)o.scene.add(this.world.casters);o.l.target.position.set(this.cx,0,this.cz);o.l.position.copy(o.l.target.position).addScaledVector(this.dir,850);
+    if(this.world.casters.parent!==o.scene)o.scene.add(this.world.casters);still(o.l.target.position.set(this.cx,0,this.cz),this.dir,2*740/B.shadow.mapSize.x);o.l.position.copy(o.l.target.position).addScaledVector(this.dir,850);
     // the big light itself stands in the same place, because the receiving materials ask it
     if(B!==this.sun||!this.q.shadow){B.position.copy(o.l.position);B.target.position.copy(o.l.target.position);B.updateMatrixWorld();B.target.updateMatrixWorld()}
     const M=R.shadowMap,old=R.getRenderTarget(),auto=M.autoUpdate,need=M.needsUpdate;B.shadow.needsUpdate=true;M.autoUpdate=true;

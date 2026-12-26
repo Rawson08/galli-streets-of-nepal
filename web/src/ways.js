@@ -1,6 +1,7 @@
 // Where people may walk. Every road has two walking lines, one on each side: beside a wide road the line runs on the verge or pavement where the tarmac ends,
 // in a small lane along its edge. A strip between two carriageways is never a walking line. Worked out only where somebody needs it, then remembered.
 const STEP=4,NONE=0,NEW=-1;
+import {likes} from './school_run.js';
 export class Ways{
   constructor(P){this.P=P;this.g=P.G.graph;this.w=P.w;this.o={x:0,z:0,h:0};this.big=[];const o=this.o;for(const e of this.g.edges)if(e.w>=7)for(let s=2;s<e.len;s+=4){this.g.at(e,s,1,0,o);this.big.push({e,x:o.x,z:o.z,fx:Math.sin(o.h),fz:Math.cos(o.h)})}}
   // tarmac on all sides: the middle of something wide
@@ -24,7 +25,7 @@ export class Ways{
   first(e,n,side){const d=e.a===n?1:-1,N=Math.floor(e.len/STEP)+1,m=e.w<7?7:8;for(let j=0;j<Math.min(N,m);j++){const i=d>0?j:N-1-j,v=this.cell(e,i,side);if(v){const s=Math.min(e.len,i*STEP),p=this.g.at(e,s,1,v*side,this.o);return{e,s,side,dir:d,x:p.x,z:p.z}}}return null}
   // from the end of one line to the start of another
   next(p,crossers){const g=this.g,n0=g.nodes[p.dir>0?p.e.b:p.e.a],hx=Math.sin(p.h),hz=Math.cos(p.h),E=[];for(const e of n0.e){if(e.main&&e!==p.e)E.push([e,n0.id]);if(e.len<26)for(const f of g.nodes[e.a===n0.id?e.b:e.a].e)if(f.main&&f!==e&&f!==p.e&&E.length<9)E.push([f,e.a===n0.id?e.b:e.a])}
-    let T=0,b=null;for(const[e,n]of E)for(const side of[1,-1]){const c=this.first(e,n,side);if(!c)continue;const D=Math.hypot(c.x-p.x,c.z-p.z);if(D>48||D<.3)continue;const r=this.run(p.x,p.z,c.x,c.z,p.gy);if(r<0||r>8&&(crossers>1||p.kid))continue;const a=((c.x-p.x)*hx+(c.z-p.z)*hz)/D;let k=(1.25+a)/(1+D/10)*(r>8?.16:1)*(e.w>=7?1.5:1);T+=k;if(Math.random()*T<k){b=c;c.run=r}}return b}
+    let T=0,b=null;for(const[e,n]of E)for(const side of[1,-1]){const c=this.first(e,n,side);if(!c)continue;const D=Math.hypot(c.x-p.x,c.z-p.z);if(D>48||D<.3)continue;const r=this.run(p.x,p.z,c.x,c.z,p.gy);if(r<0||r>8&&(crossers>1||p.kid))continue;const a=((c.x-p.x)*hx+(c.z-p.z)*hz)/D;let k=(1.25+a)/(1+D/10)*(r>8?.16:1)*(e.w>=7?1.5:1);if(p.goal)k*=likes(p.goal,g,p,c);T+=k;if(Math.random()*T<k){b=c;c.run=r}}return b}
   // the nearest good place from anywhere
   home(p){let bd=900,b=null;for(const s of this.P.near){const d=(s.x-p.x)**2+(s.z-p.z)**2;if(d>900)continue;for(const side of[1,-1]){const v=this.off(s.e,s.s,side);if(!v)continue;const q=this.g.at(s.e,s.s,1,v*side,this.o),k=(q.x-p.x)**2+(q.z-p.z)**2;if(k<bd){bd=k;b={e:s.e,s:s.s,side,dir:Math.random()<.5?1:-1,x:q.x,z:q.z}}}}if(b)b.run=0;return b}
 }

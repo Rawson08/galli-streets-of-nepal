@@ -2,9 +2,9 @@
 // Goods join the props of the street life (life.js), vehicles the parked things of the map, people the scenes of the crowd. market_data.json: [thing, x, z, heading, hours], hours = 1 morning + 2 day + 4 night.
 import D from './market_data.json';
 import {B,CLOTH} from './life_props.js';
-import {NOW} from './looks.js';
+import {NOW} from './looks.js';import {DAY} from './hours.js';
 const E=Math.PI/2,W=-E,S=Math.PI,X=-58,Z=48,T=128;
-export const hours=h=>h>=5.5&&h<9.5?1:h>=9.5&&h<19?2:4;
+const M=DAY.market;export const hours=h=>h>=M.open&&h<M.quiet?1:h>=M.quiet&&h<M.shut?2:4;
 const inside=(v,x,z)=>{let c=false;for(let i=0,j=v.length-2;i<v.length;j=i,i+=2)if((v[i+1]>z)!==(v[j+1]>z)&&x<(v[j]-v[i])*(z-v[i+1])/(v[j+1]-v[i+1])+v[i])c=!c;return c};
 // the swept fronts of the supermarket and the restaurants beside it: no weeds at the walls
 export const swept=(x,z)=>x>424&&x<448&&z>798&&z<912;
@@ -13,6 +13,7 @@ export const floor=(x,z)=>x>-112&&x<-12&&z>-34&&z<140&&inside(D.area,x,z);
 const TARP={col:0x2b62a6,rough:.8},crate=(b,x,y,z,c,w=.52,d=.36,h=.28)=>{b.box(x-w/2,y,z-d/2,w,h,d,{col:c,rough:.6},null,'fklrt');for(const k of[.09,.18])b.box(x-w/2+.05,y+k,z+d/2,w-.1,.045,.004,{col:0x1a1b1d,rough:.7},null,'f')},CC=[0xb23a30,0x2b5b94,0x3b7a46,0xcf8a2c];
 const pile=(cell,w=2.1,d=1.4,h=.55)=>b=>{b.quad([-w*.6,.02,d*.64],[w*.6,.02,d*.64],[w*.6,.02,-d*.64],[-w*.6,.02,-d*.64],{...TARP,n:[0,1,0]});b.heap(-w/2,.02,-d/2,w,d,h,cell,{},5)};
 const sack=(b,x,y,z,k=1,c=0xffffff)=>b.lathe(x,y,z,[[.17*k,0],[.24*k,.1],[.245*k,.42],[.2*k,.62],[.05,.7],[.1,.78]],7,{cell:'sack',rough:.95,col:c},false);
+const IRON={col:0x6b7075,rough:.45};
 const MADE={
  mcauli:pile('h_cauli'),mpotato:pile('h_potato',2,1.4,.5),monion:pile('h_onion',1.9,1.4,.48),mtomato:pile('h_tomato',1.7,1.2,.36),
  mradish:b=>{pile('basketveg',1.8,1.3,.4)(b);for(let i=0;i<4;i++)b.lathe(-.7+i*.46,.0,.98,[[.16,0],[.24,.24],[.2,.25]],8,{cell:'basket',rough:.95},false),b.heap(-.9+i*.46,.2,.78,.4,.4,.14,['h_tomato','basketveg','h_onion','h_potato'][i],{},3)},
@@ -21,12 +22,21 @@ const MADE={
  mstack:b=>{for(let i=0;i<3;i++)for(let r=0;r<4+(i*2+1)%3;r++)crate(b,-.58+i*.58,r*.3,(r%2)*.03,CC[(i*3+(r>>1))%4])},
  msacks:b=>{for(let i=0;i<7;i++)sack(b,-.78+(i%4)*.5+(i>3?.25:0),0,i>3?.3:-.22,1,i%3?0xffffff:0xe9ddc0);sack(b,-.3,.62,-.2,1,0xe2d6bc);sack(b,.3,.62,-.2)},
  mscale:b=>{b.box(-.3,.05,-.24,.6,.07,.62,{col:0x9aa0a4,rough:.4});for(const x of[-.24,.2])for(const z of[-.18,.3])b.box(x,0,z,.05,.05,.05,{col:0x222326},null,'fklr');b.tube([0,.1,-.26],[0,1.02,-.26],.03,{col:0x6d7478,rough:.4},6);b.box(-.17,1.0,-.33,.34,.22,.12,{col:0x2f5f9a,rough:.5},null,'fklrt');b.box(-.12,1.07,-.21,.24,.09,.004,{col:0x7fe08a,glow:.5,rough:.4},null,'f');sack(b,0,.12,.1,.95)},
+ // what somebody brings to sell from the ground: two open sacks and a heap on jute, a balance with two pans
+ mground:b=>{b.quad([-.85,.02,.55],[.85,.02,.55],[.85,.02,-.5],[-.85,.02,-.5],{cell:'sack',rough:.98,n:[0,1,0]});for(const[x,c]of[[-.55,'h_potato'],[-.02,'h_onion']]){b.lathe(x,.02,-.2,[[.18,0],[.23,.08],[.225,.3],[.25,.38]],8,{cell:'sack',rough:.95,col:0xe9ddc0},false);b.heap(x-.2,.36,-.4,.4,.4,.1,c,{},3)}b.heap(-.75,.02,.12,.8,.4,.17,'basketveg',{},3);b.heap(.12,.02,.14,.6,.38,.14,'h_cauli',{},3);
+  b.tube([.55,.02,-.2],[.55,.62,-.2],.014,IRON,4);b.tube([.27,.6,-.2],[.83,.6,-.2],.01,IRON,4);for(const x of[.29,.81]){b.lathe(x,.2,-.2,[[.02,0],[.12,.035],[.125,.05]],8,{col:0xc79a45,rough:.35});for(const k of[-.1,.1])b.tube([x+k,.24,-.2],[x,.6,-.2],.004,IRON,3)}},
+ // a bicycle on its stand, sacks on both sides of the rear wheel, a basket of greens across the carrier
+ mbike:b=>{const R=.33,Y=.35,K={col:0x202225,rough:.6},ring=x=>{for(let i=0;i<12;i++){const a=i/12*6.2832,c=(i+1)/12*6.2832;b.tube([x+Math.cos(a)*R,Y+Math.sin(a)*R,0],[x+Math.cos(c)*R,Y+Math.sin(c)*R,0],.02,K,4)}for(let i=0;i<4;i++){const a=i/4*3.1416+.3;b.tube([x-Math.cos(a)*R,Y-Math.sin(a)*R,0],[x+Math.cos(a)*R,Y+Math.sin(a)*R,0],.004,IRON,3)}},F={col:0x24352c,rough:.4},t=(a,c,w=.016,m=F)=>b.tube([...a,0],[...c,0],w,m,4);ring(-.55);ring(.55);
+  t([-.55,Y],[-.06,.3]);t([-.06,.3],[-.2,.86]);t([-.55,Y],[-.18,.78],.01);t([-.06,.3],[.36,.76]);t([-.18,.8],[.36,.84]);t([.55,Y],[.33,.98],.014);b.box(-.33,.88,-.08,.27,.06,.16,K,null,'fklrt');b.tube([.3,1.02,-.27],[.3,1.02,.27],.012,IRON,4);b.box(-.85,.72,-.09,.56,.03,.18,{col:0x3a3d40,rough:.5},null,'fklrt');b.tube([-.5,.36,.03],[-.42,.02,.2],.01,IRON,3);
+  for(const z of[-.3,.3])sack(b,-.56,.12,z,.86,z>0?0xffffff:0xe2d6bc);b.lathe(-.57,.76,0,[[.2,0],[.31,.2],[.32,.22]],9,{cell:'basket',rough:.95},false);b.heap(-.84,.95,-.27,.54,.54,.16,'basketveg',{},4);b.lathe(.12,.42,0,[[.1,0],[.13,.1],[.12,.36],[.04,.42]],6,{cell:'sack',rough:.95})},
  mpack:b=>{b.box(-1,0,-.6,2,.5,1.2,{col:0x2b5a94,rough:.85,kind:CLOTH},null,'fklrt');b.box(-.7,.5,-.4,1.3,.22,.8,{col:0x2f6aa8,rough:.85,kind:CLOTH},null,'fklrt');for(const x of[-.6,0,.6])b.box(x-.015,.0,.6,.03,.5,.01,{col:0xd8c89a},null,'f')},
 };
 const made={},geo=n=>made[n]??=(()=>{const b=new B;if(n.startsWith('shut')){const[,w,h]=n.split('_').map(Number),k=Math.round(h/.13);for(let i=0;i<k;i++){const y=h*i/k,e=h/k;b.quad([-w/2,y,.02],[w/2,y,.02],[w/2,y+e*.8,.045],[-w/2,y+e*.8,.045],{col:0x3d7a58,rough:.6});b.quad([-w/2,y+e*.8,.045],[w/2,y+e*.8,.045],[w/2,y+e,.02],[-w/2,y+e,.02],{col:0x2a5a40,rough:.6})}}else MADE[n](b);const g=b.bake();g.big=0;return g})();
-const HALF={mcauli:[1.05,.7,.5],mpotato:[1,.7,.45],monion:[.95,.7,.45],mtomato:[.85,.6,.35],mradish:[.9,1,.4],mban:[.9,.5,.5],mcrates:[1.1,.4,.9],mstack:[.86,.2,1.8],msacks:[1,.5,1],mscale:[.3,.35,1.1],mpack:[1,.6,.7]};
+const HALF={mcauli:[1.05,.7,.5],mpotato:[1,.7,.45],monion:[.95,.7,.45],mtomato:[.85,.6,.35],mradish:[.9,1,.4],mban:[.9,.5,.5],mcrates:[1.1,.4,.9],mstack:[.86,.2,1.8],msacks:[1,.5,1],mscale:[.3,.35,1.1],mpack:[1,.6,.7],mground:[.85,.5,.45],mbike:[.8,.35,1.1]};
+// the early morning brings more: people who sell from the ground, and bicycles that came loaded. [x, z, heading]
+const GROUND=[[-60,-.5,3.2],[-59.5,13.5,.1],[-59,20.5,3],[-55.5,68.5,.1],[-57,62.5,3.1],[-57,56,0],[-57,48,3.2],[-66,10,.2],[-66,6.5,3.1],[-63.5,44.5,3.3],[-56.5,11.5,.2],[-54.5,38.5,3]],CYCLES=[[-58,6.5,.3],[-57.5,52,1.2],[-46.5,95.5,.4],[-46,-17,1.7],[-43.5,-20,1.4],[-38.5,-19.5,1.7],[-57,36,.2],[-40,-15,1.5],[-49,-14.5,1.3],[-36.5,-15,1.8],[-51.5,80.5,.2],[-54.5,3.5,.5],[-35,-19,1.4]];
 // at night the open stalls are shut too, all but one in nine
-const ALL=D.items.map(([n,x,z,h,m,s])=>({n,x,z,h,m,s:s||1})).concat(D.items.filter((q,i)=>/^m(cauli|potato|onion|msacks)/.test(q[0])&&i%3===0).map(([,x,z,h])=>({n:'mpack',x,z,h,m:4,s:1})),D.shut.filter((q,i)=>i%9!==4).map(([x,y,z,h,w,H])=>({n:'shut_'+w+'_'+H,x,y,z,h,m:4,s:1,free:1})));
+const ALL=D.items.map(([n,x,z,h,m,s])=>({n,x,z,h,m,s:s||1})).concat(GROUND.map(([x,z,h],i)=>({n:'mground',x,z,h,m:1,s:.95+i%3*.08})),CYCLES.map(([x,z,h])=>({n:'mbike',x,z,h,m:1,s:1}))).concat(D.items.filter((q,i)=>/^m(cauli|potato|onion|msacks)/.test(q[0])&&i%3===0).map(([,x,z,h])=>({n:'mpack',x,z,h,m:4,s:1})),D.shut.filter((q,i)=>i%9!==4).map(([x,y,z,h,w,H])=>({n:'shut_'+w+'_'+H,x,y,z,h,m:4,s:1,free:1})));
 const KEY=o=>Math.floor(o.x/T)+'_'+Math.floor(o.z/T),BY=new Map;for(const o of ALL){const k=KEY(o);BY.has(k)?BY.get(k).push(o):BY.set(k,[o])}
 const CARS=D.cars.map(([n,x,z,h,m],i)=>({n,x,z,h,m,i}));
 // ---- change of the hour. While somebody stands there it waits until nobody looks, but not longer than half an hour of the day
@@ -59,6 +69,9 @@ const FOLK=[];
  for(const[x,z,h,i]of[[-57.6,-19.9,.2,0],[-59,-20,-.1,1],[-70.4,-19.4,.1,2],[-78.6,-18.4,0,3],[-55.4,-15.7,3.2,0],[-61.6,-15.5,3.1,3],[-67.8,-15.2,3.2,1],[-73.6,-15,3.05,2]])FOLK.push([x,z,h,'sit2',i<2?3:1,{who:WOM,sell:VEG,tray:'veg'}]);
  // round the gate: people who talk, wait for a load, look at the greens
  for(const[x,z,h,a,w,b]of[[-45.7,-5.2,-1.2,'talk',0],[-46.7,-5.7,.9,'fold',0],[-46.1,-3.6,-2.2,'look',1,1],[-52.6,-15.9,-.9,'idle2',0],[-53.5,-16.6,1.3,'talk',1,1],[-55.2,-17.2,0,'look',1,1],[-61.9,-17,.2,'talk',0],[-60.9,-17.2,-.3,'look',1,1],[-67.6,-16.7,0,'iBehind',0],[-73.4,-16.5,.1,'look',1,1],[-44.2,-15.8,-.6,'wait',0],[-43.2,-16.4,-1.4,'talk',0],[-50.9,-1.2,.6,'text',0],[-55.6,-1.4,.3,'talk',1],[-56.5,-.9,1.4,'fold',0]])FOLK.push([x,z,h,a,1,{who:w?WOM:MEN,bag:b}]);
+ // sellers behind their sacks, somebody buying; a man by most of the loaded bicycles
+ GROUND.forEach(([x,z,h],i)=>{const s=Math.sin(h),c=Math.cos(h);FOLK.push([x-s*.85,z-c*.85,h+(i%3-1)*.2,i%4?'sit2':'sit',1,{who:i%3?WOM:MEN,sell:VEG}],[x+s*1.05+c*.3,z+c*1.05-s*.3,h+S+(i%2?.3:-.2),['look','talk','iBehind'][i%3],1,{who:i%2?WOM:MEN,bag:i%2}])});
+ CYCLES.forEach(([x,z,h],i)=>{if(i%4!==3)FOLK.push([x+Math.sin(h)*.75,z+Math.cos(h)*.75,h+S+(i%3-1)*.5,['wait','text','talk','fold'][i%4],1,{who:MEN,phone:i%4===1}])});
  FOLK.push([-47.2,-9.2,2.9,'idle',7,{who:['uncle'],guard:1}],[-46.2,-15.6,1.2,'talk',3,{who:MEN}],[-45.4,-15.2,-2,'fold',3,{who:MEN}],[-33.2,11,-1.4,'look',3,{who:WOM,bag:1}],[-32.6,46,-1.5,'talk',3,{who:WOM,bag:1}],[-31.6,63,-1.5,'idle2',1,{who:MEN}],[-64,-14.6,2.8,'wait',1,{who:MEN}],[-54.6,-14.9,-.4,'look',3,{who:WOM,bag:1}])}
 export function folk(C){const G=C.G,out=[],c=G.cam.position,fresh=!C.seeded||!G.started,p=now||hours(NOW(G)),late=p===2&&NOW(G)>=16.5;FOLK.forEach(([x,z,h,act,m,o],i)=>{if(!(m&p)||late&&i%3||!free(x,z))return;const y=C.w.height(x,z);if(y===null||C.w.collide({x,z},.2,y+.5)){G.yardLost?.push(['folk',act,x,z]);return}
    out.push({x,z,y,h,act:act==='haul'?'idle':act,who:o.who,market:m,haul:o.haul,stool:/^sit/.test(act)?-.04:undefined,tray:o.tray,call:o.sell,gear:o.doko?[['doko',[1,1,1]]]:o.phone?[['phone',[1,1,1]]]:o.guard?[['stick',[1,1,1]],['beanie',[.12,.1,.08]]]:o.bag?[['bag',[.5,.3,.1]]]:undefined,now:fresh||Math.hypot(x-c.x,z-c.z)>40})});return out}

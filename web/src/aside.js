@@ -1,0 +1,9 @@
+// Runs in the worker: poles and parked vehicles that stood in the lane of a narrow road, or where riders wedged themselves in behind them, are put beside it.
+// The list is made by tools/aside.mjs: [x,z, new x,z, turn], or only [x,z] = no room beside the road, it is left out. An entry whose old place no longer fits does nothing.
+import LIST from './aside.json';
+export function aside(out,key,S,H,cfg){const I=out.inst;if(!I)return;const[a,b]=key.split('_').map(Number),ox=(a+.5)*128,oz=(b+.5)*128,at=(x,z)=>H[Math.max(0,Math.min(128,Math.round(z-oz+64)))*129+Math.max(0,Math.min(128,Math.round(x-ox+64)))]/50,gone=new Set,P=out.cable?.pos;
+  for(const[x,z,X,Z,t]of LIST){if(Math.abs(x-ox)>66||Math.abs(z-oz)>66)continue;for(let i=0;i<I.n;i++){const k=I.kind[i]-cfg.obj0;if(k<0||Math.abs(I.pos[i*3]/S+ox-x)>.05||Math.abs(I.pos[i*3+2]/S+oz-z)>.05)continue;if(X===undefined){gone.add(i);continue}
+      const dx=X-x,dy=at(X,Z)-at(x,z),dz=Z-z;I.pos[i*3]+=Math.round(dx*S);I.pos[i*3+1]+=Math.round(dy*S);I.pos[i*3+2]+=Math.round(dz*S);I.yaw[i]-=Math.round(t/6.283185*65536);
+      // a wire is a chain of short pieces: the end at the pole moves the whole way, the other end not at all
+      if(!P||cfg.half?.[k]?.[0]!==.35)continue;for(let i=0;i<P.length;){let j=i+6;while(j<P.length&&P[j]===P[j-3]&&P[j+1]===P[j-2]&&P[j+2]===P[j-1])j+=6;const n=(j-i)/6,end=k=>Math.hypot(P[k]/S+ox-x,P[k+2]/S+oz-z)<1.2,A=end(i),B=end(j-3);if(A!==B)for(let s=0;s<n;s++)for(const e of[0,1]){const f=B?(s+e)/n:1-(s+e)/n,q=i+s*6+e*3;P[q]+=dx*f*S;P[q+1]+=dy*f*S;P[q+2]+=dz*f*S}i=j}}}
+  if(gone.size){const k=[];for(let i=0;i<I.n;i++)if(!gone.has(i))k.push(i);const Q=I.pos;I.n=k.length;for(const n of['kind','yaw','scale'])I[n]=I[n].constructor.from(k,i=>I[n][i]);I.pos=Int16Array.from({length:k.length*3},(_,j)=>Q[k[j/3|0]*3+j%3])}}

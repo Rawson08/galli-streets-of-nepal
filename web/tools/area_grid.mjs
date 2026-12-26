@@ -1,7 +1,7 @@
 // The whole map as pictures of half-metre dots near the roads: height, and what fits there (a person or bicycle, a two-wheeler). For area_report.mjs.
 // usage: PORT=8420 node tools/area_grid.mjs [part] [parts]     writes build/area/<x>_<z>.bin per square of 256 m
 import {chromium} from 'playwright-core';import fs from 'fs';import {gzipSync} from 'zlib';import {addNear} from './near.mjs';
-const part=+(process.argv[2]||0),parts=+(process.argv[3]||1);fs.mkdirSync('build/area',{recursive:true});const b=await chromium.launch({channel:'chrome',headless:true});
+const part=+(process.argv[2]||0),parts=+(process.argv[3]||1);fs.mkdirSync('build/area',{recursive:true});const b=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist']});
 try{const p=await b.newPage({viewport:{width:320,height:200}});p.setDefaultTimeout(0);p.on('pageerror',e=>console.log('ERR',e.message));await p.goto(`http://127.0.0.1:${process.env.PORT||8420}/?q=low&film=0`);await p.waitForFunction(()=>window.__people,null,{timeout:90000});await p.evaluate(()=>{__galli.stop();const l=__galli.G.life;window.__w=__galli.world});await addNear(p);
  const B=await p.evaluate(()=>__galli.world.bounds),L=[];for(let x=B.x0;x<B.x1;x+=256)for(let z=B.z0;z<B.z1;z+=256)L.push([x,z]);
  for(let i=part;i<L.length;i+=parts){const[x0,z0]=L[i];if(process.env.MISSING&&fs.existsSync(`build/area/${x0}_${z0}.bin`))continue;const s=await p.evaluate(async([x0,z0])=>{const W=__galli.world,G=__galli.G;await near(x0+128,z0+128,150);W.movers.clear();G.life?.settle?.(9000);const N=512,near_=new Uint8Array(N*N),o=new Uint8Array(N*N*3);

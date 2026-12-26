@@ -26,7 +26,7 @@ export class Nav{
   // a: {x,z,h?} b: {x,z,dir?}. gives {pts,metres,end:{x,z,h,e,s,dir}}; h = which way the vehicle faces now
   // rough = without the way round parked things, which costs the most; finish() puts it in for the one that is taken
   finish(r){if(r?.rough){r.pts=this.clear(r.pts);r.rough=false}return r}
-  route(a,b,c=0,rough=false){const N=this.ok[c],A=this.near(a.x,a.z,c),B=b.e&&N.S.has(b.e)?b:this.near(b.x,b.z,c);if(!A||!B)return null;const rate=(e,dir)=>(c===2?(e.w<7?4:1):c===1?(e.w<5?2.2:1):1)*(dir<0&&oneway(e)?9:1),cost=(e,n)=>e.len*rate(e,e.a===n?1:-1),turn=dir=>a.h===undefined||Math.cos(a.h-A.h)*dir>-.2?0:12,into=dir=>b.dir&&b.dir!==dir?14:0;
+  route(a,b,c=0,rough=false){const N=this.ok[c],A=this.near(a.x,a.z,c),B=b.e&&N.S.has(b.e)?b:this.near(b.x,b.z,c);if(!A||!B)return null;const rate=(e,dir)=>(c===2?(e.w<7?4:1):c===1?(e.w<5?2.2:1):1)*(dir<0&&oneway(e)?9:1),cost=(e,n)=>e.len*rate(e,e.a===n?1:-1),turn=dir=>a.h===undefined||Math.cos(a.h-A.h)*dir>-.2?0:/* a car cannot turn round in a narrow lane: rather on and round the block */c&&A.e.w<6?150:12,into=dir=>b.dir&&b.dir!==dir?14:0;
     const legs=[];let total=0;
     if(A.e===B.e&&!(oneway(A.e)&&B.s<A.s-3)){const dir=B.s>=A.s?1:-1;legs.push([A.e,A.s,B.s,dir]);total=Math.abs(A.s-B.s)}
     else{const D=new Map([[A.e.b,(A.e.len-A.s)*rate(A.e,1)+turn(1)]]),from=new Map,done=new Set;{const v=A.s*rate(A.e,-1)+turn(-1);if(v<(D.get(A.e.a)??1e9))D.set(A.e.a,v)}

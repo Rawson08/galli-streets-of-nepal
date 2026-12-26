@@ -62,7 +62,10 @@ vec3 lampGlass(vec3 P,vec3 V,inout vec3 dif,inout float rg,inout float mt){vec2 
 export const LAMP_USE='#include <emissivemap_fragment>\ntotalEmissiveRadiance+=lampGlass(LAMP_P,normalize(vViewPosition),diffuseColor.rgb,roughnessFactor,metalnessFactor)';
 // a number between 0 and 1 (how much of the vehicle is there) and its lamps travel together
 export const packFade=(no,st,f)=>no?2+no*256+st+f*.98:f;
-export const UNPACK='float lampF_=0.,fadeF_=fade;if(fade>1.5){lampF_=floor(fade-2.);fadeF_=min(1.,fract(fade)/.98+.002);}';
+// A parked vehicle changes its detail dot by dot over some metres of the way (10 on good computers, where it is 26 m away): below 0 = the fine shape, goes away with the distance; below -1e5 = the plain one, comes in at the very dots the fine one leaves.
+// PARK = where the player is (x, z), his height squared, and the distance at which it happens
+export const PARK={value:new THREE.Vector4(0,0,0,26)},side=(f,n)=>n?-f-(n>1?1e5:0):f;
+export const UNPACK='float lampF_=0.,fadeF_=abs(fade),pk_=0.;if(fade<0.){pk_=1.;if(fadeF_>1e5){pk_=2.;fadeF_-=1e5;}}if(fadeF_>1.5){lampF_=floor(fadeF_-2.);fadeF_=min(1.,fract(fadeF_)/.98+.002);}if(pk_>.5){vec2 q_=instanceMatrix[3].xz-PARK.xy;fadeF_=clamp((PARK.w+1.-sqrt(dot(q_,q_)+PARK.z))/(PARK.w*.38),0.,1.);if(pk_>1.5)fadeF_-=2.;}';
 // ---- the player's own: every material of the model gets the lamps; each corner keeps its place on the vehicle (lp), however the handlebar turns
 export function lampOwn(v,root,type){const no=lampNo(type);const u=v.lampU??={uLs:{value:no*256},uLf:{value:new THREE.Vector3(0,0,1)}};v.lampNo=no;root.updateMatrixWorld(true);const inv=root.matrixWorld.clone().invert(),M=new THREE.Matrix4,p=new THREE.Vector3,made=new Map;
   root.traverse(o=>{if(!o.isMesh)return;let wheel=!no;for(let q=o;q&&q!==root;q=q.parent)if(/^w[fr]\d/.test(q.name))wheel=true;const g=o.geometry,a=g.attributes.position;M.multiplyMatrices(inv,o.matrixWorld);const L=new Float32Array(a.count*3);if(!wheel)for(let i=0;i<a.count;i++)p.fromBufferAttribute(a,i).applyMatrix4(M).toArray(L,i*3);g.setAttribute('lp',new THREE.BufferAttribute(L,3));

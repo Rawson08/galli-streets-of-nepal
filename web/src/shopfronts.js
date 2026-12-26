@@ -1,5 +1,6 @@
 // Open shops. Each is one flat card in the wall; the room behind it is worked out for every dot: shelves whose goods really stand out (a ray walks into the room), a counter with a top, somebody behind it.
 // Far off: small pictures of all 28 kinds in one sheet (data/l/shops.webp). Within some metres: one sharp sheet per kind (data/l/s/N.webp, tools/bake_shop_pack.py), a few at a time, laid over the small one softly.
+import {DAY} from './hours.js';const O=DAY.shutters;
 import * as THREE from 'three';
 import {bits} from './slim.js';
 import {solid} from './see.js';
@@ -11,7 +12,7 @@ const TOP=[[.955,.5],[.95,.5],[1.125,.55],[0,0],[.735,.6],[0,0],[0,0],[0,0],[.95
 export const STAND=c=>c>=0&&(c<6||c>7);
 const CAP=2800,K=28,N=18;   // N numbers a shop: x y z angle kind counter top mirror width depth counter-distance glass keeper keeper-x height out(1 = the wall stands a little before the map's) dye closing-hour(99 = stays open)
 export class Shopfronts{
-  constructor(G,u){this.G=G;this.u=u;const low=G.q.low;this.L=low?4:8;this.near=low?9:12;this.at=new Array(this.L).fill(-1);this.lay=new Float32Array(K).fill(-1);this.fade=new Float32Array(K);this.busy=false;this.S=new Float32Array(CAP*3);this.kind=new Uint8Array(CAP);this.open=new Float32Array(CAP*4);this.late=0;this.end=new Float32Array(CAP).fill(99);this.move=[];this.top=new Float32Array(CAP);this.n=0}
+  constructor(G,u){this.G=G;this.u=u;const low=G.q.low;this.L=low?4:8;this.near=low?9:12;this.at=new Array(this.L).fill(-1);this.lay=new Float32Array(K).fill(-1);this.fade=new Float32Array(K);this.busy=false;this.S=new Float32Array(CAP*3);this.kind=new Uint8Array(CAP);this.open=new Float32Array(CAP*4);this.late=0;this.end=new Float32Array(CAP).fill(99);this.from=new Float32Array(CAP);this.early=0;this.move=[];this.top=new Float32Array(CAP);this.n=0}
   init(map,keep){const g=new THREE.InstancedBufferGeometry;g.setAttribute('position',new THREE.Float32BufferAttribute([0,0,0,1,0,0,1,1,0,0,1,0],3));g.setAttribute('normal',new THREE.Float32BufferAttribute([0,0,1,0,0,1,0,0,1,0,0,1],3));g.setIndex([0,1,2,0,2,3]);
     this.a=['iA','iB','iC'].map(n=>{const a=new THREE.InstancedBufferAttribute(new Float32Array(CAP*4),4);g.setAttribute(n,a);return a});
     const t=this.tex=new THREE.DataArrayTexture(null,1024,1152,this.L);t.colorSpace=THREE.SRGBColorSpace;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.anisotropy=2;t.source.dataReady=false;t.needsUpdate=true;this.made=false;
@@ -73,13 +74,19 @@ float low(vec3 p,float s){return abs(vA.x-22.)<.5&&p.y<.85?0.:min(tall(onS(p,s),
     const I=this.mesh=new THREE.InstancedMesh(g,m,CAP);I.name='shops';I.frustumCulled=false;I.count=0;I.receiveShadow=true;I.visible=false;this.G.scene.add(I);return I}
   // all shops of the tiles that are there, in the buffers
   place(done){const W=this.G.world,M=new THREE.Matrix4,I=this.mesh,[A,B,C]=this.a.map(a=>a.array),out=this.G.q.part?.158:.062;let n=0;for(const t of W.tiles.values()){const L=done.get(t.key);if(!L||!t.g.visible)continue;const S=L.shops;for(let i=0;i<S.length&&n<CAP;i+=N){const c=Math.cos(S[i+3]),s=Math.sin(S[i+3]),q=n*4,off=S[i+15]?out:-.012;M.set(s,0,c,S[i]+c*off,0,1,0,S[i+1],-c,0,s,S[i+2]+s*off,0,0,0,1);I.setMatrixAt(n,M);
-      for(let k=0;k<4;k++){A[q+k]=S[i+4+k];B[q+k]=S[i+8+k]}C[q]=S[i+12];C[q+1]=S[i+13];C[q+2]=S[i+14];C[q+3]=S[i+16];this.S[n*3]=S[i]+s*S[i+8]/2;this.S[n*3+1]=S[i+1];this.S[n*3+2]=S[i+2]-c*S[i+8]/2;this.kind[n]=S[i+4];this.end[n]=S[i+17];this.top[n]=S[i+6];const up=this.hour()<S[i+17];if(!up)A[q+2]=.02;this.open.set([A[q+2],c,s,S[i+8]],n*4);n++}}this.move.length=0;this.again?.();
+      for(let k=0;k<4;k++){A[q+k]=S[i+4+k];B[q+k]=S[i+8+k]}C[q]=S[i+12];C[q+1]=S[i+13];C[q+2]=S[i+14];C[q+3]=S[i+16];this.S[n*3]=S[i]+s*S[i+8]/2;this.S[n*3+1]=S[i+1];this.S[n*3+2]=S[i+2]-c*S[i+8]/2;this.kind[n]=S[i+4];this.end[n]=S[i+17];this.top[n]=S[i+6];this.from[n]=this.dawn(S[i],S[i+2],S[i+4]);const up=this.up(n);if(!up)A[q+2]=.02;this.open.set([A[q+2],c,s,S[i+8]],n*4);n++}}this.move.length=0;this.again?.();
     this.n=I.count=n;I.instanceMatrix.needsUpdate=true;for(const a of this.a)a.needsUpdate=true}
   // the clock stands still at night (light.js), so closing time comes by itself: a minute of play is an hour. By day everything is open
   hour(){const h=this.G.light?.time??12;return h<6?24.5:h+(h>19?this.late/60:0)}
+  // the morning: every shop has its own minute between 6:15 and 7:30. Tea, sweets, bakeries and pharmacies are up before everybody else, but not in the bazaar of Amarpath.
+  // The clock of the game stands: who stays there from 6 to 7:30 sees them go up all the same, a minute of play is an hour
+  dawn(x,z,k){if((k===3||k===6||k===7||k===23)&&(x-73)**2+(z+90)**2>16900)return 0;const h=Math.sin(x*12.9898+z*78.233)*43758.5;return O.first+(h-Math.floor(h))*(O.last-O.first)}
+  // which goods stand outside by now: those of the shops that opened before the last quarter of an hour; by day all
+  step(){const t=this.G.light?.time??12;return t>=O.dark&&t<O.last+.1?Math.floor((t+this.early/60)*4)/4:99}
+  up(i){const t=this.G.light?.time??12;return t>=O.dark&&t<O.last+.1?t+this.early/60>=this.from[i]:this.hour()<this.end[i]}
   // some shops pull their shutter down in the evening: 1.4 s, with a rattle (G.emit 'shutter'). Far ones just are shut when one comes near
-  close(){const h=this.hour(),c=this.G.cam.position;let far=false;for(let i=0;i<this.n;i++){const up=h<this.end[i],is=this.open[i*4]>.1;if(up===is||this.move.some(m=>m.i===i))continue;const x=this.S[i*3],z=this.S[i*3+2];
-      if(Math.hypot(x-c.x,z-c.z)<45){if(this.move.length>1)continue;this.move.push({i,up,t:0});this.G.emit('shutter',{x,z,up})}else{this.a[0].array[i*4+2]=this.open[i*4]=up?this.top[i]:.02;far=true}}
+  close(){const t=this.G.light?.time??12,many=t<O.last+.1?3:1,c=this.G.cam.position;let far=false;for(let i=0;i<this.n;i++){const up=this.up(i),is=this.open[i*4]>.1;if(up===is||this.move.some(m=>m.i===i))continue;const x=this.S[i*3],z=this.S[i*3+2];
+      if(Math.hypot(x-c.x,z-c.z)<45){if(this.move.length>many)continue;this.move.push({i,up,t:0});this.G.emit('shutter',{x,z,up})}else{this.a[0].array[i*4+2]=this.open[i*4]=up?this.top[i]:.02;far=true}}
     if(far){this.a[0].needsUpdate=true;this.again?.()}}
   pull(dt){for(const m of this.move){m.t=Math.min(1,m.t+dt/1.4);const e=m.t*m.t*(3-2*m.t),k=m.up?e:1-e;this.a[0].array[m.i*4+2]=Math.max(.02,this.top[m.i]*k);if(m.t===1){this.open[m.i*4]=m.up?this.top[m.i]:.02;m.done=true;this.again?.()}}this.a[0].needsUpdate=true;this.move=this.move.filter(m=>!m.done)}
   // open shops within 30 m, nearest first: their light falls on the pavement after dark (lamps.js)
@@ -92,5 +99,5 @@ float low(vec3 p,float s){return abs(vA.x-22.)<.5&&p.y<.85?0.:min(tall(onS(p,s),
     this.busy=true;this.fetch(k,l).catch(e=>{(this.bad??={})[k]=performance.now()+8000;console.warn('shop picture',k,e)}).finally(()=>this.busy=false)}
   async fetch(k,l){const im=await bits('data/l/s/'+k+'.webp'),R=this.G.R,t=this.tex,o=this.at[l];if(o>=0){this.lay[o]=-1;this.fade[o]=0}if(!this.made){this.made=true;R.initTexture(t)}
     const p=new THREE.Texture(im);t.generateMipmaps=true;R.copyTextureToTexture(p,t,null,new THREE.Vector3(0,0,l));p.dispose();im.close?.();this.at[l]=k;this.fade[k]=0;this.lay[k]=l}
-  frame(dt){if((this.G.light?.time??12)>19)this.late+=dt;else this.late=0;if(this.move.length)this.pull(dt);for(const k of this.at)if(k>=0&&this.fade[k]<1)this.fade[k]=Math.min(1,this.fade[k]+dt*3);if((this.t=(this.t||0)-dt)<0){this.t=.2;this.look();this.close()}}
+  frame(dt){const now=this.G.light?.time??12;if(now>19)this.late+=dt;else this.late=0;if(now>=6&&now<O.last+.1)this.early+=dt;else this.early=0;if(this.move.length)this.pull(dt);for(const k of this.at)if(k>=0&&this.fade[k]<1)this.fade[k]=Math.min(1,this.fade[k]+dt*3);if((this.t=(this.t||0)-dt)<0){this.t=.2;this.look();this.close()}}
 }

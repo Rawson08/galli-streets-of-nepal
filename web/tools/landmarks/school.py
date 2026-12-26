@@ -110,7 +110,11 @@ def build(k):
         def face(a,b,m=STO):   # stone from the ground up to the slab, cut so that it follows the slope
             n=max(1,round(math.dist(a,b)/2.5));Q=[(a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n) for i in range(n+1)]
             for p,q in zip(Q,Q[1:]):k.quad((p[0],lo(*p),p[1]),(q[0],lo(*q),q[1]),(q[0],PL_-.07,q[1]),(p[0],PL_-.07,p[1]),m,two=True)
-        for a,b in zip(poly[:-1],poly[1:]):face(a,b)
+        def hold(a,b):   # nobody walks up the stone: walls along its foot, as wide as the felt height rises. Their top stays under the slab: who steps or jumps off from above is over them and comes out in front
+            L=math.dist(a,b);d=((b[0]-a[0])/L,(b[1]-a[1])/L);o=(d[1],-d[0]);n=max(1,round(L/2.5));at=lambda t,q:(a[0]+d[0]*t+o[0]*q,a[1]+d[1]*t+o[1]*q)
+            for i in range(n):
+                t0,t1=L*i/n-(.7 if i==0 else 0),L*(i+1)/n+(.7 if i==n-1 else 0);k.solid([at(t0,0),at(t1,0),at(t1,.75),at(t0,.75)],11.5,PL_-.06-11.5)   # where the ground is less than half a metre lower one steps over it
+        for a,b in zip(poly[:-1],poly[1:]):face(a,b);hold(a,b)
         k.prism(poly,PL_-.09,PL_,SLAB)
         with k.level(1):   # black and yellow lip along the edge
             for i in range(26):

@@ -31,7 +31,7 @@ def build(k):
         for j in range(m):a=i*(m+1)+j;b,c,d=a+1,a+m+2,a+m+1;I+=[a,b,c,a,c,d]
     V=np.array(V);T=V[np.array(I).reshape(-1,3)];ny=np.cross(T[:,1]-T[:,0],T[:,2]-T[:,0])[:,1];s0=np.sign(ny[np.abs(ny).argmax()]);assert (np.sign(ny[np.abs(ny)>1e-6])==s0).all()
     if s0<0:I=[v for t in np.array(I).reshape(-1,3) for v in(t[0],t[2],t[1])]
-    CON_=M(CO,0xb5aea1,.92);PV_=M(PV,0xb0a898,.9);YK,BK=M(PL,0xe0b21c,.7),M(PL,0x232427,.75);STO=M(BB,0x9a9184,.95);RAIL=M(PL,0x8d9296,.45,.7)
+    CON_=M(CO,0xb5aea1,.92);PV_=M(PV,0xb0a898,.9);YK,BK=M(PL,0xe0b21c,.7),M(PL,0x232427,.75);STO=M(BB,0x9a9184,.95);RAIL=M(PL,0x8d9296,.45,.7);LINE=M(PL,0xc9a032,.8)
     X=lambda p,y:(p[0],y,p[1])
     def face(p0,p1,y0,y1,z0,z1,m,out):   # upright strip p0-p1 from y to z, looking towards out
         v=[X(p0,y0),X(p1,y1),X(p1,z1),X(p0,z0)];f=np.cross(np.subtract(v[1],v[0]),np.subtract(v[2],v[0]));k.quad(*(v if f[0]*out[0]+f[2]*out[1]>0 else v[::-1]),m)
@@ -47,6 +47,8 @@ def build(k):
             face(a[i],a[j],ya[i]-.4,ya[j]-.4,ya[i],ya[j],c,a[i]-b[i]);flat([X(a[i],ya[i]),X(a[j],ya[j]),X(ed[j],ya[j]),X(ed[i],ya[i])],c)
             flat([X(ed[i],ya[i]),X(ed[j],ya[j]),X(b[j],yb[j]),X(b[i],yb[i])],PV_)
             face(b[i],b[j],lo[i],lo[j],yb[i],yb[j],STO,b[i]-a[i])
+        for i in range(26):   # the yellow line at the edge of the highway goes on round the bend
+            u,v=q[i],q[i+1];P=[arc(F,u,-.30),arc(F,v,-.30),arc(F,v,-.42),arc(F,u,-.42)];flat([X(p,Y(p)+.016) for p in P],LINE)
         face(a[0],b[0],ya[0]-.9,lo[0],ya[0],yb[0],CON_,A);face(a[-1],b[-1],ya[-1]-.9,lo[-1],ya[-1],yb[-1],CON_,E*way)
         gap=lambda i:yb[i]-k.g(*(b[i]+(b[i]-a[i])/FW*1.6));run=[i for i in range(0,27,2) if gap(i)>.8]   # thin metal rail where the ground falls away behind
         for u,v in zip(run,run[1:]):

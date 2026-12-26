@@ -96,7 +96,7 @@ def build(k):
     k.cur=('street',1);YD=M(PL,0xd9a81c,.8)
     for side in(-1,1):
         for i in range(24):z=-124+i*3.2;q=lambda o,z_:(cx(z_)+side*o,k.g(cx(z_)+side*o,z_)+.03,z_);V=[q(2.6,z),q(2.6,z+1.6),q(2.72,z+1.6),q(2.72,z)];k.quad(*(V if side>0 else V[::-1]),YD)
-    k.cur=('bits',1)
+    k.cur=('goods',1)   # taken in at night: landmarks.js shows them from 7 in the morning
     # suitcases before the bag shops, racks of cloth and dummies before the clothes shops
     for i in range(16):
         s=-1;z=-82.6+i*.82 if i<9 else -74.6+i*.1+(i-9)*.7;x=cx(z)-3.95;y=k.g(x,z)+.14;hh=k.R(.55,.8);C=M(PL,[0x23262b,0x8e1f2c,0x2a4f8f,0x5b2a6e,0x7a7f86,0xb0662a][i%6],.45)

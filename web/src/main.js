@@ -29,7 +29,7 @@ import {Input} from './input.js';
 import {Heli} from './heli.js';import {Rides} from './ride.js';
 import {UI} from './ui.js';
 import {get,pause,slow,tapped,chipwork} from './pause.js';
-import {install} from './cells.js';
+import {install} from './cells.js';import {Moving,slim} from './moving.js';
 const $=s=>document.querySelector(s),P=new URLSearchParams(location.search),touch=matchMedia('(pointer:coarse)').matches||P.has('touch');
 // how good is the graphics chip? strong ones get everything, laptops a middle setting, phones one of two: ?phone=strong or ?phone=weak forces it
 // index.html works it out, so that the title can open the canvas before its film runs
@@ -152,7 +152,7 @@ function pace(dt){const S=speed;S.ft+=dt;S.n++;if(S.ft<2)return;const f=S.ft/S.n
     if(S.raised&&S.wait>0){S.top=Math.max(q.min,pr*.92);S.wait=90}
     if(dropping)return;if(comp&&pr<=1)plain();else if(pr>q.min*1.02&&(S.downs%3||S.cut>4))setPr(Math.max(q.min,pr*(f>S.goal*1.7?.82:.91)));else if(S.cut<5)step(1);else if(pr>q.min*.75)setPr(pr*.92);S.raised=false}
   else if(S.good>3&&(!S.raised||S.wait<=0)){S.good=0;S.downs=0;if(S.wait<=0)S.top=Math.min(devicePixelRatio,q.pr);if(S.cut&&(pr>=S.top*.8||pr>=1.5)){step(-1);S.raised=true;S.wait=12}else if(pr<S.top*.99){setPr(Math.min(S.top,pr*1.07));S.raised=true;S.wait=12}}}
-let fi=0;
+let fi=0;for(const l of[light.sun,light.big])if(l.castShadow)slim(R,l.shadow);if(q.shadow)new Moving(R,scene,light.sun,()=>(speed.half||low)&&!speed.late,()=>scene.children.filter(o=>o.visible&&(o===player?.root||o.castShadow&&o.count&&/^(traffic|people) /.test(o.name))));
 function frame(t){try{step1(t)}catch(e){failed('frame',e)}}
 function step1(t){const real=(t-last)/1000||.016;let dt=Math.min(.1,real)*(G.extras&&G.started?G.extras.time(Math.min(.1,real)):1);last=t;if(!G.replay?.on)acc+=dt;let n=0;while(acc>=1/60&&n++<6){tick(1/60);acc-=1/60}if(n>=6)acc=0;
   // a picture that took long (loading, right after the start) must not cost the player his way: he alone catches up, half a second at most
@@ -162,5 +162,5 @@ function step1(t){const real=(t-last)/1000||.016;let dt=Math.min(.1,real)*(G.ext
   if(q.shadow){const s=light.sun.shadow;s.autoUpdate=!(speed.half||low);if(!s.autoUpdate&&(fi++&1))s.needsUpdate=true}
   if(under)try{if(!ready.under(under))under=null}catch(e){under=null;failed('plain',e)}ready.on=true;try{draw()}finally{ready.on=false}
   if(!window.__people||dt>.09||document.visibilityState!=='visible'){if(!window.__people||document.visibilityState!=='visible'||++odd<8)return}else odd=0;pace(Math.min(.1,real))}
-window.__galli={plain,lamps,see:SEE,mine:own,get waiting(){return ready.queue.length+ready.busy},size:resize,get best(){return!!comp},G,tier,chip:globalThis.__chip.name,draw(){light.sun.shadow.needsUpdate=!!q.shadow;draw()},light,speed,world,stream,get crowd(){return G.crowd},get ao(){return ao},get glow(){return bl},R,cam,scene,q,get player(){return player},tick,view(dt){view(dt);shine()},shine,ctl:G.ctl,setBot:f=>bot=f,begin,look:(y,p,z=1)=>{Object.assign(G.camera,{yaw:y,pit:p,zoom:z,idle:0})},render:()=>{G.camera.first=true;view(.016);stream(true);for(const p of parts)p.frame(.016);shine();world.river.frame(.016);draw()},stop:()=>{R.setAnimationLoop(null);alive=false;if(fit){fit=false;resize()}},run:()=>R.setAnimationLoop(frame)};
+window.__galli={plain,lamps,see:SEE,mine:own,get waiting(){return ready.queue.length+ready.busy},size:resize,get best(){return!!comp},G,tier,chip:globalThis.__chip.name,draw(){light.sun.shadow.needsUpdate=!!q.shadow;draw()},light,speed,world,stream,get crowd(){return G.crowd},get ao(){return ao},get glow(){return bl},get passes(){return comp?.passes},R,cam,scene,q,get player(){return player},tick,view(dt){view(dt);shine()},shine,ctl:G.ctl,setBot:f=>bot=f,begin,look:(y,p,z=1)=>{Object.assign(G.camera,{yaw:y,pit:p,zoom:z,idle:0})},render:()=>{G.camera.first=true;view(.016);stream(true);for(const p of parts)p.frame(.016);shine();world.river.frame(.016);draw()},stop:()=>{R.setAnimationLoop(null);alive=false;if(fit){fit=false;resize()}},run:()=>R.setAnimationLoop(frame)};
 boot();

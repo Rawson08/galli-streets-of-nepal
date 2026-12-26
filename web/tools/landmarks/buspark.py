@@ -187,7 +187,7 @@ def court(k):
         with k.level(1):[k.box(-5.6+i*1.585,h,-.8,-5.52+i*1.585,h+.08,.8,F,f='rlt') for i in range(8) for h in(6,11.5)]
     sign(k,108,716.5,2.0,3.6,2.2,2.0,'b_route');sign(k,99.5,712.5,1.9,3.4,1.9,1.7,'b_notice')
     # blue railing round the bus yard
-    bluefence(k,[(58,703.6),(85.1,703.8)]);bluefence(k,[(85.1,704),(85.1,722)]);bluefence(k,[(85.1,731),(85.6,749)]);bluefence(k,[(40,703.4),(52,703.5)])
+    bluefence(k,[(58,703.6),(83.5,703.8)]);bluefence(k,[(85.1,710.6),(85.1,715.2)]);bluefence(k,[(85.35,739.6),(85.6,749)])   # open where the three lanes of the yard lead out (z 707, 719, 735);bluefence(k,[(40,703.4),(52,703.5)])
     # island with a peepal, a round sign and a blue roofed stand
     x0,x1,z0,z1=102,119,701.2,705.4;y=k.g(110,703);T=P(0x4f86a8,.5);k.box(x0,y-.4,z0,x1,y+.35,z1,CON,.04,f='fkrlt',top=M(PV,0xb3a898,.9));k.solidbox(x0,z0,x1,z1,.35)
     for a,b,c,d in((x0,z0,x0+11,z0+.18),(x0,z1-.18,x0+11,z1),(x0,z0,x0+.18,z1)):k.box(a,y+.35,b,c,y+1.05,d,T,f='fkrlt',top=PALE);k.solidbox(a,b,c,d,1.1)

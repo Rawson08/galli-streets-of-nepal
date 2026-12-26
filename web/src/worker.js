@@ -1,5 +1,5 @@
 import {facades,record} from './facades.js';import {dress} from './realshops.js';
-import {open} from './road_open.js';import {ends} from './bridge_ends.js';import {mouth} from './junction.js';import {school} from './school.js';import {ground as owned,far as ownedFar} from './shaped_ground.js';import {bikes} from './cycle_shop.js';
+import {open} from './road_open.js';import {aside} from './aside.js';import {ends} from './bridge_ends.js';import {mouth} from './junction.js';import {school} from './school.js';import {ground as owned,far as ownedFar} from './shaped_ground.js';import {bikes} from './cycle_shop.js';
 import {cut,HIDE,paint} from './landmarks_cut.js';
 import {real,rebuild,on,strip} from './realhouses.js';
 const mid=V=>{let x=0,z=0;for(let i=0;i<V.length;i+=2){x+=V[i];z+=V[i+1]}return[x*2/V.length,z*2/V.length]};   // middle of a house
@@ -87,7 +87,7 @@ onmessage=async e=>{const m=e.data;
     if(hide.length){const Q=out.polys.filter(q=>q.h>=1.5&&hide.some(h=>within(q.v,h[0],h[1])));if(Q.length){out.polys=out.polys.filter(q=>!Q.includes(q));const[a,b]=m.key.split('_').map(Number),ox=(a+.5)*128,oz=(b+.5)*128,yb=m.yb;for(const q of Q){q.v=grown(q.v,1.1);const X=q.v.filter((_,i)=>!(i&1)),Z=q.v.filter((_,i)=>i&1);q.x0=Math.min(...X);q.x1=Math.max(...X);q.z0=Math.min(...Z);q.z1=Math.max(...Z)}for(const k of['build','detail','signs'])clear(out[k],Q,ox,oz,yb);
         const keep=[];for(let i=0;i<n;i++){const x=inst.pos[i*3]/S+ox,z=inst.pos[i*3+2]/S+oz;if(inst.kind[i]>=cfg.obj0||!Q.some(q=>within(q.v,x,z)))keep.push(i)}inst.n=keep.length;for(const k of['kind','yaw','scale'])inst[k]=inst[k].constructor.from(keep,i=>inst[k][i]);inst.pos=Int16Array.from({length:keep.length*3},(_,j)=>inst.pos[keep[j/3|0]*3+j%3])}}
     cut(out,m.key,m.yb);mouth(out,m.key,m.yb);school(out,m.key,m.yb);open(out,m.key,m.yb);ends(out,m.key,m.yb);bikes(out,m.key,m.yb);{const[a,b]=m.key.split('_').map(Number);dress(homes,(a+.5)*128,(b+.5)*128)}   // real shops from Street View
-    const ob=[];for(let i=0;i<inst.n;i++)if(inst.kind[i]>=cfg.obj0)ob.push(inst.kind[i]-cfg.obj0,inst.pos[i*3]/S,inst.pos[i*3+1]/S,inst.pos[i*3+2]/S,inst.yaw[i]/65536*6.283185,inst.scale[i]/100);out.objects=new Float32Array(ob);
+    aside(out,m.key,S,H,cfg);const ob=[];for(let i=0;i<inst.n;i++)if(inst.kind[i]>=cfg.obj0)ob.push(inst.kind[i]-cfg.obj0,inst.pos[i*3]/S,inst.pos[i*3+1]/S,inst.pos[i*3+2]/S,inst.yaw[i]/65536*6.283185,inst.scale[i]/100);out.objects=new Float32Array(ob);
     // a strip of road that a fault in the map laid across the river bed
     if(m.key==='-3_-2'||m.key==='-2_-2')for(const k of['build','detail'])clear(out[k],[{x0:-352,x1:-238,z0:-212,z1:-184,y:0,v:[-352,-212,-238,-212,-238,-184,-352,-184]}],m.key[1]==='3'?-320:-192,-192,m.yb);
     const gy=(x,z)=>{const i=Math.max(0,Math.min(128,Math.round(x+64))),j=Math.max(0,Math.min(128,Math.round(z+64)));return H[j*129+i]/50},f=facades(homes,inst,cfg.kinds,cfg.obj0,cfg.low,ears,gy,m.key,local(out.polys,m.key,m.yb),cfg.half);out.inst=f.inst;out.holds=f.holds;out.open=f.open;out.cut=f.cut;out.stain=f.stain;out.signs=join([out.signs,f.signs]);out.fine=f.fine;

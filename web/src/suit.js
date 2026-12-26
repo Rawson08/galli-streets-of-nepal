@@ -27,7 +27,7 @@ uniform vec4 uPt,uVa;uniform vec3 uDim;const float fade=1.;
 attribute vec4 paint,va;attribute float fade;attribute vec2 wh;flat varying vec4 vLm;varying vec3 vSl;
 ${SL_V}
 #endif
-uniform vec3 pal[16];uniform vec4 slA[${n}],slB[${n}];varying float vF;varying vec4 vC;varying vec3 vT,vPt,vP3,vN3;varying vec2 vU,vLv;flat varying vec4 vS,vI;flat varying vec3 vB,vD;flat varying float vMis;
+uniform vec4 PARK;uniform vec3 pal[16];uniform vec4 slA[${n}],slB[${n}];varying float vF;varying vec4 vC;varying vec3 vT,vPt,vP3,vN3;varying vec2 vU,vLv;flat varying vec4 vS,vI;flat varying vec3 vB,vD;flat varying float vMis;
 `,VBODY=`
 #ifdef SOLO
 vec4 pt=uPt,vv=uVa;float rq=floor(_crm.a*255.+.5),op=_vt.z;vC=vec4(_crm.rgb,_vt.y/255.);vT=vec3(_vt.x,floor(rq/16.)*17.,mod(rq,16.)*17.);vLv=vec2(position.x/uDim.x+.5,position.y/uDim.y);
@@ -113,7 +113,7 @@ b=ao*vPt;paint_=1.;}else if(abs(cd-240.)<.5){b=ao*vB;paint_=1.;}else if(abs(cd-2
 const V0=s=>s.replace('PCOL,PVT','vcol,vt');
 export function dressShader(s,solo,extra){Object.assign(s.uniforms,U,extra,solo?null:lampU());
   s.vertexShader=(solo?'#define SOLO\n':'')+s.vertexShader.replace('#include <common>','#include <common>\n'+(solo?VERT.replace('PCOL,PVT','_crm,_vt'):V0(VERT))).replace('#include <begin_vertex>','#include <begin_vertex>\n{'+VBODY+'}');
-  s.fragmentShader=(solo?'#define SOLO\n':'')+s.fragmentShader.replace('void main() {',FRAG+(solo?'':'#define LAMP_BAD (fract(vI.z*7.3)>.45?.3:0.)\n#define LAMP_AGE vI.w\n#define LAMP_CAR 1.\n'+LAMP_F)+'\nvoid main() {').replace('#include <color_fragment>',`if(vF<.99&&fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))))>=vF)discard;float rg_=vT.y,mt_=vT.z;diffuseColor.rgb${solo?'*':''}=suit(rg_,mt_);`)
+  s.fragmentShader=(solo?'#define SOLO\n':'')+s.fragmentShader.replace('void main() {',FRAG+(solo?'':'#define LAMP_BAD (fract(vI.z*7.3)>.45?.3:0.)\n#define LAMP_AGE vI.w\n#define LAMP_CAR 1.\n'+LAMP_F)+'\nvoid main() {').replace('#include <color_fragment>',`if(vF<.99){float dt_=fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))));if(vF<-.5?dt_<vF+2.:dt_>=vF)discard;}float rg_=vT.y,mt_=vT.z;diffuseColor.rgb${solo?'*':''}=suit(rg_,mt_);`)
     .replace('#include <roughnessmap_fragment>','float roughnessFactor=max(rg_/255.,.045);').replace('#include <metalnessmap_fragment>','float metalnessFactor=mt_/255.;')
     .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nif(dent_>.01){vec3 q=vec3(sin(vP3.x*5.3+vI.z*50.)*sin(vP3.y*7.1),sin(vP3.y*6.7+vI.z*20.)*sin(vP3.z*5.9),sin(vP3.z*6.1)*sin(vP3.x*7.7+vI.z*70.));normal=normalize(normal+dent_*.13*q);}')
     .replace('#include <emissivemap_fragment>',(solo?'#include <emissivemap_fragment>':LAMP_USE.replace('LAMP_P','vP3')+';')+'\ntotalEmissiveRadiance+=lit_;').replace('#include <lights_fragment_end>','#include <lights_fragment_end>\nreflectedLight.directSpecular=min(reflectedLight.directSpecular,vec3(2.2));')}
