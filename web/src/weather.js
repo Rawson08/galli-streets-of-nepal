@@ -82,6 +82,7 @@ if(vWx.x>0.){
   vec3 sky=overcast*(.44+.34*r.b+.51*cloud)+vec3(.64,.8,1.)*bolt;
   sky=mix(sky,fogColor,.55*smoothstep(.70,.985,grazing));   // far down the street the wet tarmac shows the bright sky over the horizon
   // mirror
+  sky*=.62;   // phones have no mirror picture: a pale sky in the puddles looks like snow
   fx+=film*(sky*shine*(.5+.5*ao)+streak*(.36+.74*pool)*(.8+.76*grain.x)+wave*(.012+.096*pool)*vec3(.6,.8,1.));
 }`;
 
@@ -221,7 +222,7 @@ export class Weather {
     this.shelter=1;this.probe=0;this.open=1;this.hits=this.cursor=0;
     const w=G.world,L=G.light;
     w.weather=this;
-    this.road=G.q.low?road:road.replace('// mirror',mirrorSample).replace(/  streak\/=.*\n/,'');
+    this.road=G.q.low?road:road.replace('// mirror',mirrorSample).replace(/  sky\*=\.62;.*\n/,'').replace(/  streak\/=.*\n/,'');
     this.uniformsGLSL=uniformsGLSL+(G.q.low?'':'uniform sampler2D streetView;uniform mat4 streetProjection;');
     const u=this.u={
       wx:{value:new T.Vector4(0,0,0,0)},overcast:{value:new T.Color()},
